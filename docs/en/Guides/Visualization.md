@@ -33,15 +33,17 @@ into three dimensions.
 - [`HighlightRule`](https://resources.wolframcloud.com/PacletRepository/resources/WolframInstitute/Hypergraph/ref/HighlightRule.html) (WolframInstitute/Hypergraph) graphics highlighting every way a rule matches a hypergraph, together with the result of each rewrite
 - [`HypergraphDraw`](https://resources.wolframcloud.com/PacletRepository/resources/WolframInstitute/Hypergraph/ref/HypergraphDraw.html) (WolframInstitute/Hypergraph) an interactive canvas for drawing a hypergraph by hand
 - [`HypergraphRuleDraw`](https://resources.wolframcloud.com/PacletRepository/resources/WolframInstitute/Hypergraph/ref/HypergraphRuleDraw.html) (WolframInstitute/Hypergraph) two side-by-side canvases for drawing the input and the output of a rule
+- [`InteractionNetPlot`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/InteractionNetPlot.html) (WolframInstitute/Ruliology) an interaction net drawn with its agents as triangles and its active pairs in red
 
 ### Evolutions as Arrays, Filmstrips and Animations
 
 - `ArrayPlot` (WL) the values of an array shown as a discrete array of squares, the picture of a cellular automaton or substitution system evolution
 - [`CellularAutomatonPlot`](https://github.com/WolframInstitute/CellularAutomaton/blob/main/CellularAutomaton/Kernel/Visualizations.wl) (WolframInstitute/CellularAutomaton) the evolution of a one-dimensional rule drawn as an array of colored cells
+- [`CellularAutomatonPlot`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/CellularAutomatonPlot.html) (WolframInstitute/Ruliology) the picture of a cellular automaton evolution with lifetime labels and padding, a separate function from the WolframInstitute/CellularAutomaton one of the same name
+- [`HexagonalArrayPlot`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/HexagonalArrayPlot.html) (WolframInstitute/Ruliology) a two-dimensional state drawn with hexagonal cells
+- [`RuleArrayPlot`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/RuleArrayPlot.html) (WolframInstitute/Ruliology) the array of rule choices beside the evolution it produces
 - [`NetworkSystemEvolutionPlot`](https://resources.wolframcloud.com/PacletRepository/resources/WolframInstitute/NetworkSystem/ref/NetworkSystemEvolutionPlot.html) (WolframInstitute/NetworkSystem) the evolution of a two-link neighbor-dependent network system drawn step by step
 - [`WolframModelHistoryPlots`](https://www.wolframcloud.com/obj/wolframphysics/Blogs/FourthParadigm/HelperFunctions) (Writings) the states of a Wolfram model evolution plotted with the newly created edges highlighted
-- [`HGDimensionFilmstrip`](https://github.com/WolframInstitute/HypergraphRewritingEngine) (WolframInstitute/HypergraphRewriteEngine) a grid of the timestep union graphs of an evolution, colored by dimension
-- [`HGGeodesicFilmstrip`](https://github.com/WolframInstitute/HypergraphRewritingEngine) (WolframInstitute/HypergraphRewriteEngine) the geodesic plots of an evolution, one list of plots per timestep
 - `GraphicsRow` (WL), `GraphicsGrid` (WL) a row or a grid of plots, the filmstrip form of a sequence of states
 - `ListAnimate` (WL) a list of plots played as an animation, the frames of an evolution shown in order
 - `Manipulate` (WL) a picture placed under a control, a generation of an evolution chosen with a slider
@@ -65,38 +67,38 @@ into three dimensions.
 - [`$EventVertexShapeFunction`](https://github.com/WolframInstitute/Multicomputation/blob/master/Multicomputation/Kernel/Multi/MultiwaySystem.m) (Wolfram/Multicomputation) the vertex shape function that draws the events of a multiway system inside its causal and token-event graphs
 - `GraphValuePlot` (WL) values over the vertices or edges of a graph plotted on it
 - `CommunityGraphPlot` (WL) a plot of a graph showing its community structure
+- [`MobileAutomatonCausalGraph`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/MobileAutomatonCausalGraph.html) (WolframInstitute/Ruliology) the causal network linking each update of a mobile automaton to the updates that last changed its cells
 
 - `GraphPlot` (WL), `GraphPlot3D` (WL), `Graph3D` (WL), `TreePlot` (WL), `TreeLayout` (WL), `TreeElementLabel` (WL), `TreeElementStyle` (WL), …
 
 ### Foliations and Light Cones on a Causal Graph
 
-- [`VisualizeFoliatedCausalGraph`](https://github.com/WolframInstitute/InfraCausality) (WolframInstitute/InfraCausality) a foliation of a causal graph rendered as colored slices, with its chains
+- [`FoliationViewer`](https://github.com/WolframInstitute/InfraCausality/blob/main/InfraCausality/Kernel/CausalInfrageometry/CausalViewers.wl) (WolframInstitute/InfraCausality) the slices of the height foliation of a causal graph drawn one at a time under a slider, each over the band before it
 - [`FoliationDiagram`](https://www.wolframcloud.com/obj/wolframphysics/Blogs/FourthParadigm/HelperFunctions) (Writings) a graph laid out and colored by a foliation, with contour lines between the slices
 - [`drawFoliation`](https://www.wolframcloud.com/obj/wolframphysics/TechPaper-Programs/Section-05/FoliationLines.wl) (wolframphysics.org) a graph shown with foliation lines drawn between successive vertex lists
-- [`VisualizeLightRays`](https://github.com/WolframInstitute/InfraCausality) (WolframInstitute/InfraCausality) a causal graph in which clicking any vertex highlights its outgoing and incoming light rays
-- [`VisualizeMessageFunction`](https://github.com/WolframInstitute/InfraCausality) (WolframInstitute/InfraCausality) two observer paths drawn on a causal graph, a clicked vertex of one showing its message images on the other
-- [`VisualizeEchoFunction`](https://github.com/WolframInstitute/InfraCausality) (WolframInstitute/InfraCausality) two observer paths drawn on a causal graph with the echo function from one to the other overlaid
+- [`LightConeViewer`](https://github.com/WolframInstitute/InfraCausality/blob/main/InfraCausality/Kernel/CausalInfrageometry/CausalViewers.wl) (WolframInstitute/InfraCausality) a causal graph in which clicking an event highlights its causal future and past and its light cones
+- [`MessageFunctionViewer`](https://github.com/WolframInstitute/InfraCausality/blob/main/InfraCausality/Kernel/CausalInfrageometry/CausalViewers.wl) (WolframInstitute/InfraCausality) two observers drawn on a causal graph, a chosen tick of one showing its message images on the other and the light rays carrying them
+- [`InfraSubstrateHighlight`](https://github.com/WolframInstitute/InfraGeometry/blob/main/InfraGeometry/Kernel/EuclideanInfrageometry/InfraSubstrateHighlight.wl) (WolframInstitute/InfraGeometry) causal futures, light cones, worldlines, slices and other constructs drawn on a graph in palette order, each by its density
 
 ### Styles and Color Schemes
 
 - [`WolframPhysicsProjectStyleData`](https://resources.wolframcloud.com/FunctionRepository/resources/WolframPhysicsProjectStyleData/) (WFR) the styles of the branchial, causal, states, spatial and rulial graphs used in the Wolfram Physics Project
 - `VertexStyle` (WL), `EdgeStyle` (WL) the styles used for the vertices and edges of a graph
 - `VertexSize` (WL), `VertexShapeFunction` (WL), `VertexLabels` (WL) the size, the rendering function and the labels of the vertices of a graph
-- [`CausalGraphStyle`](https://github.com/WolframInstitute/InfraCausality) (WolframInstitute/InfraCausality) graph style options for a causal graph, the orange causal look and the faint and neutral backdrops among them
-- [`$CausalColors`](https://github.com/WolframInstitute/InfraCausality) (WolframInstitute/InfraCausality) the causal color palette every color of the causal, observer and light ray pictures derives from
+- [`CausalSubstrateStyle`](https://github.com/WolframInstitute/InfraCausality/blob/main/InfraCausality/Kernel/CausalSubstrates/CausalSubstrate.wl) (WolframInstitute/InfraCausality) the graph options a causal graph is drawn with at a small, medium or large size, in the causal-graph style of the Wolfram Physics Project
 
 - `GraphStyle` (WL), `GraphHighlight` (WL), `GraphHighlightStyle` (WL), `GraphLayerStyle` (WL), `VertexShape` (WL), `EdgeLabels` (WL), `EdgeShapeFunction` (WL), `TaggedEdgeStyle` (WL), `MultiedgeStyle` (WL), `SelfLoopStyle` (WL), `Arrowheads` (WL), `Style` (WL), `Labeled` (WL), `Placed` (WL), `Tooltip` (WL), …
 
 ### Embeddings and Interactive Views
 
 - [`MultiPerspectiveEmbedding`](https://resources.wolframcloud.com/FunctionRepository/resources/MultiPerspectiveEmbedding/) (WFR), [`MultiPerspectiveEmbeddingViewer`](https://resources.wolframcloud.com/FunctionRepository/resources/MultiPerspectiveEmbeddingViewer/) (WFR) a 3D embedding of several graphs preserving all their pairwise distances simultaneously along various 2D projections, and its interactive viewer
-- [`ComplexEmbedding`](https://github.com/WolframInstitute/Infrageometry) (WolframInstitute/Infrageometry) a numerical embedding of a simplicial complex in two or three dimensions by energy minimization
-- [`HighlightComplex`](https://github.com/WolframInstitute/Infrageometry/blob/main/Infrageometry/Kernel/Mesh.wl) (WolframInstitute/Infrageometry) the mesh of a complex rendered with chosen simplices highlighted
-- [`HighlightCellOrientations`](https://github.com/WolframInstitute/Infrageometry/blob/main/Infrageometry/Kernel/Mesh.wl) (WolframInstitute/Infrageometry) the top dimensional cells of a mesh colored by orientation sign
-- [`UniformLengthEmbedding`](https://github.com/WolframInstitute/Infrageometry) (WolframInstitute/Infrageometry) an embedding of a graph in which every edge is a unit segment
-- [`InfraSceneViewer`](https://github.com/WolframInstitute/SyntheticInfrageometry/blob/main/SyntheticInfrageometry/Kernel/Usage.wl) (WolframInstitute/SyntheticInfrageometry) an interactive step-by-step view of a scene and the figures constructed in it on a graph
+- [`ComplexEmbedding`](https://github.com/WolframInstitute/DiscreteGeometry/blob/main/DiscreteGeometry/Kernel/Mesh.wl) (WolframInstitute/DiscreteGeometry) a numerical embedding of a simplicial complex in two or three dimensions by energy minimization
+- [`HighlightComplex`](https://github.com/WolframInstitute/DiscreteGeometry/blob/main/DiscreteGeometry/Kernel/Mesh.wl) (WolframInstitute/DiscreteGeometry) the mesh of a complex rendered with chosen simplices highlighted
+- [`HighlightCellOrientations`](https://github.com/WolframInstitute/DiscreteGeometry/blob/main/DiscreteGeometry/Kernel/Mesh.wl) (WolframInstitute/DiscreteGeometry) the top dimensional cells of a mesh colored by orientation sign
+- [`UniformLengthEmbedding`](https://github.com/WolframInstitute/InfraGeometry/blob/main/InfraGeometry/Kernel/InfraSubstrates/UniformLengthGraph.wl) (WolframInstitute/InfraGeometry) an embedding of a graph in which every edge is a unit segment
+- [`InfraSceneViewer`](https://github.com/WolframInstitute/InfraGeometry/blob/main/InfraGeometry/Kernel/EuclideanInfrageometry/InfraSceneViewer.wl) (WolframInstitute/InfraGeometry) an interactive step-by-step view of a scene and the figures constructed in it on a graph
 
-- [`VisualizeFiberedGraph`](https://github.com/WolframInstitute/InfraGaugeTheory) (WolframInstitute/InfraGaugeTheory), [`FiberedGraphViewer`](https://github.com/WolframInstitute/InfraGaugeTheory) (WolframInstitute/InfraGaugeTheory), [`RandomFiberedGraphViewer`](https://github.com/WolframInstitute/InfraGaugeTheory) (WolframInstitute/InfraGaugeTheory), [`PointViewer`](https://github.com/WolframInstitute/SyntheticInfrageometry) (WolframInstitute/SyntheticInfrageometry), [`SegmentViewer`](https://github.com/WolframInstitute/SyntheticInfrageometry) (WolframInstitute/SyntheticInfrageometry), [`ShellViewer`](https://github.com/WolframInstitute/SyntheticInfrageometry) (WolframInstitute/SyntheticInfrageometry), [`CircleViewer`](https://github.com/WolframInstitute/SyntheticInfrageometry) (WolframInstitute/SyntheticInfrageometry), …
+- [`VisualizeFiberedGraph`](https://github.com/WolframInstitute/InfraGaugeTheory/blob/main/InfraGaugeTheory/Kernel/FiberedGraphVisualization.wl) (WolframInstitute/InfraGaugeTheory), [`FiberedGraphViewer`](https://github.com/WolframInstitute/InfraGaugeTheory/blob/main/InfraGaugeTheory/Kernel/InteractiveViewers.wl) (WolframInstitute/InfraGaugeTheory), [`RandomFiberedGraphViewer`](https://github.com/WolframInstitute/InfraGaugeTheory/blob/main/InfraGaugeTheory/Kernel/InteractiveViewers.wl) (WolframInstitute/InfraGaugeTheory), [`PointViewer`](https://github.com/WolframInstitute/InfraGeometry/blob/main/InfraGeometry/Kernel/EuclideanInfrageometry/InfraSceneViewer.wl) (WolframInstitute/InfraGeometry), [`SegmentViewer`](https://github.com/WolframInstitute/InfraGeometry/blob/main/InfraGeometry/Kernel/EuclideanInfrageometry/InfraSceneViewer.wl) (WolframInstitute/InfraGeometry), [`ShellViewer`](https://github.com/WolframInstitute/InfraGeometry/blob/main/InfraGeometry/Kernel/EuclideanInfrageometry/InfraSceneViewer.wl) (WolframInstitute/InfraGeometry), [`CircleViewer`](https://github.com/WolframInstitute/InfraGeometry/blob/main/InfraGeometry/Kernel/EuclideanInfrageometry/InfraSceneViewer.wl) (WolframInstitute/InfraGeometry), …
 
 ### Wolfram Function Repository
 

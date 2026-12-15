@@ -8,7 +8,7 @@ URI: WolframInstitute/WolframPhysics/guide/Metamathematics
 Description: Proofs as explicit objects, proof search and proof graphs, and axiom systems, equational logic, entailment cones and the empirical survey of a theory
 Keywords: [metamathematics, proof, proof object, proof search, natural deduction, sequent calculus, theorem prover, axiom system, equational logic, term rewriting, critical pair, Knuth-Bendix completion, entailment cone, empirical metamathematics, model theory]
 RelatedGuides: [WolframPhysics, ProofSystems, AxiomSystemsAndEntailment]
-Links: ["[The Wolfram Physics Project](https://www.wolframphysics.org/)"]
+Links: ["[The Wolfram Physics Project](https://www.wolframphysics.org/)", "[Formal proofs about rule systems in the Ruliology paclet](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/guide/FormalProofs.html)", "[The TypeTheory proof engine](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/TypeTheory/Documentation/guide/TypeTheory.html)"]
 ---
 
 ## Abstract
@@ -25,7 +25,7 @@ An axiom system generates the mathematics it entails: axiom systems and axiomati
 
 - `FindEquationalProof` (WL) a proof of a theorem from a set of axioms in equational logic, returned as a proof object
 - `ProofObject` (WL) a found proof, carrying its proof graph, token-event proof graph and proof dataset as properties
-- [`ProofTree`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/ProofTree.html) (WolframInstitute/PureMath) a natural-deduction derivation as a tree, each node an inference rule, its conclusion and the subproofs of its premises
+- [`TypeTheoryProofTree`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/TypeTheory/Documentation/ref/TypeTheoryProofTree.html) (WolframInstitute/TypeTheory) the natural-deduction derivation of a proof of propositional logic, drawn as a tree of inference rules
 - [`MultiwayEquationalGraph`](https://resources.wolframcloud.com/PacletRepository/resources/WolframInstitute/TuringMachine/ref/MultiwayEquationalGraph.html) (WolframInstitute/TuringMachine) a multiway equational-rewrite cloud evolved from seed expressions and drawn with the proof path between the seeds highlighted
 - [`TFindProof`](https://www.wolframcloud.com/obj/nikm/DeployedResources/Paclet/WolframInstitute/THVMLink/Documentation/ref/TFindProof.html) (WolframInstitute/THVMLink) a proof of a goal from a set of axioms, found by an external automated theorem prover
 - [`MetamathImport`](https://resources.wolframcloud.com/FunctionRepository/resources/MetamathImport/) (WFR) a Metamath database as an object, with its statements, axioms, theorems, dependency graph and proof trees as properties

@@ -5,9 +5,9 @@ Title: Proof Systems
 Context: WolframInstitute`WolframPhysics`
 Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/guide/ProofSystems
-Description: Proofs as explicit objects: proof objects and the search that finds them, natural deduction and sequent calculus with cut elimination and the Curry-Howard correspondence, proof graphs and proof visualization, and the automated theorem provers, Lean and proof databases the Wolfram Language links to
-Keywords: [proof, proof object, proof search, proof path, proof tree, proof graph, token-event proof graph, natural deduction, sequent calculus, cut elimination, inference rule, judgment, Curry-Howard, typed lambda term, automated theorem proving, theorem prover, Knuth-Bendix completion, equational induction, unification, Metamath, Lean, Mathlib, tactic, TPTP]
-RelatedGuides: [Metamathematics, AxiomSystemsAndEntailment, LambdaCalculus, TuringMachines, Combinators, RewritingEngines]
+Description: Proofs as explicit objects: proof objects and the search that finds them, natural deduction and the type theory in which a proof is a typed term, the Curry-Howard correspondence, proof graphs and proof visualization, and the automated theorem provers, Lean and proof databases the Wolfram Language links to
+Keywords: [proof, proof object, proof search, proof path, proof tree, proof graph, token-event proof graph, natural deduction, sequent, inference rule, tactic proof, type theory, Calculus of Inductive Constructions, Curry-Howard, typed lambda term, proof checking, axiom dependency, rule proof, automated theorem proving, theorem prover, Knuth-Bendix completion, equational induction, unification, Metamath, Lean, Mathlib, tactic, TPTP]
+RelatedGuides: [Metamathematics, AxiomSystemsAndEntailment, LambdaCalculus, TuringMachines, Combinators, CellularAutomataAndSubstitutionSystems, RewritingEngines]
 ---
 
 ## Abstract
@@ -16,11 +16,11 @@ A proof is an explicit object: a chain of replacements, or a tree of inference s
 carries a set of axioms to a theorem and can be checked, drawn and measured. Proof objects and
 the search that finds them run from equational proof search and Knuth-Bendix completion to
 proofs of equivalence between strings and hypergraphs and proofs by equational induction;
-natural deduction and sequent calculus derivations, the cut elimination that removes their
-detours, and the Curry-Howard correspondence that reads a proof as a typed program; the proof
-graphs, token-event proof graphs and multiway clouds in which a proof is a path, and the layouts
-that draw them; and the external theorem provers, Lean environments and tactic proofs, proof
-databases and benchmark libraries.
+natural deduction derivations, and the type theory in which, by the Curry-Howard
+correspondence, a proof is a typed term, built by tactics and checked by type checking; proofs
+of claims about rule systems themselves; the proof graphs, token-event proof graphs and multiway
+clouds in which a proof is a path, and the layouts that draw them; and the external theorem
+provers, Lean environments and tactic proofs, proof databases and benchmark libraries.
 
 ## Functions
 
@@ -41,17 +41,22 @@ databases and benchmark libraries.
 - [`FindEquationalCounterexample`](https://resources.wolframcloud.com/FunctionRepository/resources/FindEquationalCounterexample/) (WFR) a counterexample to an equational hypothesis in a given system of axioms, the refutation a failed proof leaves open
 - [`MostGeneralUnifier`](https://resources.wolframcloud.com/FunctionRepository/resources/MostGeneralUnifier/) (WFR) the most general unifier of expressions containing pattern variables, the matching step of a proof search
 - [`ModusPonensToEquational`](https://resources.wolframcloud.com/FunctionRepository/resources/ModusPonensToEquational/) (WFR) an axiom system stated with modus ponens converted to equational form, so an equational prover can attack it
+- [`RuleProof`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/RuleProof.html) (WolframInstitute/Ruliology) a claim about a rule system with its Wolfram Language definitions and a Lean proof that ships with the paclet; the proof is Lean's, not a TypeTheory proof
+- [`RuleProofQ`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/RuleProofQ.html) (WolframInstitute/Ruliology) whether an expression is a valid rule proof object
 - [Monoids, string-rewriting, confluence, and the Knuth-Bendix Algorithm](https://community.wolfram.com/t/24312) (Wolfram Community) the Knuth-Bendix algorithm for finitely presented monoids, with string rewriting and confluence visualized for word problems
 
 - `ReplaceList` (WL), `StringReplaceList` (WL), `ReplaceRepeated` (WL), `FullSimplify` (WL), …
 
-### Natural Deduction, Sequent Calculus and Curry-Howard
+### Natural Deduction, Type Theory and Curry-Howard
 
-- [`ProofTree`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/ProofTree.html) (WolframInstitute/PureMath) a natural-deduction derivation as a tree, each node an inference rule, its conclusion and the subproofs of its premises
-- [`NaturalDeductionProof`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/NaturalDeductionProof.html) (WolframInstitute/PureMath) the judgment a derivation establishes, its open assumptions and its conclusion, after every step is validated
-- [`SequentProof`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/SequentProof.html) (WolframInstitute/PureMath) a sequent-calculus derivation as a tree, each node an inference rule, the sequent it concludes and its premise subproofs
-- [`CutEliminate`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/CutEliminate.html) (WolframInstitute/PureMath) a cut-free derivation of the same end-sequent, Gentzen's Hauptsatz by terminating invertible-rule proof search
-- [`CurryHoward`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/CurryHoward.html) (WolframInstitute/PureMath) the simply typed lambda term corresponding to a natural-deduction proof of the implicational fragment, a proof read as a program
+- [`TypeTheoryProofTree`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/TypeTheory/Documentation/ref/TypeTheoryProofTree.html) (WolframInstitute/TypeTheory) the natural-deduction derivation of a proof of propositional logic, drawn as a tree of inference rules
+- [`TypeTheoryProof`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/TypeTheory/Documentation/ref/TypeTheoryProof.html) (WolframInstitute/TypeTheory) a proof in progress with its open goals, a derivation built backward from the proposition it proves
+- [`TypeTheoryTactic`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/TypeTheory/Documentation/ref/TypeTheoryTactic.html) (WolframInstitute/TypeTheory) one backward inference step of a proof, introduction, application, induction, case analysis or rewriting
+- [`TypeTheoryType`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/TypeTheory/Documentation/ref/TypeTheoryType.html) (WolframInstitute/TypeTheory) the type of a term, under the Curry-Howard correspondence the proposition a proof term proves
+- [`TypeTheoryCheck`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/TypeTheory/Documentation/ref/TypeTheoryCheck.html) (WolframInstitute/TypeTheory) a proof term checked against the proposition it claims, or a whole environment of declarations checked again
+- [`TypeTheoryTheorem`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/TypeTheory/Documentation/ref/TypeTheoryTheorem.html) (WolframInstitute/TypeTheory) a theorem declared with its proof, kept in an environment beside the axioms and definitions it uses
+- [`TypeTheoryAxiomClosure`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/TypeTheory/Documentation/ref/TypeTheoryAxiomClosure.html) (WolframInstitute/TypeTheory) the axioms a proof rests on, traced through every theorem it uses
+- [`Sequent`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/Sequent.html) (WolframInstitute/PureMath) a sequent, a list of antecedents entailing a list of succedents
 
 - `Tree` (WL), `TreeForm` (WL), `TreeGraph` (WL), `ExpressionTree` (WL), `TreeDepth` (WL), `TreeLeafCount` (WL), …
 
@@ -60,6 +65,9 @@ databases and benchmark libraries.
 - [`MultiwayEquationalGraph`](https://resources.wolframcloud.com/PacletRepository/resources/WolframInstitute/TuringMachine/ref/MultiwayEquationalGraph.html) (WolframInstitute/TuringMachine) a multiway equational-rewrite cloud evolved from seed expressions and drawn with the proof path between the seeds highlighted
 - [`MultiwayTokenEventGraph`](https://resources.wolframcloud.com/PacletRepository/resources/WolframInstitute/TuringMachine/ref/MultiwayTokenEventGraph.html) (WolframInstitute/TuringMachine) the same cloud in token-event form, state to event to state, with an axiom vertex feeding each event and the proof path highlighted
 - [`ProofObjectToTokenEventGraph`](https://www.wolframcloud.com/obj/wolframphysics/ProofObjectToTokenEventGraph) (Writings) a proof object redrawn as a token-event graph
+- [`ProofStepGraph`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/ProofStepGraph.html) (WolframInstitute/Ruliology) the tree of goals of a TypeTheoryProof, replayed one tactic at a time, one edge for each goal a step makes; given a TypeTheoryEnvironment and a theorem name, it replays the tactics the environment keeps with the theorem
+- [`TheoremDependencyGraph`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/TheoremDependencyGraph.html) (WolframInstitute/Ruliology) the graph of the theorems and axioms that a theorem of a TypeTheoryEnvironment rests on, with axioms red, theorems that rest on an axiom orange and the others blue; it also draws any association of theorems to the theorems they use
+- [`FindEntailmentProof`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/FindEntailmentProof.html) (WolframInstitute/Ruliology) proof graphs that trace a theorem back to its axioms in a token-event graph from AxiomTokenEventGraph: equational proofs found by search, separate from TypeTheory's proof terms
 - [`FindTokenEventProof`](https://www.wolframcloud.com/obj/wolframphysics/FindTokenEventProof) (Writings) a proof found as a path through a token-event graph, the published [`FindEquationalPath`](https://resources.wolframcloud.com/FunctionRepository/resources/FindEquationalPath/) covers it
 - `LayeredGraphPlot` (WL) a layered drawing of a proof graph, the axioms at one end and the theorem at the other
 - `HighlightGraph` (WL) a proof path marked inside the larger graph of everything the axioms reach
@@ -79,6 +87,8 @@ databases and benchmark libraries.
 - [`TSmtDecide`](https://www.wolframcloud.com/obj/nikm/DeployedResources/Paclet/WolframInstitute/THVMLink/Documentation/ref/TSmtDecide.html) (WolframInstitute/THVMLink) a Boolean combination of equalities decided by satisfiability modulo theories over congruence closure
 - [`ProofToLean`](https://resources.wolframcloud.com/PacletRepository/resources/Wolfram/LeanLink/ref/ProofToLean.html) (Wolfram/LeanLink) a Wolfram proof object transpiled into a checkable Lean environment
 - [`LeanTactic`](https://resources.wolframcloud.com/PacletRepository/resources/Wolfram/LeanLink/ref/LeanTactic.html) (Wolfram/LeanLink) a tactic applied to a proof state, one step of an interactive proof
+- [`RuleProofVerify`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/RuleProofVerify.html) (WolframInstitute/Ruliology) a check of a RuleProof's Lean theorem through LeanLink, with its statement, axioms and sources; with `Method -> "TypeTheory"` it also translates the theorem into TypeTheory and replays it there
+- [`TypeTheoryDetermine`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/TypeTheory/Documentation/ref/TypeTheoryDetermine.html) (WolframInstitute/TypeTheory) whether a proposition is proved, refuted, independent or undetermined, with kernel-checked proofs, counterexamples or independence models
 - [`LeanImport`](https://resources.wolframcloud.com/PacletRepository/resources/Wolfram/LeanLink/ref/LeanImport.html) (Wolfram/LeanLink) the constants of a compiled Lean module, Mathlib included, imported as a Lean environment
 - [`ImportDOT`](https://resources.wolframcloud.com/PacletRepository/resources/Wolfram/LeanLink/ref/ImportDOT.html) (Wolfram/LeanLink) a DOT-format graph imported into the Wolfram Language, the form in which a Lean proof graph arrives
 - [Thousands of Problems for Theorem Provers](https://www.wolframcloud.com/obj/nikm/DeployedResources/Data/Thousands-of-Problems-for-Theorem-Provers-%28TPTP%29) (Wolfram Cloud) the TPTP library of theorem-proving benchmark problems, indexed and parsed on demand
@@ -88,23 +98,6 @@ databases and benchmark libraries.
 - [Empirical metamathematics: extending the Lean-to-Mathematica bridge](https://community.wolfram.com/t/22357) (Wolfram Community) a bridge carrying theorems and proofs between Lean and the Wolfram Language
 
 - [`TFindStringProof`](https://www.wolframcloud.com/obj/nikm/DeployedResources/Paclet/WolframInstitute/THVMLink/Documentation/ref/TFindStringProof.html) (WolframInstitute/THVMLink), [`TFindEquationalPath`](https://www.wolframcloud.com/obj/nikm/DeployedResources/Paclet/WolframInstitute/THVMLink/Documentation/ref/TFindEquationalPath.html) (WolframInstitute/THVMLink), [`TFindFiniteModels`](https://www.wolframcloud.com/obj/nikm/DeployedResources/Paclet/WolframInstitute/THVMLink/Documentation/ref/TFindFiniteModels.html) (WolframInstitute/THVMLink), …
-
-### WolframInstitute/PureMath
-
-- [WolframInstitute/PureMath](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/guide/PureMath.html) pure mathematics in the Wolfram Language, whose foundations area carries proof theory, type theory and mathematical logic
-- [`ProofCheckQ`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/ProofCheckQ.html) whether a derivation tree is a valid natural-deduction proof of a theorem, its conclusion depending on no open assumption
-- [`InferenceRule`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/InferenceRule.html) a single inference rule, the premises it takes and the conclusion it draws
-- [`Judgment`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/Judgment.html) a judgment, a formula together with the assumptions it rests on
-- [`$NaturalDeductionRules`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/%24NaturalDeductionRules.html) the introduction and elimination rules a natural-deduction derivation is built from
-- [`Sequent`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/Sequent.html) a sequent, a list of antecedents entailing a list of succedents
-- [`SequentRule`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/SequentRule.html) a single rule of the Gentzen sequent calculus
-- [`$SequentCalculusRules`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/%24SequentCalculusRules.html) the classical and intuitionistic sequent-calculus rule sets
-- [`CutFreeQ`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/CutFreeQ.html) whether a sequent derivation uses the cut rule anywhere
-- [`SimpleType`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/SimpleType.html) a simple type built from base types and arrows, the type a proof of an implication carries
-- [`InferType`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/InferType.html) the principal type of a term, inferred algorithmically
-- [`PropositionToType`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/PropositionToType.html) the type a propositional formula corresponds to under the Curry-Howard correspondence
-
-- [`ProofTreeQ`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/ProofTreeQ.html), [`SequentProofQ`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/SequentProofQ.html), [`TypeArrow`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/TypeArrow.html), [`TypeContext`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/TypeContext.html), [`TypeCheckQ`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/TypeCheckQ.html), [`WellTypedQ`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/WellTypedQ.html), [`SequentValidQ`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/SequentValidQ.html), …
 
 ### WolframInstitute/TuringMachine
 

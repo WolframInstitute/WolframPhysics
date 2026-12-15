@@ -7,7 +7,7 @@ Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/guide/RulialSpace
 Description: Rulial multiway systems, rule spaces, rulial coordinates and distance, observers and computational boundedness, and the causal states and epsilon machines of a bounded observer
 Keywords: [rulial space, ruliad, rule space, rulial multiway system, rulial coordinates, rulial distance, observer, observer theory, computational boundedness, foliation, reference frame, causal invariance, causal states, epsilon machine, statistical complexity, computational mechanics, Turing machine rule space]
-RelatedGuides: [Multicomputation, MultiwaySystems, CausalGraphs, BranchialGraphs, RuleSpace, TuringMachines, AxiomSystemsAndEntailment]
+RelatedGuides: [Multicomputation, MultiwaySystems, CausalGraphs, BranchialGraphs, RuleSpace, EmulationAndUniversality, TuringMachines, AxiomSystemsAndEntailment, ComputationalSystems]
 Links: ["[The Wolfram Physics Project](https://www.wolframphysics.org/)", "[The Wolfram Institute](https://wolframinstitute.org/)"]
 ---
 
@@ -55,11 +55,13 @@ can compute.
 
 - [`GraphFoliations`](https://resources.wolframcloud.com/FunctionRepository/resources/GraphFoliations/) (WFR) the foliations of a rulial multiway graph into successive slices, each a choice of what a rulial observer takes as simultaneous
 - [`Coordinatize`](https://www.wolframcloud.com/obj/nikm/DeployedResources/Function/Coordinatize) (Wolfram Cloud) the coordinates of the events of a causal graph in the frame of one observer, the chain of events that observer passes through
-- [`CoordinatizeCausalGraph`](https://github.com/WolframInstitute/Infrageometry/blob/main/Infrageometry/Kernel/Chains.wl) (WolframInstitute/Infrageometry) two-dimensional coordinates for the events of a causal graph from a pair of observer chains, two observers taken as the axes
-- [`CoordinatizedCausalGraph`](https://github.com/WolframInstitute/Infrageometry/blob/main/Infrageometry/Kernel/Chains.wl) (WolframInstitute/Infrageometry) the reduced causal graph drawn at those coordinates, with the two observer chains highlighted
-- [`CausalGraphSimpleChains`](https://github.com/WolframInstitute/Infrageometry) (WolframInstitute/Infrageometry) the families of source-to-sink paths of a causal graph, the chains an observer can be taken to follow
-- [`FindChain`](https://github.com/WolframInstitute/InfraCausality/blob/main/InfraCausality/Kernel/InfraCausality.wl) (WolframInstitute/InfraCausality) chains between two vertices of a causal graph, the worldlines of observers
+- [`CoordinatizeCausalGraph`](https://github.com/WolframInstitute/DiscreteGeometry/blob/main/DiscreteGeometry/Kernel/Chains.wl) (WolframInstitute/DiscreteGeometry) two-dimensional coordinates for the events of a causal graph from a pair of observer chains, two observers taken as the axes
+- [`CoordinatizedCausalGraph`](https://github.com/WolframInstitute/DiscreteGeometry/blob/main/DiscreteGeometry/Kernel/Chains.wl) (WolframInstitute/DiscreteGeometry) the reduced causal graph drawn at those coordinates, with the two observer chains highlighted
+- [`CausalGraphSimpleChains`](https://github.com/WolframInstitute/DiscreteGeometry/blob/main/DiscreteGeometry/Kernel/Chains.wl) (WolframInstitute/DiscreteGeometry) the families of source-to-sink paths of a causal graph, the chains an observer can be taken to follow
+- [`RandomInfraWorldline`](https://github.com/WolframInstitute/InfraCausality/blob/main/InfraCausality/Kernel/CausalInfrageometry/InfraWorldline.wl) (WolframInstitute/InfraCausality) saturated chains between two events of a causal graph drawn uniformly, the worldlines of observers
 - `GraphDistance` (WL) the length of a shortest path between two states of a rulial multiway graph, the rulial distance between them
+- [`RuleSystemCompilerGraph`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/RuleSystemCompilerGraph.html) (WolframInstitute/Ruliology) the graph of the rule systems that compile into one another, one edge per compiler, the translations between different descriptions of one computation
+- [`RuleSystemCompilerChain`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/RuleSystemCompilerChain.html) (WolframInstitute/Ruliology) compilers composed into one, with the maps between their states, a path through that map
 
 - `GraphDistanceMatrix` (WL), `FindPath` (WL), `LayeredGraph` (WL), `GraphLayers` (WL), …
 - [`FoliationClass`](https://resources.wolframcloud.com/FunctionRepository/resources/FoliationClass/) (WFR), [`VertexStratify`](https://resources.wolframcloud.com/FunctionRepository/resources/VertexStratify/) (WFR), [`MultispacePlot3D`](https://resources.wolframcloud.com/FunctionRepository/resources/MultispacePlot3D/) (WFR), …

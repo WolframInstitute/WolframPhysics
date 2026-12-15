@@ -7,7 +7,7 @@ Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/guide/AutomataAndMachines
 Description: Machines other than Turing machines and cellular automata: finite automata and regular languages, machines inferred from behavior, register, counter and shift machines, Petri nets, network systems, string and sequence rewriting machines, iterated finite automata and automata groups, and the reversible pi machine
 Keywords: [finite automaton, deterministic finite automaton, nondeterministic finite automaton, regular language, regular expression, context-free grammar, pushdown automaton, transducer, iterated finite automaton, automata group, wreath recursion, epsilon machine, causal state, register machine, counter machine, generalized shift, FRACTRAN, recursive function, Petri net, token firing, network system, cyclic net, planar network system, oriented graph, mobile automaton, aggregation system, pi machine, reversible computation, sorting network, string rewriting, state transition graph]
-RelatedGuides: [ComputationalSystems, TuringMachines, CellularAutomataAndSubstitutionSystems, Combinators, LambdaCalculus]
+RelatedGuides: [ComputationalSystems, TuringMachines, CellularAutomataAndSubstitutionSystems, Combinators, LambdaCalculus, SystemsBasedOnNumbers, RuleSpace, EmulationAndUniversality, GraphsAndNetworks]
 ---
 
 ## Abstract
@@ -109,6 +109,28 @@ into hypergraph rewriting.
 - [Compiling different models of computation into hypergraph rewriting](https://community.wolfram.com/t/20343) (Wolfram Community) finite automata, Turing machines and register machines compiled into Wolfram model rules
 
 - `SubstitutionSystem` (WL), `StringReplace` (WL), `StringPosition` (WL), `SequenceCases` (WL), `SequencePosition` (WL), `ReplaceList` (WL), …
+
+### WolframInstitute/Ruliology
+
+- [WolframInstitute/Ruliology](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/guide/ComputationalMachines.html) the systematic study of simple rules, with finite state machines, register machines and shift registers among its rule systems
+- [`FiniteStateMachine`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/FiniteStateMachine.html) the states and outputs of a finite state machine followed for a given input
+- [`FiniteStateMachineGraph`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/FiniteStateMachineGraph.html) the transitions between the control states of a machine, drawn
+- [`EnumerateFiniteStateMachines`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/EnumerateFiniteStateMachines.html) all machines with given numbers of states and values, one from each class, their number, or the classes
+- [`CanonicalFiniteStateMachine`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/CanonicalFiniteStateMachine.html) a machine with unreachable states removed and the rest renumbered in a fixed order, or the minimal machine with the same outputs
+- [`FiniteStateMachineNumber`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/FiniteStateMachineNumber.html) the rule number of a machine, counted from 1
+- [`SynchronizingWord`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/SynchronizingWord.html) the shortest list of inputs that sends every state to one state
+- [`CernyFiniteStateMachine`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/CernyFiniteStateMachine.html) the Černý machine, whose shortest synchronizing word has the square of one less than its state count as its length
+- [`ShiftRegisterCycles`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/ShiftRegisterCycles.html) every cycle of states of a linear or nonlinear shift register
+- [`ShiftRegisterToFiniteStateMachine`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/ShiftRegisterToFiniteStateMachine.html) a shift register as a one-input machine with a state for each register state
+- [`RegisterMachineEvolution`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/RegisterMachineEvolution.html) the instructions and register values of a register machine program followed step by step
+- [`RegisterMachinePlot`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/RegisterMachinePlot.html) the jumps of a program drawn beside the register values in its trace
+- [`RegisterMachineProgram`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/RegisterMachineProgram.html) a register machine program from a rule number or from compact instructions
+- [`RandomRegisterMachine`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/RandomRegisterMachine.html) random numbered programs drawn uniformly from a program space, with a reproducible seed
+- [`CompileRegisterMachine`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/CompileRegisterMachine.html) a counter program for instructions that add, compare and jump indirectly
+- [`UniversalRegisterMachine`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/UniversalRegisterMachine.html) a two-register program encoded on a fixed universal machine of 41 instructions
+- [`RegisterMachineToTwoRegisters`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/RegisterMachineToTwoRegisters.html) a two-register program that holds any number of registers as powers of primes
+- [`WaterfallModelEvolution`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/WaterfallModelEvolution.html) the clock values of the Waterfall Model, counters that all fall and refill by fixed rows at zero
+- [`CanonicalSequentialSubstitutionSystem`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/CanonicalSequentialSubstitutionSystem.html) the canonical form of sequential substitution rules, with symbols renamed by first occurrence
 
 ### KlausSutner/Automata
 

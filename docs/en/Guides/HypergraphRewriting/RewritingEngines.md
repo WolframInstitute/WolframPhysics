@@ -52,7 +52,6 @@ rewritten is a proof.
 - `MemoryConstrained` (WL) an evaluation stopped once it exceeds a byte budget, the other way a runaway evolution ends
 - `$IterationLimit` (WL) the maximum number of iterations an evaluation may take, the bound a runaway rewrite loop hits
 - `$RecursionLimit` (WL) the maximum recursion depth an evaluation may reach, the bound a deeply nested rewrite hits
-- [`$ReductionLimit`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/%24ReductionLimit.html) (WolframInstitute/PureMath) the number of reduction steps taken before a reduction gives up and reports non-termination
 - [`MaxEvents`](https://github.com/maxitg/SetReplace/blob/master/Documentation/Generators/MaxEvents.md) (SetReplace) a generator stopped after a given number of events have been applied
 - [`MaxGeneration`](https://github.com/maxitg/SetReplace/blob/master/Documentation/Generators/MaxGeneration.md) (SetReplace) a generator stopped once every token has reached a given generation
 - [`SetReplaceSystemParameters`](https://github.com/maxitg/SetReplace/blob/master/Documentation/Generators/SetReplaceSystemParameters.md) (SetReplace) the stopping and selection parameters a given system and generator accept

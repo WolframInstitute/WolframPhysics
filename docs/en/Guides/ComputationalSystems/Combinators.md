@@ -7,7 +7,7 @@ Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/guide/Combinators
 Description: Combinator expressions and how they compute: the S, K and other primitive combinators and the terms built from them by application, reduction under an evaluation scheme and the normal form it reaches, the multiway and causal graphs of a combinator evolution, bracket abstraction and the translations to and from lambda terms, the enumeration of combinator expressions, and the Boolean, arithmetic and group computations combinators encode
 Keywords: [combinator, combinatory logic, S combinator, K combinator, SKI basis, application, combinator expression, redex, contraction, reduction, normal form, fixed point, evaluation scheme, leftmost outermost, traversal order, multiway combinator, combinator causal graph, glocal multiway system, bracket abstraction, lambda term, church numeral, combinator enumeration, leaf count, boolean logic in combinators]
-RelatedGuides: [ComputationalSystems, LambdaCalculus, TuringMachines, CellularAutomataAndSubstitutionSystems, AutomataAndMachines, ProofSystems, AxiomSystemsAndEntailment]
+RelatedGuides: [ComputationalSystems, LambdaCalculus, TuringMachines, CellularAutomataAndSubstitutionSystems, AutomataAndMachines, RuleSpace, EmulationAndUniversality, ProofSystems, AxiomSystemsAndEntailment]
 Links: ["[Combinatory Logic guide](https://reference.wolfram.com/language/guide/CombinatoryLogic.html)"]
 ---
 
@@ -28,7 +28,6 @@ expressions encode.
 
 - `CombinatorS` (WL), `CombinatorK` (WL) the Schönfinkel basic combinators, the basis in which every combinator expression can be written
 - `Application` (WL) the formal application of one combinator expression to another
-- [`Combinator`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/Combinator.html) (WolframInstitute/PureMath) an SKI combinator term, with the S, K and I basis combinators, bare symbols as variables and left-associated application
 - `Construct` (WL) an application assembled explicitly from a head and its argument
 - `ExpressionTree` (WL) a combinator expression as a tree, the shape its brackets describe
 - `LeafCount` (WL) the number of symbols in a combinator expression, the size that grows or shrinks as it evolves
@@ -37,8 +36,7 @@ expressions encode.
 
 ### Reduction and Normal Forms
 
-- [`CombinatorReduce`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/CombinatorReduce.html) (WolframInstitute/PureMath) one contraction of the leftmost-outermost redex of an SKI combinator term
-- [`CombinatorNormalForm`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/CombinatorNormalForm.html) (WolframInstitute/PureMath) the normal form of an SKI combinator term, reached within a bounded number of reduction steps
+- [`CombinatorStep`](https://resources.wolframcloud.com/FunctionRepository/resources/CombinatorStep/) (WFR) one update of a combinator expression under given rules and a traversal scheme, a single reduction step
 - [`CombinatorEvolve`](https://resources.wolframcloud.com/FunctionRepository/resources/CombinatorEvolve/) (WFR) the evolution of a combinator expression for a number of steps under given rules and an evaluation scheme
 - [`CombinatorFixedPoint`](https://resources.wolframcloud.com/FunctionRepository/resources/CombinatorFixedPoint/) (WFR) the evolution of a combinator expression to its fixed point under given rules and an evaluation scheme
 - [`CombinatorFinalExpression`](https://github.com/maxitg/CombinatorEvolve) (CombinatorEvolve) the final expression after a number of rewrites of a combinator expression, computed by a native combinator evaluator
@@ -58,15 +56,13 @@ expressions encode.
 
 ### Bracket Abstraction and Lambda Terms
 
-- [`BracketAbstraction`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/BracketAbstraction.html) (WolframInstitute/PureMath) the SKI combinator term that eliminates a variable from a term, behaving as the lambda abstraction over it
-- [`ToCombinator`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/ToCombinator.html) (WolframInstitute/PureMath) a lambda term compiled to an equivalent SKI combinator term by bracket abstraction
-- [`FromCombinator`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/FromCombinator.html) (WolframInstitute/PureMath) an SKI combinator term expanded to its defining lambda term, each of S, K and I replaced by its lambda definition
+- [`LambdaTermToCombinator`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/LambdaTermToCombinator.html) (WolframInstitute/Ruliology) a lambda term compiled to a combinator term in a chosen basis, by the bracket abstraction of A New Kind of Science
 - [`SKCombinatorCompile`](https://resources.wolframcloud.com/FunctionRepository/resources/SKCombinatorCompile/) (WFR) an ordinary expression represented in terms of the S and K combinators
 - [`CombinatorLambda`](https://resources.wolframcloud.com/PacletRepository/resources/Wolfram/Lambda/ref/CombinatorLambda.html) (Wolfram/Lambda), [`LambdaCombinator`](https://resources.wolframcloud.com/PacletRepository/resources/Wolfram/Lambda/ref/LambdaCombinator.html) (Wolfram/Lambda) a combinator term turned into a lambda term, and a lambda term converted to a combinator
 - [`$LambdaCombinatorStore`](https://resources.wolframcloud.com/PacletRepository/resources/Wolfram/Lambda/ref/%24LambdaCombinatorStore.html) (Wolfram/Lambda) an entity store of named lambda combinators, the standard combinators as lambda terms
-- [`LambdaTerm`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/LambdaTerm.html) (WolframInstitute/PureMath) the canonical lambda term of an expression, the form bracket abstraction compiles away
+- [`LambdaTerm`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/LambdaTerm.html) (WolframInstitute/Ruliology) a lambda term as an object, with its beta reductions and normal form, the term a bracket abstraction starts from
 
-- [`FindMinimalLambdaCombinator`](https://resources.wolframcloud.com/PacletRepository/resources/Wolfram/Lambda/ref/FindMinimalLambdaCombinator.html) (Wolfram/Lambda), [`FindMinimalCombinatorLambda`](https://github.com/WolframInstitute/WolframLambda/blob/main/Kernel/Evaluation.wl) (Wolfram/Lambda), [`LambdaCombinatorY`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/LambdaCombinatorY.html) (WolframInstitute/PureMath), …
+- [`FindMinimalLambdaCombinator`](https://resources.wolframcloud.com/PacletRepository/resources/Wolfram/Lambda/ref/FindMinimalLambdaCombinator.html) (Wolfram/Lambda), [`FindMinimalCombinatorLambda`](https://github.com/WolframInstitute/WolframLambda/blob/main/Kernel/Evaluation.wl) (Wolfram/Lambda), …
 
 ### Enumerating Combinator Expressions
 
@@ -86,9 +82,25 @@ expressions encode.
 
 - `BooleanFunction` (WL), `BooleanTable` (WL), …
 
+### WolframInstitute/Ruliology
+
+- [WolframInstitute/Ruliology](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/guide/RewritingSystems.html) the systematic study of simple rules, with combinators, concatenative combinators and tree calculus among its rewriting systems
+- [`CombinatorTokenEvolution`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/CombinatorTokenEvolution.html) the tokens and events of a combinator reduction followed one by one
+- [`CombinatorMutations`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/CombinatorMutations.html) every distinct S and K term one local edit away from a given term
+- [`AdaptiveCombinator`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/AdaptiveCombinator.html) an adaptive search for S and K terms that take more steps to reach a normal form
+- [`ConcatenativeCombinatorEvolution`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/ConcatenativeCombinatorEvolution.html) the successive programs of Kerby's concatenative combinators, leftmost redex first, with opaque or transparent quotation
+- [`ConcatenativeCombinatorRules`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/ConcatenativeCombinatorRules.html) the rules of Kerby's concatenative combinators by name, numbered families and Church numerals included
+- [`EnumerateConcatenativeCombinators`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/EnumerateConcatenativeCombinators.html) all proper concatenative combinators of a number of arguments whose right side has a given size
+- [`CombinatorToConcatenativeCombinator`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/CombinatorToConcatenativeCombinator.html) a compiler from ordinary combinators to the concatenative combinators of the same names
+- [`ConcatenativeCombinatorToBasis`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/ConcatenativeCombinatorToBasis.html) the words of concatenative combinators written in the combinators of a complete basis
+- [`TreeCalculusRules`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/TreeCalculusRules.html) the kernel, stem and fork rules of Barry Jay's tree calculus, or the five triage rules
+- [`EnumerateTreeCalculusTerms`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/EnumerateTreeCalculusTerms.html) all closed tree calculus terms with a given number of nodes
+- [`TreeCalculusPlot`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/TreeCalculusPlot.html) a tree calculus term drawn as Jay draws it, each node with one branch per argument
+
+- [`RandomConcatenativeCombinator`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/RandomConcatenativeCombinator.html), [`AdaptiveConcatenativeCombinator`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/AdaptiveConcatenativeCombinator.html), [`EnumerateConcatenativeCombinatorPrograms`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/EnumerateConcatenativeCombinatorPrograms.html), [`RandomTreeCalculusTerm`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/RandomTreeCalculusTerm.html), [`AdaptiveTreeCalculus`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/AdaptiveTreeCalculus.html), …
+
 ### Wolfram Function Repository
 
-- [`CombinatorStep`](https://resources.wolframcloud.com/FunctionRepository/resources/CombinatorStep/) one update of a combinator expression under given rules and a traversal scheme
 - [`CombinatorEvolveList`](https://resources.wolframcloud.com/FunctionRepository/resources/CombinatorEvolveList/) every intermediate expression of an evolution for a number of steps
 - [`CombinatorFixedPointList`](https://resources.wolframcloud.com/FunctionRepository/resources/CombinatorFixedPointList/) every intermediate expression on the way to a fixed point
 - [`CombinatorMatches`](https://resources.wolframcloud.com/FunctionRepository/resources/CombinatorMatches/) the positions where rules match a combinator expression, ordered by traversal scheme

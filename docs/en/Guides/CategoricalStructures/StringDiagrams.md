@@ -7,7 +7,7 @@ Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/guide/StringDiagrams
 Description: String and wiring diagrams and their ports, sequential, parallel and network composition, the diagrammatic algebra of processes, spiders and the ZX calculus, tensor networks and their contraction, the correspondence between diagrams and expressions, and diagram rendering
 Keywords: [string diagram, wiring diagram, diagrammatic computation, process, port, wire, monoidal category, symmetric monoidal category, tensor product, diagram composition, diagram network, diagram rewriting, diagram simplification, spider, ZX calculus, ZX diagram, tensor network, quantum circuit, tensor contraction, Wolfram physics]
-RelatedGuides: [CategoricalStructures, CategoriesAndFunctors, BranchialGraphs, Hypergraphs, LambdaCalculus, Visualization]
+RelatedGuides: [CategoricalStructures, CategoriesAndFunctors, BranchialGraphs, MultiwaySystems, Hypergraphs, LambdaCalculus, Visualization]
 Links: ["[DiagrammaticComputation on GitHub](https://github.com/WolframInstitute/DiagrammaticComputation)", "[ZX-Calculus and Extended Hypergraph Rewriting Systems I](https://arxiv.org/abs/2010.02752)", "[ZX-Calculus and Extended Wolfram Model Systems II](https://arxiv.org/abs/2103.15820)", "[Fast Automated Reasoning over String Diagrams using Multiway Causal Structure](https://arxiv.org/abs/2105.04057)"]
 ---
 
@@ -55,9 +55,9 @@ or expression it denotes; and the drawing of the diagrams themselves.
 
 - [`SpiderDiagram`](https://resources.wolframcloud.com/PacletRepository/resources/Wolfram/DiagrammaticComputation/ref/SpiderDiagram.html) (Wolfram/DiagrammaticComputation) a spider, one node joining any number of legs, the generator a ZX style calculus is built from
 - [`MakeZXDiagram`](https://resources.wolframcloud.com/FunctionRepository/resources/MakeZXDiagram/) (WFR) a linear map drawn as a diagram of the ZX calculus
-- [`ZXTensorNetwork`](https://github.com/WolframResearch/QuantumFramework/blob/main/QuantumFramework/Kernel/ZX.m) (Wolfram/QuantumFramework) the ZX tensor network of a quantum circuit, a graph of Z, X, H and boundary vertices carrying the spider phases
-- [`ZXExpression`](https://github.com/WolframResearch/QuantumFramework/blob/main/QuantumFramework/Kernel/ZX.m) (Wolfram/QuantumFramework) the ZX expression of a quantum circuit, formal Z, X and H tensors composed with their phases
-- [`ZXTensorNetworkQuantumCircuit`](https://github.com/WolframResearch/QuantumFramework/blob/main/QuantumFramework/Kernel/ZX.m) (Wolfram/QuantumFramework) the circuit of Z and X spiders and Hadamards that a ZX tensor network stands for
+- [`ZXTensorNetwork`](https://github.com/WolframResearch/QuantumFramework/blob/main/QuantumFramework/Kernel/ZX.m) (Wolfram/QuantumFramework) the ZX tensor network of a quantum circuit, a graph of Z, X, H and boundary vertices carrying the spider phases, simplified through PyZX
+- [`ZXExpression`](https://github.com/WolframResearch/QuantumFramework/blob/main/QuantumFramework/Kernel/ZX.m) (Wolfram/QuantumFramework) the ZX expression of a quantum circuit, formal Z, X and H tensors composed with their phases, in the PyZX-backed ZX calculus of the quantum framework
+- [`ZXTensorNetworkQuantumCircuit`](https://github.com/WolframResearch/QuantumFramework/blob/main/QuantumFramework/Kernel/ZX.m) (Wolfram/QuantumFramework) the circuit of Z and X spiders and Hadamards that a ZX tensor network stands for, read back through PyZX
 
 - [`QuantumDiscreteStateToZXDiagram`](https://resources.wolframcloud.com/FunctionRepository/resources/QuantumDiscreteStateToZXDiagram/) (WFR), [`QuantumDiscreteOperatorToZXDiagram`](https://resources.wolframcloud.com/FunctionRepository/resources/QuantumDiscreteOperatorToZXDiagram/) (WFR), [`ZXDiagramToQuantumDiscreteState`](https://resources.wolframcloud.com/FunctionRepository/resources/ZXDiagramToQuantumDiscreteState/) (WFR), [`ZXDiagramToQuantumDiscreteOperator`](https://resources.wolframcloud.com/FunctionRepository/resources/ZXDiagramToQuantumDiscreteOperator/) (WFR), …
 
@@ -95,6 +95,18 @@ or expression it denotes; and the drawing of the diagrams themselves.
 - [`QuantumDiagramGraphics`](https://github.com/WolframResearch/QuantumFramework/blob/main/QuantumFramework/Kernel/QuantumBasis/Formatting.m) (Wolfram/QuantumFramework) the box and wire picture of a quantum basis or state, its input and output qudits drawn as labeled wires, the `"Diagram"` property
 - `Graphics` (WL) the graphics expression a rendered diagram is, combinable with any other primitives
 - `Graph` (WL) the port graph of a diagram network, drawn with the layouts a graph accepts
+
+### WolframInstitute/Ruliology
+
+- [WolframInstitute/Ruliology](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/guide/HypergraphRewriting.html) the systematic study of simple rules, whose ZX diagrams are plain nets of spiders, Hadamard boxes and wires rewritten in pure Wolfram Language, independent of the PyZX-backed quantum framework
+- [`QuantumCircuitToZXDiagram`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/QuantumCircuitToZXDiagram.html) the ZX diagram of a quantum circuit of H, CNOT and CZ gates and Z and X rotations
+- [`ZXDiagramSimplify`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/ZXDiagramSimplify.html) a ZX diagram after the spider rules, after reduction to graph-like form, or after Clifford simplification
+- [`ZXDiagramRewrite`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/ZXDiagramRewrite.html) a ZX diagram after named rewriting rules apply at given nodes, or the trace of several steps
+- [`ZXDiagramRewriteList`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/ZXDiagramRewriteList.html) every ZX diagram that one rule gives at one match, with the step that gives it, the branches of a multiway ZX evolution
+- [`ZXDiagramMatrix`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/ZXDiagramMatrix.html) the exact matrix of the qubit map of a ZX diagram, the meaning every rewriting rule keeps
+- [`ZXDiagramPlot`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/ZXDiagramPlot.html) a ZX diagram drawn with green and red spiders, yellow Hadamard boxes and its inputs on the left
+- [`CanonicalZXDiagram`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/CanonicalZXDiagram.html) one representative of the ZX diagrams equal up to wire names, node order and leg order
+- [`ZXDiagramQ`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/ZXDiagramQ.html) whether an expression is a ZX diagram of spiders, Hadamard boxes and wires
 
 ### Wolfram/DiagrammaticComputation
 

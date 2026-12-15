@@ -7,7 +7,7 @@ Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/guide/MultiwaySystems
 Description: Applying every rule in every possible way: one multiway step, multiway systems and multihistories over strings, lists, hypergraphs and other systems, the states, evolution and token-event graphs, branch pairs, critical pairs and confluence, quantum circuits as multiway systems, and the sampling and pruning of a growing exploration
 Keywords: [multiway system, multihistory, nondeterministic rewriting, branching, states graph, evolution graph, token-event graph, glocal multiway system, branch pair, critical pair, confluence, normal form, Knuth-Bendix completion, parallel independence, string rewriting, multiset substitution system, multiway Turing machine, multiway combinator, Petri net, register machine, quantum circuit, path sum, beam search, linked hypergraph, substitution, cosubstitution, bisubstitution, exploration, pruning]
-RelatedGuides: [Multicomputation, CausalGraphs, BranchialGraphs, RulialSpace, WolframModels, RewritingEngines, Hypergraphs, RuleSpace]
+RelatedGuides: [Multicomputation, CausalGraphs, BranchialGraphs, RulialSpace, WolframModels, RewritingEngines, Hypergraphs, RuleSpace, StringDiagrams]
 ---
 
 ## Abstract
@@ -141,6 +141,21 @@ that keep a growing exploration finite.
 - [`TreeSearch`](https://www.wolframcloud.com/obj/nikm/DeployedResources/Function/TreeSearch) (Wolfram Cloud) a state-space search over a problem given by callbacks, uninformed, informed, adversarial or Monte Carlo
 - [`QuantumBeamSearch`](https://github.com/WolframResearch/QuantumFramework/blob/main/QuantumFramework/Kernel/Experimental.m) (Wolfram/QuantumFramework) the outcome probabilities of a circuit found by beam search, only the most probable branches kept at each operator, a pruned multiway exploration of the circuit
 - `TimeConstrained` (WL) an exploration stopped after a number of seconds, for a multiway system that may never terminate
+
+### WolframInstitute/Ruliology
+
+- [WolframInstitute/Ruliology](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/guide/MultiwaySystems.html) the systematic study of simple rules, every one of its rule systems runnable as a multiway system
+- [`MultiwayEvolution`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/MultiwayEvolution.html) the multiway system of any rule given as a function listing the choices of a state, or of an asynchronous cellular automaton, tag system, network, combinator or other system, with branchial and causal graphs, branch probabilities and its Markov process
+- [`BranchialGraph`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/BranchialGraph.html) the graph joining states that share an ancestor one or more levels back, read from a multiway graph; a separate function with the same name as the Wolfram/Multicomputation one
+- [`MultiwayArraySystem`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/MultiwayArraySystem.html) a multiway system whose rules replace blocks of an array, in any number of dimensions, at every place they occur
+- [`MultiwayAxiomGraph`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/MultiwayAxiomGraph.html) the multiway graph of an expression or string under fixed two-way rules
+- [`AxiomTokenEventGraph`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/AxiomTokenEventGraph.html) the equations derived by applying equations to each other, with their token-event graph
+- [`PostCorrespondenceGraph`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/PostCorrespondenceGraph.html) the multiway graph of the remainders of a Post correspondence problem
+- [`FindPostCorrespondenceSolution`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/FindPostCorrespondenceSolution.html) the shortest solution of a Post correspondence problem, up to a given length
+- [`LatticeAggregationStep`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/LatticeAggregationStep.html) every state reached by one allowed cell addition, the multiway step of lattice aggregation
+- [`CombinatorTokenEvolution`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/CombinatorTokenEvolution.html) the tokens and events of a combinator reduction followed one by one
+- [`PiProcessEvolution`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/PiProcessEvolution.html) every run of a process of Milner's pi calculus, one communication or silent step at a time, with congruent states merged
+- [`PatersonWorm`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/PatersonWorm.html) Paterson's worm on the triangular lattice, whose choices a multiway evolution branches on as the tree of all worm rules
 
 ### Wolfram Function Repository
 

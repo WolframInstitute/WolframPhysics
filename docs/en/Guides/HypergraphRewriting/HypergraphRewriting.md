@@ -5,15 +5,15 @@ Title: Hypergraph Rewriting
 Context: WolframInstitute`WolframPhysics`
 Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/guide/HypergraphRewriting
-Description: Hypergraphs and the rules that rewrite them, the evolution of a Wolfram model, the enumeration and sampling of rule space, canonical forms and isomorphism, and the engines and sessions that run an evolution
+Description: Hypergraphs and the rules that rewrite them, the evolution of a Wolfram model, canonical forms and isomorphism, and the engines and sessions that run an evolution
 Keywords: [hypergraph, hyperedge, rewriting, rule, wolfram model, evolution, event, rule space, rule enumeration, canonicalization, isomorphism, engine, session]
-RelatedGuides: [WolframPhysics, Hypergraphs, WolframModels, RuleSpace, Canonicalization, RewritingEngines]
+RelatedGuides: [WolframPhysics, Hypergraphs, WolframModels, RuleSpace, Canonicalization, RewritingEngines, ComputationalSystems]
 Links: ["[The Wolfram Physics Project](https://www.wolframphysics.org/)", "[The technical introduction to the Wolfram Physics Project](https://www.wolframphysics.org/technical-introduction/)"]
 ---
 
 ## Abstract
 
-Hypergraph rewriting applies a set of rules to a hypergraph wherever they match, producing the states reached and the events that relate them: hypergraphs and the forms a rule takes; the evolution of a Wolfram model and what it returns; the enumeration, sampling and numbering of rule space; canonical forms and the identity of states up to isomorphism; and the engines and sessions that carry a long evolution. Each area has its own guide.
+Hypergraph rewriting applies a set of rules to a hypergraph wherever they match, producing the states reached and the events that relate them: hypergraphs and the forms a rule takes; the evolution of a Wolfram model and what it returns; canonical forms and the identity of states up to isomorphism; and the engines and sessions that carry a long evolution. Each area has its own guide; the rule spaces these rules are drawn from are surveyed beside those of every other computational system, under computational systems and ruliology.
 
 ## Functions
 
@@ -32,14 +32,6 @@ Hypergraph rewriting applies a set of rules to a hypergraph wherever they match,
 - [`WolframModelPlot`](https://resources.wolframcloud.com/FunctionRepository/resources/WolframModelPlot/) (WFR) a state drawn with its hyperedges as arrows and polygons, the standard picture of a generation
 - [`TokenEventGraph`](https://resources.wolframcloud.com/FunctionRepository/resources/TokenEventGraph/) (WFR) the tokens of an evolution joined to the events that create and destroy them
 - [`MultiwaySystem`](https://resources.wolframcloud.com/FunctionRepository/resources/MultiwaySystem/) (WFR) the multiway system of a Wolfram model rule, every branch of the updating followed at once
-
-### [Rule Space](paclet:WolframInstitute/WolframPhysics/guide/RuleSpace)
-
-- [`EnumerateWolframModelRules`](https://resources.wolframcloud.com/FunctionRepository/resources/EnumerateWolframModelRules/) (WFR) the canonical Wolfram model rules with a given signature
-- [`EnumerateHypergraphRules`](https://resources.wolframcloud.com/PacletRepository/resources/WolframInstitute/Hypergraph/ref/EnumerateHypergraphRules.html) (WolframInstitute/Hypergraph) the canonical hypergraph rewrite rules whose input and output have given numbers of hyperedges of each arity
-- [`RandomWolframModel`](https://resources.wolframcloud.com/FunctionRepository/resources/RandomWolframModel/) (WFR) a random canonical Wolfram model rule with a given signature
-- [`CanonicalWolframModelRule`](https://resources.wolframcloud.com/FunctionRepository/resources/CanonicalWolframModelRule/) (WFR) a canonical representation of a Wolfram model rule, the form under which rules are enumerated and compared
-- [`WolframModelData`](https://resources.wolframcloud.com/FunctionRepository/resources/WolframModelData/) (WFR) information on a Wolfram model from the Registry of Notable Universe Models
 
 ### [Canonicalization and Isomorphism](paclet:WolframInstitute/WolframPhysics/guide/Canonicalization)
 

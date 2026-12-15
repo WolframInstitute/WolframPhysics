@@ -5,9 +5,9 @@ Title: Graphs and Networks
 Context: WolframInstitute`WolframPhysics`
 Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/guide/GraphsAndNetworks
-Description: Graph construction and representation, vertices and edges, adjacency matrices, connectivity and components, paths and cycles, measures and centralities, communities and cuts, graph operations and subgraphs, tests and isomorphism, named graphs and lattices, and graph layout
-Keywords: [graph, network, directed edge, undirected edge, edge tag, vertex, adjacency matrix, connectivity, connected component, path, cycle, traversal, topological sort, centrality, clustering coefficient, community, clique, cut, subgraph, graph operation, transitive reduction, isomorphism, grid graph, lattice, graph layout, layered graph]
-RelatedGuides: [WolframPhysics, Visualization, GeodesicsAndDistance, Canonicalization, Hypergraphs]
+Description: Graph construction and representation, vertices and edges, adjacency matrices, connectivity and components, paths and cycles, measures and centralities, communities and cuts, graph operations and subgraphs, tests and isomorphism, named graphs and lattices, dynamics on networks, and graph layout
+Keywords: [graph, network, directed edge, undirected edge, edge tag, vertex, adjacency matrix, connectivity, connected component, path, cycle, traversal, topological sort, centrality, clustering coefficient, community, clique, cut, subgraph, graph operation, transitive reduction, isomorphism, grid graph, lattice, graph layout, layered graph, network dynamics, Boolean network, Kauffman network, attractor, sandpile, abelian sandpile, rotor-router, majority automaton, network cellular automaton, network substitution system]
+RelatedGuides: [WolframPhysics, Visualization, GeodesicsAndDistance, Canonicalization, Hypergraphs, AutomataAndMachines, CellularAutomataAndSubstitutionSystems]
 Links: ["[Graphs & Networks guide](https://reference.wolfram.com/language/guide/GraphsAndNetworks.html)", "[The Wolfram Function Repository](https://resources.wolframcloud.com/FunctionRepository/)", "[IGraphM on GitHub](https://github.com/szhorvat/IGraphM)"]
 ---
 
@@ -19,7 +19,9 @@ form, and one vocabulary reads them. Graphs are built from their edges and
 carry properties on vertices and edges alike; adjacency and matrix
 representations; connectivity and components; paths, cycles and traversal;
 measures and centralities; communities, cliques and cuts; operations and
-subgraphs; tests and isomorphism; named graphs and lattices; and the layouts
+subgraphs; tests and isomorphism; named graphs and lattices; the dynamics that
+run on a network, Boolean networks, sandpiles, rotor-routers and cellular
+automata on graphs, and the networks that rewire themselves; and the layouts
 that place the vertices for drawing.
 
 ## Functions
@@ -162,6 +164,18 @@ that place the vertices for drawing.
 - `PathGraph` (WL), `StarGraph` (WL), `WheelGraph` (WL), `PetersenGraph` (WL), `DeBruijnGraph` (WL), `ButterflyGraph` (WL), `CayleyGraph` (WL), `TreeGraph` (WL), `KaryTree` (WL), `CompleteKaryTree` (WL), `PlanarGraph` (WL), …
 - `UniformGraphDistribution` (WL), `DegreeGraphDistribution` (WL), `BarabasiAlbertGraphDistribution` (WL), `PriceGraphDistribution` (WL), `BernoulliGraphDistribution` (WL), `GraphPropertyDistribution` (WL), …
 
+### Network Dynamics
+
+- [`BooleanNetworkAutomaton`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/BooleanNetworkAutomaton.html) (WolframInstitute/Ruliology) the evolution of a Boolean network, with its state graph, attractors and basin sizes
+- [`RandomBooleanNetwork`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/RandomBooleanNetwork.html) (WolframInstitute/Ruliology) a random Kauffman N-K Boolean network, with a bias toward 1s
+- [`NetworkCellularAutomaton`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/NetworkCellularAutomaton.html) (WolframInstitute/Ruliology) a cellular automaton on a network, with a rule number for labelled connections, or a totalistic or outer totalistic rule for a graph
+- [`MajorityAutomaton`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/MajorityAutomaton.html) (WolframInstitute/Ruliology) the evolution or state graph of binary majority updates on a graph
+- [`SandpileStabilize`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/SandpileStabilize.html) (WolframInstitute/Ruliology) the stable pile after toppling on a grid or graph, with firing counts and avalanche size
+- [`SandpileGroup`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/SandpileGroup.html) (WolframInstitute/Ruliology) the invariant factors of the sandpile group of a grid or graph
+- [`RotorRouterWalk`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/RotorRouterWalk.html) (WolframInstitute/Ruliology) the paths and rotor states of a chip that turns each rotor before moving
+- [`NetworkSubstitutionSystem`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/NetworkSubstitutionSystem.html) (WolframInstitute/Ruliology) networks that rewire and grow, each node by the numbers of nearby nodes
+- [`NetworkSystemEvolutionList`](https://resources.wolframcloud.com/PacletRepository/resources/WolframInstitute/NetworkSystem/ref/NetworkSystemEvolutionList.html) (WolframInstitute/NetworkSystem) the history of a network system evolved from an initial network for a number of steps
+
 ### Layout and Drawing
 
 - `GraphLayout` (WL) the option choosing the layout used to draw a graph
@@ -179,6 +193,21 @@ that place the vertices for drawing.
 - [`GraphFunctionPlot`](https://resources.wolframcloud.com/FunctionRepository/resources/GraphFunctionPlot/) (WFR) the values of a function at the vertices of a graph
 
 - `GraphPlot` (WL), `GraphPlot3D` (WL), `LayeredGraph` (WL), `LayeredGraph3D` (WL), `GraphLayers` (WL), `TreePlot` (WL), `TreeLayout` (WL), `Graph3D` (WL), …
+
+### WolframInstitute/Ruliology
+
+- [WolframInstitute/Ruliology](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/guide/NetworkDynamics.html) the systematic study of simple rules, with Boolean networks, sandpiles, rotor-routers and rewiring networks among its rule systems
+- [`EnumerateBooleanNetworks`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/EnumerateBooleanNetworks.html) every Kauffman N-K Boolean network of a given size, in order, by position or counted
+- [`CanonicalBooleanNetwork`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/CanonicalBooleanNetwork.html) the canonical form of a Boolean network, the same for every relabeling of its nodes
+- [`SandpileAvalanches`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/SandpileAvalanches.html) the avalanche sizes from grains dropped one at a time on random sites
+- [`SandpileIdentity`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/SandpileIdentity.html) the identity pile of the sandpile group
+- [`SandpileRecurrentQ`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/SandpileRecurrentQ.html) whether a stable pile is recurrent, by the burning test
+- [`RotorRouterAggregation`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/RotorRouterAggregation.html) lattice clusters grown by routing each chip to the first empty site
+- [`ParityAutomaton`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/ParityAutomaton.html) the evolution, state graph and Lights Out solutions of parity updates on a graph
+- [`ConstraintLogicEvolution`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/ConstraintLogicEvolution.html) constraint logic, the edges of a weighted graph that reverse while each vertex keeps a minimum inflow
+
+- [`MutateBooleanNetwork`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/MutateBooleanNetwork.html), [`BooleanNetworkEquivalentRules`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/BooleanNetworkEquivalentRules.html), [`AdaptiveBooleanNetwork`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/AdaptiveBooleanNetwork.html), [`ConstraintLogicPlot`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/ConstraintLogicPlot.html), …
+- [`EnumerateNetworkSubstitutionSystems`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/EnumerateNetworkSubstitutionSystems.html), [`RandomNetworkSubstitutionSystem`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/RandomNetworkSubstitutionSystem.html), [`MutateNetworkSubstitutionSystem`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/MutateNetworkSubstitutionSystem.html), [`CanonicalNetworkSubstitutionSystem`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/CanonicalNetworkSubstitutionSystem.html), [`NetworkSubstitutionSystemEquivalentRules`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/NetworkSubstitutionSystemEquivalentRules.html), [`AdaptiveNetworkSubstitutionSystem`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/Ruliology/Documentation/ref/AdaptiveNetworkSubstitutionSystem.html), …
 
 ### Wolfram Function Repository
 
