@@ -114,7 +114,7 @@ PacletDirectoryLoad["/path/to/WolframPhysics/WolframPhysics"];
 Needs["WolframInstitute`WolframPhysics`"];           (* loads the whole paclet *)
 
 $WolframInstituteWolframPhysicsVersion
-(* <|"Version" -> "0.0.1", "WolframVersion" -> "15.0+", "Author" -> "Wolfram Institute"|> *)
+(* <|"Version" -> "0.1.1", "WolframVersion" -> "15.0+", "Author" -> "Wolfram Institute"|> *)
 ```
 
 The functions the guides survey are used where they live: a built-in directly,
