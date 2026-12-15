@@ -8,8 +8,10 @@ import Mathlib.Data.Fintype.Card
 A string rewriting system has rules `lhs → rhs` over an alphabet. An event is a rule applied at a
 position. A run is a list of events applied in turn, and its causal graph is the relation on its
 events in which event `i` precedes event `j` when `j` consumes a symbol that `i` produced
-(wolframphysics.org glossary, Causal Graph; Technical Introduction 6.1; Gorard, arXiv 2004.14810,
-Definition 4). The relation is the direct dependency, not its transitive closure.
+(wolframphysics.org glossary, Causal Graph; Technical Introduction 5.7, "all or part of its input
+comes from the output of the other event"; Gorard, arXiv 2004.14810, Definition 4). The relation is
+the direct dependency, not its transitive closure. (Technical Introduction 6.1, on hypergraphs,
+relates events that share an element instead, a different relation.)
 
 Two definitions of causal invariance appear in the sources, and both are stated here:
 
@@ -19,8 +21,12 @@ Two definitions of causal invariance appear in the sources, and both are stated 
   `A`), and of a system with both complete and infinite runs it says nothing about the infinite
   ones. The reading over fair infinite runs is pending.
 * `BranchPairCausalInvariant S s`: every branch pair of a state reachable from `s` resolves, that
-  is, the step relation is locally confluent there (Technical Introduction 6.3 and 5.2; glossary,
-  Branch Pair). Strings resolve up to equality.
+  is, the step relation is locally confluent there (Technical Introduction 5.5, "whether all branch
+  pairs that can be generated will eventually resolve"; glossary, Branch Pair). Strings resolve up
+  to equality. Total causal invariance, the same from every string, is what the Technical
+  Introduction 5.2 calls "essentially the confluence property"; 6.3's "every pair of paths that
+  diverge must reconverge" is confluence itself, which local confluence gives only with
+  termination.
 
 The rest of the file is the machinery that lets a statement about every run of a concrete system
 be proved by computation: a list of the enabled events, an enumeration of the runs of bounded
@@ -211,12 +217,15 @@ def GraphCausalInvariant (s : List σ) : Prop :=
   ∀ ⦃es₁ es₂ : List Event⦄, S.IsCompleteRun s es₁ → S.IsCompleteRun s es₂ →
     Nonempty (S.causalGraph s es₁ ≃r S.causalGraph s es₂)
 
-/-- Causal invariance as the Technical Introduction 6.3 and 5.2 state it: every branch pair of a
-state reachable from `s` resolves. -/
+/-- Causal invariance as the Technical Introduction 5.5 states it, "whether all branch pairs that
+can be generated will eventually resolve": every branch pair of a state reachable from `s`
+resolves. -/
 def BranchPairCausalInvariant (s : List σ) : Prop :=
   LocallyConfluentFrom S.Step s
 
-/-- Total causal invariance (Technical Introduction 5.2): branch pairs resolve from every state. -/
+/-- Total causal invariance (Technical Introduction 5.2): branch pairs resolve from every state.
+5.2 calls it "essentially the confluence property"; it is local confluence of the whole step
+relation, which gives confluence only with termination. -/
 def TotalBranchPairCausalInvariant : Prop :=
   LocallyConfluent S.Step
 
@@ -487,7 +496,8 @@ theorem causalEdge_lt {s : List σ} {es : List Event} {i j : ℕ}
     omega
 
 /-- The causal graph of any run of any string system points forward in the run, so it is
-acyclic. -/
+acyclic.
+Settles: CausalGraphIsDirectedAcyclic (2), CausalNetworkDefinition (2), ClosedTimelikeCurvesAreCausalLoops (1), ClosedTimelikeCurvesInconsistentWithCausalInvariance (2) -/
 theorem causalGraph_lt {s : List σ} {es : List Event} {i j : Fin es.length}
     (h : S.causalGraph s es i j) : (i : ℕ) < j :=
   S.causalEdge_lt h
@@ -505,7 +515,8 @@ theorem reflTransGen_causalGraph_le {s : List σ} {es : List Event} {i j : Fin e
   | tail _ hbc ih => exact Nat.le_trans ih (Nat.le_of_lt (S.causalGraph_lt hbc))
 
 /-- The reflexive-transitive closure of a causal graph is antisymmetric: with reflexivity and
-transitivity, a partial order on the events of the run. -/
+transitivity, a partial order on the events of the run.
+Settles: CausalGraphRepresentsPartialOrder (1), CausalGraphDefinesPartialOrder (1), CausalGraphIsHasseDiagram (2), CausalGraphDefinesPartialOrderInEventHorizons (1), TransitiveReductionIsCausalSet (2), WolframModelGeneratesCausalSets (1) -/
 theorem reflTransGen_causalGraph_antisymm {s : List σ} {es : List Event} {i j : Fin es.length}
     (hij : ReflTransGen (S.causalGraph s es) i j) (hji : ReflTransGen (S.causalGraph s es) j i) :
     i = j :=

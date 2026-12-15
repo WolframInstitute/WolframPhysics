@@ -32,7 +32,8 @@ theorem not_covBy_of_covBy_covBy [Preorder α] {a b c : α} (hab : a ⋖ b) (hbc
   fun hac => hac.2 hab.1 hbc.1
 
 /-- The covering relation of a three-element chain is not transitive, so the transitive reduction
-of a causal set is not itself an order. -/
+of a causal set is not itself an order.
+Settles: TransitiveReductionIsCausalSet (1), TransitivityFromTransitiveReduction (1) -/
 theorem covBy_not_transitive : ¬ ∀ a b c : ℕ, a ⋖ b → b ⋖ c → a ⋖ c := fun h =>
   have h01 : (0 : ℕ) ⋖ 1 := ⟨by decide, fun c h1 h2 => by omega⟩
   have h12 : (1 : ℕ) ⋖ 2 := ⟨by decide, fun c h1 h2 => by omega⟩
@@ -70,7 +71,8 @@ def causalOrder (s : List σ) (es : List Event) : PartialOrder (Fin es.length) w
   le_antisymm _ _ := S.reflTransGen_causalGraph_antisymm
 
 /-- The causal order of a run is recovered from its covering relation, its transitive reduction:
-`le_iff_reflTransGen_covBy` applied to `causalOrder`, made locally finite by finiteness. -/
+`le_iff_reflTransGen_covBy` applied to `causalOrder`, made locally finite by finiteness.
+Settles: TransitiveReductionIsCausalSet (3), TransitiveReductionIsHasseDiagram (1), TransitiveReductionIsHasseDiagramInGorardCauchy (1), CausalGraphHasseDiagram (1), TransitiveReductionIsHasseDiagramInHomotopyTypes (1) -/
 theorem causalOrder_le_iff_reflTransGen_covBy (s : List σ) (es : List Event)
     (a b : Fin es.length) :
     (S.causalOrder s es).le a b ↔

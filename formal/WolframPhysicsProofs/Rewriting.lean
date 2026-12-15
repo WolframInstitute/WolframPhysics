@@ -95,12 +95,14 @@ theorem join_of_acc {s : α} (hl : LocallyConfluentFrom r s) {a : α}
     exact ⟨f, hbe.trans hef, hcf⟩
 
 /-- Newman's lemma, from a start: terminating and locally confluent on the objects reachable
-from `s` gives confluent on them. -/
+from `s` gives confluent on them.
+Settles: NewmansLemma (1), MultiwayInvarianceImpliesCausalInvariance (1), TerminatingBranchPairConvergenceIffCausalInvariance (2), GlossaryConfluenceSimplifiedCausalInvariance (3), CausalInvarianceVersusConfluence (1) -/
 theorem newman_from {s : α} (ht : TerminatingFrom r s) (hl : LocallyConfluentFrom r s) :
     ConfluentFrom r s :=
   fun _ _ _ hsa hab hac => join_of_acc hl (acc_of_reflTransGen ht hsa) hsa hab hac
 
-/-- Newman's lemma: a terminating, locally confluent relation is confluent. -/
+/-- Newman's lemma: a terminating, locally confluent relation is confluent.
+Settles: NewmansLemma (1), TotalCausalInvarianceIsConfluence (1), ChurchRosserAndCausalInvariance (4) -/
 theorem newman (ht : Terminating r) (hl : LocallyConfluent r) : Confluent r :=
   fun a _ _ hab hac =>
     join_of_acc (s := a) (hl.locallyConfluentFrom a) (WellFounded.apply ht a) ReflTransGen.refl hab hac
@@ -202,7 +204,8 @@ theorem fourStep_not_confluent : ¬ Confluent FourStep := by
   have nd : NormalForm FourStep .d := fun y hy => by cases hy
   exact absurd ((h.confluentFrom .b).eq_of_normalForm hba hbd na nd) (by decide)
 
-/-- Without termination local confluence does not give confluence. -/
+/-- Without termination local confluence does not give confluence.
+Settles: LocalConfluenceStrictlyWeaker (1), SemiConfluenceAWeakeningOfConfluence (1) -/
 theorem not_locallyConfluent_imp_confluent :
     ¬ ∀ (α : Type) (r : α → α → Prop), LocallyConfluent r → Confluent r :=
   fun h => fourStep_not_confluent (h _ _ fourStep_locallyConfluent)

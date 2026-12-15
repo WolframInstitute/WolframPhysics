@@ -3,11 +3,14 @@ import WolframPhysicsProofs.StringRewriting
 /-!
 # The critical pair lemma for string rewriting
 
-Wolfram's Technical Introduction 6.4 says that "total causal invariance can be tested on a finite
-set of core branch pairs". For string rewriting this is the critical pair lemma (Knuth and Bendix,
-Simple Word Problems in Universal Algebras, 1970; Huet, Confluent Reductions, J. ACM 27(4), 1980),
-here for strings: a system resolves every branch pair from every string exactly when it resolves
-the branch pairs of two left-hand sides that overlap, and those are finitely many.
+Wolfram's Technical Introduction 5.5 says that "if a rule is going to be totally causal invariant
+then there is a certain core set of branch pairs that must resolve, and if all these resolve then
+the rule is guaranteed to be totally causal invariant". For string rewriting this is the critical
+pair lemma (Knuth and Bendix, Simple Word Problems in Universal Algebras, 1970; Huet, Confluent
+Reductions, J. ACM 27(4), 1980), here for strings: a system resolves every branch pair from every
+string exactly when it resolves the branch pairs of two left-hand sides that overlap, and those are
+finitely many. The Technical Introduction 6.4 makes the same claim for hypergraphs, where it is
+open, and false for double-pushout graph rewriting (Plump).
 
 * An overlap: `l₁ = u ++ v` and `l₂ = v ++ w` with `u`, `v` and `w` nonempty, the end of one
   left-hand side the start of the other, a rule with itself at a nonzero shift included. From
@@ -293,11 +296,12 @@ theorem criticalPairsJoinable_of_totalBranchPairCausalInvariant
       (show S.Step (u ++ l₂ ++ w) (u ++ r₂ ++ w) from
         S.step_iff_exists_split.mpr ⟨l₂, r₂, u, w, h₂, rfl, rfl⟩)
 
-/-- The critical pair lemma for string rewriting. This is the Technical Introduction 6.4 claim,
-"total causal invariance can be tested on a finite set of core branch pairs", made precise: a
+/-- The critical pair lemma for string rewriting. This is the Technical Introduction 5.5 claim, "if
+all these resolve then the rule is guaranteed to be totally causal invariant", made precise: a
 string system resolves every branch pair from every string (total causal invariance, 5.2, in the
 branch-pair reading) exactly when every critical pair joins, and `criticalPairs` lists the critical
-pairs, finitely many. -/
+pairs, finitely many.
+Settles: CriticalPairLemmaStrings (1), CriticalPairLemma (1), KnuthBendixCorrectnessGuarantee (1) -/
 theorem totalBranchPairCausalInvariant_iff_criticalPairsJoinable :
     S.TotalBranchPairCausalInvariant ↔ S.CriticalPairsJoinable :=
   ⟨S.criticalPairsJoinable_of_totalBranchPairCausalInvariant,

@@ -24,9 +24,13 @@ order against a V. This refutes the Technical Introduction 6.5 under the branch-
 resolves every branch pair from every string, so the claim fails even under total causal
 invariance.
 
-The Technical Introduction 6.4 row, "total causal invariance can be tested on a finite set of core
-branch pairs", is true for string systems: `totalBranchPair_iff_criticalPairs_join`, the critical pair
-lemma of `CriticalPairs.lean`. The total causal invariance of B' and of System Four is decided by it.
+The Technical Introduction 5.5 row, "if a rule is going to be totally causal invariant then there
+is a certain core set of branch pairs that must resolve, and if all these resolve then the rule is
+guaranteed to be totally causal invariant", is true for string systems:
+`totalBranchPair_iff_criticalPairs_join`, the critical pair lemma of `CriticalPairs.lean`. The total
+causal invariance of B' and of System Four is decided by it. (The Technical Introduction 6.4 makes
+the same claim for hypergraphs, where it is open, and false for double-pushout graph rewriting by
+Plump's counterexample.)
 -/
 
 namespace WolframPhysics
@@ -162,12 +166,16 @@ theorem systemB'_causalOrders_not_iso :
       transGen_iff_of_no_path systemB'_pairsFirst_no_path]
     exact systemB'_pairsFirst_no_path x y z
 
+/-- B' is not graph causal invariant from `AAAA`: its two complete runs left to right and in pairs
+first have non-isomorphic causal graphs.
+Settles: SingleElementRulesCausalInvariant (2) -/
 theorem systemB'_not_graphCausalInvariant : ¬ systemB'.GraphCausalInvariant aaaa := fun h =>
   let ⟨f⟩ := h systemB'_leftToRight_complete systemB'_pairsFirst_complete
   systemB'_causalGraphs_not_iso.false f
 
 /-- Left to right, the causal graph relates `e0` to `e1` and `e1` to `e2` but not `e0` to `e2`:
-the direct dependency is not transitive, and the causal order is its closure. -/
+the direct dependency is not transitive, and the causal order is its closure.
+Settles: CausalGraphDefinesPartialOrderInEventHorizons (2) -/
 theorem systemB'_leftToRight_not_transitive :
     ¬ ∀ x y z, systemB'.causalGraph aaaa leftToRight x y →
       systemB'.causalGraph aaaa leftToRight y z → systemB'.causalGraph aaaa leftToRight x z := by
@@ -254,9 +262,11 @@ theorem systemB'_confluent : Confluent systemB'.Step :=
 
 /-- The headline. A one-rule string system that terminates and is confluent from `AAAA`, so
 branch-pair causal invariant there, has two complete runs from `AAAA` whose causal graphs, and
-whose causal orders, are not isomorphic. Wolfram, Technical Introduction 6.5: "causal invariant
-rules produce the same causal graph whatever the updating order"; false under the branch-pair
-reading of 6.3 and 5.2. -/
+whose causal orders, are not isomorphic. Wolfram, Technical Introduction 6.5: causal invariance
+"establishes that a rule produces the same causal graph independent of the particular order in
+which update events occurred"; false under the branch-pair reading of 5.5, and with confluence
+(6.3) as well.
+Settles: CausalInvarianceGivesUniqueCausalGraph (2), CausalInvarianceGivesSameCausalGraphsAcrossFrames (1) -/
 theorem causalOrder_depends_on_updatingOrder :
     TerminatingFrom systemB'.Step aaaa ∧ ConfluentFrom systemB'.Step aaaa ∧
       systemB'.BranchPairCausalInvariant aaaa ∧
@@ -270,9 +280,11 @@ theorem causalOrder_depends_on_updatingOrder :
 
 /-- The headline under total causal invariance. B' terminates, is confluent and resolves every
 branch pair from every string, yet from `AAAA` its two updating orders give non-isomorphic causal
-graphs and non-isomorphic causal orders. This refutes the Technical Introduction 6.5, "causal
-invariant rules produce the same causal graph whatever the updating order", even under total
-causal invariance (5.2), the strongest branch-pair reading. -/
+graphs and non-isomorphic causal orders. This refutes the Technical Introduction 6.5, that causal
+invariance "establishes that a rule produces the same causal graph independent of the particular
+order in which update events occurred", even under total causal invariance (5.2), the strongest
+branch-pair reading.
+Settles: CausalInvarianceGivesUniqueCausalGraph (2), CausalInvarianceImpliesSpecialRelativityInWolframAnnouncement2020 (3) -/
 theorem causalOrder_depends_on_updatingOrder_of_total :
     Terminating systemB'.Step ∧ Confluent systemB'.Step ∧
       systemB'.TotalBranchPairCausalInvariant ∧
@@ -317,9 +329,11 @@ theorem systemFour_not_confluentFrom : ¬ ConfluentFrom systemFour.Step [.B] := 
 
 /-! ## The table, row by row -/
 
-/-- Technical Introduction 6.5, "causal invariant rules produce the same causal graph whatever the
-updating order", under the branch-pair reading: false, even for a terminating system with one
-rule (system B'; system B with three). -/
+/-- Technical Introduction 6.5, that causal invariance "establishes that a rule produces the same
+causal graph independent of the particular order in which update events occurred", under the
+branch-pair reading of 5.5: false, even for a terminating system with one rule (system B'; system B
+with three).
+Settles: CausalInvarianceGivesUniqueCausalGraph (2), CausalInvarianceGivesSameCausalResults (2), CausalInvarianceUniqueCausalHistory (2), CausalInvarianceGivesGeneralCovarianceInGorardSingularities (2), CausalInvarianceGivesPathIndependentCausalGraph (2), CausalInvarianceGivesSameCausalGraphsAcrossFrames (1), MultiwayCausalGraphFactorsIntoIsomorphicCopies (2), MultiwayInvarianceImpliesCausalInvariance (2), SortingCausalGraphSameForEveryUpdateOrder (3), CausalInvarianceGivesGeneralCovariance (2), CausalInvarianceImpliesSpecialRelativityInWolframAnnouncement2020 (3) -/
 theorem not_branchPair_imp_graphCausalInvariant :
     ¬ ∀ (S : StringSystem Letter) (s : List Letter), TerminatingFrom S.Step s →
       S.BranchPairCausalInvariant s → S.GraphCausalInvariant s :=
@@ -327,7 +341,8 @@ theorem not_branchPair_imp_graphCausalInvariant :
     (h _ _ systemB'_terminatingFrom systemB'_branchPairCausalInvariant)
 
 /-- Technical Introduction 6.5 under total causal invariance (5.2): still false, with one rule
-(system B' from every string). -/
+(system B' from every string).
+Settles: CausalInvarianceGivesUniqueCausalGraph (2), CausalInvarianceGivesGeneralCovarianceInGorardSingularities (2), CausalInvarianceImpliesSpecialRelativityInWolframAnnouncement2020 (3) -/
 theorem not_totalBranchPair_imp_graphCausalInvariant :
     ¬ ∀ (S : StringSystem Letter), Terminating S.Step → S.TotalBranchPairCausalInvariant →
       ∀ s, S.GraphCausalInvariant s :=
@@ -337,7 +352,8 @@ theorem not_totalBranchPair_imp_graphCausalInvariant :
 /-- Gorard (arXiv 2004.14810, pp. 9 and 12; arXiv 2011.12174, p. 22): "confluence is necessary for
 causal invariance"; the Function Repository's CausalInvariantQ: causal invariance is "a sufficient
 condition for confluence". Under the graph reading both say that causal invariance gives
-confluence: false, even for a terminating system with one rule (system A'; system A with two). -/
+confluence: false, even for a terminating system with one rule (system A'; system A with two).
+Settles: ConfluenceNecessaryForCausalInvariance (1), ConfluenceNecessaryForCausalInvarianceInGorardCausalSets (1), ConfluenceNecessaryForCausalInvarianceInGorardCauchy (1), ConfluenceNecessaryForCausalInvarianceInZXI (1), CausalInvarianceSufficientForConfluence (1), CausalInvarianceDoesNotImplyConfluence (1), GlossaryConfluenceSimplifiedCausalInvariance (2), NonConfluenceViolatesCausalInvariance (1), DivergentPathsReconverge (2), CausalInvarianceVersusConfluence (2), CausalInvarianceGeneralizesConfluence (1), RelativityRequiresConfluence (1) -/
 theorem not_graphCausalInvariant_imp_confluent :
     ¬ ∀ (S : StringSystem Letter) (s : List Letter), TerminatingFrom S.Step s →
       S.GraphCausalInvariant s → ConfluentFrom S.Step s :=
@@ -347,31 +363,37 @@ theorem not_graphCausalInvariant_imp_confluent :
 /-- The same claims under the branch-pair reading, without termination: false, since local
 confluence does not give confluence. System Four resolves every branch pair from `B` and reaches
 the two normal forms `A` and `X`; `not_locallyConfluent_imp_confluent` is the same fact for an
-abstract relation. -/
+abstract relation.
+Settles: ConfluenceNecessaryForCausalInvariance (2), ConfluenceNecessaryForCausalInvarianceInGorardCausalSets (2), ConfluenceNecessaryForCausalInvarianceInGorardCauchy (2), ConfluenceNecessaryForCausalInvarianceInZXI (2), CausalInvarianceSufficientForConfluence (2), CausalInvarianceImpliesBranchesMerge (3), StatesGraphPathsReconverge (1), CausalInvarianceIffCommonSuccessors (2), DivergentPathsReconverge (1), CausalInvarianceMicroscopicReversibility (2), CausalInvarianceBranchesEventuallyConverge (2), NonConfluenceViolatesCausalInvariance (2), SuperpositionBecomesSingleState (2), UniversalityFromCausalInvariance (2), ChurchRosserAndCausalInvariance (2) -/
 theorem not_branchPair_imp_confluent :
     ¬ ∀ (S : StringSystem Letter) (s : List Letter), S.BranchPairCausalInvariant s →
       ConfluentFrom S.Step s :=
   fun h => systemFour_not_confluentFrom (h _ _ systemFour_branchPairCausalInvariant)
 
 /-- The same claims under total causal invariance, without termination: still false. System Four
-resolves every branch pair from every string, and is not confluent from `B`. -/
+resolves every branch pair from every string, and is not confluent from `B`.
+Settles: TotalCausalInvarianceIsConfluence (1) -/
 theorem not_totalBranchPair_imp_confluent :
     ¬ ∀ (S : StringSystem Letter), S.TotalBranchPairCausalInvariant → Confluent S.Step :=
   fun h => systemFour_not_confluentFrom
     ((h _ systemFour_totalBranchPairCausalInvariant).confluentFrom _)
 
-/-- The same claims under the branch-pair reading, with termination: true, by Newman's lemma. -/
+/-- The same claims under the branch-pair reading, with termination: true, by Newman's lemma.
+Settles: ConfluenceNecessaryForCausalInvariance (2), ConfluenceNecessaryForCausalInvarianceInGorardCausalSets (2), ConfluenceNecessaryForCausalInvarianceInGorardCauchy (2), ConfluenceNecessaryForCausalInvarianceInZXI (2), CausalInvarianceSufficientForConfluence (2), NonConfluenceViolatesCausalInvariance (2), DivergentPathsReconverge (1), StatesGraphPathsReconverge (1), CausalInvarianceImpliesBranchesMerge (3) -/
 theorem confluentFrom_of_branchPairCausalInvariant {σ : Type*} [DecidableEq σ]
     {S : StringSystem σ} {s : List σ} (ht : TerminatingFrom S.Step s)
     (h : S.BranchPairCausalInvariant s) : ConfluentFrom S.Step s :=
   newman_from ht h
 
-/-- Technical Introduction 6.4: "total causal invariance can be tested on a finite set of core branch
-pairs". True for string systems, as the critical pair lemma: `criticalPairs` lists finitely many
-critical pairs, the overlaps and inclusions of the left-hand sides, and a string system resolves every
-branch pair from every string exactly when each of them joins. System B' and System Four are decided
-this way (`systemB'_totalBranchPairCausalInvariant_of_criticalPairs`,
-`systemFour_totalBranchPairCausalInvariant`). -/
+/-- Technical Introduction 5.5: "if a rule is going to be totally causal invariant then there is a
+certain core set of branch pairs that must resolve, and if all these resolve then the rule is
+guaranteed to be totally causal invariant". True for string systems, as the critical pair lemma (6.4
+says the same of hypergraphs, where it is open): `criticalPairs` lists finitely many critical pairs,
+the overlaps and inclusions of the left-hand sides, and a string system resolves every branch pair
+from every string exactly when each of them joins. System B' and System Four are decided this way
+(`systemB'_totalBranchPairCausalInvariant_of_criticalPairs`,
+`systemFour_totalBranchPairCausalInvariant`).
+Settles: CriticalPairLemmaStrings (1), CriticalPairLemma (1) -/
 theorem totalBranchPair_iff_criticalPairs_join {σ : Type*} [DecidableEq σ] (S : StringSystem σ) :
     S.TotalBranchPairCausalInvariant ↔
       ∀ p ∈ S.criticalPairs, Join (ReflTransGen S.Step) p.1 p.2 := by
@@ -386,13 +408,15 @@ theorem totalBranchPair_iff_criticalPairs_join {σ : Type*} [DecidableEq σ] (S 
 
 /-- Gorard (arXiv 2011.12174, p. 22): "confluence is not sufficient for causal invariance". True
 under the graph reading, even for a terminating system with one rule (system B'; system B with
-three). -/
+three).
+Settles: ConfluenceDoesNotImplyCausalInvariance (1), ConfluenceNotSufficientForCausalInvariance (1), ConfluenceNecessaryForCausalInvarianceInGorardCauchy (3), ConfluenceNecessaryForCausalInvarianceInZXI (3), ConfluenceNecessaryNotSufficientForCausalInvariance (3), GlossaryConfluenceSimplifiedCausalInvariance (1), CausalInvarianceVersusConfluence (2), CausalInvarianceGeneralizesConfluence (1), RelativityRequiresConfluence (1) -/
 theorem not_confluent_imp_graphCausalInvariant :
     ¬ ∀ (S : StringSystem Letter) (s : List Letter), TerminatingFrom S.Step s →
       ConfluentFrom S.Step s → S.GraphCausalInvariant s :=
   fun h => systemB'_not_graphCausalInvariant (h _ _ systemB'_terminatingFrom systemB'_confluentFrom)
 
-/-- The same claim under the branch-pair reading: false, confluence gives local confluence. -/
+/-- The same claim under the branch-pair reading: false, confluence gives local confluence.
+Settles: ConfluenceNotSufficientForCausalInvariance (2), CausalInvarianceGeneralizesConfluence (2) -/
 theorem branchPairCausalInvariant_of_confluentFrom {σ : Type*} [DecidableEq σ]
     {S : StringSystem σ} {s : List σ} (h : ConfluentFrom S.Step s) :
     S.BranchPairCausalInvariant s :=
@@ -402,7 +426,8 @@ theorem branchPairCausalInvariant_of_confluentFrom {σ : Type*} [DecidableEq σ]
 preprint p. 12: in a terminating system, branch-pair convergence is necessary and sufficient for
 causal invariance. Under the graph reading, false both ways: system A' is graph causal invariant
 without resolving its branch pairs, system B' resolves them without being graph causal
-invariant. -/
+invariant.
+Settles: TerminatingBranchPairConvergenceIffCausalInvariance (1), BranchPairConvergenceNecessaryForCausalInvariance (1), CausalInvarianceImpliesBranchesMerge (1), CausalInvarianceIffBranchPairsResolve (2) -/
 theorem not_graphCausalInvariant_iff_branchPair :
     (¬ ∀ (S : StringSystem Letter) (s : List Letter), TerminatingFrom S.Step s →
       S.GraphCausalInvariant s → S.BranchPairCausalInvariant s) ∧
@@ -414,7 +439,8 @@ theorem not_graphCausalInvariant_iff_branchPair :
 
 /-- wolframphysics.org glossary, Causal Invariance: in a terminating system, causal invariance
 makes the answer the same whatever path is taken. Under the graph reading, false: system A' is
-terminating and graph causal invariant, and reaches the two normal forms `BA` and `AB`. -/
+terminating and graph causal invariant, and reaches the two normal forms `BA` and `AB`.
+Settles: CausalInvarianceTerminatingUniqueAnswer (1), TerminatingCausalInvariantUniqueOutcome (1), TerminatingCausalInvarianceGivesUniqueNormalForm (2), CausalInvarianceMakesFinalResultOrderIndependent (1), TerminationGivesCanonicalForm (2), SortingRuleUniqueFinalResult (3), ChurchRosserAndCausalInvariance (3) -/
 theorem not_graphCausalInvariant_unique_normalForm :
     ¬ ∀ (S : StringSystem Letter) (s b c : List Letter), TerminatingFrom S.Step s →
       S.GraphCausalInvariant s → ReflTransGen S.Step s b → ReflTransGen S.Step s c →
@@ -426,7 +452,8 @@ theorem not_graphCausalInvariant_unique_normalForm :
       (systemA'.normalForm_of_successors_eq_nil (by decide +kernel)))
     (by decide +kernel)
 
-/-- The same claim under the branch-pair reading: true, by Newman's lemma. -/
+/-- The same claim under the branch-pair reading: true, by Newman's lemma.
+Settles: CausalInvarianceTerminatingUniqueAnswer (2), TerminatingCausalInvariantUniqueOutcome (2), TerminatingCausalInvarianceGivesUniqueNormalForm (1), CausalInvarianceMakesFinalResultOrderIndependent (2), SortingRuleUniqueFinalResult (2) -/
 theorem eq_of_normalForm_of_branchPairCausalInvariant {σ : Type*} [DecidableEq σ]
     {S : StringSystem σ} {s b c : List σ} (ht : TerminatingFrom S.Step s)
     (h : S.BranchPairCausalInvariant s) (hb : ReflTransGen S.Step s b)
@@ -436,7 +463,8 @@ theorem eq_of_normalForm_of_branchPairCausalInvariant {σ : Type*} [DecidableEq 
 
 /-- wolframphysics.org glossary, Causal Invariance: "every branch must eventually merge". Under the
 graph reading, false, even for a terminating system with one rule: in system A' the branches
-`BA` and `AB` never merge. -/
+`BA` and `AB` never merge.
+Settles: StatesGraphPathsReconverge (2), DivergentPathsReconverge (2), CausalInvarianceIffCommonSuccessors (3), SuperpositionBecomesSingleState (3), CausalInvarianceBranchesEventuallyConverge (1), CausalInvarianceImpliesBranchesMergeInHomotopyTypes (1) -/
 theorem not_graphCausalInvariant_branches_merge :
     ¬ ∀ (S : StringSystem Letter) (s b c : List Letter), TerminatingFrom S.Step s →
       S.GraphCausalInvariant s → ReflTransGen S.Step s b → ReflTransGen S.Step s c →
@@ -446,7 +474,8 @@ theorem not_graphCausalInvariant_branches_merge :
       (hsa.trans hac)
 
 /-- The same claim under the branch-pair reading: true of every two branches once the system
-terminates, by Newman's lemma. -/
+terminates, by Newman's lemma.
+Settles: StatesGraphPathsReconverge (1), DivergentPathsReconverge (1), CausalInvarianceImpliesBranchesMerge (3), CausalInvarianceBranchesEventuallyConverge (2), CausalInvarianceMicroscopicReversibility (2), SuperpositionBecomesSingleState (2), UniversalityFromCausalInvariance (2) -/
 theorem branches_merge_of_branchPairCausalInvariant {σ : Type*} [DecidableEq σ]
     {S : StringSystem σ} {s b c : List σ} (ht : TerminatingFrom S.Step s)
     (h : S.BranchPairCausalInvariant s) (hb : ReflTransGen S.Step s b)

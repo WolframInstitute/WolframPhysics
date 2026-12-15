@@ -84,7 +84,13 @@ elab "#check_decide_structural" : command => do
     ``WolframPhysics.StringSystem.inclusionPairs, ``WolframPhysics.StringSystem.criticalPairs,
     ``WolframPhysics.systemA, ``WolframPhysics.systemB, ``WolframPhysics.systemA',
     ``WolframPhysics.systemB', ``WolframPhysics.systemFour, ``WolframPhysics.aaaa,
-    ``WolframPhysics.leftToRight, ``WolframPhysics.pairsFirst]
+    ``WolframPhysics.leftToRight, ``WolframPhysics.pairsFirst,
+    ``WolframPhysics.systemTriangle, ``WolframPhysics.triangleRun,
+    ``WolframPhysics.systemACompleted, ``WolframPhysics.systemA'Completed,
+    ``WolframPhysics.symBase, ``WolframPhysics.symCompletion, ``WolframPhysics.abc,
+    ``WolframPhysics.pairSystem, ``WolframPhysics.cyclic, ``WolframPhysics.ruleSpace22,
+    ``WolframPhysics.abStrings, ``WolframPhysics.pairsFirstUsed, ``WolframPhysics.minkowski3,
+    ``WolframPhysics.boost3]
   for n in fns do
     match env.find? n with
     | some (.defnInfo d) =>
