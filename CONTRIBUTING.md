@@ -268,7 +268,7 @@ rules that came out of probing the converter.
 
 ```
 ./build_docs.sh                       # docs/en and docs/ResourceDefinition.md -> the notebooks, examples evaluated
-./build_docs.sh only=WolframPhysics   # only the pages whose base name matches the regex
+./build_docs.sh only='WolframPhysics\.md'   # only the pages whose file name, .md included, the regex matches whole
 ./build_docs.sh --no-cache            # convert and evaluate every page again
 ./build_docs.sh --prune               # also delete notebooks whose markdown is gone
 ```

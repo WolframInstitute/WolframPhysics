@@ -7,7 +7,8 @@
        wolframscript -file scripts/build_docs.wls                build what changed
        wolframscript -file scripts/build_docs.wls --no-cache     convert and evaluate every page again
        wolframscript -file scripts/build_docs.wls --prune        also delete notebooks whose markdown is gone
-       wolframscript -file scripts/build_docs.wls only=<regex>   build only the pages whose base name matches
+       wolframscript -file scripts/build_docs.wls only=<regex>   build only the pages whose file name, .md included, the regex matches whole:
+                                                                 only='(ConfluentQ|TerminatingQ)\.md'
 
    Knobs (scripts/pacletpage.wl): PACLETPAGE_REF, PACLETPAGE_DIR, WP_PARALLEL.
    Exit status: 0 when every page converted, 1 otherwise. ./build_docs.sh wraps it. *)

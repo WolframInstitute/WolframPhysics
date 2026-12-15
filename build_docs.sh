@@ -8,7 +8,7 @@
 #   ./build_docs.sh                  build what changed, examples evaluated
 #   ./build_docs.sh --no-cache       convert and evaluate every page again
 #   ./build_docs.sh --prune          also delete notebooks whose markdown is gone
-#   ./build_docs.sh only=<regex>     build only the pages whose base name matches <regex>
+#   ./build_docs.sh only=<regex>     build only the pages whose file name, .md included, <regex> matches whole
 #
 # Knobs: PACLETPAGE_REF (the PacletPage tag), PACLETPAGE_DIR (a PacletPage checkout instead),
 # WP_PARALLEL (parallel kernels; the default converts in one kernel).
