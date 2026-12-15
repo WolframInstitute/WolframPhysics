@@ -90,7 +90,7 @@ Hypergraph rewriting follows the same pattern once the Lean definitions exist.
 
 ## Formal layer and entity stores
 
-- `WolframPhysicsEnvironment[]`: the TypeTheory environment of the shipped `.tte`.
+- `WolframPhysicsEnvironment[]`: the TypeTheory environment of the shipped `.wxf`.
 - Entity types, registered at load:
   - `"WolframPhysicsClaim"`: a published claim. Its statement is quoted exactly, with its source, page or section and URL, its topic and the concepts it uses. Each reading has a verdict (proved, refuted, hole or open), the Lean theorems and TypeTheory constants that settle it, and its witness systems.
   - `"WolframPhysicsConcept"`: a notion. It has its definitions in the sources, quoted, the Lean definition, the Mathlib notions it is built on, and the function that computes it.
