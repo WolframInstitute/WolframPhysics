@@ -148,8 +148,8 @@ that place the vertices for drawing.
 - `BuckyballGraph` (WL) the graph of a buckyball of a given order, a finite curved test space
 - `RandomGraph` (WL) a pseudorandom graph with a given number of vertices and edges
 - `GraphData` (WL) a named graph from the curated collection, with its known properties
-- [`PopularNetwork`](https://github.com/WolframInstitute/Infrageometry/blob/main/Infrageometry/Kernel/TDA.wl) (WolframInstitute/Infrageometry) a named real-world network dataset as a graph, with its description and source on request
-- [`PopularNetworkNames`](https://github.com/WolframInstitute/Infrageometry/blob/main/Infrageometry/Kernel/TDA.wl) (WolframInstitute/Infrageometry) the names of the network datasets `PopularNetwork` knows
+- [`PopularNetwork`](https://github.com/WolframInstitute/DiscreteGeometry/blob/main/DiscreteGeometry/Kernel/TDA.wl) (WolframInstitute/DiscreteGeometry) a named real-world network dataset as a graph, with its description and source on request
+- [`PopularNetworkNames`](https://github.com/WolframInstitute/DiscreteGeometry/blob/main/DiscreteGeometry/Kernel/TDA.wl) (WolframInstitute/DiscreteGeometry) the names of the network datasets `PopularNetwork` knows
 - `CompleteGraph` (WL) the graph in which every pair of vertices is joined
 - [`VertexCompleteGraph`](https://github.com/WolframInstitute/Multicomputation/blob/master/Multicomputation/Kernel/Graph.m) (Wolfram/Multicomputation) the complete graph on a list of vertices, the graph a branchial graph joins sibling states with
 - `CycleGraph` (WL) the graph of a single cycle on a given number of vertices
@@ -206,11 +206,11 @@ that place the vertices for drawing.
 ### IGraphM
 
 - [IGraphM](https://github.com/szhorvat/IGraphM) a paclet wrapping the igraph library, with the graph invariants, motif counts and isomorphism algorithms the kernel leaves out
-- [`IGUndirectedGraph`](https://github.com/szhorvat/IGraphM) a directed graph made undirected by a chosen convention, simple, all edges or mutual edges only
-- [`IGMatchingNumber`](https://github.com/szhorvat/IGraphM) the matching number of a graph
-- [`IGCliqueSizeCounts`](https://github.com/szhorvat/IGraphM) how many cliques of each size a graph has
-- [`IGMaximalCliqueSizeCounts`](https://github.com/szhorvat/IGraphM) how many maximal cliques of each size a graph has
-- [`IGMotifsTotalCount`](https://github.com/szhorvat/IGraphM) the number of weakly connected subgraphs of a given size, the motif census of a graph
-- [`IGMotifsTotalCountEstimate`](https://github.com/szhorvat/IGraphM) the same motif count estimated from a sample of the vertices
-- [`IGVF2IsomorphicQ`](https://github.com/szhorvat/IGraphM) whether two graphs are isomorphic, by the VF2 algorithm
-- [`IGVF2FindSubisomorphisms`](https://github.com/szhorvat/IGraphM) the subisomorphisms from one graph into another, by the VF2 algorithm
+- [`IGUndirectedGraph`](https://github.com/szhorvat/IGraphM/blob/master/IGraphM/Utilities.m) a directed graph made undirected by a chosen convention, simple, all edges or mutual edges only
+- [`IGMatchingNumber`](https://github.com/szhorvat/IGraphM/blob/master/IGraphM/Matching.m) the matching number of a graph
+- [`IGCliqueSizeCounts`](https://github.com/szhorvat/IGraphM/blob/master/IGraphM/Cliques.m) how many cliques of each size a graph has
+- [`IGMaximalCliqueSizeCounts`](https://github.com/szhorvat/IGraphM/blob/master/IGraphM/Cliques.m) how many maximal cliques of each size a graph has
+- [`IGMotifsTotalCount`](https://github.com/szhorvat/IGraphM/blob/master/IGraphM/GraphMotifs.m) the number of weakly connected subgraphs of a given size, the motif census of a graph
+- [`IGMotifsTotalCountEstimate`](https://github.com/szhorvat/IGraphM/blob/master/IGraphM/GraphMotifs.m) the same motif count estimated from a sample of the vertices
+- [`IGVF2IsomorphicQ`](https://github.com/szhorvat/IGraphM/blob/master/IGraphM/Isomorphism.m) whether two graphs are isomorphic, by the VF2 algorithm
+- [`IGVF2FindSubisomorphisms`](https://github.com/szhorvat/IGraphM/blob/master/IGraphM/Isomorphism.m) the subisomorphisms from one graph into another, by the VF2 algorithm

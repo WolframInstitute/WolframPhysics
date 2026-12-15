@@ -85,8 +85,8 @@ between paths.
 
 - [`TokenEventGraph`](https://resources.wolframcloud.com/FunctionRepository/resources/TokenEventGraph/) (WFR) the tokens of a multicomputational evolution and the events that consume and create them
 - [`DirectedAcyclicEvaluate`](https://resources.wolframcloud.com/FunctionRepository/resources/DirectedAcyclicEvaluate/) (WFR) the local evaluation of functions over any directed acyclic graph
-- [`FindInfraHomotopy`](https://github.com/WolframInstitute/SyntheticInfrageometry/blob/main/SyntheticInfrageometry/Kernel/Usage.wl) (WolframInstitute/SyntheticInfrageometry) a homotopy between two walks of a graph, the chain of elementary moves joining them
-- [`HomotopicQ`](https://github.com/WolframInstitute/SyntheticInfrageometry/blob/main/SyntheticInfrageometry/Kernel/Usage.wl) (WolframInstitute/SyntheticInfrageometry) whether two walks of a graph are homotopic
+- [`FindInfraHomotopy`](https://github.com/WolframInstitute/InfraGeometry/blob/main/InfraGeometry/Kernel/Usage.wl) (WolframInstitute/InfraGeometry) a homotopy between two walks of a graph, the chain of elementary moves joining them
+- [`HomotopicQ`](https://github.com/WolframInstitute/InfraGeometry/blob/main/InfraGeometry/Kernel/Experimental/Homotopy.wl) (WolframInstitute/InfraGeometry) whether two walks of a graph are homotopic
 - [Homotopic foundations of Wolfram Models](https://community.wolfram.com/t/16400) (Wolfram Community) Wolfram models placed in homotopy type theory, with rules between rules as higher inductive structure
 - [Functorial QFT and its connections with the Wolfram Model](https://community.wolfram.com/t/18442) (Wolfram Community) connections between functorial quantum field theory and the Wolfram model through notions of cobordism within graphs and hypergraphs
 - [Multiway Systems as Cayley Graphs](https://community.wolfram.com/t/17413) (Wolfram Community) the limiting structure of multiway systems built from algebraic relations, read as Cayley graphs

@@ -387,6 +387,89 @@ The installed 0.12.36 loads 181 symbols and 131 PackageScope names; GitHub main 
 | `FindInfraRadarBasis, InfraRadarBasisQ` | `` WolframInstitute`SyntheticInfrageometry` `` | usage messages | resolving sets by size and the resolving set test, whose usage messages call them deprecated in favor of FindResolvingSet and ResolvingSetQ of Infrageometry, both listed on GeodesicsAndDistance | https://github.com/WolframInstitute/SyntheticInfrageometry/blob/main/SyntheticInfrageometry/Kernel/Usage.wl | none | omit: deprecated |
 | `$InfraPointColor, $InfraSegmentColor, $InfraLineColor, $InfraShellColor, $InfraBallColor, $InfraPlaneColor, $InfraCircleColor, $InfraRayColor, $InfraTopologyColor, $InfraWalkColor, $InfraPalette, $InfraStrikeOutPalette, $InfraPointSizes, $InfraAccentPointSize` | `` WolframInstitute`SyntheticInfrageometry` `` | usage messages | the color and size settings of scene drawing in Kernel/InfraSceneVisualization.wl | https://github.com/WolframInstitute/SyntheticInfrageometry/blob/main/SyntheticInfrageometry/Kernel/InfraSceneVisualization.wl | none | omit: styles |
 
+## 2026-12-15: removals and moves after the upstream reorganizations
+
+Checked against each repository's current default branch (GitHub tarballs of InfraGeometry 3926db15, InfraCausality 2959d796, DiscreteGeometry, SyntheticInfrageometry, InfraGaugeTheory, InfraAnalysis and Gravitas, and the HypergraphRewritingEngine checkout at 36a8a053).
+
+### WolframInstitute/HypergraphRewriteEngine: only HGEvolve and the session verbs are public
+
+`paclet/Kernel/HypergraphRewriting.wl` names the public symbols before `` Begin["`Private`"] ``: HGEvolve, HGSessionObject, HGSessionOpen, HGSessionStep, HGSessionQuery, HGSessionClose and HGSessionFrontier. These 21 helpers, which the guides listed, are defined after it, so a reader cannot call them:
+- HGSphere, HGTorus, HGGrid, HGCylinder, HGKleinBottle, HGMobiusStrip and HGGridWithHoles;
+- HGUniformRandom, HGPoissonDisk, HGMinkowskiSprinkling and HGBrillLindquist;
+- HGDimensionFilmstrip, HGGeodesicFilmstrip, HGGeodesicPlot, HGLensingPlot and HGRotationCurvePlot;
+- HGHausdorffAnalysis, HGStateDimensionPlot, HGTimestepUnionPlot, HGRotationOrbitsPlot and HGToGraph.
+
+They are removed from every page:
+- The generators are reachable through HGEvolve's named initial conditions. The HGEvolve ref page lists "Grid", "Cylinder", "Torus", "Sphere", "Klein", "Mobius", "Sprinkling" (also "Minkowski"), "BrillLindquist", "Poisson" and "Uniform".
+- So HGEvolve entries naming those conditions replace them: on HypergraphDimension (Test Spaces of Known Dimension), RelativityAndFoliations and CausalSets.
+- The dimension, geodesic, lensing and rotation-curve plots have no public form, and their entries go without a replacement.
+- The HypergraphDimension section for this engine had only these helpers in it, and is gone.
+
+### SyntheticInfrageometry: the InfraPath family was deleted
+
+InfraPath, FindInfraPath, ExtendInfraPath, ConcatenateInfraPath, SelectInfraPath and InfraPathQ were deleted when walks became Graphs. The SyntheticInfrageometry CHANGELOG lists their reference pages among the ten deleted. They are removed from GeodesicsAndDistance.
+
+### WolframInstitute/Infrageometry split into InfraGeometry and DiscreteGeometry
+
+The repository is now WolframInstitute/InfraGeometry: the old name redirects, but the paclet directory is InfraGeometry/, so every `blob/main/Infrageometry/...` link answered 404. The discrete differential geometry (complexes, Hodge and Dirac operators, curvature, quantum calculus) moved to WolframInstitute/DiscreteGeometry. SyntheticInfrageometry is a historical snapshot (0.13.31, 2026-09-10), and its README says development continues in InfraGeometry and DiscreteGeometry.
+
+Every link was resolved to the file that now defines its symbol:
+- 220 links moved from Infrageometry to DiscreteGeometry.
+- 178 links moved from SyntheticInfrageometry to InfraGeometry.
+- The links whose symbol exists only in the snapshot stay on SyntheticInfrageometry, under a section that says so.
+- The per-source sections were regrouped by the repository each link now points to.
+
+Gone from every live repository and from the snapshot, so removed:
+- BallHull, CylinderVolumes, TubeVolumes and IntervalVolumes;
+- GeodesicOccupation and GeodesicEdgeOccupation;
+- DominationNumber;
+- CosetEnumeration, LowIndexMaps and RotationMapGraph;
+- AntisymmetrizedCup.
+
+Three more were replaced by functions already in the guides:
+- BallVolumes and ShellAreas are now keys of VolumeGrowthObservables (InfraGeometry, RiemannianInfrageometry/VolumeGrowth.wl).
+- GeodesicIntervalGraph is now MetricInterval and PathSubgraph (InfraGeometry).
+
+### WolframInstitute/InfraCausality 2.0: the 1.2.0 API is gone
+
+InfraCausality 2.0.0 (2026-10-18) rebuilt the paclet on InfraGeometry's protocol: inert heads read through InfraMeasurement. The CHANGELOG gives a replacement table. Of the 73 InfraCausality links, 72 named removed symbols or missing files.
+
+The two per-source sections, on RelativityAndFoliations and CausalGraphs, are rewritten on the current exports:
+- InfraWorldline, InfraTimelikeGeodesic, InfraCausalFuture and InfraCausalPast, InfraFutureLightCone and InfraPastLightCone, and InfraCausalDiamond;
+- CausalHeight, CausalHeightFoliation and InfraSlice;
+- InfraMessageFunction, InfraEchoFunction and InfraRadarCoordinates, with the EPS axiom predicates;
+- the Bondi k-calculus and the viewers;
+- CausalSubstrate.
+
+The tagged entries elsewhere follow the table:
+
+| Old | New |
+|---|---|
+| ForwardLightCone, BackwardLightCone | InfraCausalFuture, InfraCausalPast |
+| CausalInterval | InfraCausalDiamond, whose experimental readings include the Myrheim-Meyer dimension and the Benincasa-Dowker action |
+| FindChain | RandomInfraWorldline |
+| UniversalFoliation, UniversalTime | CausalHeightFoliation, CausalHeight |
+| VisualizeFoliatedCausalGraph | FoliationViewer |
+| VisualizeLightRays | LightConeViewer |
+| VisualizeMessageFunction | MessageFunctionViewer |
+| CausalGraphStyle | CausalSubstrateStyle |
+
+The wrapper objects, `$CausalColors`, GetSources and GetSinks, and the stub VisualizeEchoFunction are removed. InfraSubstrateHighlight (InfraGeometry), the drawing primitive the causal heads now use, is added to Visualization.
+
+### Paths written with underscores for slashes
+
+The earlier upgrade of repository-root links to defining files wrote some paths with underscores for slashes, such as `Kernel_Multihistory.m` and `IGraphM_Utilities.m`. 25 distinct URLs, in CellularAutomaton, ProgramGames, IteratedFiniteAutomaton, IGraphM, SetReplace and PostTagSystem, were matched against each repository's tree and corrected. A dollar sign in a URL is written `%24`, so the documentation lint does not read it as math.
+
+### Other dead links the link check found
+
+- Functor and NaturalTransformation are now ConcreteFunctor and ConcreteNaturalTransformation in PureMath (a161a40c9). CategoriesAndFunctors is renamed to match.
+- ElectromagneticConnection and ElectromagneticTensor moved to WolframInstitute/MathematicalPhysics (PureMath 7dd95baba), whose deployed documentation has no page for either. They are removed from the PureMath section of GaugeFieldsOnGraphs. The Gravitas ElectromagneticTensor on RelativityAndFoliations is a different function and stays.
+- These pages have no Paclet Repository page, and are linked to their defining files instead:
+  - TuringMachineWidths and TuringMachineOutputWithStepsWidths (TuringMachine/Kernel/Functions.wl);
+  - RenderConfiguration (TuringMachine/Kernel/InductiveProofs.wl);
+  - PortSum (DiagrammaticComputation/Kernel/Port.wl).
+- Open: 44 lambda-calculus, combinator, natural-deduction and sequent-calculus symbols left PureMath when the proof-theory fields were taken out of it (eb5a009e1). Among them are LambdaTerm, BracketAbstraction, CombinatorReduce, ProofTree, SequentProof, CurryHoward and InferType. Neither PureMath's deployed documentation nor WolframInstitute/TypeTheory, which has its own API, carries them. They are still listed on LambdaCalculus, Combinators, ProofSystems, the ComputationalSystems and Metamathematics hubs, Canonicalization and RewritingEngines. ProofSystems' "Natural Deduction, Sequent Calculus and Curry-Howard" section consists only of them. Replacing them, with Wolfram/Lambda, Function Repository combinators or TypeTheory, is an editorial decision and is left open.
+
 ## Function Repository name twins
 
 Checked with ResourceObject in the (not cloud connected) kernel; public resources resolve. A paclet symbol and a resource function of the same name are twins only when they compute the same thing.

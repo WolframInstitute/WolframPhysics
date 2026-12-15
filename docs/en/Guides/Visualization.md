@@ -128,12 +128,12 @@ into three dimensions.
 - [SetReplace](https://github.com/maxitg/SetReplace) a paclet for set and hypergraph substitution systems, carrying the plotting and style functions below
 - [`RulePlot`](https://github.com/maxitg/SetReplace/blob/master/Documentation/SymbolsAndFunctions/RulePlotOfWolframModel.md) a hypergraph substitution rule drawn as its left and right hypergraphs, the elements shared by both sides placed at the same positions and highlighted
 - [`SetReplaceStyleData`](https://github.com/maxitg/SetReplace/blob/master/Documentation/SymbolsAndFunctions/UtilityFunctions/SetReplaceStyleData.md) an association describing the default styles used in SetReplace
-- [`WolframPhysicsProjectStyleData`](https://github.com/maxitg/SetReplace) the project styles as the paclet defines them, the expressions-events graph and its expression and event vertices among them
-- [`$SetReplacePlotThemes`](https://github.com/maxitg/SetReplace) the plot themes the paclet's pictures can be drawn in
+- [`WolframPhysicsProjectStyleData`](https://github.com/maxitg/SetReplace/blob/master/Kernel/SetReplaceStyleData.m) the project styles as the paclet defines them, the expressions-events graph and its expression and event vertices among them
+- [`$SetReplacePlotThemes`](https://github.com/maxitg/SetReplace/blob/master/Kernel/A0%24style.m) the plot themes the paclet's pictures can be drawn in
 - [`HypergraphUnificationsPlot`](https://github.com/maxitg/SetReplace/blob/master/Documentation/SymbolsAndFunctions/UtilityFunctions/HypergraphUnifications.md) plots of all the hypergraphs containing two given hypergraphs as rule input matches
 - [Plots of the states of an evolution](https://github.com/maxitg/SetReplace/blob/master/Documentation/SymbolsAndFunctions/WolframModelAndWolframModelEvolutionObject/Properties/PlotsOfStates.md) the `"FinalStatePlot"` and `"StatesPlotsList"` properties of an evolution object
 - [Plots of the events of an evolution](https://github.com/maxitg/SetReplace/blob/master/Documentation/SymbolsAndFunctions/WolframModelAndWolframModelEvolutionObject/Properties/PlotsOfEvents.md) the `"EventsStatesPlotsList"` property, which draws the events beside the states they produce
-- [`WolframModelPlot`](https://github.com/maxitg/SetReplace) the earlier name of the paclet's hypergraph plot, taking the same arguments
+- [`WolframModelPlot`](https://github.com/maxitg/SetReplace/blob/master/Kernel/HypergraphPlot.m) the earlier name of the paclet's hypergraph plot, taking the same arguments
 
 ### Writings
 

@@ -51,16 +51,16 @@ hypergraph rewriting or into a finite-state machine.
 - [`RandomSubstitutionSystemRule`](https://resources.wolframcloud.com/FunctionRepository/resources/RandomSubstitutionSystemRule/) (WFR) a random string substitution rule
 - [`ComputationalSystemRules`](https://resources.wolframcloud.com/FunctionRepository/resources/ComputationalSystemRules/) (WFR) explicit sets of rules for a computational system of a given kind
 - `FindTransientRepeat` (WL) the transient and the repeating part of a finite-state evolution
-- [`CellularAutomatonClassify`](https://github.com/WolframInstitute/ProgramGames) (WolframInstitute/ProgramGames) the behavior class a cellular automaton rule falls into
+- [`CellularAutomatonClassify`](https://github.com/WolframInstitute/ProgramGames/blob/main/ProgramGames/Kernel/CellularAutomata.wl) (WolframInstitute/ProgramGames) the behavior class a cellular automaton rule falls into
 - [`AutomatonParticleDetect`](https://resources.wolframcloud.com/FunctionRepository/resources/AutomatonParticleDetect/) (WFR) the periodic structures moving through the evolution of a one-dimensional cellular automaton
-- [`CellularAutomatonRuleCount`](https://github.com/WolframInstitute/CellularAutomaton) (WolframInstitute/CellularAutomaton) the number of distinct rules for a given number of colors and radius
-- [`CellularAutomatonSearch`](https://github.com/WolframInstitute/CellularAutomaton) (WolframInstitute/CellularAutomaton) every rule of a space taking an initial condition to a target or to an exact active width
-- [`CellularAutomatonTest`](https://github.com/WolframInstitute/CellularAutomaton) (WolframInstitute/CellularAutomaton) whether a rule carries an initial condition to a target state within a number of steps
-- [`CellularAutomatonStateWidth`](https://github.com/WolframInstitute/CellularAutomaton) (WolframInstitute/CellularAutomaton) the active width of a state, the extent of its nonzero cells
-- [`CellularAutomatonOutputTable`](https://github.com/WolframInstitute/CellularAutomaton) (WolframInstitute/CellularAutomaton) the output of every rule of a rule space from one initial condition
-- [`CellularAutomatonActiveWidths`](https://github.com/WolframInstitute/CellularAutomaton) (WolframInstitute/CellularAutomaton) the greatest and the final active width reached by each rule of a rule space
-- [`CellularAutomatonBoundedWidthSearch`](https://github.com/WolframInstitute/CellularAutomaton) (WolframInstitute/CellularAutomaton) the rules whose active region never exceeds a given width
-- [`CellularAutomatonWidthRatioSearch`](https://github.com/WolframInstitute/CellularAutomaton) (WolframInstitute/CellularAutomaton) the rules whose output width is a given multiple of the input width
+- [`CellularAutomatonRuleCount`](https://github.com/WolframInstitute/CellularAutomaton/blob/main/CellularAutomaton/Kernel/Functions.wl) (WolframInstitute/CellularAutomaton) the number of distinct rules for a given number of colors and radius
+- [`CellularAutomatonSearch`](https://github.com/WolframInstitute/CellularAutomaton/blob/main/CellularAutomaton/Kernel/Functions.wl) (WolframInstitute/CellularAutomaton) every rule of a space taking an initial condition to a target or to an exact active width
+- [`CellularAutomatonTest`](https://github.com/WolframInstitute/CellularAutomaton/blob/main/CellularAutomaton/Kernel/Functions.wl) (WolframInstitute/CellularAutomaton) whether a rule carries an initial condition to a target state within a number of steps
+- [`CellularAutomatonStateWidth`](https://github.com/WolframInstitute/CellularAutomaton/blob/main/CellularAutomaton/Kernel/Functions.wl) (WolframInstitute/CellularAutomaton) the active width of a state, the extent of its nonzero cells
+- [`CellularAutomatonOutputTable`](https://github.com/WolframInstitute/CellularAutomaton/blob/main/CellularAutomaton/Kernel/Functions.wl) (WolframInstitute/CellularAutomaton) the output of every rule of a rule space from one initial condition
+- [`CellularAutomatonActiveWidths`](https://github.com/WolframInstitute/CellularAutomaton/blob/main/CellularAutomaton/Kernel/Functions.wl) (WolframInstitute/CellularAutomaton) the greatest and the final active width reached by each rule of a rule space
+- [`CellularAutomatonBoundedWidthSearch`](https://github.com/WolframInstitute/CellularAutomaton/blob/main/CellularAutomaton/Kernel/Functions.wl) (WolframInstitute/CellularAutomaton) the rules whose active region never exceeds a given width
+- [`CellularAutomatonWidthRatioSearch`](https://github.com/WolframInstitute/CellularAutomaton/blob/main/CellularAutomaton/Kernel/Functions.wl) (WolframInstitute/CellularAutomaton) the rules whose output width is a given multiple of the input width
 - [`CARuleIterator`](https://github.com/WolframInstitute/CellularAutomaton/blob/main/CellularAutomaton/Kernel/Functions.wl) (WolframInstitute/CellularAutomaton) a compiled iterator over the rule numbers consistent with fixed pattern constraints
 
 - `Tuples` (WL), `Subsets` (WL), `Permutations` (WL), `IntegerDigits` (WL), `FromDigits` (WL), …

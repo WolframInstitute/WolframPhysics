@@ -30,7 +30,7 @@ rewritten is a proof.
 - [`WolframModel`](https://resources.wolframcloud.com/FunctionRepository/resources/WolframModel/) (WFR) the evolution of a Wolfram model with given rules from an initial condition for a number of generations, the implementation a session reaches without installing anything
 - [`WolframModel`](https://github.com/maxitg/SetReplace/blob/master/Documentation/SymbolsAndFunctions/WolframModelAndWolframModelEvolutionObject/WolframModelAndWolframModelEvolutionObject.md) (SetReplace) the same evolution on a compiled engine, with `"EventSelectionFunction"` admitting multiway spacelike evolution beside the single-way default
 - [`SetReplace`](https://github.com/maxitg/SetReplace/blob/master/Documentation/SymbolsAndFunctions/SetReplace.md) (SetReplace) a single replacement of a subset of a set matching a rule's input by its output, the step an evolution repeats
-- [`$SetReplaceMethods`](https://github.com/maxitg/SetReplace) (SetReplace) the implementations a replacement step can run on, the compiled one and the symbolic one
+- [`$SetReplaceMethods`](https://github.com/maxitg/SetReplace/blob/master/Kernel/setSubstitutionSystem.m) (SetReplace) the implementations a replacement step can run on, the compiled one and the symbolic one
 - `SubstitutionSystem` (WL) the kernel's own evolution of a string or array substitution system, the built-in rewriting a Wolfram model generalizes
 - `SubsetReplace` (WL) replacement of subsets of elements in a list regardless of where they occur, the update step an evolution repeats
 - `NestList` (WL) the successive states reached by applying an update function repeatedly to an initial condition
@@ -38,7 +38,7 @@ rewritten is a proof.
 - [`BetaReduceCompiled`](https://github.com/WolframInstitute/WolframLambda/blob/main/Kernel/Compiled.wl) (Wolfram/Lambda) beta reduction run by a compiled evaluator, for terms whose reduction is long
 - [`BetaReduceListCompiled`](https://github.com/WolframInstitute/WolframLambda/blob/main/Kernel/Compiled.wl) (Wolfram/Lambda) the successive terms of a beta reduction from a compiled evaluator
 - [`BetaReduceSizesCompiled`](https://github.com/WolframInstitute/WolframLambda/blob/main/Kernel/Compiled.wl) (Wolfram/Lambda) the sizes of the terms along a beta reduction, from a compiled evaluator
-- [`CellularAutomatonEvolution`](https://github.com/WolframInstitute/CellularAutomaton) (WolframInstitute/CellularAutomaton) the whole spacetime evolution of a rule with given colors and radius, computed on a Rust-accelerated engine
+- [`CellularAutomatonEvolution`](https://github.com/WolframInstitute/CellularAutomaton/blob/main/CellularAutomaton/Kernel/Functions.wl) (WolframInstitute/CellularAutomaton) the whole spacetime evolution of a rule with given colors and radius, computed on a Rust-accelerated engine
 - [WolframInstitute/CellularAutomaton](https://github.com/WolframInstitute/CellularAutomaton) (WolframInstitute/CellularAutomaton) a paclet for exploring cellular automaton rule spaces, with a Rust-accelerated search engine
 - [WolframInstitute/TuringMachine](https://resources.wolframcloud.com/PacletRepository/resources/WolframInstitute/TuringMachine/) (WolframInstitute/TuringMachine) a paclet for running and surveying Turing machines, one-sided and multiway, on a compiled engine
 - [`GeneratePostTagSystemHistory`](https://github.com/maxitg/PostTagSystem/blob/master/Kernel/GeneratePostTagSystemHistory.m) (PostTagSystem) an association recording the evolution from an initial state, stopping at a bound or at a checkpoint state

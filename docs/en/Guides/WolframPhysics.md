@@ -33,7 +33,7 @@ The Wolfram Physics Project models the universe as a hypergraph rewritten by sim
 - `TransitiveReductionGraph` (WL) the transitive reduction of a causal graph, keeping only the causal edges no longer path already implies
 - [`CausalInvariantQ`](https://resources.wolframcloud.com/FunctionRepository/resources/CausalInvariantQ/) (WFR) whether a multiway system is causal invariant after a number of steps from an initial condition, every branch of its evolution yielding an isomorphic causal graph
 - `GraphDistance` (WL) the branchial distance between two states, the shortest path joining them in the branchial graph
-- [`SpatialReconstruction`](https://github.com/WolframInstitute/Infrageometry) (WolframInstitute/Infrageometry) the spatial relation graph reconstructed from a slice of a causal graph after a number of steps, the space an observer on that slice sees
+- [`SpatialReconstruction`](https://github.com/WolframInstitute/DiscreteGeometry/blob/main/DiscreteGeometry/Kernel/Chains.wl) (WolframInstitute/DiscreteGeometry) the spatial relation graph reconstructed from a slice of a causal graph after a number of steps, the space an observer on that slice sees
 
 ### [Discrete Geometry](paclet:WolframInstitute/WolframPhysics/guide/DiscreteGeometry)
 
@@ -41,7 +41,7 @@ The Wolfram Physics Project models the universe as a hypergraph rewritten by sim
 - [`WolframHausdorffDimension`](https://resources.wolframcloud.com/FunctionRepository/resources/WolframHausdorffDimension/) (WFR) the Wolfram-Hausdorff dimension of a graph and its associated properties
 - [`OllivierRicciCurvature`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/OllivierRicciCurvature.html) (WolframInstitute/PureMath) Ollivier's coarse Ricci curvature of two vertices, one minus the transport cost between their random walks over the graph distance
 - `FindShortestPath` (WL) a geodesic, the shortest path between two vertices of a graph
-- [`InfraHolonomy`](https://github.com/WolframInstitute/InfraGaugeTheory) (WolframInstitute/InfraGaugeTheory) the holonomy of a closed walk, the self-map it induces on the direction sphere over its base point
+- [`InfraHolonomy`](https://github.com/WolframInstitute/InfraGaugeTheory/blob/main/InfraGaugeTheory/Kernel/LeviCivita.wl) (WolframInstitute/InfraGaugeTheory) the holonomy of a closed walk, the self-map it induces on the direction sphere over its base point
 - [`TarskiStructure`](https://github.com/WolframInstitute/SyntheticInfrageometry/blob/main/SyntheticInfrageometry/Kernel/Usage.wl) (WolframInstitute/SyntheticInfrageometry) a graph read as a model of Tarski's elementary geometry, with its distance, betweenness and equidistance primitives
 
 ### [Discrete Spacetime](paclet:WolframInstitute/WolframPhysics/guide/DiscreteSpacetime)
@@ -93,5 +93,5 @@ The Wolfram Physics Project models the universe as a hypergraph rewritten by sim
 - [`WolframModelPlot`](https://resources.wolframcloud.com/FunctionRepository/resources/WolframModelPlot/) (WFR) a visual display of a hypergraph, its hyperedges drawn as arrows and polygons through their vertices, the standard picture of a Wolfram model state
 - `ArrayPlot` (WL) the values of an array shown as a discrete array of squares, the picture of a cellular automaton or substitution system evolution
 - `LayeredGraphPlot` (WL), `LayeredGraphPlot3D` (WL) a layered plot of a graph in two or three dimensions, the layout of causal, multiway and branchial graphs
-- [`VisualizeFoliatedCausalGraph`](https://github.com/WolframInstitute/InfraCausality) (WolframInstitute/InfraCausality) a foliation of a causal graph rendered as colored slices, with its chains
+- [`FoliationViewer`](https://github.com/WolframInstitute/InfraCausality/blob/main/InfraCausality/Kernel/CausalInfrageometry/CausalViewers.wl) (WolframInstitute/InfraCausality) the slices of the height foliation of a causal graph drawn one at a time under a slider
 - [`WolframPhysicsProjectStyleData`](https://resources.wolframcloud.com/FunctionRepository/resources/WolframPhysicsProjectStyleData/) (WFR) the styles of the branchial, causal, states, spatial and rulial graphs used in the Wolfram Physics Project

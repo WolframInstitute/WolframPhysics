@@ -60,7 +60,7 @@ into hypergraph rewriting.
 - [`EpsilonMachine`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/EpsilonMachine.html) (WolframInstitute/PureMath) the minimal unifilar predictor of a stationary process, its causal states and transitions
 - [`CausalStatePartition`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/CausalStatePartition.html) (WolframInstitute/PureMath) the classes of pasts under identical conditional futures, the states of that machine
 - [`CausalStateCount`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/CausalStateCount.html) (WolframInstitute/PureMath) how many causal states a process has at a stated history length
-- [`FiniteStateMachineClassify`](https://github.com/WolframInstitute/ProgramGames) (WolframInstitute/ProgramGames) finite-state machines grouped by behavioral equivalence, one representative for each class
+- [`FiniteStateMachineClassify`](https://github.com/WolframInstitute/ProgramGames/blob/main/ProgramGames/Kernel/FiniteStateMachines.wl) (WolframInstitute/ProgramGames) finite-state machines grouped by behavioral equivalence, one representative for each class
 
 ### Register, Counter and Shift Machines
 
@@ -130,8 +130,8 @@ into hypergraph rewriting.
 
 - [WolframInstitute/IteratedFiniteAutomaton](https://github.com/WolframInstitute/IteratedFiniteAutomaton) iterated finite automata and the automata groups they generate, with conversion between the Mealy and wreath recursion forms
 - [`IteratedFiniteAutomaton`](https://github.com/WolframInstitute/IteratedFiniteAutomaton/blob/main/IteratedFiniteAutomaton/Kernel/Usage.wl) the evolution of the iterated finite automaton with a given rule from an initial condition for a number of steps
-- [`IteratedFiniteAutomatonEvolve`](https://github.com/WolframInstitute/IteratedFiniteAutomaton) the evolution of a converted automaton from an initial condition
-- [`IteratedFiniteAutomatonStateGraph`](https://github.com/WolframInstitute/IteratedFiniteAutomaton) the state transition diagram of an automaton, its edges tagged from input to output
+- [`IteratedFiniteAutomatonEvolve`](https://github.com/WolframInstitute/IteratedFiniteAutomaton/blob/main/IteratedFiniteAutomaton/Kernel/Converters.wl) the evolution of a converted automaton from an initial condition
+- [`IteratedFiniteAutomatonStateGraph`](https://github.com/WolframInstitute/IteratedFiniteAutomaton/blob/main/IteratedFiniteAutomaton/Kernel/StateAnalysis.wl) the state transition diagram of an automaton, its edges tagged from input to output
 - [`IteratedFiniteAutomatonStateTransitions`](https://github.com/WolframInstitute/IteratedFiniteAutomaton/blob/main/IteratedFiniteAutomaton/Kernel/Usage.wl) the evolution recording the transition taken at each cell
 - [`IteratedFiniteAutomatonFromStates`](https://github.com/WolframInstitute/IteratedFiniteAutomaton/blob/main/IteratedFiniteAutomaton/Kernel/Usage.wl) a Mealy transducer given by named states converted to a rule
 - [`IteratedFiniteAutomatonFromWreath`](https://github.com/WolframInstitute/IteratedFiniteAutomaton/blob/main/IteratedFiniteAutomaton/Kernel/Usage.wl) a wreath recursion converted to a rule

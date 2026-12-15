@@ -29,30 +29,29 @@ Discrete geometry reads geometric structure off a graph or hypergraph, with no c
 
 - [`OllivierRicciCurvature`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/OllivierRicciCurvature.html) (WolframInstitute/PureMath) Ollivier's coarse Ricci curvature of two vertices, one minus the transport cost between their random walks over the graph distance
 - [`FormanRicciCurvature`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/FormanRicciCurvature.html) (WolframInstitute/PureMath) Forman's Ricci curvature of the edge joining two vertices, an exact integer read off degrees and incidences
-- [`SectionalCurvatures`](https://github.com/WolframInstitute/Infrageometry) (WolframInstitute/Infrageometry) discrete sectional curvatures estimated over the edge neighborhoods of a graph
-- [`IndexExpectationCurvature`](https://github.com/WolframInstitute/Infrageometry) (WolframInstitute/Infrageometry) the index-expectation curvature of a complex, whose total over the vertices is the Euler characteristic
+- [`SectionalCurvatures`](https://github.com/WolframInstitute/DiscreteGeometry/blob/main/DiscreteGeometry/Kernel/Graph.wl) (WolframInstitute/DiscreteGeometry) discrete sectional curvatures estimated over the edge neighborhoods of a graph
+- [`IndexExpectationCurvature`](https://github.com/WolframInstitute/DiscreteGeometry/blob/main/DiscreteGeometry/Kernel/QuantumCalculus.wl) (WolframInstitute/DiscreteGeometry) the index-expectation curvature of a complex, whose total over the vertices is the Euler characteristic
 - [`WolframRicciCurvatureTensor`](https://resources.wolframcloud.com/FunctionRepository/resources/WolframRicciCurvatureTensor/) (WFR) projections of the Wolfram-Ricci curvature tensor of a graph and its associated properties
 
 ### [Geodesics and Distance](paclet:WolframInstitute/WolframPhysics/guide/GeodesicsAndDistance)
 
 - `GraphDistance` (WL), `GraphDistanceMatrix` (WL) the geodesic distance between two vertices, and between every pair of vertices
 - `FindShortestPath` (WL) a geodesic, the shortest path between two vertices of a graph
-- [`GeodesicIntervalGraph`](https://github.com/WolframInstitute/Infrageometry) (WolframInstitute/Infrageometry) the metric interval between two vertices, the union of all their geodesics, as a directed acyclic graph
 - `NeighborhoodGraph` (WL) the ball of a given radius around a vertex, as a graph
 - `GraphEmbedding` (WL) the coordinates of the vertices of a graph under an embedding such as the spring-electrical layout
 
 ### [Gauge Fields on Graphs](paclet:WolframInstitute/WolframPhysics/guide/GaugeFieldsOnGraphs)
 
-- [`GraphTangentBundle`](https://github.com/WolframInstitute/InfraGaugeTheory) (WolframInstitute/InfraGaugeTheory) the tangent graph of a graph as a fibered graph, the fibre over a vertex holding the directions at it
+- [`GraphTangentBundle`](https://github.com/WolframInstitute/InfraGaugeTheory/blob/main/InfraGaugeTheory/Kernel/TangentBundle.wl) (WolframInstitute/InfraGaugeTheory) the tangent graph of a graph as a fibered graph, the fibre over a vertex holding the directions at it
 - [`ParallelTransport`](https://github.com/WolframInstitute/InfraGaugeTheory/blob/main/InfraGaugeTheory/Kernel/Connections.wl) (WolframInstitute/InfraGaugeTheory) transport of a fibre point along a path in the base, following the horizontal lift
-- [`InfraHolonomy`](https://github.com/WolframInstitute/InfraGaugeTheory) (WolframInstitute/InfraGaugeTheory) the holonomy of a closed walk, the self-map it induces on the direction sphere over its base point
-- [`InfraConnectionCurvature`](https://github.com/WolframInstitute/InfraGaugeTheory) (WolframInstitute/InfraGaugeTheory) the holonomy angle around the boundary cycle of a face, the discrete curvature two-form
-- [`FormDifferential`](https://github.com/WolframInstitute/Infrageometry/blob/main/Infrageometry/Kernel/DifferentialForms.wl) (WolframInstitute/Infrageometry) the exterior derivative of a discrete differential form
+- [`InfraHolonomy`](https://github.com/WolframInstitute/InfraGaugeTheory/blob/main/InfraGaugeTheory/Kernel/LeviCivita.wl) (WolframInstitute/InfraGaugeTheory) the holonomy of a closed walk, the self-map it induces on the direction sphere over its base point
+- [`InfraConnectionCurvature`](https://github.com/WolframInstitute/InfraGaugeTheory/blob/main/InfraGaugeTheory/Kernel/LeviCivita.wl) (WolframInstitute/InfraGaugeTheory) the holonomy angle around the boundary cycle of a face, the discrete curvature two-form
+- [`FormDifferential`](https://github.com/WolframInstitute/InfraGeometry/blob/main/InfraGeometry/Kernel/Experimental/DifferentialForms.wl) (WolframInstitute/InfraGeometry) the exterior derivative of a discrete differential form
 
 ### [Synthetic Geometry](paclet:WolframInstitute/WolframPhysics/guide/SyntheticGeometry)
 
 - `IncidenceMatrix` (WL) the vertex-edge incidence matrix of a graph, its points against its lines
-- [`MetricInterval`](https://github.com/WolframInstitute/SyntheticInfrageometry) (WolframInstitute/SyntheticInfrageometry) the vertices lying between two others, the union of all their geodesics
+- [`MetricInterval`](https://github.com/WolframInstitute/InfraGeometry/blob/main/InfraGeometry/Kernel/Experimental/MetricAlgebra.wl) (WolframInstitute/InfraGeometry) the vertices lying between two others, the union of all their geodesics
 - [`TarskiStructure`](https://github.com/WolframInstitute/SyntheticInfrageometry/blob/main/SyntheticInfrageometry/Kernel/Usage.wl) (WolframInstitute/SyntheticInfrageometry) a graph read as a model of Tarski's elementary geometry, with its distance, betweenness and equidistance primitives
 - `GeometricScene` (WL) a scene of symbolic points, lines and circles together with the hypotheses relating them
 - [`AbstractSimplicialComplex`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/AbstractSimplicialComplex.html) (WolframInstitute/PureMath) a downward-closed family of finite sets, a complex given by its maximal faces
