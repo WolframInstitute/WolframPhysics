@@ -7,7 +7,7 @@ Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/guide/MultiwaySystems
 Description: Applying every rule in every possible way: one multiway step, multiway systems and multihistories over strings, lists, hypergraphs and other systems, the states, evolution and token-event graphs, branch pairs, critical pairs and confluence, quantum circuits as multiway systems, and the sampling and pruning of a growing exploration
 Keywords: [multiway system, multihistory, nondeterministic rewriting, branching, states graph, evolution graph, token-event graph, glocal multiway system, branch pair, critical pair, confluence, normal form, Knuth-Bendix completion, parallel independence, string rewriting, multiset substitution system, multiway Turing machine, multiway combinator, Petri net, register machine, quantum circuit, path sum, beam search, linked hypergraph, substitution, cosubstitution, bisubstitution, exploration, pruning]
-RelatedGuides: [Multicomputation, CausalGraphs, BranchialGraphs, RulialSpace, WolframModels, RewritingEngines, Hypergraphs, RuleSpace, StringDiagrams]
+RelatedGuides: [Multicomputation, CausalGraphs, BranchialGraphs, RulialSpace, WolframModels, RewritingEngines, Hypergraphs, RuleSpace, StringDiagrams, RewritingAndConfluence, CausalInvariance]
 ---
 
 ## Abstract
@@ -73,6 +73,10 @@ that keep a growing exploration finite.
 
 ### Branch Pairs, Critical Pairs and Confluence
 
+- `StringRewritingStateGraph` the states graph of a string rewriting system from a string, every reachable string with an edge for each event
+- `LocallyConfluentQ` whether every branch pair of every state reachable from a string resolves, or of every vertex of a graph read as a rewriting relation
+- `ConfluentQ` whether every two branches from every reachable state meet again, decided exactly on the reachable states
+- `StringRewritingUnresolvedBranchPairs` the branch pairs of the reachable strings whose two strings never meet again
 - [`BranchPairs`](https://resources.wolframcloud.com/FunctionRepository/resources/BranchPairs/) (WFR) the branch pairs of a multiway system after a number of steps, the pairs of states reached from a common state by two different rule applications
 - [`StringRewritingBranchPairs`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/StringRewritingBranchPairs.html) (WolframInstitute/PureMath) the branch pairs of a string under a string rewriting system, one for each pair of distinct redexes with their two successors and whether the redexes overlap
 - [`CanonicalBranchPairs`](https://resources.wolframcloud.com/FunctionRepository/resources/CanonicalBranchPairs/) (WFR) the canonical branch pairs of a set of rules, independent of the initial condition, sorted into resolved and unresolved after a number of steps
@@ -80,6 +84,7 @@ that keep a growing exploration finite.
 - [`CausalInvariantQ`](https://resources.wolframcloud.com/FunctionRepository/resources/CausalInvariantQ/) (WFR) whether a multiway system is causal invariant after a number of steps from an initial condition, every branch of its evolution yielding an isomorphic causal graph
 - [`TotalCausalInvariantQ`](https://resources.wolframcloud.com/FunctionRepository/resources/TotalCausalInvariantQ/) (WFR) whether a multiway system is total causal invariant after a number of steps, decided from its rules alone
 - [Confluence and Causal Invariance](https://bulletins.wolframphysics.org/2020/11/confluence-and-causal-invariance/) (wolframphysics.org) confluence and causal invariance shown to be distinct properties of a multiway system, neither implying the other
+- `StringRewritingCriticalPairs` the critical pairs of string rewriting rules, each an overlap of left-hand sides with its two events and the two strings they make
 - [`StringRewritingCriticalPairs`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/StringRewritingCriticalPairs.html) (WolframInstitute/PureMath) the critical pairs of a string rewriting system, the shortest words carrying two overlapping redexes together with their two one-step reducts
 - [`HypergraphCriticalPairs`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/HypergraphCriticalPairs.html) (WolframInstitute/PureMath) the critical pairs of two double-pushout hypergraph rewriting rules, the parallel-dependent pairs of steps out of the overlaps of their left-hand sides
 - [`HypergraphUnifications`](https://github.com/maxitg/SetReplace/blob/master/Documentation/SymbolsAndFunctions/UtilityFunctions/HypergraphUnifications.md) (SetReplace) all the hypergraphs that contain subgraphs matching both of two hypergraphs, the overlaps of rule inputs a critical pair comes out of
@@ -90,6 +95,7 @@ that keep a growing exploration finite.
 - [`TwoWayRuleMultiReplace`](https://github.com/sw1sh/WolframMetamathematics/blob/master/Metamathematics/Kernel/TwoWayRule.m) (Wolfram/Metamathematics) the lemmas obtained by applying every pair of two-way rules to each other by substitution, cosubstitution or bisubstitution, one multiway step of rules acting on rules
 - [`TwoWayRuleMultiReplaceList`](https://github.com/sw1sh/WolframMetamathematics/blob/master/Metamathematics/Kernel/TwoWayRule.m) (Wolfram/Metamathematics) the successive generations of lemmas obtained by repeatedly combining two-way rules with each other
 - [`multiwayDistance`](https://resources.wolframcloud.com/PacletRepository/resources/WolframInstitute/TuringMachine/ref/multiwayDistance.html) (WolframInstitute/TuringMachine) the graph distance between two expressions in the multiway cloud grown from them for a number of generations
+- `StringRewritingNormalForms` the normal forms reachable from a string under string rewriting rules, in the order a breadth-first exploration finds them
 - [`StringRewritingNormalForms`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/StringRewritingNormalForms.html) (WolframInstitute/PureMath) the normal forms reachable from a string under a string rewriting system, the irreducible strings found by breadth-first search over the one-step relation
 
 ### Multiway Systems of Other Computational Systems

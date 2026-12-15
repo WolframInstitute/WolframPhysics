@@ -7,7 +7,8 @@ Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/guide/CausalGraphs
 Description: Causal graphs of events, causal order and transitive reduction, light cones and causal connection, causal invariance and branch pairs, and the foliations and observer frames a causal graph admits
 Keywords: [causal graph, event, causal edge, causal order, transitive reduction, transitive closure, topological sort, light cone, causal interval, causal connection, causal invariance, total causal invariance, branch pair, critical pair, confluence, Knuth-Bendix completion, unification, foliation, reference frame, observer chain, coordinatization, directed acyclic graph]
-RelatedGuides: [Multicomputation, MultiwaySystems, BranchialGraphs, RulialSpace, CausalSets, RelativityAndFoliations, WolframModels]
+RelatedGuides: [Multicomputation, MultiwaySystems, BranchialGraphs, RulialSpace, CausalSets, RelativityAndFoliations, WolframModels, CausalInvariance]
+RelatedTutorials: [CausalInvarianceAndConfluence]
 Links: ["[The technical introduction to the Wolfram Physics Project](https://www.wolframphysics.org/technical-introduction/)"]
 ---
 
@@ -28,6 +29,7 @@ decide it; and the foliations that slice a causal graph into successive moments 
 - [`WolframModel`](https://resources.wolframcloud.com/FunctionRepository/resources/WolframModel/) (WFR), [`WolframModel`](https://github.com/maxitg/SetReplace/blob/master/Documentation/SymbolsAndFunctions/WolframModelAndWolframModelEvolutionObject/Properties/CausalGraphs.md) (SetReplace) the causal graph of a Wolfram model evolution as its `"CausalGraph"` property, events as vertices and an edge for each hyperedge one event creates and another destroys
 - [`HGEvolve`](https://www.wolframcloud.com/obj/nikm/DeployedResources/Paclet/WolframInstitute/HypergraphRewriteEngine/Documentation/ref/HGEvolve.html) (WolframInstitute/HypergraphRewriteEngine) the causal graph of a native multiway hypergraph rewriting as its `"CausalGraph"` property, event vertices joined by directed edges for the causal relation
 - [`MultiwaySystem`](https://resources.wolframcloud.com/FunctionRepository/resources/MultiwaySystem/) (WFR) the causal graph across all branches of a multiway system as its `"CausalGraph"` property, with `"EvolutionCausalGraph"` joining it to the states
+- `StringRewritingCausalGraph` the causal graph of one run of string rewriting events in a given updating order, an edge where one event consumed a character another produced
 - [`CausalGraph`](https://github.com/WolframInstitute/Multicomputation/blob/master/Multicomputation/Kernel/Graph.m) (Wolfram/Multicomputation) the causal graph of a multicomputational evolution, its events the rewriting steps of a `Multi` object
 - [`LambdaCausalGraph`](https://resources.wolframcloud.com/PacletRepository/resources/Wolfram/Lambda/ref/LambdaCausalGraph.html) (Wolfram/Lambda) the causal graph of a single beta reduction sequence of a lambda expression, its events the beta substitutions
 - [`LambdaSingleWayCausalGraph`](https://github.com/WolframInstitute/WolframLambda/blob/main/Kernel/TreeGraphs.wl) (Wolfram/Lambda) the causal graph of one beta reduction path built from its list of events, with a dependency-only method
@@ -72,6 +74,9 @@ decide it; and the foliations that slice a causal graph into successive moments 
 
 ### Causal Invariance and Branch Pairs
 
+- `GraphCausalInvariantQ` whether every complete run of a string rewriting system from a string has an isomorphic causal graph, decided exactly where the system terminates
+- `BranchPairCausalInvariantQ` whether every branch pair of every state reachable from a string resolves, the branch-pair reading of causal invariance
+- `TotalBranchPairCausalInvariantQ` whether every branch pair of every string resolves, total causal invariance decided through the critical pairs
 - [`CausalInvariantQ`](https://resources.wolframcloud.com/FunctionRepository/resources/CausalInvariantQ/) (WFR) whether a multiway system is causal invariant after a number of steps from an initial condition, every branch of its evolution yielding an isomorphic causal graph
 - [`TotalCausalInvariantQ`](https://resources.wolframcloud.com/FunctionRepository/resources/TotalCausalInvariantQ/) (WFR) whether a multiway system is total causal invariant after a number of steps, from its rules alone
 - [Confluence and Causal Invariance](https://bulletins.wolframphysics.org/2020/11/confluence-and-causal-invariance/) (wolframphysics.org) causal invariance, every branch yielding the same causal graph, and confluence, every branch pair rejoining, shown to be distinct, neither implying the other
@@ -85,6 +90,7 @@ decide it; and the foliations that slice a causal graph into successive moments 
 - [`HypergraphCriticalPairs`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/HypergraphCriticalPairs.html) (WolframInstitute/PureMath) the critical pairs of two double-pushout hypergraph rewriting rules, the parallel-dependent pairs of steps out of the overlaps of their left-hand sides
 - [`HypergraphParallelIndependentQ`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/HypergraphParallelIndependentQ.html) (WolframInstitute/PureMath) whether two double-pushout rewrite steps out of the same hypergraph state are parallel independent, applicable in either order with the same result
 - [`HypergraphSequentialIndependentQ`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/HypergraphSequentialIndependentQ.html) (WolframInstitute/PureMath) whether a two-step double-pushout derivation is sequentially independent, its second step not depending on the first
+- `StringRewritingCriticalPairs` the critical pairs of string rewriting rules as overlaps with the two events on them and the strings they make, the finite test of total causal invariance
 - [`StringRewritingCriticalPairs`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/StringRewritingCriticalPairs.html) (WolframInstitute/PureMath) the critical pairs of a string rewriting system, the shortest words carrying two overlapping redexes together with their two one-step reducts
 - [`StringRewritingConfluentQ`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/PureMath/Documentation/ref/StringRewritingConfluentQ.html) (WolframInstitute/PureMath) whether a string rewriting system is confluent, decided by sound criteria on its critical pairs
 - [Confluent Set Substitution Systems](https://community.wolfram.com/t/14367) (Wolfram Community) set substitution systems made confluent by adding rules that resolve their critical pairs
