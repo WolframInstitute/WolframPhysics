@@ -273,7 +273,7 @@ GraphCausalInvariantQ[systemBPrime, "AAAA"]
 
 <!-- => False -->
 
-Section 6.5 of the Technical Introduction states that causal invariant rules "produce the same causal graph whatever the updating order". System B already refutes this under the branch-pair reading; System B' refutes it with a single rule that is terminating, confluent and branch-pair causal invariant from every string, so not even total causal invariance gives the same causal graph, or the same causal order (`causalOrder_depends_on_updatingOrder`, `causalOrder_depends_on_updatingOrder_of_total`).
+Section 6.5 of the Technical Introduction states that causal invariance "establishes that a rule produces the same causal graph independent of the particular order in which update events occurred". System B already refutes this under the branch-pair reading; System B' refutes it with a single rule that is terminating, confluent and branch-pair causal invariant from every string, so not even total causal invariance gives the same causal graph, or the same causal order (`causalOrder_depends_on_updatingOrder`, `causalOrder_depends_on_updatingOrder_of_total`).
 
 ## System Four: Locally Confluent, Not Confluent
 
