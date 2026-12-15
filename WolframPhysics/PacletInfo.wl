@@ -34,6 +34,14 @@ PacletObject[<|
       "Test",
       "Root" -> "Tests",
       "Method" -> "Experimental-v1"
+    },
+    {
+      "Asset",
+      "Root" -> "FormalProofs",
+      "Assets" -> {
+        {"WolframPhysicsProofs", "WolframPhysicsProofs.wxf"},
+        {"WolframPhysicsProofsManifest", "Manifest.wl"}
+      }
     }
   }
 |>]

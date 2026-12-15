@@ -109,6 +109,7 @@ how this paclet uses them:
 | `lint_docs.wls` | the documentation lint over `docs/en`, `docs/notes`, `docs/research`, `.agent-skills`, `docs/ResourceDefinition.md` and the top-level `*.md` files |
 | `run_doc_examples.wls` | evaluates every page's examples under the built page's state-reset semantics (tutorials thread state), loading this paclet |
 | `run_tests.wls` | the `.wlt` test runner |
+| `import_formal.wls` | the Lean library in `formal/` imported into TypeTheory, checked once, its axioms gated, and written to `WolframPhysics/FormalProofs/` as the `WolframPhysicsProofs.wxf` the paclet ships, its `.tte` and `Manifest.wl` (the pins and the hash of `formal/`'s sources); runs only on the Lean build host, wl-build12, in the Wolfram 15 container, after `lake build` |
 | `sync_ci_secrets.sh` | validates the CI credentials (the mathpass, the entitlement, the cloud login) and pushes them to the repository's Actions secrets |
 
 ## Guide entries for functions that live elsewhere

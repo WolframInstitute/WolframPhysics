@@ -222,6 +222,24 @@ as you run from the repo root or the paclet folder:
 TestReport["/path/to/WolframPhysics/WolframPhysics/Tests/GeneralParameters.wlt"]
 ```
 
+## The formal proofs
+
+The Lean library in `formal/` holds the definitions and theorems the paclet's functions compute
+(`docs/notes/Formalization.md`). The paclet ships it as a checked TypeTheory environment,
+`WolframPhysics/FormalProofs/WolframPhysicsProofs.wxf`, beside `Manifest.wl`, which records the
+file's SHA-256, the TypeTheory version and soundness epoch, the LeanLink, Lean and Mathlib pins, and
+the hash of `formal/`'s sources. `WolframPhysicsEnvironment[]` reads it after checking the hash and
+the epoch, and gives a `Failure` saying what to do when TypeTheory is not installed or anything
+differs.
+
+After any change under `formal/`, build and import again on the Lean build host, never on a shared
+desktop: `lake build` in `formal/`, then `wolframscript -file scripts/import_formal.wls` in the
+Wolfram 15 container, whose header gives the knobs. The script stops on any theorem resting on an
+axiom other than `propext`, `Classical.choice` and `Quot.sound`, or the natural-number operations
+TypeTheory registers as trusted builtins. Commit the new `.wxf` and `Manifest.wl` with the Lean
+change: `WolframPhysics/Tests/Formalization/Environment.wlt` fails while the shipped environment is
+older than `formal/`. The `.tte` the script also writes is not shipped yet and is ignored by git.
+
 ## Building the documentation
 
 Documentation is authored as literate markdown under `docs/en/` (the guide,

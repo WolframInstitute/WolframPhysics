@@ -1,8 +1,14 @@
 # Formalization of the Wolfram Physics Project
 
-Status, 2026-12-15: the program is starting. Milestone 1 of
-[CausalInvariance.md](CausalInvariance.md) is proved in `formal/` and the first import into
-TypeTheory is being trialled; nothing below the Lean layer exists yet.
+Status, 2026-12-16:
+- Layer 1: the Lean library proves milestone 1 of [CausalInvariance.md](CausalInvariance.md) and
+  the critical pair lemma.
+- Layer 2: the library ships as a checked TypeTheory environment, 3,713 constants and 226
+  theorems, read by `WolframPhysicsEnvironment[]`.
+- Layer 3: the string rewriting functions are in the paclet, version 0.2.0.
+- Layer 4: the catalog the entity stores will be built from is in
+  `docs/research/wpp-formal-claims.md`.
+- Layer 5: the documentation is being written.
 
 ## Goal
 

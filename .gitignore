@@ -47,3 +47,8 @@ _agents/
 *.swp
 *~
 /formal/.lake/
+
+# The formal proofs in TypeTheory's lazily read format: scripts/import_formal.wls writes it beside the
+# shipped WolframPhysicsProofs.wxf and records its hash in Manifest.wl, but the paclet does not ship it
+# until TypeTheory reads it fast (docs/notes/Formalization.md, layer 2).
+/WolframPhysics/FormalProofs/WolframPhysicsProofs.tte
