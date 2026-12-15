@@ -46,3 +46,4 @@ _agents/
 *.tmp
 *.swp
 *~
+/formal/.lake/

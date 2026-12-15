@@ -1,0 +1,17 @@
+# The Lean proofs of WolframPhysics: the rewriting, string rewriting, causal graph and causal set statements of
+# docs/notes/CausalInvariance.md, on Mathlib v4.36.0. LeanLink's LeanToTypeTheory imports them, with their
+# proofs, into the TypeTheory environment the paclet ships.
+
+name = "WolframPhysicsProofs"
+defaultTargets = ["WolframPhysicsProofs"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "WolframPhysicsProofs"
