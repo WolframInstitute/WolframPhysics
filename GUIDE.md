@@ -1529,13 +1529,18 @@ The manifest, abridged: the `"Description"`, `"Creator"`, `"License"`,
 PacletObject[<|
   "Name" -> "WolframInstitute/WolframPhysics",
   "PublisherID" -> "WolframInstitute",
-  "Version" -> "0.2.0",
+  "Version" -> "0.3.0",
   "WolframVersion" -> "15.0+",
   "PrimaryContext" -> "WolframInstitute`WolframPhysics`",
   "Extensions" -> {
     {"Kernel", "Root" -> "Kernel", "Context" -> {"WolframInstitute`WolframPhysics`"}},
     {"Documentation", "Root" -> "Documentation", "Language" -> "English"},
-    {"Test", "Root" -> "Tests", "Method" -> "Experimental-v1"}
+    {"Test", "Root" -> "Tests", "Method" -> "Experimental-v1"},
+    {"Asset", "Root" -> "FormalProofs", "Assets" -> {
+      {"WolframPhysicsProofs", "WolframPhysicsProofs.wxf"},
+      {"WolframPhysicsProofsManifest", "Manifest.wl"}}},
+    {"Asset", "Root" -> "Data", "Assets" -> {
+      {"WolframPhysicsClaims", "WolframPhysicsClaims.wl"}}}
   }
 |>]
 ```

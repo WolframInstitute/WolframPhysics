@@ -6,8 +6,10 @@ Status, 2026-12-16:
 - Layer 2: the library ships as a checked TypeTheory environment, 3,713 constants and 226
   theorems, read by `WolframPhysicsEnvironment[]`.
 - Layer 3: the string rewriting functions are in the paclet, version 0.2.0.
-- Layer 4: the catalog the entity stores will be built from is in
-  `docs/research/wpp-formal-claims.md`.
+- Layer 4: the four entity types register when the paclet loads, from
+  `WolframPhysics/Data/WolframPhysicsClaims.wl`, which `tools/dev/claims_data.py` generates
+  from the catalog `docs/research/wpp-formal-claims.md` and the `Settles:` lines of `formal/`,
+  version 0.3.0.
 - Layer 5: the documentation is being written.
 
 ## Goal
@@ -91,14 +93,23 @@ Hypergraph rewriting follows the same pattern once the Lean definitions exist.
 ## Formal layer and entity stores
 
 - `WolframPhysicsEnvironment[]`: the TypeTheory environment of the shipped `.wxf`.
-- Entity types, registered at load:
-  - `"WolframPhysicsClaim"`: a published claim. Its statement is quoted exactly, with its source, page or section and URL, its topic and the concepts it uses. Each reading has a verdict (proved, refuted, hole or open), the Lean theorems and TypeTheory constants that settle it, and its witness systems.
-  - `"WolframPhysicsConcept"`: a notion. It has its definitions in the sources, quoted, the Lean definition, the Mathlib notions it is built on, and the function that computes it.
-  - `"WolframPhysicsSystem"`: a witness system. It has its rules, its initial condition, its proved properties with their theorems, and the claims it decides.
-  - `"WolframPhysicsSource"`: a paper, book, page or bulletin, with its authors, year, venue, arXiv identifier and URL.
-- The data lives in Wolfram Language files the kernel reads at load. A test checks that every
-  Lean name the data cites exists in the environment and that every witness system's computed
-  properties agree with its proved ones.
+- Entity types, registered at load (`Kernel/Formalization/EntityStores.wl`), named as the
+  catalog names them; no symbol is exported, since `Entity`, `EntityValue` and `EntityList`
+  reach every value:
+  - `"WolframPhysicsClaim"`: a published claim. Its statement is quoted exactly, with its source, page or section and URL, its topic and the concepts it uses. Each reading has a verdict (provable, refutable, definitional, open or hole), the Lean declarations that settle it, and its witness systems. Properties: `"Source"`, `"Location"`, `"URL"`, `"Quote"`, `"Also"`, `"Kind"`, `"Topic"`, `"Concepts"`, `"OtherConcepts"`, `"Readings"` (associations with the keys `"Number"`, `"Reading"`, `"Verdict"`, `"Assessment"`, `"WitnessSystems"` and `"Theorems"`), `"Verdicts"`, `"WitnessSystems"`, `"Theorems"`, `"Mathlib"`, `"Difficulty"`, `"Notes"`.
+  - `"WolframPhysicsConcept"`: a notion. It has its definitions in the sources, quoted, the formal notions it corresponds to, in `formal/` and Mathlib, and the paclet function that computes it. Properties: `"Definitions"`, `"DefinitionNote"`, `"FormalNotions"`, `"Function"`, `"Claims"`.
+  - `"WolframPhysicsSystem"`: a witness system, the catalog's table. It has its kind, its rules and initial state as string rules and a string for a string rewriting system, its proved properties with their theorems, its Lean definitions, and the claims it decides. Properties: `"Kind"`, `"Specification"`, `"Rules"`, `"InitialState"`, `"Description"`, `"ProvedProperties"`, `"LeanDefinitions"`, `"Claims"`, and the six decision properties `"Terminating"`, `"LocallyConfluent"`, `"Confluent"`, `"GraphCausalInvariant"`, `"BranchPairCausalInvariant"` and `"TotalBranchPairCausalInvariant"`, computed when asked by the paclet's predicates; an undecided predicate stays unevaluated, and so does the property.
+  - `"WolframPhysicsSource"`: a paper, book, page or bulletin. Properties: `"Role"`, `"Authors"`, `"Title"`, `"Year"`, `"Venue"`, `"ArXivIdentifier"`, `"URLs"`, `"Provenance"`, `"Claims"`.
+- The data lives in one Wolfram Language file, `Data/WolframPhysicsClaims.wl`, an association
+  the kernel reads with `Get` at load: 0.07 s on wl-build34, against 0.14 s for the same data
+  as JSON read with `Import`. Registering the store adds about 1.5 s to `Needs`, half of it
+  the first use of the built-in entity framework. The file is generated, never edited:
+  `tools/dev/claims_data.py` reads the catalog strictly and the `Settles: Claim (n)` lines of
+  the Lean doc comments, and CI fails when the file is not what they give now. A Lean string
+  system is a catalog system when its rules are the same up to the names of the letters, and
+  the theorems about it from the system's initial state give its proved properties.
+- A test checks that every Lean name the data cites exists in the environment and that every
+  witness system's computed properties agree with its proved ones.
 
 The catalog is curated in `docs/research/wpp-formal-claims.md` first: every formalizable claim
 of the sources, quoted with its location, with its candidate readings and an assessment. The

@@ -32,6 +32,7 @@ repositories, whose scripts carry the same headers.
   tools/
     dev/
       doc_symbols_check.py   no page for a symbol the paclet does not export; no dead ref link
+      claims_data.py         the entity stores' data, generated from the claims catalog and formal/ (--check: is it current)
       precommit_gates.sh     the gates above plus the lint, as a pre-commit hook
       commit_msg_gate.sh     the commit-message hook: a subject line, no em dash, no box drawing, no double hyphen as a dash
   docs/
@@ -114,7 +115,7 @@ PacletDirectoryLoad["/path/to/WolframPhysics/WolframPhysics"];
 Needs["WolframInstitute`WolframPhysics`"];           (* loads the whole paclet *)
 
 $WolframInstituteWolframPhysicsVersion
-(* <|"Version" -> "0.2.0", "WolframVersion" -> "15.0+", "Author" -> "Wolfram Institute"|> *)
+(* <|"Version" -> "0.3.0", "WolframVersion" -> "15.0+", "Author" -> "Wolfram Institute"|> *)
 ```
 
 The functions the guides survey are used where they live: a built-in directly,
@@ -354,8 +355,17 @@ wolframscript -file scripts/run_doc_examples.wls [page.md]
                                                    # every page's examples, under the built page's state-reset semantics
 python3 tools/dev/doc_symbols_check.py             # no page for a symbol the paclet does not export; no dead ref/ link
 python3 tools/dev/doc_links_check.py [page.md]     # every web link in docs/en and docs/ResourceDefinition.md serves a page
+/usr/bin/python3 -I tools/dev/claims_data.py --check
+                                                   # the entity stores' data is current with the claims catalog and formal/
 tools/dev/precommit_gates.sh                       # the Python gates plus the lint, as the pre-commit hook runs them
 ```
+
+The entity stores' data, `WolframPhysics/Data/WolframPhysicsClaims.wl`, is
+generated, never edited: after a change to `docs/research/wpp-formal-claims.md`
+or to a `Settles:` line in `formal/`, run
+`/usr/bin/python3 -I tools/dev/claims_data.py` and commit the file it writes.
+It refuses an input it cannot parse, naming the line; its tests are
+`tools/dev/claims_data_test.py`.
 
 `doc_links_check.py` fetches every distinct http(s) link the sources carry, in
 parallel with a browser User-Agent, and fails on anything but a 200; the Wolfram

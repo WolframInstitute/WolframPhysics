@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # The repository-completeness gates CI runs, run BEFORE a commit exists, so a push never goes
-# red on a check that costs seconds locally: the three python gates over the tree (the
+# red on a check that costs seconds locally: the four python gates over the tree (the
 # documentation names only symbols the paclet exports; the guide hierarchy holds together; every
-# web link the sources carry serves a page) and the house-style lint over every markdown file
-# (scripts/lint_docs.wls).
+# web link the sources carry serves a page; the entity stores' data is current with the claims
+# catalog and formal/) and the house-style lint over every markdown file (scripts/lint_docs.wls).
 # Notebook freshness is not a gate here: the built notebooks are not tracked in git, so no commit
 # can carry a stale one. That guarantee lives on the release side: scripts/release.wls builds the
 # documentation first, and PacletPage refuses an archive that lacks a page.
@@ -35,6 +35,10 @@ python3 tools/dev/doc_guide_graph_check.py || fail=1
 # Every web link in the documentation sources serves a page (the guide is an index of links
 # into the Function Repository, other paclets, GitHub and the web).
 python3 tools/dev/doc_links_check.py || fail=1
+
+# The entity stores' data, WolframPhysics/Data/WolframPhysicsClaims.wl, is what
+# tools/dev/claims_data.py generates from the claims catalog and formal/'s Settles lines now.
+/usr/bin/python3 -I tools/dev/claims_data.py --check || fail=1
 
 # The markdown house style: code spans, $ balance, math words, table headers, dated markers.
 if [ "${WP_SKIP_LINT:-0}" = "1" ]; then

@@ -63,6 +63,16 @@ jobs:
       - name: Every web link the documentation carries serves a page
         run: python3 tools/dev/doc_links_check.py
 
+      # The entity stores' data is generated from the claims catalog and the Settles lines of the
+      # Lean library, never edited by hand: an edit to either that is not regenerated would ship
+      # stale entities, and one that does not parse (an unknown field, a reading with no verdict, a
+      # Settles line naming a claim or a declaration that does not exist) fails here, naming the
+      # line. The generator's own tests run first, on their fixture.
+      - name: The entity stores' data is current with the catalog and formal/
+        run: |
+          /usr/bin/python3 -I tools/dev/claims_data_test.py
+          /usr/bin/python3 -I tools/dev/claims_data.py --check
+
       - name: Free runner disk space
         run: |
           df -h / | tail -1

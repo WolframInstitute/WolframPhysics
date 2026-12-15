@@ -69,7 +69,7 @@ this catalog uses throughout).
 
 ## Summary table
 
-1158 claims. The assessment lists the verdict of each candidate reading, in the order of the entry's Readings. Claims with at least one reading of each kind: provable 693, refutable 393, definitional 319, open 119, hole 228.
+1158 claims. The assessment lists the verdict of each candidate reading, in the order of the entry's Readings. Claims with at least one reading of each kind: provable 692, refutable 394, definitional 319, open 119, hole 228.
 
 Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQuantum 100, RulialTuringMachines 52, GeometricalFormalism 46, HomotopyTypes 43, WolframAnnouncement2020 39, ZXI 37, WolframMetamathematics2022 35, EventHorizons 34, WolframRuliad2021 31, FunctorialIrreducibility 30, WolframMulticomputation2021 28, DoubleSlit 26, MulticomputationalIrreducibility 26, GorardCauchy 25, ZXII 23, Glossary 18, GorardSingularities 18, LocalMultiway 18, NFoldCategories 12, Piskunov 8, StringDiagrams 7, FunctionRepository 2.
 
@@ -216,7 +216,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 | UnaryLhsUniqueLeftConnectedRule | hypergraph rewriting | WolframTI, section 3.2, The Number of Possible Rules, arXiv 2004.08210v2 PDF page 20 | 1 provable; 2 refutable |
 | BellLowerBoundOnRuleCount | hypergraph rewriting | WolframTI, section 3.2, The Number of Possible Rules, arXiv 2004.08210v2 PDF page 21 | 1 provable |
 | BellNumberBounds | computation and irreducibility | WolframTI, section 3.2, The Number of Possible Rules, arXiv 2004.08210v2 PDF page 21 | 1 provable |
-| OneRelationRulesCount | hypergraph rewriting | WolframTI, section 3.2, The Number of Possible Rules, arXiv 2004.08210v2 PDF page 21 | 1 provable; 2 refutable |
+| OneRelationRulesCount | hypergraph rewriting | WolframTI, section 3.2, The Number of Possible Rules, arXiv 2004.08210v2 PDF page 21 | 1 refutable; 2 refutable |
 | RuleCountSymmetricInSides | hypergraph rewriting | WolframTI, section 3.2, The Number of Possible Rules, arXiv 2004.08210v2 PDF page 21 | 1 provable |
 | OneToFiveExceedsFiveToOne | hypergraph rewriting | WolframTI, section 3.2, The Number of Possible Rules, arXiv 2004.08210v2 PDF page 21 | 1 provable |
 | InertArityRuleAppliesOnce | hypergraph rewriting | WolframTI, section 3.2, The Number of Possible Rules, arXiv 2004.08210v2 PDF page 22 | 1 refutable; 2 provable |
@@ -949,7 +949,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 | TuringMachineGroupMultiplicationNotAGroup | rulial space | RulialTuringMachinesBulletin, nearest heading "The Turing Machine Group" (no numbered sections) | 1 refutable; 2 provable |
 | TuringMachineGroupSmallCases | rulial space | RulialTuringMachinesBulletin, nearest heading "The Turing Machine Group" (no numbered sections) | 1 provable; 2 definitional |
 | TuringMachineGroupTwoGenerators | rulial space | RulialTuringMachinesBulletin, nearest heading "The Turing Machine Group" (no numbered sections) | 1 provable |
-| TuringMachineGroupRelations | rulial space | RulialTuringMachinesBulletin, nearest heading "The Turing Machine Group" (no numbered sections) | 1 provable; 2 provable |
+| TuringMachineGroupRelations | rulial space | RulialTuringMachinesBulletin, nearest heading "The Turing Machine Group" (no numbered sections) | 1 provable; 2 refutable |
 | TuringMachineGroupSemidirectProduct | rulial space | RulialTuringMachinesBulletin, nearest heading "The Turing Machine Group" (no numbered sections) | 1 provable |
 | CubeConnectedCyclesClaim | rulial space | RulialTuringMachinesBulletin, nearest heading "The Turing Machine Group" (no numbered sections) | 1 provable; 2 definitional |
 | LamplighterLimitGroup | rulial space | RulialTuringMachinesBulletin, nearest heading "The Turing Machine Group" (no numbered sections) | 1 provable; 2 refutable; 3 refutable |
@@ -1300,8 +1300,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Concepts: Termination, NormalForm
 - Readings:
   1. A state is terminal when no rule applies to it : definitional ; this is the rewriting notion of a normal form, not of termination.
-  2. Termination of a system in the rewriting sense (no infinite run, the relation is well-founded) : different from 1 ; System Four from B has terminal states A and X and also the infinite run B, C, B, C, ..., so it reaches terminal states without terminating. The glossary's Causal Invariance entry ("In a terminating system") needs reading 2 for Newman's lemma, so the catalog uses reading 2 for Termination and reading 1 for NormalForm.
-  3. "Fixed point" for a normal form : different from 1 ; a fixed point s -> s (A -> A) is not a normal form in the rewriting sense, since a rule applies.
+  2. Termination of a system in the rewriting sense (no infinite run, the relation is well-founded) : definitional, different from 1 ; System Four from B has terminal states A and X and also the infinite run B, C, B, C, ..., so it reaches terminal states without terminating. The glossary's Causal Invariance entry ("In a terminating system") needs reading 2 for Newman's lemma, so the catalog uses reading 2 for Termination and reading 1 for NormalForm.
+  3. "Fixed point" for a normal form : definitional, different from 1 ; a fixed point s -> s (A -> A) is not a normal form in the rewriting sense, since a rule applies.
 - Mathlib: `WellFounded`, `Relation.ReflTransGen`
 - Difficulty: low
 
@@ -1332,7 +1332,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "An abstract rewriting system A is (globally) “confluent” (or exhibits the “Church-Rosser property”) if every object a ∈ A is confluent."
 - Kind: definition
 - Topic: rewriting and confluence
-- Concepts: AbstractRewritingSystem, Confluence, ReflexiveTransitiveClosure
+- Concepts: AbstractRewritingSystem, Confluence
+- Other concepts: ReflexiveTransitiveClosure
 - Readings:
   1. Definitions 5 to 8 (relation, reflexive-transitive closure, confluent object, confluent system) : definitional ; they are the standard ones (Baader and Nipkow) and match formal/.
 - Mathlib: `Relation.ReflTransGen`, `Relation.Join`
@@ -1367,7 +1368,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Also: PDF page 12: "then two λ terms are equivalent if and only if they are joinable"
 - Kind: theorem-like
 - Topic: rewriting and confluence
-- Concepts: Confluence, Joinability, LambdaCalculus
+- Concepts: Confluence
+- Other concepts: Joinability, LambdaCalculus
 - Readings:
   1. Beta reduction is confluent : provable ; the Church-Rosser theorem, formalized elsewhere (e.g. by parallel reduction), not in Mathlib.
   2. For any confluent relation, convertibility (the equivalence closure) equals joinability : provable ; abstract and short.
@@ -1379,7 +1381,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "At step n, there are 2^(n) elements, and the k^(th) element is determined by whether the number of 1s in the base-2 decomposition of k is even or odd."
 - Kind: property of a system
 - Topic: rewriting and confluence
-- Concepts: SubstitutionSystem, ThueMorseSequence
+- Concepts: none
+- Other concepts: SubstitutionSystem, ThueMorseSequence
 - Readings:
   1. Under the parallel substitution A -> AB, B -> BA from A, the string at step n has length 2^n and its k-th letter (from 0) is A iff the binary digit sum of k is even : provable ; induction on n.
 - Mathlib: `Nat.digits`, `Nat.bits`; no Thue-Morse sequence found
@@ -1391,7 +1394,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Also: section 5.1: "For any neighbor-independent substitution system, the number of elements on the n^(th) step is determined by a linear recurrence"
 - Kind: property of a system
 - Topic: rewriting and confluence
-- Concepts: SubstitutionSystem, LinearRecurrence
+- Concepts: none
+- Other concepts: SubstitutionSystem, LinearRecurrence
 - Readings:
   1. Under A -> B, B -> AB (parallel) from A, the length at step t is a Fibonacci number : provable ; with Mathlib's `Nat.fib` (fib 0 = 0) the length at step t is fib (t+1), so the statement holds up to the indexing convention.
   2. For any neighbor-independent (parallel, context-free) substitution, lengths satisfy a linear recurrence : provable ; the letter-count vector evolves by the substitution matrix, and Cayley-Hamilton gives the recurrence.
@@ -1403,7 +1407,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In the case of {A -> BBB, BB -> A}, starting from A, the strings B and BB cannot be generated, though with this particular rule, all other strings eventually can be generated (it takes 5(k – 1) steps to get all 2^(k) strings of length k)."
 - Kind: property of a system
 - Topic: rewriting and confluence
-- Concepts: MultiwaySystem, Reachability
+- Concepts: MultiwaySystem
+- Other concepts: Reachability
 - Readings:
   1. B and BB are unreachable from A : provable ; neither has a predecessor, since no right-hand side (BBB, A) can produce them in one step, and they differ from A.
   2. Every other non-empty string over {A, B} is reachable from A : open ; plausible by induction, not proved in the source; checked here by breadth-first search for all strings of length 3 to 5.
@@ -1416,7 +1421,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "with the transformations {A -> BBB, BB -> A}, it is possible to see that A can be transformed to AAA, but the path required is 10 steps long"
 - Kind: property of a system
 - Topic: rewriting and confluence
-- Concepts: MultiwaySystem, Reachability
+- Concepts: MultiwaySystem
+- Other concepts: Reachability
 - Readings:
   1. The shortest derivation from A to AAA has 10 steps : provable by finite search ; confirmed here by breadth-first search. A Lean proof needs a lower bound over all derivations, decidable by enumerating the finitely many strings reachable within 9 steps.
 - Mathlib: none
@@ -1472,7 +1478,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The first triples with no overlaps are of length 6. An example is {AAABB, ABAABB, ABABB}."
 - Kind: property of a system
 - Topic: rewriting and confluence
-- Concepts: UnborderedWord, Orthogonality
+- Concepts: Orthogonality
+- Other concepts: UnborderedWord
 - Readings:
   1. The three strings have no self-overlaps and no mutual overlaps : provable by decide (checked here).
   2. No triple of pairwise and self non-overlapping strings over {A, B} exists with all lengths at most 5 : provable by decide (not checked here).
@@ -1498,7 +1505,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the first time a shorter example is seen is {A -> BAC, A -> AABA} at resolution-length 6"
 - Kind: property of a system
 - Topic: rewriting and confluence
-- Concepts: BranchPair, Joinability
+- Concepts: BranchPair
+- Other concepts: Joinability
 - Readings:
   1. The branch pair (BAC, AABA) of {A -> BAC, A -> AABA} from A has a common successor within 6 steps from each side and none within 5 : provable by decide ; the search here finds the first common successor at depth 6 from each side.
 - Mathlib: none
@@ -1549,7 +1557,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The result is a direct translation of what we could get with the underlying string system"
 - Kind: equivalence
 - Topic: rewriting and confluence
-- Concepts: StringRewritingSystem, Encoding, MultiwayGraph, Bisimulation
+- Concepts: MultiwayGraph
+- Other concepts: StringRewritingSystem, Encoding, Bisimulation
 - Readings:
   1. With strings encoded as linked lists of relations (A as 3-ary, B as 4-ary, verified, section 7.1: "If one has two kinds of string elements A and B, these can for example be represented respectively by 3-ary and 4-ary relations."), the encoding is injective up to isomorphism and the one-step relations correspond: s -> t in the string system iff enc(s) -> enc(t) up to isomorphism, and every hypergraph step from enc(s) lands in the image; so the multiway graphs are isomorphic : provable ; needs the end-of-list conventions of the page's encoding and hypergraph isomorphism.
 - Mathlib: Relation.ReflTransGen (not searched)
@@ -1560,7 +1569,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For example, two-way string rewrites can be thought of as defining the relations for a semigroup (or, more specifically, a monoid). If one adds inverse elements, then one has a group."
 - Kind: equivalence
 - Topic: rewriting and confluence
-- Concepts: StringRewritingSystem, PresentedMonoid, ThueCongruence
+- Concepts: none
+- Other concepts: StringRewritingSystem, PresentedMonoid, ThueCongruence
 - Readings:
   1. The equivalence closure of a string rewriting system is a monoid congruence on the free monoid, and its quotient is the monoid presented by the rules; adding formal inverses gives the presented group : provable ; standard.
 - Mathlib: PresentedMonoid, PresentedGroup, Con.conGen (not re-searched)
@@ -1571,7 +1581,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Then the multiway evolution of the system corresponds to starting with particular words and repeatedly applying relations to them[dash]to produce other words which for the purposes of the group are considered equivalent."
 - Kind: implication
 - Topic: rewriting and confluence
-- Concepts: MultiwaySystem, PresentedGroup
+- Concepts: MultiwaySystem
+- Other concepts: PresentedGroup
 - Readings:
   1. Soundness: if t is reachable from s in the multiway system of a two-way string system, then s = t in the presented monoid (and group) : provable ; ReflTransGen into the congruence.
   2. Completeness for the monoid: s = t in the presented monoid iff t is reachable from s using both directions : provable ; for the group, equality also uses free cancellation, which the string system does not perform unless it contains the inverse rules.
@@ -1594,7 +1605,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we can always “put the initial conditions into the rule” by adding a rule that says “from nothing, create the initial conditions”"
 - Kind: equivalence
 - Topic: rewriting and confluence
-- Concepts: InitialCondition, MultiwaySystem
+- Concepts: MultiwaySystem
+- Other concepts: InitialCondition
 - Readings:
   1. The multiway system of R plus {empty -> I} from the empty state equals (after its first step) the multiway system of R from I : refutable ; an empty left-hand side matches in every state, so the added rule applies again. Strings: R = {A -> B}, I = A; with "" -> A added, AA is reachable from "", while R from A reaches only A and B.
   2. The multiway system of R from I embeds in the extended one : provable ; every run from I is a run after the first event.
@@ -1665,7 +1677,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the analog of a true singularity[dash]and not just an event horizon[dash]can occur in our models if there are paths in the multiway system that simply terminate, as for B, BB, etc."
 - Kind: property of a system
 - Topic: rewriting and confluence
-- Concepts: NormalForm, Singularity
+- Concepts: NormalForm
+- Other concepts: Singularity
 - Readings:
   1. Singular (A -> AA, AA -> B from A) has the reachable normal forms B (2 steps) and BB (5 steps) : provable ; decide (checked). More generally, every string over {B} is a normal form.
   2. Normal forms as singularities : definitional.
@@ -1677,7 +1690,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "index each occurrence of a variable within a λ-term by a natural number, designating the number of binders (within scope) that lie between that variable occurrence and its associated binder"
 - Kind: definition
 - Topic: rewriting and confluence
-- Concepts: DeBruijnIndex, LambdaTerm
+- Concepts: DeBruijnIndex
+- Other concepts: LambdaTerm
 - Readings:
   1. The index is the number of binders strictly between the occurrence and its binder (counting from 0) : definitional ; well-formed, but it contradicts the paper's own examples (46), which count from 1: under this reading K = λx.λy.x is λλ1, not λλ2.
   2. The index is that number plus 1 (de Bruijn's 1972 convention, counting the binder itself) : definitional ; agrees with (46).
@@ -1690,7 +1704,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the K and S combinators from combinatory logic [...] can be represented using de Bruijn indices as"
 - Kind: property of a system
 - Topic: rewriting and confluence
-- Concepts: DeBruijnIndex, LambdaTerm
+- Concepts: DeBruijnIndex
+- Other concepts: LambdaTerm
 - Readings:
   1. Paraphrase of (45), (46): K = λx.λy.x translates to λλ2 and S = λx.λy.λz.x z (y z) to λλλ 3 1 (2 1), with indices counted from 1 : provable ; a direct computation on a small term datatype, by decide.
   2. The same with the counting stated in words (DeBruijnIndexDefinition, reading 1) : refutable ; that counting gives λλ1 and λλλ 2 0 (1 0).
@@ -1702,7 +1717,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "if one instead indexes the bound variables in such a way as to ensure that λ-terms are invariant under α-conversion, i.e. such that checking for α-equivalence is the same as checking for syntactic equivalence, then one can avoid having to perform α-conversion at all"
 - Kind: equivalence
 - Topic: rewriting and confluence
-- Concepts: DeBruijnIndex, AlphaEquivalence, LambdaTerm
+- Concepts: DeBruijnIndex
+- Other concepts: AlphaEquivalence, LambdaTerm
 - Readings:
   1. Two named λ-terms are α-equivalent iff their de Bruijn translations are equal : provable ; standard, formalized in several proof assistants, not in Mathlib.
 - Mathlib: not searched.
@@ -1713,7 +1729,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Since all abstract rewriting formalisms are mathematically equivalent (and therefore, in particular, hypergraph substitution systems are ultimately isomorphic to automated theorem-proving systems)"
 - Kind: equivalence
 - Topic: rewriting and confluence
-- Concepts: AbstractRewritingSystem, HypergraphRewritingSystem, TermRewritingSystem
+- Concepts: AbstractRewritingSystem
+- Other concepts: HypergraphRewritingSystem, TermRewritingSystem
 - Readings:
   1. Every rewriting formalism (string, term, hypergraph) presents an abstract rewriting system, a set with a binary relation : definitional ; true and trivial, and says nothing about isomorphism.
   2. Any two of these formalisms simulate each other (each can encode the other's rewriting steps) : provable ; true in the sense that all are Turing complete with effective encodings, but every encoding and its simulation lemma must be written; high.
@@ -1726,7 +1743,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the longer the path that one traverses through the proof graph, the more intermediate (generated) variables will be produced"
 - Kind: theorem-like
 - Topic: rewriting and confluence
-- Concepts: TermRewritingSystem, GeneratedVariable, MultiwayGraph
+- Concepts: MultiwayGraph
+- Other concepts: TermRewritingSystem, GeneratedVariable
 - Readings:
   1. The number of generated variables present in the term grows with the length of the path : refutable ; with the paper's own rules f(x,y) -> g(x,y,z) and g(x,y,z) -> h(x,y), from f(a,b) the path of length 1 ends at g(a,b,z) with one generated variable and the path of length 2 at h(a,b) with none.
   2. The cumulative number of variables generated along a path is nondecreasing in its length : provable ; trivial, and not strictly increasing (steps that generate nothing).
@@ -1750,7 +1768,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "An abstract rewriting system A is said to be (globally) “confluent” (or otherwise to exhibit the “Church-Rosser property”) if each of its objects a ∈ A is itself confluent."
 - Kind: definition
 - Topic: rewriting and confluence
-- Concepts: Confluence, ChurchRosserProperty
+- Concepts: Confluence
+- Other concepts: ChurchRosserProperty
 - Readings:
   1. Confluent: for all a, b, c, a ->* b and a ->* c imply b and c joinable (equation 1) : definitional.
   2. "or otherwise to exhibit the Church-Rosser property": the Church-Rosser property (x <->* y implies x, y joinable) is equivalent to confluence : provable ; a standard lemma (Baader and Nipkow 2.1.5), not a definition.
@@ -1862,7 +1881,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Suppose that {x → y, u → v} corresponds to a pair of (possibly identical) rules in some term rewriting system, with all variables renamed such that no variables are in common between the two rules. If x1 is a subterm of x that is not a variable (x1 could potentially be x itself ), and if the pair (x1 , u) is unifiable, with most general unifier θ, then the pair"
 - Kind: definition
 - Topic: rewriting and confluence
-- Concepts: CriticalPair, TermRewritingSystem, Unification
+- Concepts: CriticalPair
+- Other concepts: TermRewritingSystem, Unification
 - Readings:
   1. For rules x -> y, u -> v with disjoint variables, a non-variable subterm x1 of x and mgu theta of (x1, u), the pair (y theta, x theta with x1 theta replaced by v theta) (equation 9) : definitional ; standard (Baader and Nipkow 6.2).
 - Mathlib: no first-order terms, substitutions or unification found (not searched further; Mathlib has no term rewriting library to my knowledge).
@@ -1912,7 +1932,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "one is able to determine algorithmically whether a given system is locally confluent, simply by computing all of its critical pairs and testing whether or not they converge (although such a procedure is, unsurprisingly given the undecidability of the word problem, not guaranteed to terminate in general)."
 - Kind: theorem-like
 - Topic: rewriting and confluence
-- Concepts: CriticalPair, LocalConfluence, Decidability
+- Concepts: CriticalPair, LocalConfluence
+- Other concepts: Decidability
 - Readings:
   1. For a finite rewriting system, local confluence is semi-decidable (finitely many critical pairs, joinability recursively enumerable), and decidable when the system terminates : provable ; standard.
 - Mathlib: Computable, Partrec (Mathlib.Computability); nothing on rewriting.
@@ -1924,7 +1945,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "An object a ∈ A is said to be “strongly normalizing” if every finite rewrite sequence a →∗ . . . eventually terminates at some normal form."
 - Kind: definition
 - Topic: rewriting and confluence
-- Concepts: StrongNormalization, Termination, NormalForm, WeakNormalization
+- Concepts: StrongNormalization, Termination, NormalForm
+- Other concepts: WeakNormalization
 - Readings:
   1. Literal: every finite rewrite sequence from a ends in a normal form : definitional but ill-formed ; the empty sequence from a is finite, so a itself must be a normal form, and the notion collapses to "a is a normal form".
   2. Intended: there is no infinite rewrite sequence from a (a is accessible for the converse relation) : definitional ; standard.
@@ -1949,7 +1971,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "is only weakly normalizing (since only objects that contain no f (3, 3) are guaranteed to be strongly normalizing)"
 - Kind: property of a system
 - Topic: rewriting and confluence
-- Concepts: WeakNormalization, StrongNormalization
+- Concepts: StrongNormalization
+- Other concepts: WeakNormalization
 - Readings:
   1. {f(x,y) -> x, f(x,x) -> f(3,x)} is weakly normalizing and not strongly normalizing : provable ; rule 1 at the root strips an f each time, and f(3,3) -> f(3,3) loops.
   2. "only objects that contain no f(3,3) are strongly normalizing", read as: containing f(3,3) implies not strongly normalizing : provable ; the subterm loops.
@@ -1963,7 +1986,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the system consisting of the single rule f (x, y) → f (y, x) is neither weakly nor strongly normalizing, since every rewrite sequence is infinite"
 - Kind: property of a system
 - Topic: rewriting and confluence
-- Concepts: WeakNormalization, StrongNormalization
+- Concepts: StrongNormalization
+- Other concepts: WeakNormalization
 - Readings:
   1. f(1,2) has no normal form, so the system is neither weakly nor strongly normalizing : provable ; every term containing f is reducible and every reduct contains f.
   2. "every rewrite sequence is infinite" : refutable literally (finite prefixes are rewrite sequences, and f-free terms are normal forms); provable for maximal sequences from terms containing f.
@@ -1976,7 +2000,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "“Newman’s lemma”, otherwise known as the “diamond lemma”, states that if a term rewriting system A is strongly normalizing and locally (weakly) confluent, then it is also (globally) confluent."
 - Kind: theorem-like
 - Topic: rewriting and confluence
-- Concepts: NewmansLemma, Termination, LocalConfluence, Confluence
+- Concepts: Termination, LocalConfluence, Confluence
+- Other concepts: NewmansLemma
 - Readings:
   1. A terminating locally confluent relation is confluent : provable ; proved in formal/ (Newman's lemma, per CausalInvariance.md), also on the states reachable from an initial condition.
 - Mathlib: searched (leanfinder "Newman's lemma"), nothing found; Relation.church_rosser is the strong-confluence variant.
@@ -2001,7 +2026,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The critical pair lemma guarantees that, so long as this process terminates, the resulting system will be locally confluent, and Newman’s lemma guarantees that, so long as the process also preserves the strong normalization property, the system must accordingly be globally confluent."
 - Kind: implication
 - Topic: rewriting and confluence
-- Concepts: Completion, CriticalPairLemma, NewmansLemma
+- Concepts: Completion, CriticalPairLemma
+- Other concepts: NewmansLemma
 - Readings:
   1. If the procedure stops (no unresolved critical pair left), the result is locally confluent : provable ; that is the critical pair lemma.
   2. If moreover the result terminates, it is confluent : provable but vacuous for the symmetric procedure of KnuthBendixSymmetricRules, whose result never terminates once a rule pair is added.
@@ -2029,7 +2055,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the “deductive closure” of E, denoted ↔∗E , is the equivalence closure of →E , i.e. the smallest equivalence relation that contains →E ."
 - Kind: definition
 - Topic: rewriting and confluence
-- Concepts: DeductiveClosure, RewriteClosure
+- Concepts: DeductiveClosure
+- Other concepts: RewriteClosure
 - Readings:
   1. The rewrite closure of E is the smallest relation containing E closed under contexts and substitutions ("the “rewrite closure” of E, denoted →E , is the smallest rewrite relation that contains E.", verified, PDF page 13), and the deductive closure its equivalence closure : definitional.
 - Mathlib: Relation.EqvGen; Con and conGen for the congruence closure on monoids.
@@ -2041,7 +2068,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Given a set of rewrite rules R, viewed as a binary relation, the “deductive closure” of R, denoted →∗R ◦ ←∗R , is the relation formed by the composition of the reflexive transitive closures of →R and [...] ←R , denoted →∗R and ←∗R , respectively."
 - Kind: definition
 - Topic: rewriting and confluence
-- Concepts: DeductiveClosure, Joinability
+- Concepts: DeductiveClosure
+- Other concepts: Joinability
 - Readings:
   1. x and y are related when x ->* z <-* y for some z, i.e. joinability : definitional.
   2. It is "the set of all equivalences that can be derived" ("one can think of the deductive closure of R as being the set of all equivalences that can be derived as valid theorems", PDF page 14) : refutable as an equivalence relation ; in System A, A and B are joinable (at B), A and C are joinable (at C), B and C are not: not transitive. It is an equivalence exactly when the relation is confluent.
@@ -2054,7 +2082,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "is an element of the deductive closure of R, due to the existence of the following finite rewrite chain"
 - Kind: property of a system
 - Topic: rewriting and confluence
-- Concepts: Joinability, DeductiveClosure
+- Concepts: DeductiveClosure
+- Other concepts: Joinability
 - Readings:
   1. Equations 21-22 (paraphrase): in GroupR, (a^-1.a).b and b.1 are joinable, by (a^-1.a).b ->* 1.b ->* b <-* b.1 : refutable ; GroupR has no right-identity rule, so b.1 is a normal form (1.x needs 1 on the left, x^-1.x an inverse on the left, (x.y).z a product on the left), hence b.1 does not rewrite to b and the two terms, whose normal forms are b and b.1, are not joinable.
 - Mathlib: none (needs terms).
@@ -2066,7 +2095,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "is no longer such an element, since the asymmetry of the rewrite rules in R prevents one from applying a [...] right-to-left variant of the rule"
 - Kind: property of a system
 - Topic: rewriting and confluence
-- Concepts: Joinability, Completion
+- Concepts: Completion
+- Other concepts: Joinability
 - Readings:
   1. In GroupR, a^-1.(a.b) and b are not joinable (paraphrase of equation 23) : provable ; a^-1.(a.b) is a normal form of GroupR different from b. Completion adds x^-1.(x.y) -> y.
 - Mathlib: none.
@@ -2129,7 +2159,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "since a confluent term rewriting system allows one to compute the unique normal form for each word x ∈ X ∗ , it also allows one to solve the word problem over M ."
 - Kind: implication
 - Topic: rewriting and confluence
-- Concepts: PresentedMonoid, WordProblem, Confluence, Termination, NormalForm
+- Concepts: Confluence, Termination, NormalForm
+- Other concepts: PresentedMonoid, WordProblem
 - Readings:
   1. A finite, terminating and confluent string rewriting system whose equivalence closure is the congruence of the presentation decides the word problem of the monoid : provable ; normal forms are computable and unique.
   2. Confluence alone suffices : refutable ; Flip (A -> B, B -> A) is confluent and A has no normal form; more strongly, the symmetric closure of any finite presentation is a confluent finite system, including presentations with undecidable word problem (Tseitin's semigroup), so confluence does not give an algorithm (the undecidability half is research-level to formalize).
@@ -2142,7 +2173,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Buchberger’s algorithm[31][32] for determining properties of ideals in polynomial rings (and their associated algebraic varieties) is ultimately just a particular specialized instantiation of the Knuth-Bendix algorithm."
 - Kind: theorem-like
 - Topic: rewriting and confluence
-- Concepts: GroebnerBasis, MonomialOrder, Completion
+- Concepts: Completion
+- Other concepts: GroebnerBasis, MonomialOrder
 - Readings:
   1. Buchberger's algorithm is an instance of Knuth-Bendix completion : open as stated ; no precise statement is given (the literature relates them as completion procedures modulo the ring axioms, not as an instance).
   2. Definitions: the monomial order of equations 56-57 ("This total order is required to be compatible with multiplication", verified, PDF page 24) and the Gröbner basis ("the so-called “Gröbner basis”, denoted G, which is the generating set of I with the property that the ideal generated by the leading terms of polynomials in I is equal to the ideal generated by the leading terms in G", verified, PDF page 24) : definitional ; standard, though "the" Gröbner basis is unique only when reduced.
@@ -2155,12 +2187,13 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Therefore, the modularity condition for lattices is equivalent to the strong diamond property for rewriting systems, and hence modularity of the multiway lattice constitutes a provably sufficient condition for causal invariance."
 - Kind: equivalence
 - Topic: rewriting and confluence
-- Concepts: ModularLattice, StrongDiamondProperty, CausalInvariance, Confluence, UpperSemimodularLattice
+- Concepts: ModularLattice, StrongDiamondProperty, CausalInvariance, Confluence
+- Other concepts: UpperSemimodularLattice
 - Readings:
   1. For a finite lattice with the covering relation as rewrite relation, modular iff the strong diamond property of Definition 8 (literal, b = c allowed) : refutable ; Definition 8 fails in every finite lattice with at least two elements (take a covered by the top 1 and b = c = 1: nothing covers 1), so the two-element chain, which is modular, lacks it.
   2. The same with distinct b, c (two upper covers of a have a common upper cover) : refutable in the direction strong diamond implies modular ; this property is upper semimodularity, implied by modularity, and L7 has it but contains the pentagon {0, a, q, r, 1}. The direction modular implies the diamond property holds for lattices of finite length (provable, low).
   3. "modularity of the multiway lattice constitutes a provably sufficient condition for causal invariance", with causal invariance as confluence of the covering relation : provable but vacuous ; in any finite lattice two elements above a are joinable at their join, so every finite lattice is confluent, modular or not (the pentagon N5 is confluent and not modular).
-  4. With causal invariance as Definition 12 : not addressed ; a lattice has no events or causal graphs.
+  4. With causal invariance as Definition 12 : definitional, not addressed ; a lattice has no events or causal graphs.
   5. The premise that a multiway graph is (the Hasse diagram of) a lattice : refutable (MultiwayGraphIsHasseDiagramOfLattice).
 - Mathlib: IsModularLattice, IsUpperModularLattice, IsModularLattice.to_isUpperModularLattice, CovBy, IsWeakUpperModularLattice.
 - Difficulty: low (L7, the two-element chain and N5 are finite and decidable)
@@ -2182,7 +2215,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In other words, →∗ is the smallest preorder that contains →, and hence the smallest binary relation that contains → and also satisfies the axioms of reflexivity and transitivity"
 - Kind: theorem-like
 - Topic: rewriting and confluence
-- Concepts: ReflexiveTransitiveClosure, AbstractRewritingSystem
+- Concepts: AbstractRewritingSystem
+- Other concepts: ReflexiveTransitiveClosure
 - Readings:
   1. ReflTransGen r is reflexive, transitive, contains r, and is contained in every reflexive transitive relation containing r : provable; this is its induction principle.
 - Mathlib: Relation.ReflTransGen with its refl, tail, trans and induction lemmas.
@@ -2193,7 +2227,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The statement that different choices of updating order will generically yield non-isomorphic sequences of hypergraphs corresponds to the statement that the associated abstract rewriting system is generically not (globally) confluent"
 - Kind: equivalence
 - Topic: rewriting and confluence
-- Concepts: Confluence, UpdatingOrder
+- Concepts: Confluence
+- Other concepts: UpdatingOrder
 - Readings:
   1. Updating orders that give non-isomorphic state sequences exist iff the system is not confluent : refutable in the direction "different sequences imply non-confluent". Witness: System B is confluent and terminating, yet its runs AB, XB, XY and AB, AY, XY pass through different states. The other direction holds: non-confluence gives two runs whose final states differ.
 - Mathlib: Relation.ReflTransGen, Relation.Join.
@@ -2204,7 +2239,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "An object a ∈ A (for an abstract rewriting system A) is “confluent” if and only if [...] An abstract rewriting system A is (globally) “confluent” (or is said to exhibit the “Church-Rosser property”) if and only if every object a ∈ A is confluent."
 - Kind: definition
 - Topic: rewriting and confluence
-- Concepts: Confluence, ChurchRosser, AbstractRewritingSystem
+- Concepts: Confluence, AbstractRewritingSystem
+- Other concepts: ChurchRosser
 - Readings:
   1. Equation 54: a is confluent iff any two reducts b, c of a (under →*) have a common reduct; the system is confluent iff every object is : definitional; the standard notion.
   2. Confluence is equivalent to the Church-Rosser property (convertible objects are joinable) : provable; standard, and the paper's "or" identifies the two names.
@@ -2254,7 +2290,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "A 'reduction ordering', denoted , is a rewrite relation → that is both transitive"
 - Kind: definition
 - Topic: rewriting and confluence
-- Concepts: ReductionOrdering, RewriteRelation
+- Concepts: ReductionOrdering
+- Other concepts: RewriteRelation
 - Readings:
   1. A transitive, well-founded relation on terms closed under contexts and substitutions (Definitions 1 and 2) : definitional ; well formed and standard (irreflexivity follows from well-foundedness). The ordering symbol was lost by pdftotext.
 - Mathlib: WellFounded, IsTrans (known)
@@ -2266,7 +2303,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "such inference systems based on ordered paramodulation were proved by Hsiang and Rusinowitch[26][27] to be refutation-complete"
 - Kind: theorem-like
 - Topic: rewriting and confluence
-- Concepts: Superposition, RefutationalCompleteness, ReductionOrdering
+- Concepts: ReductionOrdering
+- Other concepts: Superposition, RefutationalCompleteness
 - Readings:
   1. Ordered paramodulation (with a reduction ordering total on ground terms, plus factoring and equality resolution) derives the empty clause from every unsatisfiable clause set : provable ; a literature theorem (Hsiang and Rusinowitch 1991; Bachmair and Ganzinger 1994), formalized in Isabelle/HOL, not in Lean.
 - Mathlib: FirstOrder.Language semantics only; no proof calculus or completeness theorem (searched with Lean Finder: found FirstOrder.Language.Theory.IsComplete, a different notion)
@@ -2277,11 +2315,12 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we are effectively exploiting the causal structure ⊗C of MuCauGraph in order to construct a refutation-complete proof calculus for first-order diagrammatic logic (with equality) that extends the conventional (unfailing) Knuth-Bendix completion procedure"
 - Kind: theorem-like
 - Topic: rewriting and confluence
-- Concepts: Superposition, SelectionFunction, RefutationalCompleteness, KnuthBendixCompletion, CausalGraph
+- Concepts: KnuthBendixCompletion, CausalGraph
+- Other concepts: Superposition, SelectionFunction, RefutationalCompleteness
 - Readings:
   1. Superposition with a reduction ordering and an arbitrary selection function on negative literals, here chosen by causal edge counts, is refutationally complete : provable ; Bachmair and Ganzinger (1994) allow any selection function.
   2. The reduction ordering itself is replaced by causal edge counts : open, and likely false ; the next page says "rather than using the standard reduction ordering on terms as in traditional unfailing completion approaches, we opt instead to select those lemmas which maximize the number of outgoing causal edges" (verified, FOUND PDF pages 7), and an edge count of a multiway evolution is not a well-founded ordering of terms closed under contexts and substitutions, which the completeness proofs use.
-  3. A clause-selection heuristic of a saturation loop : completeness is preserved only if the heuristic is fair; always taking the clause with most causal edges can starve a clause forever.
+  3. A clause-selection heuristic of a saturation loop : refutable ; completeness is preserved only if the heuristic is fair; always taking the clause with most causal edges can starve a clause forever.
 - Mathlib: none (see OrderedParamodulationRefutationComplete)
 - Difficulty: research
 - Notes: ZX II, PDF page 12: "We shall subsequently define the selection function S in such a way that terms are ordered on the basis of their causal edge density in the corresponding multiway operator system" (verified); PDF page 82: "This guarantees that those lemmas that are likely to exert the greatest causal influence in shortening the proofs of subsequent propositions are selected first" (verified), a heuristic, not a guarantee about proof length.
@@ -2303,7 +2342,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "An ‘abstract rewriting system’ (or ‘ARS’) is a set, denoted A (with each element known as an ‘object’), equipped with some binary relation, denoted →, known as the ‘rewriting relation’."
 - Kind: definition
 - Topic: rewriting and confluence
-- Concepts: AbstractRewritingSystem, RewritingRelation
+- Concepts: AbstractRewritingSystem
+- Other concepts: RewritingRelation
 - Readings:
   1. A type with a binary relation r : α → α → Prop : definitional ; The standard notion; Mathlib works with bare relations rather than a bundled structure.
 - Mathlib: Relation.ReflTransGen, Relation.Join, Relation.church_rosser (no bundled ARS structure)
@@ -2314,7 +2354,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "a directed path will connect vertices a and b if and only if a →∗ b, where →∗ denotes the reflexive transitive closure of →"
 - Kind: equivalence
 - Topic: rewriting and confluence
-- Concepts: DirectedPath, ReflexiveTransitiveClosure, MultiwayEvolutionGraph
+- Concepts: MultiwayEvolutionGraph
+- Other concepts: DirectedPath, ReflexiveTransitiveClosure
 - Readings:
   1. In the quiver with one arrow a → b per one-step rewrite, a Quiver.Path from a to b exists if and only if ReflTransGen r a b : provable ; Induction on the path in one direction and on ReflTransGen in the other.
 - Mathlib: Quiver.Path, Relation.ReflTransGen (the correspondence itself is not packaged)
@@ -2325,7 +2366,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "These are simply function types and can be expressed using the standard type constructors for functions. The maps {R} are, in fact, Wolfram model rules."
 - Kind: definition
 - Topic: rewriting and confluence
-- Concepts: UpdateRule, StringRewritingSystem, MultiwaySystem
+- Concepts: UpdateRule, MultiwaySystem
+- Other concepts: StringRewritingSystem
 - Readings:
   1. A rule is a function S → S on strings : refutable ; The rule A → AB applied to AA gives both ABA and AAB, so it is not single-valued.
   2. A rule is a relation on S, or a function S → Set S : definitional ; The reading the multiway construction actually uses.
@@ -2337,7 +2379,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "read as, ’If sb ≡ sini , then sb is replaced by sf in , else left unchanged. The braces {...} denote that this operation is applied to every tri-partition of s such that all possible rewritings of a given state m[s] in M are instantiated."
 - Kind: definition
 - Topic: rewriting and confluence
-- Concepts: StringRewritingSystem, OneStepRewrite
+- Concepts: none
+- Other concepts: StringRewritingSystem, OneStepRewrite
 - Readings:
   1. s → s' when s = u l v and s' = u r v for a rule l → r : definitional ; The standard one-step relation.
   2. Equation (27) read literally, with 'else left unchanged' adding the state itself as a result for every non-matching tripartition : refutable ; This adds a self-loop at every state with a non-matching split (every state other than a single match), which the multiway graphs of the paper do not have.
@@ -2361,7 +2404,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "all terminating Wolfram Language programs are ultimately reducible to finite sequences of transformation operations being applied to symbolic expressions, just like in a mathematical proof"
 - Kind: implication
 - Topic: rewriting and confluence
-- Concepts: RewritingSystem, EquationalTheory, ReflexiveTransitiveClosure
+- Concepts: none
+- Other concepts: RewritingSystem, EquationalTheory, ReflexiveTransitiveClosure
 - Readings:
   1. For any rewriting relation R, a finite rewrite sequence s ->* t is an equational proof of s = t from the rules read as equations (ReflTransGen R is contained in the equivalence closure of R) : provable ; a one-line induction on the sequence.
   2. Every terminating program "is a ProofObject for some theorem" in a nontrivial sense : definitional ; the theorem is just s = t, so the reading reduces to 1.
@@ -2373,7 +2417,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In effect, we can interpret this path as being a proof of the proposition that “AA” → “ABBBABBB”, given the axiom “A” → “AB”."
 - Kind: property of a system
 - Topic: rewriting and confluence
-- Concepts: StringRewritingSystem, MultiwayStatesGraph, Reachability
+- Concepts: MultiwayStatesGraph
+- Other concepts: StringRewritingSystem, Reachability
 - Readings:
   1. Under the rule A -> AB, AA ->* ABBBABBB : provable ; six steps (three B's inserted after each A); computed: ABBBABBB first appears at step 6. Decidable by decide on a search of depth 6 (the rule is length increasing, at most 7 states per step).
   2. The ProofObject built in the bulletin's code proves this proposition : refutable ; the code's theorem is "AA" -> "ABBBABBBB" (seven B's, reachable at step 7, computed), not the string in the text, and FindEquationalProof proves the symmetric equation, not directed reachability.
@@ -2386,7 +2431,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "this bifurcation itself constitutes a proof that the two elements are equivalent, and hence we can declare them to be equal (which is the statement of the critical pair lemma)"
 - Kind: theorem-like
 - Topic: rewriting and confluence
-- Concepts: CriticalPair, EquationalTheory, CriticalPairLemma
+- Concepts: CriticalPair, CriticalPairLemma
+- Other concepts: EquationalTheory
 - Readings:
   1. If s -> t1 and s -> t2 then t1 and t2 are equal in the equational theory of the rules : provable ; t1 = s = t2 in the equivalence closure; trivial.
   2. This is "the critical pair lemma" : definitional, misnamed ; the critical pair lemma of rewriting theory (Knuth and Bendix; Huet) says a system is locally confluent iff all its critical pairs are joinable; that lemma is proved for string rewriting in the repository's formal/CriticalPairs.lean. Declaring the two reducts equal is a completion step, not that lemma.
@@ -2411,7 +2457,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we see that we naturally obtain the finitely presented semigroup with two generators, “A” and “B”"
 - Kind: property of a system
 - Topic: rewriting and confluence
-- Concepts: FreeSemigroup, SemigroupPresentation, StringRewritingSystem
+- Concepts: none
+- Other concepts: FreeSemigroup, SemigroupPresentation, StringRewritingSystem
 - Readings:
   1. The states reachable from {A, B} under A -> AA, A -> AB, B -> BA, B -> BB are exactly the nonempty words over {A, B}, the elements of the free semigroup : provable ; each rule inserts any letter after any letter; induction on length.
   2. The rules read as defining relations (A = AA, A = AB, B = BA, B = BB) present the free semigroup : refutable ; they force every word to equal its first letter, so the presented semigroup is the two-element left-zero semigroup (xy = x).
@@ -2423,7 +2470,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "This multiway system consequently designates the free group on generators “A” and “B”"
 - Kind: property of a system
 - Topic: rewriting and confluence
-- Concepts: FreeGroup, GroupPresentation, ThueCongruence
+- Concepts: none
+- Other concepts: FreeGroup, GroupPresentation, ThueCongruence
 - Readings:
   1. The congruence generated by all the bulletin's rules (generators, identity and inverse rules, read as equations) presents the free group on A and B : refutable ; it presents the trivial group: A = AX (generator rule A -> AX) = E (inverse rule AX -> E); E = EB = B (rules E -> EB, EB -> B); X = XA = E; Y = YB = E; so every word equals E. A finite equational derivation, checkable by decide.
   2. The identity and inverse rules alone (AE = A, EA = A, ..., AX = E, XA = E, BY = E, YB = E), with the generator rules only enumerating words, present the free group on A and B : provable ; standard monoid presentation of a free group with E as unit.
@@ -2437,7 +2485,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "which we can see is ultimately just a more “decorated” version of the multiway structure for the free group generated by a single element “A”, with a single inverse “X”"
 - Kind: equivalence
 - Topic: rewriting and confluence
-- Concepts: GroupPresentation, FreeGroup
+- Concepts: none
+- Other concepts: GroupPresentation, FreeGroup
 - Readings:
   1. Group-theoretic: the free group on A, B modulo A = B^-1 is isomorphic to the infinite cyclic group (the free group on one generator) : provable ; the relations A = Y and B = X both say AB = 1.
   2. Under the bulletin's full rule set both systems collapse to the trivial group (as in MultiwaySystemIsFreeGroup) : provable but vacuous.
@@ -2450,7 +2499,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the two “X”s are purely spacelike separated across the two states (since they occur in non-conflicting parts of the string), which means that the pair of states can be successfully completed to yield the common state “XX”, and no information is lost"
 - Kind: property of a system
 - Topic: rewriting and confluence
-- Concepts: Completion, CommonReduct, SpacelikeSeparation
+- Concepts: Completion, SpacelikeSeparation
+- Other concepts: CommonReduct
 - Readings:
   1. Under Xo -> oX, oX -> Xo the states Xo and oX have common reduct XX : refutable ; both rules preserve the number of X's, so XX is reachable from neither; the two states are already joinable (Xo -> oX).
   2. "Completing" two states means superposing their X positions : definitional, not a rewriting completion ; no such operation is defined in the source, and the companion case (Xo and XO giving "an equivalence class of substrings") is likewise undefined.
@@ -2462,7 +2512,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For a numerical multicomputation, confluence occurs when different rules yield the same value; that is, their outputs agree."
 - Kind: definition
 - Topic: rewriting and confluence
-- Concepts: NumericalConfluence, Confluence, MultiwaySystemOfNumbers
+- Concepts: NumericalConfluence, Confluence
+- Other concepts: MultiwaySystemOfNumbers
 - Readings:
   1. A merge: a value with two or more incoming edges (two paths meet) : definitional ; this is a local event, not confluence of the rewriting relation (every pair of reducts joinable); a system can have merges and not be confluent (n -> {2n, NextPrime[2n]}) or be confluent (n -> {2n, 4n}).
 - Mathlib: `Relation.Join`
@@ -2499,7 +2550,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "what fundamentally happens is that there is a piece of the token-event graph to which no rules apply[dash]so that in essence "time ends" there."
 - Kind: definition
 - Topic: rewriting and confluence
-- Concepts: NormalForm, Termination, TokenEventGraph, Singularity
+- Concepts: NormalForm, Termination, TokenEventGraph
+- Other concepts: Singularity
 - Readings:
   1. A "time ends" singularity of a run is a set of tokens of which no subset matches any rule: for the whole state, a normal form of the rewriting relation (the same section: "this fixed point is the direct analog of a "time ends" singularity in physics", verified) : definitional ; it is NormalForm of CausalInvariance.md.
   2. A local version: a region (a set of tokens) such that no event ever consumes any of its tokens in any continuation : definitional ; well formed, decidable for string systems by checking the tokens' neighborhoods only when rules have bounded left-hand sides, and the analog of a region beyond which causal curves end.
@@ -2512,7 +2564,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But in 1936 Church and Rosser showed that at least for lambda calculus and combinators the multiway structure basically doesn't matter so long as the transformations terminate: the final result is always the same. (Our "causal invariance" [...] is a more general version of this kind of property.)"
 - Kind: theorem-like
 - Topic: rewriting and confluence
-- Concepts: Confluence, ChurchRosser, NormalForm, CausalInvariance, LocalConfluence, Termination
+- Concepts: Confluence, NormalForm, CausalInvariance, LocalConfluence, Termination
+- Other concepts: ChurchRosser
 - Readings:
   1. Beta-reduction of the lambda calculus and weak reduction of SK combinators are confluent; hence a term has at most one normal form : provable ; the Church-Rosser theorem (Church and Rosser 1936; Tait and Martin-Loef's parallel reduction proof). No termination hypothesis is needed: "so long as the transformations terminate" is right only as "whenever a normal form is reached it is unique".
   2. Causal invariance, branch-pair reading (local confluence), generalizes the Church-Rosser property : refutable ; local confluence is weaker than confluence and does not give unique normal forms without termination: System Four of CausalInvariance.md (B -> A, B -> C, C -> B, C -> X, from B) resolves every branch pair and has the two normal forms A and X. With termination it does (Newman's lemma).
@@ -2526,7 +2579,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But notice here that both ABA ↔ ABBA and ABA ↔ ABAB. So now add the "completion" ABBA ↔ ABAB."
 - Kind: property of a system
 - Topic: rewriting and confluence
-- Concepts: Completion, CriticalPair, ThueSystem, HomotopyOfRewriting
+- Concepts: Completion, CriticalPair
+- Other concepts: ThueSystem, HomotopyOfRewriting
 - Readings:
   1. In the two-way system A <-> AB from AA (figure 22), ABA rewrites to ABBA (position 1) and to ABAB (position 3); adding ABBA <-> ABAB as a rule leaves the equivalence relation (the Thue congruence) unchanged and only adds edges : provable ; a derived equation adds no new equivalences, low difficulty.
   2. Knuth-Bendix reading of "completion" : refutable as a description ; orienting the rule as AB -> A gives a terminating system with no critical pairs (AB does not overlap itself), hence already confluent and complete, and both ABBA and ABAB reduce to AA; nothing needs completing, and a two-way system is trivially joinable anyway.
@@ -2619,7 +2673,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Readings:
   1. System ABBB (A -> BBB, BB -> A, from A): every branch pair of a reachable state resolves with exactly one step on each side : provable ; the only critical pair is BBB -> (AB, BA), joined at BBBB by one step each, and non-overlapping events commute in one step each. Checked on all 55 branch pairs of the 23 states within 8 steps of A, and on every string over {A, B} of length up to 7, so it holds from every string (total branch-pair causal invariance, joinableWithin 1).
   2. System ABBB is confluent from every string, although it does not terminate : provable ; one-step closing of every peak is exactly the hypothesis of Relation.church_rosser, so no termination (Newman) is needed.
-  3. Graph reading (the causal graph is the same on every path) : see CausalInvarianceGivesPathIndependentCausalGraph, reading 3; open for this system.
+  3. Graph reading (the causal graph is the same on every path) : open for this system ; see CausalInvarianceGivesPathIndependentCausalGraph, reading 3.
 - Mathlib: Relation.church_rosser, Relation.ReflGen, Relation.Join (known); the critical pair lemma for strings is in formal/.
 - Difficulty: low
 - Notes: a good first target, since the existing string critical-pair check of formal/ decides it and Relation.church_rosser upgrades it to confluence without termination.
@@ -2660,7 +2714,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Readings:
   1. (x + (1 + x)^2)(x + 2)^2 = x^4 + 7x^3 + 17x^2 + 16x + 4 (paraphrase of the essay's formulas) : provable ; a ring identity, checked by hand; `ring` closes it.
   2. Every expansion order ends in the same expanded form : provable for any rewriting system that preserves equality of polynomials and whose normal forms are expanded polynomials (monomials with collected coefficients), because the expanded form of a polynomial is unique (coefficient extensionality) ; termination of a particular expansion system is a separate obligation.
-  3. "this independence of orders is essentially causal invariance" : under the branch-pair reading it is confluence of the expansion system (true by reading 2); under the graph reading it is undetermined, since the essay fixes no expansion rewriting system whose causal graphs could be compared.
+  3. "this independence of orders is essentially causal invariance" : provable ; under the branch-pair reading it is confluence of the expansion system (true by reading 2); under the graph reading it is undetermined, since the essay fixes no expansion rewriting system whose causal graphs could be compared.
 - Mathlib: Polynomial, Polynomial.ext, Polynomial.coeff, the `ring` tactic (known).
 - Difficulty: low (reading 1); medium (reading 2, needs an expression type and a rewriting system)
 - Notes: the essay's value is correct.
@@ -2772,7 +2826,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In the case of an abstract rewrite system it is a sufficient condition for confluence (or the Church-Rosser property), and in the case of a WolframModel it is equivalent to Lorentz covariance."
 - Kind: implication
 - Topic: causal invariance
-- Concepts: CausalInvariance, Confluence, LorentzCovariance
+- Concepts: CausalInvariance, Confluence
+- Other concepts: LorentzCovariance
 - Readings:
   1. Graph causal invariance (the page's own definition: "all branches of evolution history yield causal networks that are isomorphic as acyclic graphs") implies confluence : refutable ; System A'.
   2. Branch-pair causal invariance implies confluence : refutable without termination (System Four), provable with it (Newman).
@@ -2787,7 +2842,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Also: same section: "On the other hand, the Nand function is not associative, so it is not causal invariant"
 - Kind: property of a system
 - Topic: causal invariance
-- Concepts: CausalInvariance, Associativity, CriticalPair
+- Concepts: CausalInvariance, CriticalPair
+- Other concepts: Associativity
 - Readings:
   1. For a binary operation f on a finite alphabet, the string system {xy -> f(x,y)} is totally branch-pair causal invariant iff f is associative : provable ; it terminates (length drops by one), its critical pairs come from overlaps xyz and give f(f(x,y),z) and f(x,f(y,z)), single letters and normal forms, so it is locally confluent iff f is associative. The examples (Xor {TT -> F, TF -> T, FT -> T, FF -> F}, And, Nand) are decided by decide; Nand fails on TTF, which reduces to T or to F.
   2. The Xor and And systems are graph causal invariant (the page's own definition) : refutable ; from TTTT the left-to-right run gives the causal chain e1 -> e2 -> e3, the pairs-first run gives e1 -> e3 <- e2, so the causal graphs differ although both are confluent. This is a second, natural witness of the B' phenomenon.
@@ -2825,10 +2881,11 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Consider, for example, the rule AA -> AAB. With initial condition AABAA the rule is causal invariant, but with initial condition AAA it is not"
 - Kind: property of a system
 - Topic: causal invariance
-- Concepts: BranchPairCausalInvariance, Reachability
+- Concepts: BranchPairCausalInvariance
+- Other concepts: Reachability
 - Readings:
   1. Branch-pair reading: locally confluent on the states reachable from AABAA, not from AAA : provable ; from AABAA every reachable string has the form A A B^i A A B^j, whose two AA redexes never overlap, so branch pairs commute; from AAA the branch pair (AABA, AAAB) never joins, because AA -> AAB never changes a final B and strings reachable from AABA always end in BA (an AA at the end never reappears).
-  2. Graph reading : not addressed ; the system does not terminate, so graph causal invariance needs the fair-run definition.
+  2. Graph reading : open, not addressed ; the system does not terminate, so graph causal invariance needs the fair-run definition.
 - Mathlib: none
 - Difficulty: low
 
@@ -2840,7 +2897,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Concepts: TotalCausalInvariance, Confluence, LocalConfluence
 - Readings:
   1. Total branch-pair causal invariance (local confluence of the whole relation) is confluence : refutable without termination ; System Four is totally locally confluent (its only critical pairs, from B and from C, join) and not confluent; provable with termination (Newman).
-  2. Total graph causal invariance is confluence : refutable both ways ; A' and B'.
+  2. Total graph causal invariance is confluence : refutable both ways ; Systems A and B'. System A is graph causal invariant from every string (each complete run rewrites every A once, with no causal edges) and not confluent; B' is confluent and not graph causal invariant from AAAA. A' is not a witness: from AAAA its complete runs have 2 events and 1.
 - Mathlib: as in AAToAABInitialConditionDependence
 - Difficulty: low (done in formal/)
 - Notes: CausalInvariance.md says section 5.2 calls branch-pair causal invariance "essentially the confluence property"; in 5.2 the parenthesis is about total causal invariance, as the quote shows.
@@ -2891,7 +2948,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Concepts: TotalCausalInvariance, RuleSignature, CriticalPair
 - Readings:
   1. There are 14 classes and exactly two are not totally branch-pair causal invariant : refutable ; the count 14 is right (Burnside over S3 on ordered pairs of rules: (81 + 3)/6), but only {A -> B, A -> C} fails. The cyclic rule {A -> B, B -> A} has no critical pairs (its left-hand sides are different letters), so it is totally locally confluent, and even confluent (each string's reachable set is strongly connected); 5.4 itself says that over two letters this same rule is totally causal invariant "through cyclic behavior".
-  2. The same under a reading that requires termination : the cyclic rule then fails, but so would A -> A-type rules elsewhere counted as causal invariant; no such reading is stated.
+  2. The same under a reading that requires termination : open ; the cyclic rule then fails, but so would A -> A-type rules elsewhere counted as causal invariant; no such reading is stated.
 - Mathlib: as in SmallStringRuleClassesTotalCausalInvariance
 - Difficulty: low
 - Notes: {A -> B, A -> C} is System A of CausalInvariance.md, which the Technical Introduction itself presents as the non-causal-invariant example.
@@ -2982,7 +3039,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Also: section 5.11: "This rule is causal invariant, but never evolves to a definite state, and instead keeps growing forever."
 - Kind: property of a system
 - Topic: causal invariance
-- Concepts: InfiniteRun, Fairness, CausalGraph
+- Concepts: Fairness, CausalGraph
+- Other concepts: InfiniteRun
 - Readings:
   1. For {A -> BB, B -> A} from A, every infinite run has the same infinite causal graph up to isomorphism : refutable ; the unfair run that always rewrites the first letter (A, BB, AB, BBB, ABB, ...) has a chain as its causal graph, while the generational run's causal graph branches.
   2. Every fair infinite run (each enabled redex eventually rewritten) has the same causal graph up to isomorphism : provable ; the rule is orthogonal (distinct single-letter left-hand sides), so the fair-run version of milestone 2 applies.
@@ -3072,7 +3130,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The final “spacetime” cellular automaton pattern is the same, but the foliation defines a specific order for building it up."
 - Kind: theorem-like
 - Topic: causal invariance
-- Concepts: CellularAutomaton, Foliation, Encoding
+- Concepts: Foliation
+- Other concepts: CellularAutomaton, Encoding
 - Readings:
   1. For the page's encoding of rule 30 (two end-cap transformations and eight case transformations), every complete updating order decodes to the same space-time pattern as synchronous rule 30 : provable ; the encoding's events at different cells are independent (non-overlapping), so this is the reachable non-overlap situation of CausalInvariance.md.
 - Mathlib: not searched
@@ -3206,9 +3265,10 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But causal invariance then implies the equivalence of foliations[dash]and establishes local gauge invariance."
 - Kind: implication
 - Topic: causal invariance
-- Concepts: CausalInvariance, LocalGaugeInvariance, Foliation
+- Concepts: CausalInvariance, Foliation
+- Other concepts: LocalGaugeInvariance
 - Readings:
-  1. Discrete: all foliations of the multiway graph give isomorphic causal graphs : as CausalInvarianceGivesGeneralCovariance (definitional or refutable by reading).
+  1. Discrete: all foliations of the multiway graph give isomorphic causal graphs : definitional, as CausalInvarianceGivesGeneralCovariance (definitional or refutable by reading).
   2. This is local gauge invariance of a limiting field theory : hole ; no gauge group, bundle or connection is constructed.
 - Mathlib: not searched
 - Difficulty: research
@@ -3218,7 +3278,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Henceforth, we assume that special relativity holds (i.e. that all update rules referenced are causal-invariant)."
 - Kind: implication
 - Topic: causal invariance
-- Concepts: CausalInvariance, LorentzCovariance
+- Concepts: CausalInvariance
+- Other concepts: LorentzCovariance
 - Readings:
   1. Causal invariance is the hypothesis under which special relativity holds : hole ; it rests on the paper's section 2 (the lead's pages); under the branch-pair reading, systems B and B' of CausalInvariance.md show that causal invariance does not even give isomorphic causal graphs, and under the graph reading Lorentz covariance needs the continuum limit.
 - Mathlib: none.
@@ -3282,7 +3343,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For the more general case of an arbitrary multiway evolution, Newman’s lemma and the critical pair lemma together imply that, for a multiway system in which every branch eventually terminates, the convergence of all branch pairs is not only a necessary condition for causal invariance, but also a sufficient one."
 - Kind: equivalence
 - Topic: causal invariance
-- Concepts: CausalInvariance, BranchPair, Termination, LocalConfluence, Confluence, NewmansLemma, CriticalPairLemma
+- Concepts: CausalInvariance, BranchPair, Termination, LocalConfluence, Confluence, CriticalPairLemma
+- Other concepts: NewmansLemma
 - Readings:
   1. Causal invariance as the paper's Definition 12 (isomorphic causal graphs of all complete runs), branch pairs as one-step divergences from reachable states, termination from the initial condition : refutable both ways ; necessity fails for System A' (AA -> B from AAA: terminating, graph causal invariant, the branch pair (BA, AB) never converges; System A likewise), sufficiency fails for System B' (AA -> A from AAAA: terminating, every branch pair converges, but the left-to-right run gives the chain e0 -> e1 -> e2 and the pairs-first run gives e0 -> e2 <- e1) and for System B.
   2. Causal invariance read as confluence : provable ; "confluent implies every branch pair converges" is trivial, and the converse is Newman's lemma on the reachable states. The critical pair lemma is not needed in this reading.
@@ -3310,7 +3372,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Since Newman’s lemma guarantees that critical pair convergence implies confluence for terminating rewriting systems, it follows that multiway invariance implies causal invariance for any non-infinite multiway evolution."
 - Kind: implication
 - Topic: causal invariance
-- Concepts: MultiwayInvariance, CausalInvariance, NewmansLemma, Termination
+- Concepts: MultiwayInvariance, CausalInvariance, Termination
+- Other concepts: NewmansLemma
 - Readings:
   1. Multiway invariance as local confluence (MultiwayInvarianceDefinition reading 3), causal invariance as confluence, terminating : provable ; Newman's lemma, done in formal/.
   2. The same with causal invariance as Definition 12 : refutable ; System B' is terminating and locally confluent but not graph causal invariant.
@@ -3404,7 +3467,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The condition of causal invariance guarantees that the causal graphs produced by different choices of updating sequence in the hypergraph (and therefore different choices of relativistic gauge) will all ultimately be isomorphic, which in turn guarantees compatibility with general covariance in the continuum limit."
 - Kind: implication
 - Topic: causal invariance
-- Concepts: CausalInvariance, GraphCausalInvariance, BranchPairCausalInvariance, GeneralCovariance
+- Concepts: CausalInvariance, GraphCausalInvariance, BranchPairCausalInvariance
+- Other concepts: GeneralCovariance
 - Readings:
   1. Graph reading: causal invariance makes the causal graphs of all updating orders isomorphic : definitional ; a tautology.
   2. Branch-pair reading : refutable ; Systems B and B' (the CausalInvariance.md row "Causal invariant rules produce the same causal graph whatever the updating order"), B' even under total causal invariance.
@@ -3457,7 +3521,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "‘Causal Invariance’ is defined as a property of multiway systems whereby all possible evolution paths yield causal networks that are (eventually) isomorphic as directed acyclic graphs."
 - Kind: definition
 - Topic: causal invariance
-- Concepts: CausalInvariance, CausalNetwork, DirectedAcyclicGraph
+- Concepts: CausalInvariance, CausalNetwork
+- Other concepts: DirectedAcyclicGraph
 - Readings:
   1. For any two finite evolution paths from the initial state there are extensions whose causal graphs are isomorphic as DAGs : definitional ; 'Eventually' must be made a quantifier; the definition must also say whether the extensions end in a common state (branch-pair reading) or not (graph reading), and the two differ (see ConfluenceNecessaryNotSufficientForCausalInvariance).
 - Mathlib: no directed-graph isomorphism of DAGs beyond quiver isomorphisms; SimpleGraph.Iso is undirected
@@ -3557,7 +3622,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "And basically it just requires that the rulial multiway graph is sufficiently connected[dash]which is guaranteed if there’s causal invariance (so there’s nothing like an “event horizon” anywhere)."
 - Kind: implication
 - Topic: causal invariance
-- Concepts: CausalInvariance, Confluence, ComputationUniversality
+- Concepts: CausalInvariance, Confluence
+- Other concepts: ComputationUniversality
 - Readings:
   1. Causal invariance (branch-pair) implies that the multiway graph is strongly connected : refutable ; System B' of CausalInvariance.md (AA -> A from AAAA) resolves every branch pair from every string, yet its multiway graph is acyclic and ends in the normal form A.
   2. Causal invariance implies that any two reachable states have a common descendant (no "horizon" between branches) : provable with termination (Newman's lemma), refutable without it (System Four of CausalInvariance.md).
@@ -3607,7 +3673,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "all causal invariant multiway systems may be considered to have been “derived” by an appropriate application of a Knuth[dash]Bendix completion procedure from a previously “uncompleted” non-causal invariant system"
 - Kind: theorem-like
 - Topic: causal invariance
-- Concepts: KnuthBendixCompletion, TotalCausalInvariance, QuantumMeasurement
+- Concepts: KnuthBendixCompletion, TotalCausalInvariance
+- Other concepts: QuantumMeasurement
 - Readings:
   1. Every causal invariant system R has a non-causal-invariant R0 with the same equational theory whose completion is R : refutable ; witness R = the empty system: a non-causal-invariant R0 has a branch pair t1 <- s -> t2 that does not join, so t1 and t2 are distinct strings its congruence identifies, while the empty system's congruence is equality.
   2. Every causal invariant R contains a non-causal-invariant subsystem R0 with R = R0 plus completion rules : refutable ; R = {A -> B}: its only proper subsystem is empty, which is causal invariant.
@@ -3659,8 +3726,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Concepts: CausalInvariance, Confluence, LocalConfluence, Ruliad, RulialMultiwaySystem
 - Readings:
   1. Branch-pair reading: the rewriting relation of all rules is locally confluent and confluent : provable ; the set of all rules is closed under inversion, so the relation is symmetric (each step is undone by the inverse rule at the same position), and for a symmetric relation any two reducts b, c of a join at a itself. Low difficulty, a few lines from Relation.ReflTransGen.symmetric.
-  2. Graph reading (every complete run has an isomorphic causal graph): vacuously true ; with all rules every nonempty string has a successor, so there are no complete runs, and Piskunov's definition says nothing. Under the fair-infinite-run reading of CausalInvariance.md it is open.
-  3. That this property gives consistency of an observer's sequentialized view (the claim it supports, section Observers Like Us: causal invariance "seems ultimately to be guaranteed by the fundamental structure of the ruliad", verified) : see CausalInvarianceGivesSameCausalGraphsAcrossFrames ; reading 1 is too weak to give it.
+  2. Graph reading (every complete run has an isomorphic causal graph) : provable, vacuously true ; with all rules every nonempty string has a successor, so there are no complete runs, and Piskunov's definition says nothing. Under the fair-infinite-run reading of CausalInvariance.md it is open.
+  3. That this property gives consistency of an observer's sequentialized view (the claim it supports, section Observers Like Us: causal invariance "seems ultimately to be guaranteed by the fundamental structure of the ruliad", verified) : refutable, see CausalInvarianceGivesSameCausalGraphsAcrossFrames ; reading 1 is too weak to give it.
 - Mathlib: Relation.ReflTransGen.symmetric, Relation.Join; the confluence definitions are in formal/.
 - Difficulty: low
 - Notes: reading 1 is a clean, cheap theorem worth having, because it shows that ruliad-level causal invariance is trivial and carries no physical information.
@@ -3737,10 +3804,11 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But now we see causal invariance in action: even though different updates occur at different times, the graph of causal relationships between updating events is always the same."
 - Kind: property of a system
 - Topic: causal invariance
-- Concepts: CausalGraph, CausalInvariance, UpdatingOrder
+- Concepts: CausalGraph, CausalInvariance
+- Other concepts: UpdatingOrder
 - Readings:
   1. Complete runs: System Sort is graph causal invariant from every initial string : provable ; no two enabled events share a token (two occurrences of BA cannot overlap), which is the reachable non-overlap hypothesis of the second milestone of CausalInvariance.md, under which every complete run is a permutation of one event set with one causal graph. The figure's string BBAAAABAABBABBBBBAAA and the boosted run of the Deriving Special Relativity section, (BA)^10 with 55 events in every complete run, are instances.
-  2. The figures' runs are 15-step random partial runs : as finite partial runs their causal graphs differ in size; each is a downward-closed part of the one complete causal graph, which is the precise sense of "always the same".
+  2. The figures' runs are 15-step random partial runs : provable ; as finite partial runs their causal graphs differ in size; each is a downward-closed part of the one complete causal graph, which is the precise sense of "always the same".
   3. As a consequence of branch-pair causal invariance alone : refutable ; Systems B and B'.
 - Mathlib: as for SortingCausalGraphIsGrid.
 - Difficulty: medium (reading 1, once the non-overlap theorem exists); low per instance by `decide`
@@ -3754,7 +3822,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Concepts: CausalInvariance, CausalGraph, BranchPair
 - Readings:
   1. Literal: in the causal graph of a causal invariant system, two causal paths from one event always reach a common later event : refutable under both readings ; System Fork. Its two complete runs (A -> BB -> CB -> CC and A -> BB -> BC -> CC) have the same causal graph, e0 -> e1 and e0 -> e2, so it is graph causal invariant; its branch pair (CB, BC) resolves at CC, so it is branch-pair causal invariant (and terminating and confluent); yet the paths e0 -> e1 and e0 -> e2 never merge.
-  2. Reread as paths of the multiway graph (the essay's own definition, StringRuleBranchPairsMergeInOneStep) : graph reading refutable, System A; branch-pair reading true of branch pairs by definition and of arbitrary branches only with termination (System Four). This is the glossary row "When causal invariance exists, every branch must eventually merge" of CausalInvariance.md.
+  2. Reread as paths of the multiway graph (the essay's own definition, StringRuleBranchPairsMergeInOneStep) : refutable ; graph reading refutable, System A; branch-pair reading true of branch pairs by definition and of arbitrary branches only with termination (System Four). This is the glossary row "When causal invariance exists, every branch must eventually merge" of CausalInvariance.md.
 - Mathlib: as in formal/.
 - Difficulty: low
 - Notes: the sentence misstates the essay's own definition, which is about branches of the multiway graph, not paths of a causal graph.
@@ -3767,7 +3835,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Concepts: CausalInvariance, MultiwayStatesGraph, CausalGraph, MultiwayCausalGraph
 - Readings:
   1. A closed timelike curve is a directed cycle in the multiway states graph; no causal invariant system has one : refutable under both readings ; System Flip is deterministic (one run), has no branch pairs (so it is branch-pair causal invariant and confluent), gives the same causal graph on every run (graph causal invariant under the fair-run reading, and vacuously under the complete-run reading, since it has no complete run), and has the cycle A -> B -> A. The essay's own example, System CTC, is even totally branch-pair causal invariant: its two critical pairs ABA -> (BABA, AA) and BAB -> (AB, BBAB) join (BABA -> ABA -> AA; AB -> BAB and BBAB -> BAB), checked over every string up to length 7, while it has the cycle ABA -> BABA -> ABA. Under the graph reading System CTC is not causal invariant (complete runs ABA -> AA and ABA -> BABA -> ABA -> AA have 1 and 3 events).
-  2. A closed timelike curve is a directed cycle in the causal graph of one run : no such cycle exists in any system, causal invariant or not ; the causal graph of a run is acyclic by construction (an event depends only on earlier events), provable, low.
+  2. A closed timelike curve is a directed cycle in the causal graph of one run : provable, no such cycle exists in any system, causal invariant or not ; the causal graph of a run is acyclic by construction (an event depends only on earlier events), provable, low.
 - Mathlib: Relation.TransGen for cycles; the rest in formal/.
 - Difficulty: low
 - Notes: the essay's "this loop also occurs in the causal graph" refers to the multiway causal graph, which identifies events by state and position and so inherits cycles from the states graph. The claim holds for neither reading of causal invariance, and its own example refutes it under the branch-pair reading.
@@ -3824,7 +3892,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Readings:
   1. B consumes a token (relation) produced by A : definitional ; the glossary and TI 5.7 definition, used in formal/.
   2. B would not be enabled had A not occurred (counterfactual) : definitional, and different from 1 ; with deletions (empty right-hand sides) an event can become enabled because another removed what separated its inputs, without consuming its output (see UpdateOrderFreeWithinCausalConstraint), so 2 adds edges 1 misses.
-  3. "Overlap" of inputs and outputs read on vertices rather than relations : different from 1 ; see CausalDependenceSharedElements.
+  3. "Overlap" of inputs and outputs read on vertices rather than relations : definitional, different from 1 ; see CausalDependenceSharedElements.
 - Mathlib: none
 - Difficulty: low
 
@@ -3833,7 +3901,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The standard algebraic properties of these relations, such as transitivity [...] then follow by elementary combinatorics."
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: ChronologicalPrecedence, CausalPrecedence, CausalGraph
+- Concepts: CausalPrecedence, CausalGraph
+- Other concepts: ChronologicalPrecedence
 - Readings:
   1. Chronological precedence (a future-directed path of length at least one) and causal precedence are transitive : provable ; path concatenation.
 - Mathlib: `Relation.TransGen.trans`, `Relation.ReflTransGen.trans`
@@ -3844,12 +3913,13 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "standard algebraic properties of the chronological and causal future and past, such as the fact that the interiors of past and future light cones are always strict supersets of the light cones themselves"
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: ChronologicalFuture, CausalFuture, CausalGraph
+- Concepts: ChronologicalFuture, CausalGraph
+- Other concepts: CausalFuture
 - Readings:
   1. I+(S) = I+(I+(S)) for chronological futures in a causal graph (equation 33, paraphrased) : refutable ; for the one-edge graph x -> y, I+({x}) = {y} and I+(I+({x})) = I+({y}) is empty. In a Lorentzian manifold the identity holds because I+ is open; on a discrete graph it fails.
   2. J+(S) = J+(J+(S)) : provable ; reflexive-transitive closure is idempotent.
   3. I+(S) ⊆ J+(S) : provable.
-  4. The prose "interiors ... are always strict supersets of the light cones": refutable ; the formula itself puts I+ inside J+, and the inclusion is not strict when the graph has no edges out of S (both empty, or J+ = S).
+  4. The prose "interiors ... are always strict supersets of the light cones" : refutable ; the formula itself puts I+ inside J+, and the inclusion is not strict when the graph has no edges out of S (both empty, or J+ = S).
 - Mathlib: `Relation.TransGen`, `Relation.ReflTransGen`
 - Difficulty: low
 - Notes: equation 34 as printed reads J−(S) = I−(I−(S)), a typo for J−(J−(S)).
@@ -3860,7 +3930,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Also: PDF page 18, Definition 25: "A “discrete Cauchy surface” in M is an achronal set of updating events whose discrete Cauchy development is M."
 - Kind: definition
 - Topic: causal graphs and causal sets
-- Concepts: DiscreteCauchySurface, Achronal, CauchyDevelopment
+- Concepts: DiscreteCauchySurface
+- Other concepts: Achronal, CauchyDevelopment
 - Readings:
   1. Definition 16 on a finite causal graph : definitional but vacuous ; every finite path has endpoints, so the condition holds for every set, and in a causal graph with an initial event no path is past-endless.
   2. Definition 25 (achronal, with Cauchy development everything) : definitional and meaningful on locally finite causal graphs, with inextendible paths read as maximal ones; on a finite DAG a Cauchy surface is an achronal set meeting every maximal chain.
@@ -3873,7 +3944,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "causal disconnections in spacetime, such as event horizons and apparent horizons, are now represented as literal disconnections in the combinatorial structure of the causal graph"
 - Kind: definition
 - Topic: causal graphs and causal sets
-- Concepts: EventHorizon, CausalDisconnection, Reachability
+- Concepts: EventHorizon
+- Other concepts: CausalDisconnection, Reachability
 - Readings:
   1. An event horizon of a region R is the boundary of the set of events from which no event of a given terminal set (future infinity) is reachable : definitional ; a reachability notion on a locally finite DAG, well defined for infinite causal graphs with a chosen notion of future infinity (ends of the graph).
   2. These coincide with continuum horizons in a limit : hole.
@@ -3885,7 +3957,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In other words, if the input for update V comes from the output of update U, then U must already have happened before V can be done. But so long as this constraint is satisfied, we can pick whatever order of updates we want"
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: CausalGraph, LinearExtension, Run
+- Concepts: CausalGraph, LinearExtension
+- Other concepts: Run
 - Readings:
   1. For string rules with non-empty left- and right-hand sides, every linear extension of the causal order of a run is a run with the same events and the same final state : provable ; each event's input tokens are produced only by its causal predecessors, consumed by no one else, and stay contiguous because no event deletes the tokens between them.
   2. For all string rules : refutable ; with a deletion, {C -> (empty), AB -> D} from ACB, the run deleting C then rewriting AB has no causal edge (the second event consumes nothing the first produced), yet the reverse order is not a run; with an insertion ({(empty) -> D}) the event has no causal predecessors but its position is defined by later tokens.
@@ -3910,7 +3983,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "A -> AA has a causal graph starting from A that is a binary tree"
 - Kind: property of a system
 - Topic: causal graphs and causal sets
-- Concepts: CausalGraph, Tree
+- Concepts: CausalGraph
+- Other concepts: Tree
 - Readings:
   1. Every causal graph of a run of A -> AA from A is a rooted tree in which each vertex has at most two children; the generational run gives the complete binary tree : provable ; each event consumes one token, so in-degree is at most one, and produces two.
 - Mathlib: `SimpleGraph.IsTree`, `Digraph`
@@ -3933,7 +4007,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Also: section 5.14: "(The actual graph is essentially the Hasse diagram of the poset (e.g. [69]).)"
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: CausalGraph, HasseDiagram, CausalSet
+- Concepts: CausalGraph, CausalSet
+- Other concepts: HasseDiagram
 - Readings:
   1. The causal graph is the Hasse diagram (transitive reduction) of its causal order : refutable ; {A -> BC, B -> D, DC -> E} from A has the unique run A, BC, DC, E with edges e1 -> e2, e2 -> e3 and e1 -> e3, the last not a covering relation.
   2. The reflexive-transitive closure of the causal graph is a partial order : provable (formal/).
@@ -3946,7 +4021,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Also: section 5.14: "And here are all 76 possible causal orderings that visit any six nodes starting with node 1"
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: LinearExtension, YoungTableau, Involution
+- Concepts: LinearExtension
+- Other concepts: YoungTableau, Involution
 - Readings:
   1. In the quadrant grid causal graph of BA -> AB, the causal orderings of n events starting at the corner (sequences of order ideals growing one event at a time) number as many as the involutions of an n-set : provable ; they are the standard Young tableaux with n cells, and the sum over shapes of their numbers is the number of involutions (Robinson-Schensted). For n = 6 the count 76 is checkable by decide.
 - Mathlib: `YoungDiagram`, `SemistandardYoungTableau`; no Robinson-Schensted
@@ -3969,7 +4045,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For rules that depend on only one relation, the causal graph is always just a tree"
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: CausalGraph, Tree
+- Concepts: CausalGraph
+- Other concepts: Tree
 - Readings:
   1. With token dependency, if every event consumes exactly one relation, each event has at most one causal parent, so the causal graph is a forest, and a tree when the initial state is one relation or an initial event is added : provable.
   2. With 6.1's element-sharing dependency : refutable ; events on relations that share an element get extra edges.
@@ -3981,7 +4058,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Whenever this happens, there is no way to make a progressive foliation in which events in future slices systematically depend only on events in earlier slices."
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: Foliation, DirectedCycle, CausalGraph
+- Concepts: Foliation, CausalGraph
+- Other concepts: DirectedCycle
 - Readings:
   1. A directed graph has a layering into slices with every edge going to a strictly later slice iff it has no directed cycle : provable.
 - Mathlib: `Relation.TransGen`, `IsStrictOrder`
@@ -3992,7 +4070,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "(Note that if an “initial creation event” to create the initial conditions was added, then the causal graphs would again be connected.)"
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: CausalGraph, InitialEvent, Connectivity
+- Concepts: CausalGraph
+- Other concepts: InitialEvent, Connectivity
 - Readings:
   1. For rules with non-empty left-hand sides, every event is reachable from the initial event : provable ; by induction on the run, each event consumes a token produced earlier or initially.
   2. For rules with an empty left-hand side : refutable ; the string system { -> A, -> B} of 5.4 and 5.16 has events with no input, isolated in the causal graph.
@@ -4004,7 +4083,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The result will always be a superset of the actual effect of a change in the initial condition"
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: CausalGraph, CausalCone, Perturbation
+- Concepts: CausalGraph, CausalCone
+- Other concepts: Perturbation
 - Readings:
   1. Under a fixed deterministic updating order, the relations that differ after perturbing relation r are contained in the future causal cone of r in the unperturbed evolution : refutable ; rule {{x,y},{y,z}} -> {{x,z}} on {{1,2},{2,3},{3,4}}: the first match ({1,2},{2,3}) fires and {3,4} survives; reversing {1,2} to {2,1} disables it, the match ({2,3},{3,4}) fires instead and consumes {3,4}, which is not in the causal future of {1,2} in the original run.
   2. The affected relations lie in the future cone of r in the multiway causal graph (over all orders) : open ; not checked.
@@ -4101,7 +4181,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "consider the string substitution system BA -> AB, starting from ...BABABA... The causal graph for the evolution of this system can be drawn as a grid"
 - Kind: property of a system
 - Topic: causal graphs and causal sets
-- Concepts: CausalGraph, StringSubstitutionSystem
+- Concepts: CausalGraph
+- Other concepts: StringSubstitutionSystem
 - Readings:
   1. For BAtoAB from (BA)^n, every complete run has the causal graph on events (k, l), 1 <= k <= l <= n (the k-th B passes the l-th A), with edges (k, l) -> (k, l+1) and (k, l) -> (k-1, l) : provable ; the B of lineage k passes the A's in the order l = k, ..., n and the A of lineage l passes the B's in the order k = l, ..., 1, whatever the run. Checked for n = 2, 3, 4.
   2. From the bi-infinite string ...BABA...: the full grid Z^2 with edges (k,l) -> (k,l+1), (k-1,l) : provable ; needs infinite (fair) runs, the open question of CausalInvariance.md.
@@ -4114,7 +4195,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the number of causal edges that cross spacelike hypersurfaces would correspond to energy, and the number that cross timelike hypersurfaces would correspond to momentum"
 - Kind: definition
 - Topic: causal graphs and causal sets
-- Concepts: Energy, Momentum, CausalEdgeFlux, Foliation
+- Concepts: CausalEdgeFlux, Foliation
+- Other concepts: Energy, Momentum
 - Readings:
   1. Flux through slice t of a foliation tau := card {(e, f) edge : tau(e) <= t < tau(f)} : definitional ; well-formed on finite causal graphs.
   2. A combinatorial consequence: in a run of a string system, the number of causal edges crossing the cut after the m-th event is at most the length of the m-th state (each crossing edge is carried by a token alive at the cut) : provable ; low; for length-preserving rules this bounds the "energy" by a conserved quantity.
@@ -4128,7 +4210,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the conservation of energy becomes essentially the statement that the overall density of events in the causal network does not change as we progress through successive spacelike surfaces."
 - Kind: equivalence
 - Topic: causal graphs and causal sets
-- Concepts: EnergyConservation, Foliation, CausalEdgeFlux
+- Concepts: Foliation, CausalEdgeFlux
+- Other concepts: EnergyConservation
 - Readings:
   1. Energy conservation := the flux through slice t of a foliation is independent of t : definitional ; then it is a property a given system may or may not have. On the infinite BAtoAB grid with horizontal slices the flux per unit length is constant: provable (medium, infinite runs).
   2. It holds whenever the hypergraph is "in dynamic equilibrium" (next sentence) : open ; equilibrium is undefined.
@@ -4166,7 +4249,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Closed timelike curves correspond to loops in the causal graph, and with some rules they can occur."
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: ClosedTimelikeCurve, CausalGraph, MultiwayCausalGraph
+- Concepts: CausalGraph, MultiwayCausalGraph
+- Other concepts: ClosedTimelikeCurve
 - Readings:
   1. The causal graph of a run (CausalGraphDefinitionRestated) can have a directed cycle : refutable ; every edge goes from an earlier to a later event of the run, so the graph is acyclic for every rule (provable, low).
   2. A quotient causal graph (events identified when they are the same rule applied to the same state at the same place, as in a multiway causal graph whose states repeat) can have cycles : provable ; A -> B, B -> A from A has a two-state cycle in its states graph and a cycle of events in the quotient.
@@ -4191,7 +4275,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In our systems, it is probably the case that singularities must be enclosed in event horizons, in the analog of the cosmic censorship hypothesis."
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: Singularity, EventHorizon, NormalForm
+- Concepts: EventHorizon, NormalForm
+- Other concepts: Singularity
 - Readings:
   1. Every reachable normal form lies behind a horizon (no branch through it has a common descendant with the rest) : refutable for confluent systems with a normal form ; e.g. AA -> A from AAAA (system B') terminates at A, which every branch reaches, so the singularity is not hidden. A precise "enclosed" would have to exclude this.
   2. Hedged conjecture about "our systems" : open.
@@ -4221,7 +4306,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Readings:
   1. Token reading (the parenthesis): event j depends on event i when j consumes a token i produced : definitional ; the definition used in formal/ (causalGraph); acyclic because edges go forward in the run (provable, low).
   2. Counterfactual reading ("only applicable as a consequence"): j depends on i when j would not be enabled without i : definitional but differs from reading 1 ; with the rule A -> A, an event consuming the A produced by an earlier event is token-dependent on it, yet an event at the same place was enabled anyway.
-  3. "of an abstract rewriting system": in an abstract rewriting system there are no tokens, so neither reading is defined there : ill-formed at that generality ; the definition needs a token-event structure (strings, hypergraphs).
+  3. "of an abstract rewriting system": in an abstract rewriting system there are no tokens, so neither reading is defined there : definitional, ill-formed at that generality ; the definition needs a token-event structure (strings, hypergraphs).
 - Mathlib: RelIso for isomorphism; Relation.ReflTransGen for the causal order.
 - Difficulty: low (strings, done in formal/), medium (hypergraphs)
 - Notes: the quote spans the Figure 7 caption, hence the "[...]".
@@ -4244,7 +4329,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The transitive reduction of a causal network therefore forms a Hasse diagram for the causal partial order relation on the hypergraph"
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: CausalGraph, TransitiveReduction, CausalSet, CovBy
+- Concepts: CausalGraph, TransitiveReduction, CausalSet
+- Other concepts: CovBy
 - Readings:
   1. With the causal partial order taken as the reflexive-transitive closure of the causal network, the transitive reduction (pairs related by the transitive closure and by no longer path) equals the covering relation of that order, and the order is recovered from it : provable. For a run indexed by Fin n or ℕ the order is locally finite, and Mathlib's le_iff_reflTransGen_covBy gives the recovery.
 - Mathlib: le_iff_reflTransGen_covBy (loogle: [PartialOrder α] [LocallyFiniteOrder α], x ≤ y ↔ Relation.ReflTransGen (· ⋖ ·) x y, in Mathlib.Order.Interval.Finset.Basic); CovBy; reflTransGen_wcovBy_eq_reflTransGen_covBy. Searched for a transitive-reduction definition: nothing found.
@@ -4256,7 +4342,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "All other pairs of updating events that are not connected by directed edges in the causal network (and which therefore form antichains in the associated causal partial order) may be considered to be spacelike-separated"
 - Kind: implication
 - Topic: causal graphs and causal sets
-- Concepts: CausalGraph, CausalSet, Antichain
+- Concepts: CausalGraph, CausalSet
+- Other concepts: Antichain
 - Readings:
   1. Literal: two events with no edge between them in the causal network are incomparable in the causal order : refutable. Witness: System B' reduced left to right has the causal network e0 -> e1 -> e2 with no edge between e0 and e2, yet e0 precedes e2.
   2. With "directed paths" for "directed edges" (the wording of the previous sentence) : definitional.
@@ -4268,7 +4355,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "An updating event x “strictly chronologically precedes” an updating event y, denoted x < y, if there exists a future-directed causal (i.e. non-spacelike) path through the causal network connecting vertices x and y. Definition 6 An updating event x “causally precedes” an updating event y, denoted x ≺ y, if either x strictly causally precedes y, or x = y."
 - Kind: definition
 - Topic: causal graphs and causal sets
-- Concepts: CausalPrecedence, ChronologicalPrecedence, CausalSet
+- Concepts: CausalPrecedence, CausalSet
+- Other concepts: ChronologicalPrecedence
 - Readings:
   1. x < y iff a nonempty directed path leads from x to y (TransGen of the causal network); x ≺ y iff x < y or x = y (ReflTransGen) : definitional.
   2. Chronological precedence (Definition 4) as a "timelike" path, distinct from a "lightlike" one : definitional but not well-defined. The paper says lightlike paths are those "on the boundary of discrete light cones" without defining that boundary combinatorially.
@@ -4294,7 +4382,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "one can easily see that the interiors of discrete past and future light cones are strict supersets of the light cones themselves"
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: ChronologicalFuture, CausalFuture, CausalSet
+- Concepts: ChronologicalFuture, CausalSet
+- Other concepts: CausalFuture
 - Readings:
   1. Equation 7 (paraphrase): I−(S) = I−(I−(S)) ⊂ J−(S) = J−(J−(S)), and the same for the futures. The idempotence of I− on a causal network : refutable. In a finite strict order, a maximal element of a nonempty I−(S) is not in I−(I−(S)); witness: the 2-chain a < b with S = {b} gives I−(S) = {a} and I−(I−(S)) = ∅. (In a Lorentzian manifold the identity holds because chronological precedence is open; it does not survive discretization.)
   2. J−(J−(S)) = J−(S) : provable (reflexive and transitive).
@@ -4308,7 +4397,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In other words, we see explicitly that the object that one obtains by performing a transitive reduction on a causal network produced by a Wolfram model evolution is exactly a causal set in the conventional sense"
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: TransitiveReduction, CausalGraph, CausalSet, CovBy
+- Concepts: TransitiveReduction, CausalGraph, CausalSet
+- Other concepts: CovBy
 - Readings:
   1. Literal: the transitive reduction of the causal network of a run, as a binary relation, satisfies Definition 9 (acyclicity, transitivity, local finiteness) : refutable. Witness: System B' (AA -> A from AAAA) reduced left to right; its causal network e0 -> e1 -> e2 is its own transitive reduction, and equation 13 would require e0 ≺ e2. Any run whose causal order contains a chain of three events is a witness.
   2. The reflexive-transitive closure of the causal network of a run is a causal set, a locally finite partial order : provable. For a run indexed by Fin n it is finite; for a run indexed by ℕ, every predecessor of event j has index below j, so every past and every interval is finite.
@@ -4322,7 +4412,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "A “causal set”, denoted C, is a set equipped with a binary relation, denoted ≺, which satisfies (most of ) the axioms of a partial order relation, namely acyclicity/antisymmetry [...] and transitivity [...] in addition to exhibiting the property of “local finiteness”"
 - Kind: definition
 - Topic: causal graphs and causal sets
-- Concepts: CausalSet, OrderInterval, LocalFiniteness
+- Concepts: CausalSet, OrderInterval
+- Other concepts: LocalFiniteness
 - Readings:
   1. A causal set is a set with a reflexive, antisymmetric, transitive relation whose intervals I[x, y] = Fut(x) ∩ Past(y) (equations 14 to 16) are finite : definitional; Bombelli, Lee, Meyer and Sorkin's definition.
   2. The irreflexive variant (page 11, equation 19): irreflexive and transitive, with finite intervals : definitional; equivalent to reading 1 by adding or removing the diagonal.
@@ -4348,7 +4439,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the rational numbers Q are discrete and locally countable, without being locally finite"
 - Kind: property of a system
 - Topic: causal graphs and causal sets
-- Concepts: LocalFiniteness, LocalCountability
+- Concepts: none
+- Other concepts: LocalFiniteness, LocalCountability
 - Readings:
   1. ℚ with its usual order is locally countable and not locally finite : provable; ℚ is countable, and [0, 1] ∩ ℚ is infinite because ℚ is densely ordered.
   2. ℚ is discrete : refutable under every standard reading. In the order sense ℚ is dense (no element covers another); in its usual topology no singleton is open.
@@ -4407,7 +4499,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "It is in this sense that the Wolfram model may be thought of as constituting a deterministic algorithmic procedure for generating causal sets, based upon rewriting rules defined over hypergraphs, that does not depend upon Poisson sprinkling into a pre-existing Lorentzian manifold"
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: CausalSet, CausalGraph, UpdatingOrder, AlgorithmicCausalSet
+- Concepts: CausalSet, CausalGraph, AlgorithmicCausalSet
+- Other concepts: UpdatingOrder
 - Readings:
   1. The causal order of any run of a Wolfram model system is a causal set : provable (entry TransitiveReductionIsCausalSet, reading 2).
   2. The causal set is determined by the rule and the initial condition : refutable without a fixed updating order; Systems B and B' give non-isomorphic causal sets from one initial condition, and B' does so while every branch pair resolves.
@@ -4422,7 +4515,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "it suffices to define a universal time function t that maps updating events to integers [...] such that the level sets of t foliate the causal network into a family of non-intersecting spacelike hypersurfaces"
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: Foliation, UniversalTimeFunction, Antichain, DiscreteCauchySurface
+- Concepts: Foliation, UniversalTimeFunction, DiscreteCauchySurface
+- Other concepts: Antichain
 - Readings:
   1. With t : M → ℤ and "Δt ≠ 0 everywhere" read as t(a) ≠ t(b) on every causal edge, the level sets are antichains : refutable. Witness: the chain a -> c -> b with t = (0, 1, 0); a and b share a level set and are causally related.
   2. With t strictly increasing along causal edges, the level sets are antichains : provable.
@@ -4437,7 +4531,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The existence of such a universal time function t is the discrete analog of the condition of global hyperbolicity in the associated Lorentzian manifold (M, g), and therefore in particular necessitates that no closed timelike curves may exist (i.e. the causal network must indeed be acyclic)"
 - Kind: implication
 - Topic: causal graphs and causal sets
-- Concepts: UniversalTimeFunction, GlobalHyperbolicity, CausalGraph
+- Concepts: UniversalTimeFunction, CausalGraph
+- Other concepts: GlobalHyperbolicity
 - Readings:
   1. A function t : M → ℤ strictly increasing along edges exists only if the network is acyclic : provable; conversely every finite DAG has one (a topological sort).
   2. With only Δt ≠ 0 on edges : refutable; the 2-cycle a ⇄ b with t = (0, 1).
@@ -4450,7 +4545,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "A “discrete Cauchy surface” in M is an achronal set of updating events S whose discrete Cauchy development D (S) is equal to M."
 - Kind: definition
 - Topic: causal graphs and causal sets
-- Concepts: DiscreteCauchySurface, AchronalSet, CauchyDevelopment
+- Concepts: DiscreteCauchySurface, AchronalSet
+- Other concepts: CauchyDevelopment
 - Readings:
   1. Definitions 23 to 27: D+(S) is the set of x such that every past-directed inextendible causal path from x meets S, D−(S) dually, D(S) their union; S is a Cauchy surface iff S is achronal and D(S) = M : definitional; for finite networks "inextendible" means ending at a minimal (or maximal) event.
 - Mathlib: not searched.
@@ -4464,7 +4560,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Topic: causal graphs and causal sets
 - Concepts: Link, PoissonSprinkling
 - Readings:
-  1. In a Poisson sprinkling of all of Minkowski space of dimension at least 2, almost surely every element has infinitely many future links : true (a standard result); hole for Lean (point processes).
+  1. In a Poisson sprinkling of all of Minkowski space of dimension at least 2, almost surely every element has infinitely many future links : provable, true (a standard result); hole for Lean (point processes).
 - Mathlib: none.
 - Difficulty: research (needs mathematics not formalized anywhere; a hole)
 
@@ -4473,7 +4569,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In other words, links correspond exactly to the directed edges in the corresponding Hasse diagram for the causal set, and are therefore directly analogous to directed edges in a causal network."
 - Kind: equivalence
 - Topic: causal graphs and causal sets
-- Concepts: Link, CovBy, CausalGraph
+- Concepts: Link, CausalGraph
+- Other concepts: CovBy
 - Readings:
   1. Links (Definition 32, equation 73) are exactly the covering pairs : provable; this is CovBy.
   2. Links are the edges of the causal network : refutable. Witness: System Triangle; its causal network has the edge e0 -> e2, which is not a link because e0 ≺ e1 ≺ e2.
@@ -4498,7 +4595,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "such that the out-degree of vertices in the effective causal network may be unbounded, even if the out-degree of vertices in the underlying (microscopic) is bounded, as required"
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: CoarseGraining, QuotientGraph, CausalGraph
+- Concepts: CausalGraph
+- Other concepts: CoarseGraining, QuotientGraph
 - Readings:
   1. There are DAGs of bounded out-degree and partitions into finite classes whose quotient graphs have unbounded out-degree : provable, trivially. Witness: for each k a class of k vertices, each with one edge to its own singleton class; the quotient vertex has out-degree k.
   2. The foliation-based coarse-graining of a causal invariant network approximates the hyperboloid of future-directed unit timelike vectors (page 3) : hole.
@@ -4511,7 +4609,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Thus, the applications of the update rule Cn → Cn+1 define a new partial order of causal sets, or postcau, ordered by the “external” time implicit in the rule application"
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: ClassicalSequentialGrowth, Poscau, CausalSet
+- Concepts: ClassicalSequentialGrowth, CausalSet
+- Other concepts: Poscau
 - Readings:
   1. On isomorphism classes of finite causal sets, the reflexive-transitive closure of "C' is C with one new maximal element" is a partial order : provable; antisymmetry because each step raises the cardinality by one.
   2. On labelled causal sets (Figure 63, before merging) the growth relation is a tree order : provable.
@@ -4535,7 +4634,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Clearly, in order for the stochastic evolution to be Markovian, the set of all transition probabilities arising [...] from a single causal set must be equal to 1"
 - Kind: implication
 - Topic: causal graphs and causal sets
-- Concepts: ClassicalSequentialGrowth, MarkovChain
+- Concepts: ClassicalSequentialGrowth
+- Other concepts: MarkovChain
 - Readings:
   1. The Markov property requires the outgoing transition probabilities of each state to sum to 1 : refutable as stated; summing to 1 is normalization of a transition kernel, required of every stochastic process, while the Markov property is independence of the next step from the past given the present.
 - Mathlib: ProbabilityTheory.Kernel (not searched).
@@ -4560,7 +4660,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the transitive reduction of such a causal graph thus forms the Hasse diagram for a causal partial order relation"
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: CausalGraph, TransitiveReduction, HasseDiagram, CausalSet
+- Concepts: CausalGraph, TransitiveReduction, CausalSet
+- Other concepts: HasseDiagram
 - Readings:
   1. Let G be the causal graph of a run and ≤ = ReflTransGen G its causal order, a partial order because G is acyclic. Then the transitive reduction of G equals the covering relation CovBy of ≤, and ≤ is recovered from it as ReflTransGen of CovBy : provable ; the first part is the definition of CovBy. The second is le_iff_reflTransGen_covBy, which needs LocallyFiniteOrder, and that holds for runs (CausalOrderAxiomsAndLocalFiniteness, reading 2).
   2. Contrast: the reduction itself is the causal set : refutable ; the reduction of a 3-chain is not transitive (CausalInvariance.md, last row, from Gorard 2011.12174). This paper states the correct version.
@@ -4573,7 +4674,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the set of rewrite events C is now equipped with a binary relation, denoted ≺, satisfying a subset of the axioms of a partial order relation[10], namely antisymmetry/acyclicity [...] as well as either local finiteness (in the stronger case) [...] or local countability (in the weaker case) [...] so as to guarantee discreteness"
 - Kind: definition
 - Topic: causal graphs and causal sets
-- Concepts: CausalOrder, CausalSet, AlexandrovInterval, LocalFiniteness
+- Concepts: CausalOrder, CausalSet, AlexandrovInterval
+- Other concepts: LocalFiniteness
 - Readings:
   1. The relation of eqs. 316 and 317 (paraphrase: there are no x, y with x ≺ y and y ≺ x, and ≺ is transitive) is a strict partial order : definitional ; asymmetry with x = y gives irreflexivity. So these are all the axioms of a strict order (IsStrictOrder), not "a subset", and the reflexive closure is a partial order.
   2. Local finiteness (eq. 318: |I[x,y]| < ∞, with I[x,y] = Fut(x) ∩ Past(y)) holds for the causal order of every Wolfram model evolution indexed by the natural numbers : provable ; an event's causal past lies among the events before it in the run, a finite set. So every past is finite (a past-finite order, stronger than locally finite), and so is every interval. This holds for the generational order too, since a finite hypergraph admits finitely many events per step.
@@ -4587,7 +4689,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "it has been conjectured (although not yet proved) that a single causal graph whose set of rewrite events is C can be faithfully embedded (assuming a fixed density ρc ) into a pair of distinct Lorentzian manifolds, [...] if and only if the manifolds [...] are themselves approximately isometric"
 - Kind: equivalence
 - Topic: causal graphs and causal sets
-- Concepts: FaithfulEmbedding, ApproximateIsometry, LorentzianManifold, CausalSet
+- Concepts: FaithfulEmbedding, ApproximateIsometry, CausalSet
+- Other concepts: LorentzianManifold
 - Readings:
   1. The causal set Hauptvermutung, for causal graphs: a causal graph embeds faithfully at density ρc into two Lorentzian manifolds iff they are approximately isometric : open ; the source states it as an unproved conjecture. Stating it formally needs Lorentzian manifolds, their volume measure and Poisson sprinkling, none of which Mathlib has (a hole for the statement).
   2. The definition of approximate isometry, eq. 326 (paraphrase: f : M -> M with |d(f x, f y) - d(x, y)| ≤ ε for all x, y) : definitional, ill-formed ; the map goes from M to itself rather than from M to M'. A Lorentzian manifold has no distance d satisfying the metric axioms: the Lorentzian distance is zero between causally unrelated points and satisfies a reversed triangle inequality. So the inequality has no meaning as written.
@@ -4613,7 +4716,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "if the discrete future/past Cauchy development of a set of rewrite events S ∈ C, denoted D± (S), defines the set of all rewrite events for which every past/future-directed, inextendible path through the causal graph intersects at least one event in S [...] a discrete Cauchy surface in our context is an achronal set of rewrite events S ∈ C whose discrete Cauchy development D (S) is equal to C, where achronality refers to the constraint that S is disjoint from its own chronological future"
 - Kind: definition
 - Topic: causal graphs and causal sets
-- Concepts: DiscreteCauchyDevelopment, DiscreteCauchySurface, Achronality, InextendiblePath
+- Concepts: DiscreteCauchyDevelopment, DiscreteCauchySurface
+- Other concepts: Achronality, InextendiblePath
 - Readings:
   1. On a past-finite DAG (C, ≺), define D+(S) as the events e such that every past-directed inextendible directed path from e meets S, define D-(S) dually, and set D(S) = D+(S) ∪ D-(S). S is a discrete Cauchy surface iff S is an antichain and D(S) = C : definitional, well-formed ; inextendible paths (finite ones ending at a source or a sink, and infinite ones) are well defined on any DAG. "S ∈ C" should read S ⊆ C. Achronality is phrased with the continuum chronological future I+, whose causal-graph analog is the strict causal future.
 - Mathlib: IsAntichain; Digraph has no path or inextendibility notions (not searched)
@@ -4625,7 +4729,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "spacetime geodesics become directed paths in the causal graph, with the question of geodesic completeness being the question of whether such paths can always be extended, or, more concretely, the question of future/past geodesic incompleteness is equivalent to the question of whether there exist vertices within some subgraph of the causal graph (corresponding to the geodesic congruence) whose out/in-components are empty"
 - Kind: equivalence
 - Topic: causal graphs and causal sets
-- Concepts: DiscreteGeodesicIncompleteness, GeodesicIncompleteness, CausalGraph, InextendiblePath
+- Concepts: DiscreteGeodesicIncompleteness, GeodesicIncompleteness, CausalGraph
+- Other concepts: InextendiblePath
 - Readings:
   1. Path level: a finite directed path in a causal graph is future (past) inextendible iff its last (first) vertex has no out-neighbour (in-neighbour). Hence the graph is future geodesically incomplete (some future-inextendible directed path is finite) iff it has a sink, a vertex with empty out-component, and dually for sources : provable ; it unfolds the definition of extension.
   2. Consequences of reading 1. Every finite causal graph (every terminating evolution, every finite prefix of an evolution) is both future and past incomplete. The causal graph of every evolution from an initial hypergraph is past incomplete, because its first events consume only initial hyperedges and so have no predecessor : provable ; a nonempty finite DAG has maximal and minimal elements (Finset.exists_maximal), and pasts are finite (CausalOrderAxiomsAndLocalFiniteness, reading 2). Future completeness is possible only for infinite evolutions. In SystemGrow each event consumes the A made by the previous one, so the causal graph is an infinite chain: no sink, so future complete, and past incomplete.
@@ -4639,7 +4744,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "i.e. the matrix designating which pairs of events are connected by directed edges in the transitive closure of the causal graph (or, equivalently, which pairs of events are connected by directed paths in the full causal graph)"
 - Kind: equivalence
 - Topic: causal graphs and causal sets
-- Concepts: CausalMatrix, LinkMatrix, CausalGraph, TransitiveClosure
+- Concepts: CausalMatrix, LinkMatrix, CausalGraph
+- Other concepts: TransitiveClosure
 - Readings:
   1. C0(x, y) = 1 iff y ≺ x iff (y, x) is an edge of the transitive closure iff there is a nonempty directed path from y to x : provable ; Relation.TransGen is defined by such paths.
   2. Not stated, but needed for eqs. 312 and 313: on a finite causal graph C0 and L0 are nilpotent, so the infinite series for the massive propagators are finite sums : provable ; (C0^k)(x, y) counts chains of length k, which vanish for k ≥ |C| by acyclicity.
@@ -4652,7 +4758,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "As shown by Johnston[31][33], in the limit ρc → ∞ of infinite sprinkling density, these massive discrete propagator matrices converge (modulo multiplicative constants) to the appropriate massive scalar field Green’s functions"
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: CausalMatrix, LinkMatrix, RetardedGreensFunction, PoissonSprinkling
+- Concepts: CausalMatrix, LinkMatrix, PoissonSprinkling
+- Other concepts: RetardedGreensFunction
 - Readings:
   1. Johnston's result for Poisson sprinklings of 2- and 4-dimensional Minkowski space : hole ; it concerns expectations over Poisson point processes in Minkowski space, and Mathlib has neither.
   2. The same for Wolfram model causal graphs : open ; the source extends the construction to Wolfram model systems by replacing R(x) with Ollivier-Ricci curvature (PDF page 88) without a convergence argument, and Wolfram model causal graphs are not Poisson sprinklings.
@@ -4665,7 +4772,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Thus, the transitive reduction of a causal graph yields a Hasse diagram for a causal partial order relation"
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: CausalGraph, TransitiveReduction, CausalSet, HasseDiagram
+- Concepts: CausalGraph, TransitiveReduction, CausalSet
+- Other concepts: HasseDiagram
 - Readings:
   1. The transitive reduction of a finite DAG is the covering relation of its reachability order : provable ; in Mathlib terms, CovBy of the reflexive-transitive closure, and the order is recovered as ReflTransGen of CovBy.
 - Mathlib: le_iff_reflTransGen_covBy (named in the repository note, not re-searched)
@@ -4677,9 +4785,10 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "may be said to be causally related if the 'input' of production p2 (i.e. L2 \ K2 ) makes use of (hyper)edges that appear in the 'output' of production p1 (i.e. R1 \ K1 )"
 - Kind: definition
 - Topic: causal graphs and causal sets
-- Concepts: CausalGraph, UpdatingEvent, SequentialIndependence
+- Concepts: CausalGraph, UpdatingEvent
+- Other concepts: SequentialIndependence
 - Readings:
-  1. Literal, on productions (L2 \ K2) ∩ (R1 \ K1) nonempty (equation 10) : ill-formed ; L2 and R1 are different objects, so the intersection is meaningless until both are mapped into the intermediate graph, and causality belongs to rule applications, not rules.
+  1. Literal, on productions (L2 \ K2) ∩ (R1 \ K1) nonempty (equation 10) : definitional, ill-formed ; L2 and R1 are different objects, so the intersection is meaningless until both are mapped into the intermediate graph, and causality belongs to rule applications, not rules.
   2. On a derivation G => H => G' with comatch n1 and match m2: m2(L2 \ K2) ∩ n1(R1 \ K1) nonempty : definitional ; this is the produce-consume part of sequential dependence; it misses produce-read (p2 preserves an item p1 created), which standard DPO dependence includes. For Wolfram model rules, whose interfaces are vertices only, it matches In(b) ∩ Out(a) on hyperedges.
 - Mathlib: none
 - Difficulty: low
@@ -4689,7 +4798,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "A ‘causal network’, denoted Gcausal, is a directed, acyclic graph in which every vertex corresponds to an application of an update rule [...] i.e. the input for event b makes use of hyperedges that were produced by the output of event a."
 - Kind: definition
 - Topic: causal graphs and causal sets
-- Concepts: CausalNetwork, Event, UpdateRule
+- Concepts: CausalNetwork, UpdateRule
+- Other concepts: Event
 - Readings:
   1. Vertices are events of one evolution, with an edge a → b when b consumes a hyperedge occurrence produced by a : definitional ; Acyclicity then follows because events are totally ordered by the evolution and edges point forward (provable).
   2. Events and hyperedges identified by content rather than by occurrence : refutable ; With rules A → B and B → A from A, the event A → B produces what B → A consumes and conversely, giving a 2-cycle, so the graph is not acyclic.
@@ -4701,7 +4811,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In the context of the Wolfram model, the transitive reduction of a causal network is presumed to correspond to the Hasse diagram of the causal partial order for some discretized approximation to spacetime."
 - Kind: property of a system
 - Topic: causal graphs and causal sets
-- Concepts: TransitiveReduction, HasseDiagram, CausalPartialOrder
+- Concepts: TransitiveReduction
+- Other concepts: HasseDiagram, CausalPartialOrder
 - Readings:
   1. For a finite DAG, the transitive reduction is the covering relation (Hasse diagram) of its reachability partial order : provable ; Standard; uniqueness of the transitive reduction needs finiteness and acyclicity.
   2. That this partial order approximates the causal order of a spacetime : open ; The paper says 'presumed'; this is a physical hypothesis, not a mathematical statement.
@@ -4713,7 +4824,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "A ‘Foliation’ in the Wolfram model is a method for defining a universal time function over the vertices of a directed acyclic graph (i.e., a function mapping vertices to integers), in such a way that the level sets of that function, known as slices, cover the entire graph without intersecting."
 - Kind: definition
 - Topic: causal graphs and causal sets
-- Concepts: Foliation, TimeFunction, LevelSet
+- Concepts: Foliation
+- Other concepts: TimeFunction, LevelSet
 - Readings:
   1. Any function t : V → ℤ, with the condition that its level sets cover V without intersecting : provable ; The condition is vacuous: the level sets of any function partition its domain (the fibres form Setoid.ker t).
   2. A function strictly increasing along every edge of the DAG : definitional ; The intended notion of a time function; this is what makes slices spacelike.
@@ -4725,7 +4837,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Another example are single-way paths of the rulial multiway system. These correspond to classical timelike hypersurfaces (or Wolfram model causal graphs)."
 - Kind: equivalence
 - Topic: causal graphs and causal sets
-- Concepts: CausalNetwork, SingleWayPath, MultiwaySystem
+- Concepts: CausalNetwork, MultiwaySystem
+- Other concepts: SingleWayPath
 - Readings:
   1. A causal graph is determined by a single-way path, a sequence of states : refutable ; Witness B' (AA → A from AAAA): every evolution passes through the same states AAAA, AAA, AA, A, yet different choices of events give a chain or a V-shaped causal graph.
   2. A causal graph is determined by a sequence of events (rule applications with positions) : provable ; By construction.
@@ -4739,7 +4852,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In the Wolfram model an ‘Observer’ is defined as any ordered sequence of nonintersecting level surfaces of a universal time function, defined over a directed acyclic graph."
 - Kind: definition
 - Topic: causal graphs and causal sets
-- Concepts: Observer, Foliation, TimeFunction
+- Concepts: Observer, Foliation
+- Other concepts: TimeFunction
 - Readings:
   1. An ordered sequence of non-intersecting level surfaces of a time function on a DAG : definitional ; Inherits the vacuity of FoliationAsIntegerTimeFunction unless the time function is required to be monotone along edges.
 - Mathlib: StrictMono, Setoid.ker
@@ -4751,7 +4865,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The causal structure of the abstract rewriting system also endows the multiway system with an additional partial order relation on the rewrite applications themselves"
 - Kind: property of a system
 - Topic: causal graphs and causal sets
-- Concepts: CausalPartialOrder, Event, MultiwayEvolutionGraph
+- Concepts: MultiwayEvolutionGraph
+- Other concepts: CausalPartialOrder, Event
 - Readings:
   1. The causal relation on rewrite applications of a multiway system is a partial order : provable ; When events are occurrences in an acyclic multiway graph, the transitive closure of an acyclic relation is a strict partial order.
   2. Events identified by content across branches : refutable ; With A → B and B → A from A, the events A → B and B → A each cause the other, so antisymmetry fails.
@@ -4763,7 +4878,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "can be interpreted as freely generating a weak 2-category [...] with the 2-cells representing causal relationships."
 - Kind: equivalence
 - Topic: causal graphs and causal sets
-- Concepts: Bicategory, CausalNetwork, TwoCell
+- Concepts: CausalNetwork
+- Other concepts: Bicategory, TwoCell
 - Readings:
   1. The causal graph freely generates a weak 2-category with causal edges as 2-cells : refutable ; A 2-cell goes between parallel 1-cells; a causal edge joins two events that have different inputs and outputs, so they are not parallel.
   2. Events as objects and causal edges as 1-cells generate a free category : provable ; CategoryTheory.Paths on the causal DAG.
@@ -4875,7 +4991,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For the first three steps, there’s only one set of causally equivalent events. But by step 4, a second set forms. And there’s now a one-way causal connection between the first set of causally equivalent events and the second: in other words, a “black-hole-like” event horizon has formed."
 - Kind: property of a system
 - Topic: causal graphs and causal sets
-- Concepts: CausalConnectionGraph, EventHorizon, BlackHole, CausalEquivalence
+- Concepts: CausalConnectionGraph, EventHorizon, CausalEquivalence
+- Other concepts: BlackHole
 - Readings:
   1. For the rule {{1,2},{2,3}} -> {{4,1},{4,3},{1,2}} from Automatic, under the standard order, the causal connection graph with horizon 12 has one node for t0 = 1, 2, 3 and, at t0 = 4, two nodes joined by one directed edge : provable by computation ; decidable, a few hundred events.
   2. Infinite-limit reading: the second class never reaches the first, ever : open ; needs the infinite structure (the "prong" of the hypergraph only feeds itself), plausible by an invariant.
@@ -4914,7 +5031,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Wherever we start, the past light cone will eventually “compress down” to the single initialization event at the top of our causal graph."
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: PastLightCone, CausalGraph, InitialEvent
+- Concepts: CausalGraph
+- Other concepts: PastLightCone, InitialEvent
 - Readings:
   1. With an initial event that creates the initial state, every event of every run has it in its past cone : provable ; every token is created by some event, and induction on the event index.
   2. Without an initial event (the layered causal graph of the page), for the rule {{1,2},{2,3}} -> {{2,1},{2,3},{4,1}} from {{1,1},{1,1}}: the first event consumes the whole initial state, so every later event is in its future : provable ; the general lemma is that if the first event consumes every initial token then it is the minimum of the causal order.
@@ -4967,7 +5085,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "There is a “trapped region” in the causal graph, but no sign of a singularity."
 - Kind: property of a system
 - Topic: causal graphs and causal sets
-- Concepts: TrappedRegion, DeadEnd, EventHorizon, BlackHole
+- Concepts: DeadEnd, EventHorizon
+- Other concepts: TrappedRegion, BlackHole
 - Readings:
   1. For the rule {{1,2},{1,3}} -> {{1,2},{2,4},{3,4}} from Automatic, 24 generations: the future cone of event 13 misses events of the last generation and contains no event of out-degree zero before the last generation : provable by computation ; decidable, a few hundred events.
   2. A discrete Penrose theorem (every black-hole-like trapped region, a future-closed set of events that never reaches some events outside it while being reached from outside, contains a dead end) : refutable ; a minimal witness is the string system with rules A -> AB and B -> B from A: each A-event makes a B that starts an infinite chain of B-events; the chain of a B is reached from the A-chain but never reaches it, and no event is a dead end in a fair infinite run. The bulletin's rule is a hypergraph witness if reading 3 holds.
@@ -4981,7 +5100,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Nearly 40% of these rules give causal graphs that terminate before 10 steps, corresponding to “universe-scale” spacelike singularities. Of the remainder, 76% produce no event horizons (at least at the steps we’re measuring)."
 - Kind: property of a system
 - Topic: causal graphs and causal sets
-- Concepts: RuleEnumeration, CausalConnectionGraph, SpacelikeSingularity, EventHorizon
+- Concepts: CausalConnectionGraph, SpacelikeSingularity, EventHorizon
+- Other concepts: RuleEnumeration
 - Readings:
   1. Over the 4702 rules from Automatic under the standard order, with causal connection graphs at t0 = 5 and horizon 10: nearly 40 percent terminate before 10 generations, 76 percent of the rest give a one-node causal connection graph, and about 3 percent give a black-hole-like (directed) edge : provable by computation in principle ; decidable, 4702 evolutions of 10 generations. But the page's code wraps every evaluation in TimeConstrained[..., 5], so rules that time out are dropped as aborted, and the percentages can depend on the machine.
 - Mathlib: not searched
@@ -4993,7 +5113,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "It takes a few steps for “black holes to form”. But in the end, we get what we can interpret as a nested set of black holes."
 - Kind: property of a system
 - Topic: causal graphs and causal sets
-- Concepts: CausalConnectionGraph, BlackHole, EventHorizon
+- Concepts: CausalConnectionGraph, EventHorizon
+- Other concepts: BlackHole
 - Readings:
   1. For the rule {{1,2},{3,2}} -> {{4,1},{4,3},{1,2}} from Automatic, the causal connection graph at t0 = 8 with horizon 20 has a directed path through three or more classes (strictly nested cones) : provable by computation ; decidable, a few thousand events at most.
 - Mathlib: not searched
@@ -5005,7 +5126,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But now we can ask whether there is a valid foliation that respects this partial ordering, in the sense that all events in a given slice are strictly “before” those in subsequent slices."
 - Kind: definition
 - Topic: causal graphs and causal sets
-- Concepts: Foliation, CausalOrder, Antichain
+- Concepts: Foliation, CausalOrder
+- Other concepts: Antichain
 - Readings:
   1. A valid foliation is a function from events to slice indices that is strictly increasing along causal edges (equivalently, slices are antichains and no event precedes an event of an earlier slice) : definitional ; every acyclic causal graph has one (provable: the generation of the event, or the length of the longest causal chain below it).
   2. Literally: every event of slice i precedes every event of every later slice : definitional ; then the causal order is an ordinal sum of antichains (a weak order), which almost no causal graph is.
@@ -5018,7 +5140,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "One case where this will definitely not be seen is when there are closed timelike curves, represented by loops in the causal graph."
 - Kind: implication
 - Topic: causal graphs and causal sets
-- Concepts: ClosedTimelikeCurve, CausalGraph, Foliation
+- Concepts: CausalGraph, Foliation
+- Other concepts: ClosedTimelikeCurve
 - Readings:
   1. A directed graph with a directed cycle admits no foliation in reading 1 of FoliationRespectsPartialOrder : provable ; a strictly increasing function cannot return to its start.
   2. Causal graphs of Wolfram model runs can contain loops : refutable ; every causal edge goes from an earlier event to a later one, so the causal graph of any run is acyclic. Loops can arise only in multiway causal graphs after states are merged, which the bulletin does not discuss here.
@@ -5030,7 +5153,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But there are also plenty of other cases where there is no strict way to make a “thickness-1” foliation in which no event occurring within a given slice has a successor in the same slice, as in:"
 - Kind: property of a system
 - Topic: causal graphs and causal sets
-- Concepts: Foliation, Antichain, CausalGraph, CauchySurface
+- Concepts: Foliation, CausalGraph
+- Other concepts: Antichain, CauchySurface
 - Readings:
   1. For the rule {{1,2},{2,3}} -> {{1,2},{2,3},{3,4}} from {{1,2},{2,3}}, the causal graph has no partition into antichains, linearly ordered, with every causal edge going to a later slice : refutable ; every acyclic causal graph has one, for instance the slicing by generation or by longest chain below each event (`Order.height`); the property the sentence names ("no event occurring within a given slice has a successor in the same slice") is exactly this, and it always holds.
   2. The causal graph has no sequence of slices that are maximal antichains covering every event (a discrete sequence of Cauchy surfaces) : open ; probably what is meant (the next paragraph connects it to failures of Cauchy development); decidable for finite prefixes, and a finite poset can lack such a partition (a < b with c incomparable to both).
@@ -5067,7 +5191,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Indeed, if each event is a vertex, and each expression is an edge going from its #CreatorEvent to its #DestroyerEvent, that would immediately give us a causal graph."
 - Kind: equivalence
 - Topic: causal graphs and causal sets
-- Concepts: CausalGraph, TokenEventSystem, CreatorEvent, DestroyerEvent
+- Concepts: CausalGraph
+- Other concepts: TokenEventSystem, CreatorEvent, DestroyerEvent
 - Readings:
   1. For a singleway run, the relation "some expression is created by event a and destroyed by event b" is exactly the direct dependency relation of the causal graph (b consumes output of a) : provable ; immediate from the definitions of formal/ (applyTagged records the creator of each token).
   2. As a multigraph (one edge per expression), it is not a relation: two expressions passing between the same events give two parallel edges : definitional ; isomorphism of causal graphs must then be chosen as relation isomorphism (formal/ uses `RelIso`) or multigraph isomorphism, and the two differ.
@@ -5080,7 +5205,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Reconstructing states is a bit more complicated, but it can be done by selecting a foliation of a causal graph, i.e. a subset of events including all of their dependencies, and selecting all expressions that were created but not destroyed by one of those events."
 - Kind: theorem-like
 - Topic: causal graphs and causal sets
-- Concepts: CausalOrder, LowerSet, TokenEventSystem, ReachableState, Foliation
+- Concepts: CausalOrder, Foliation
+- Other concepts: LowerSet, TokenEventSystem, ReachableState
 - Readings:
   1. For a singleway run and any set D of its events closed under causal predecessors, the initial expressions and the outputs of events in D, minus the inputs of events in D, form a state reachable from the initial state; executing D in any linear extension of the causal order is a valid run reaching it : provable ; each token has at most one destroyer in a singleway run, so every event's inputs are present when its causal predecessors have fired (the standard result for configurations of a trace or an occurrence net).
   2. Conversely, every state of every reordering of the run arises this way : provable ; the set of events fired so far is down-closed.
@@ -5106,7 +5232,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "if one event causally depends on another (in the sense that its input requires output from the other), then it can only occur in a later time slice. And in this situation (which corresponds to one event being reachable from the other by following directed edges in the causal graph) we can say that these events are "timelike separated". Similarly, if two events can occur in the same time slice, we can say that they are "spacelike separated"."
 - Kind: equivalence
 - Topic: causal graphs and causal sets
-- Concepts: CausalGraph, Foliation, TimelikeSeparation, SpacelikeSeparation, CausalSet
+- Concepts: CausalGraph, Foliation, SpacelikeSeparation, CausalSet
+- Other concepts: TimelikeSeparation
 - Readings:
   1. Timelike: a and b are timelike separated iff one reaches the other in the causal graph (TransGen of the edge relation). Spacelike: a and b are spacelike separated iff some foliation (in the sense of FoliationRespectsCausalOrder, reading 1) puts them in the same slice. Theorem: for distinct events of a finite acyclic causal graph, a and b are spacelike separated iff they are incomparable in the causal order, so every pair of distinct events is exactly one of timelike or spacelike : provable ; if a and b are incomparable, identifying them keeps the order acyclic (a cycle through the merged vertex would need a path from a to b or from b to a), and a height function of the quotient is a foliation with tau(a) = tau(b); conversely comparable events get different slices by strictness.
   2. The same for an infinite causal graph in which every event has finitely many ancestors (a locally finite partial order, a causal set) : provable ; the height function (length of the longest chain below) is finite and strictly monotone, and the merging argument is unchanged.
@@ -5131,7 +5258,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "if we just look at the final graphs, they (often) have the mathematical structure of Hasse diagrams for partial orderings."
 - Kind: property of a system
 - Topic: causal graphs and causal sets
-- Concepts: MultiwayGraph, HasseDiagram, CovBy
+- Concepts: MultiwayGraph
+- Other concepts: HasseDiagram, CovBy
 - Readings:
   1. Every multiway graph is the Hasse diagram of its reachability order : refutable ; with rules A -> B and B -> A the graph has a cycle, so reachability is not antisymmetric; with rules A -> B, B -> C and A -> C from A the edge A -> C is not a covering edge (A < B < C).
   2. If the multiway graph is acyclic, reachability is a partial order and every covering pair of it is an edge of the graph (the Hasse diagram is a subgraph) : provable ; in a finite DAG, if b covers a then the path from a to b has length 1.
@@ -5160,7 +5288,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Concepts: CausalGraph, CausalInvariance, TokenEventGraph
 - Readings:
   1. For every n, every complete run of System Sort from B^n A^n has n^2 events, and its causal graph is isomorphic to the n by n grid, with events labelled by the pair (B_i, A_j) that swaps and edges (i, j) -> (i, j+1) and (i, j) -> (i-1, j) : provable ; each B passes each A to its right exactly once and in a forced order. Checked for n = 2, 3 and 4: 2, 42 and 24024 complete runs, one labelled causal graph each, equal to the grid. The essay's figure uses BBBBAAAA (n = 4).
-  2. "because there's causal invariance" : under the graph reading it is the definition; under the branch-pair reading it does not follow in general (System B'), and here it follows from the absence of overlaps, a stronger property.
+  2. "because there's causal invariance" : definitional ; under the graph reading it is the definition; under the branch-pair reading it does not follow in general (System B'), and here it follows from the absence of overlaps, a stronger property.
 - Mathlib: RelIso, Fin n times Fin n, Finset; no grid graph in Mathlib under that name (not searched; SimpleGraph.boxProd of paths gives it).
 - Difficulty: low for fixed n by `decide`; medium for all n
 - Notes: the claim and SortingCausalGraphSameForEveryUpdateOrder are the cleanest causal-graph theorems in the essay.
@@ -5239,7 +5367,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the rule A -> B with an initial condition containing n As gives a states graph corresponding to an n-dimensional cube (with a total of 2^(n) nodes)"
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: StatesGraph, Hypercube
+- Concepts: StatesGraph
+- Other concepts: Hypercube
 - Readings:
   1. For A -> B from A^n the states graph is isomorphic, as a directed graph, to the covering relation of the Boolean lattice of subsets of an n-set : provable ; a state is determined by the set of positions already rewritten.
 - Mathlib: `Finset.powerset`, `Finset.covBy_iff`, `CovBy`
@@ -5250,7 +5379,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For the rule {A -> AB} mentioned above, the geometry of the multiway graph obtained by starting from n As is effectively a regular n-dimensional grid"
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: MultiwayGraph, GrowthOfStates
+- Concepts: MultiwayGraph
+- Other concepts: GrowthOfStates
 - Readings:
   1. From A^n the reachable strings are A B^(k1) A B^(k2) ... A B^(kn), the states graph is the directed grid N^n, and the number of states within t steps is C(t + n, n) (the "n-fold nested sum of t 1s") : provable.
 - Mathlib: `Nat.choose`, `Finset.Nat.antidiagonalTuple`
@@ -5286,7 +5416,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Also: section 5.15: "The particular rule shown here has the property that it is causal invariant, but also that all branch pairs resolve in just one step. And from this it follows that states that are distance 2 apart on the branchial graph must have a common ancestor 2 steps back."
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: BranchialGraph, BranchialDistance, CommonAncestor
+- Concepts: BranchialGraph, BranchialDistance
+- Other concepts: CommonAncestor
 - Readings:
   1. For {A -> AB, B -> A} from A, branchial distance at step t equals the least k such that the two states have a common ancestor at step t - k : open ; verified here for every pair at steps 2 to 7 (no counterexample), not proved.
   2. The general inference from one-step resolution : open, and the stated argument does not prove it ; one-step resolution is a forward (diamond) property, while the claim needs a backward one (two parents of a common child share a parent).
@@ -5310,7 +5441,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The graph distances between nodes in these graphs are exactly the same as the Euclidean distances between the 2^(n) possible tuples of 0s and 1s"
 - Kind: theorem-like
 - Topic: multiway and branchial structure
-- Concepts: Hypercube, GraphDistance, HammingDistance
+- Concepts: GraphDistance
+- Other concepts: Hypercube, HammingDistance
 - Readings:
   1. In the n-cube graph, graph distance equals Euclidean distance of 0-1 tuples : refutable ; (0,0) and (1,1) are at graph distance 2 and Euclidean distance √2. Graph distance is the Hamming distance, the square of the Euclidean one.
 - Mathlib: `hammingDist`, `EuclideanSpace`, `SimpleGraph.dist`
@@ -5322,7 +5454,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Also: section 5.16: "the meet and join operations in the lattice correspond to finding the common ancestors and common successors of states"
 - Kind: theorem-like
 - Topic: multiway and branchial structure
-- Concepts: MultiwayGraph, Lattice, Reachability
+- Concepts: MultiwayGraph
+- Other concepts: Lattice, Reachability
 - Readings:
   1. Reachability on the states of a multiway graph is a lattice order : refutable ; it need not be antisymmetric (A -> A, or {A -> B, B -> A}, cycles that 5.17 and 6.9 discuss), and joins need not exist (System A: B and C have no common successor).
   2. Even for acyclic confluent systems, least common successors exist : refutable ; an abstract relation with s -> x, s -> y, x -> u, x -> v, y -> u, y -> v, u -> n, v -> n is confluent and terminating, and x, y have the two minimal common successors u and v.
@@ -5334,7 +5467,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "However, the diameters of branchial graphs do tend to grow slowly, and on step t they can be no larger than t."
 - Kind: theorem-like
 - Topic: multiway and branchial structure
-- Concepts: BranchialGraph, GraphDiameter
+- Concepts: BranchialGraph
+- Other concepts: GraphDiameter
 - Readings:
   1. The branchial graph at step t has diameter at most t : refutable when the graph is disconnected (diameter infinite) ; 5.15's own tree-like example (a rule whose multiway graph is a tree) gives disconnected branchial graphs.
   2. Every connected component has diameter at most t : open ; no argument is given, and a path in the branchial graph does not obviously descend to a path one step earlier.
@@ -5346,7 +5480,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Just as the causal graph defines a partial order for events, so now the multiway graph defines a partial order for states."
 - Kind: theorem-like
 - Topic: multiway and branchial structure
-- Concepts: MultiwayGraph, Reachability, PartialOrder
+- Concepts: MultiwayGraph
+- Other concepts: Reachability, PartialOrder
 - Readings:
   1. Reachability is a preorder, and a partial order iff the states graph has no directed cycle : provable ; the same section later says "in the first version, there can be loops, and so no strict partial order is defined", and A -> A already has a loop.
 - Mathlib: `Relation.ReflTransGen`, `Preorder`, `PartialOrder`
@@ -5357,7 +5492,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The basic construction of ordinary multiway graphs ensures that the number of states M_(t) after t steps can grow at most exponentially with t."
 - Kind: theorem-like
 - Topic: multiway and branchial structure
-- Concepts: MultiwayGraph, GrowthOfStates
+- Concepts: MultiwayGraph
+- Other concepts: GrowthOfStates
 - Readings:
   1. For a finite string rewriting system, the number of strings reachable within t steps is at most exponential in t : provable ; lengths grow at most linearly in t, and there are k^(L+1) strings of length at most L.
   2. The same for hypergraph rules with states up to isomorphism : open ; the per-step branching is polynomial in the state size, which only bounds the count by a factorial, and the number of isomorphism classes of hypergraphs with n relations grows faster than exponentially.
@@ -5445,7 +5581,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Concepts: GenerationalState, SpacelikeSeparation
 - Readings:
   1. A generational successor of s applies a maximal set of pairwise non-overlapping events of s : definitional ; well-formed; the maximal sets need not be unique (AA -> A on AAA gives {1} or {2}), so "the" generational state is a set of states.
-  2. "All spacelike separated events" taken literally (all events that are pairwise non-overlapping with each other) : ill-formed when overlapping events exist; reading 1 is the repair.
+  2. "All spacelike separated events" taken literally (all events that are pairwise non-overlapping with each other) : definitional, ill-formed when overlapping events exist; reading 1 is the repair.
 - Mathlib: not searched
 - Difficulty: low
 - Notes: same section, verified: "As discussed in 5.21, doing all updates across a state together can be thought of as evolving a system in “generational steps” to produce “generational states”." The lead's chapter 5 entry on 5.21 should agree with reading 1.
@@ -5504,7 +5640,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The branchlike+timelike one potentially limits to an infinite dimensional space (that is perhaps a projective Hilbert space), reflecting the characteristics of the space of quantum states."
 - Kind: theorem-like
 - Topic: multiway and branchial structure
-- Concepts: BranchialGraph, ProjectiveHilbertSpace, FubiniStudyMetric, ContinuumLimit
+- Concepts: BranchialGraph, FubiniStudyMetric
+- Other concepts: ProjectiveHilbertSpace, ContinuumLimit
 - Readings:
   1. Branchial graphs of a multiway system converge (in Gromov-Hausdorff or a similar sense, after rescaling) to an infinite-dimensional projective Hilbert space with its Fubini-Study metric : hole ; no limit notion is given, and Mathlib has `Projectivization` but no Fubini-Study metric or Gromov-Hausdorff limits of graphs in this form. Hedged in the source ("potentially", "perhaps").
 - Mathlib: `Projectivization` (not searched); Fubini-Study: searched, nothing found
@@ -5600,7 +5737,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "by constructing a layered graph embedding of the multiway graph into the discrete “Multiway lattice” Z^(1,n) , for some (generically very large) n"
 - Kind: definition
 - Topic: multiway and branchial structure
-- Concepts: MultiwayGraph, BranchialCoordinates
+- Concepts: MultiwayGraph
+- Other concepts: BranchialCoordinates
 - Readings:
   1. An injective map from states to Z x Z^n with the first coordinate the step : definitional ; such maps always exist for countable layered graphs (provable, low), but none is specified, so the coordinates y, and with them every quantity of Definitions 29-31, depend on an arbitrary choice.
 - Mathlib: Function.Injective; Fin n -> Int.
@@ -5624,11 +5762,12 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we can see that I + (x) designates the interior of the future entanglement cone of x, whilst J + (x) designates the entire future entanglement cone, including the cone boundary itself."
 - Kind: definition
 - Topic: multiway and branchial structure
-- Concepts: EvolutionaryPrecedence, EntanglementPrecedence, EntanglementCone
+- Concepts: EntanglementCone
+- Other concepts: EvolutionaryPrecedence, EntanglementPrecedence
 - Readings:
   1. x evolutionarily precedes y when a future-directed timelike path joins them ("A global state x “evolutionarily precedes” global state y [...] if there exists a future-directed (i.e. monotonic downwards) evolutionary (i.e. timelike) path through the multiway graph [...] connecting x and y.", verified, PDF pages 28-29); strict and reflexive entanglement precedence likewise with non-branchlike paths; I+, I-, J+, J- the corresponding futures and pasts : definitional.
   2. I+(x) is contained in J+(x) : provable ; a timelike step (norm < 0) is non-branchlike (norm <= 0).
-  3. I+(x) is the interior of J+(x) : ill-formed ; no topology is put on the discrete set of states.
+  3. I+(x) is the interior of J+(x) : definitional, ill-formed ; no topology is put on the discrete set of states.
 - Mathlib: Relation.TransGen, Relation.ReflTransGen.
 - Difficulty: low
 - Notes: the symbol of Definition 32 is lost by pdftotext; equation 68 lacks "=" in the definition of I-(x).
@@ -5655,7 +5794,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Concepts: MultiwayInvariance, MultiwayObserver
 - Readings:
   1. Observers as time functions increasing along edges, timelike separation as a directed path (Definition 32) : definitional but vacuous ; every observer orders such pairs the same way, so every multiway system is multiway invariant (provable, low).
-  2. Timelike separation by the coordinates of Definition 31 : ill-defined ; it depends on the arbitrary embedding (MultiwayLatticeEmbedding).
+  2. Timelike separation by the coordinates of Definition 31 : definitional, ill-defined ; it depends on the arbitrary embedding (MultiwayLatticeEmbedding).
   3. The operational use on PDF pages 30-31: a system is made multiway invariant "by forcing all branch pairs on each such hypersurface to be convergent" : definitional ; then multiway invariance is local confluence on reachable states.
 - Mathlib: as in ObserverAsTimeFunctionFoliation.
 - Difficulty: low
@@ -5695,7 +5834,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
   1. With the classes of Definition 40, spacelike implies branchlike : refutable ; (t, x, y) = (0, 1, 0) has real part 1 (spacelike) and imaginary part 0 (entanglementlike, not branchlike).
   2. Two non-overlapping events enabled in one state yield two distinct successor states : refutable without the "usually" ; in System B' at AAAA the events at positions 1 and 3 are disjoint and both give AAA.
   3. The branch pair of two non-overlapping events converges if the system is causal invariant : provable, and without the hypothesis ; disjoint events commute, each applicable after the other (strings: low; hypergraphs: medium).
-  4. Causal invariance is necessary for multiway invariance : see MultiwayInvarianceImpliesCausalInvariance.
+  4. Causal invariance is necessary for multiway invariance : refutable with causal invariance as Definition 12 ; see MultiwayInvarianceImpliesCausalInvariance, reading 2.
 - Mathlib: none.
 - Difficulty: low
 - Notes: the paper concludes "This seemingly rather trivial observation has the welcome consequence of immediately implying the de Broglie hypothesis (i.e. wave-particle duality)[42] within our formalism" (verified, PDF page 34): hole, no formal content.
@@ -5705,11 +5844,12 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Our principal goal for this subsection is to prove rigorously the claim upon which many of our previous arguments have implicitly relied: namely that, in the continuum limit of an infinitely large multiway system, the branchlike hypersurfaces embedded within a particular foliation of the multiway graph correspond to complex projective Hilbert spaces"
 - Kind: theorem-like
 - Topic: multiway and branchial structure
-- Concepts: BranchlikeHypersurface, BranchialGraph, ProjectiveHilbertSpace, FubiniStudyMetric, ContinuumLimit
+- Concepts: BranchlikeHypersurface, BranchialGraph, FubiniStudyMetric
+- Other concepts: ProjectiveHilbertSpace, ContinuumLimit
 - Readings:
   1. For some specified sequence of multiway systems and foliations, the rescaled branchial graphs converge (say in Gromov-Hausdorff distance) to CP^n with the Fubini-Study metric : hole ; Mathlib has the Gromov-Hausdorff space and projectivization but no Fubini-Study metric, and the paper specifies neither the systems, nor n, nor the mode of convergence.
   2. The same for every multiway system : refutable in substance ; when the multiway graph is a chain (System B', or A -> AA, whose string successor is unique) every hypersurface is one state, and in non-confluent systems they can disconnect, so the limit depends on the system.
-  3. The abstract's "We rigorously justify this correspondence by proving (using various combinatorial and order-theoretic techniques) that the geometry of the multiway evolution graph converges to that of complex projective Hilbert space in the continuum limit" (verified, PDF page 1) : not proved ; the argument chains AncestryDistanceMetric, BranchialDistanceIsInformationDistance, InformationDistanceLimitIsFisherMetric, FisherMetricExtendsToFubiniStudy and ConformalInvarianceGivesProjectivity, and every link is an assertion or a non sequitur (see those entries). Page 38 claims "Having shown that the natural discrete metric on branchlike hypersurfaces converges to the Fisher information metric in the continuum limit" (verified, PDF page 38), which is not shown.
+  3. The abstract's "We rigorously justify this correspondence by proving (using various combinatorial and order-theoretic techniques) that the geometry of the multiway evolution graph converges to that of complex projective Hilbert space in the continuum limit" (verified, PDF page 1) : open, not proved ; the argument chains AncestryDistanceMetric, BranchialDistanceIsInformationDistance, InformationDistanceLimitIsFisherMetric, FisherMetricExtendsToFubiniStudy and ConformalInvarianceGivesProjectivity, and every link is an assertion or a non sequitur (see those entries). Page 38 claims "Having shown that the natural discrete metric on branchlike hypersurfaces converges to the Fisher information metric in the continuum limit" (verified, PDF page 38), which is not shown.
 - Mathlib: GromovHausdorff.GHSpace, Projectivization; searched (leanfinder "Fubini-Study metric"), nothing found.
 - Difficulty: research
 - Notes: page 16 states it as "the geometry of the global multiway system converges to the geometry of a (complex) projective Hilbert space in the limit of an infinite number of updating events" (verified, PDF page 16).
@@ -5746,10 +5886,11 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the natural distance on branchlike hypersurfaces is equivalent, at least up to some multiplicative constant, to the information distance metric from algorithmic complexity"
 - Kind: theorem-like
 - Topic: multiway and branchial structure
-- Concepts: BranchialDistance, InformationDistance, KolmogorovComplexity
+- Concepts: BranchialDistance, InformationDistance
+- Other concepts: KolmogorovComplexity
 - Readings:
   1. Branchial distance and information distance (relative to a universal Turing machine) agree up to a multiplicative constant : hole ; Kolmogorov complexity is absent from Mathlib, and no argument is given.
-  2. With "the instruction set of this Turing machine is assumed to correspond to the set of rewrite relations for the multiway system" (verified, PDF page 35), ID(x, y) = min of |p| with p(x) = y and p(y) = x : ill-defined ; for two states that are not mutually reachable (the normal forms B and C of System A) no rewrite program maps either to the other, so the minimum is over the empty set.
+  2. With "the instruction set of this Turing machine is assumed to correspond to the set of rewrite relations for the multiway system" (verified, PDF page 35), ID(x, y) = min of |p| with p(x) = y and p(y) = x : definitional, ill-defined ; for two states that are not mutually reachable (the normal forms B and C of System A) no rewrite program maps either to the other, so the minimum is over the empty set.
 - Mathlib: searched (leanfinder "Kolmogorov complexity"), nothing found; Nat.Partrec.Code for programs.
 - Difficulty: research
 - Notes: none.
@@ -5759,7 +5900,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The standard continuum limit of the discrete information distance metric for a statistical manifold (i.e. a Riemannian manifold whose points are all probability measures) corresponds to the so-called “Fisher information metric”"
 - Kind: theorem-like
 - Topic: multiway and branchial structure
-- Concepts: InformationDistance, FisherInformationMetric, ContinuumLimit
+- Concepts: InformationDistance
+- Other concepts: FisherInformationMetric, ContinuumLimit
 - Readings:
   1. The algorithmic information distance has a continuum limit equal to the Fisher metric : hole ; no such theorem exists in the literature cited, and no limit is defined.
   2. The Hessian of the Kullback-Leibler divergence at the diagonal is the Fisher information metric : provable ; standard under regularity, medium-high (differentiation under the integral). A statistical, not algorithmic, divergence.
@@ -5773,7 +5915,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In the case of a multiway graph, such a conformal rescaling is equivalent to modding out by the action of the multiplicative group C∗ , which completes the proof."
 - Kind: derivation step
 - Topic: multiway and branchial structure
-- Concepts: ProjectiveHilbertSpace, ConformalTransformation
+- Concepts: none
+- Other concepts: ProjectiveHilbertSpace, ConformalTransformation
 - Readings:
   1. Rescaling a metric g by a positive real factor Omega^2 is equivalent to the quotient of C^(n+1) minus 0 by C* : refutable as an equivalence ; one acts on metrics by real positive factors, the other on vectors by complex numbers including phases. That an unweighted graph is unchanged by rescaling a metric (the premise, "the combinatorial structures of both causal graphs and multiway graphs are, crucially, invariant under [...] the conformal transformation", verified, PDF page 38) is trivially true and implies nothing about projectivity.
 - Mathlib: Projectivization (the quotient by units of K acting on nonzero vectors).
@@ -5785,10 +5928,11 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "since a multiway evolution graph may be considered to be the Hasse diagram for a partially [...] ordered set of global states (with the partial order defined by the observer’s universal time function), we see that the diamond isomorphism theorem illustrates explicitly the correspondence between modular pairs in the multiway lattice and branch pairs that converge in a single step within the multiway evolution."
 - Kind: theorem-like
 - Topic: multiway and branchial structure
-- Concepts: MultiwayGraph, HasseDiagram, Lattice, MultiwayObserver
+- Concepts: MultiwayGraph, MultiwayObserver
+- Other concepts: HasseDiagram, Lattice
 - Readings:
   1. The multiway graph is the Hasse diagram (covering relation) of the reachability order : refutable ; in Shortcut the edge A -> C is not a covering edge (A < B < C), and Flip is not even a partial order (cycle).
-  2. "the partial order defined by the observer's universal time function" : ill-formed ; a time function induces a total preorder by level (states at one level are incomparable yet not equal), not the reachability order, and not antisymmetric.
+  2. "the partial order defined by the observer's universal time function" : definitional, ill-formed ; a time function induces a total preorder by level (states at one level are incomparable yet not equal), not the reachability order, and not antisymmetric.
   3. The reachability order is a lattice (the "multiway lattice") : refutable ; in System A, B and C have no common upper bound; even for a confluent terminating system it fails: in NoJoin, B and C have the incomparable minimal upper bounds D and E, so no join.
 - Mathlib: CovBy, Relation.ReflTransGen, Lattice, IsLUB.
 - Difficulty: low (all three are finite checks)
@@ -5799,7 +5943,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Our conjecture here (which we make no attempt to prove in the context of the present work) is that the limiting structure of the multiway causal graph is, in fact, some generalization of the correspondence space of twistor theory."
 - Kind: theorem-like
 - Topic: multiway and branchial structure
-- Concepts: MultiwayCausalGraph, TwistorSpace
+- Concepts: MultiwayCausalGraph
+- Other concepts: TwistorSpace
 - Readings:
   1. The conjecture : open ; explicitly unproved and imprecise.
   2. "where the twistor space is the Grassmannian of lines in complexified Minkowski space" (verified, PDF page 50), CP^3 = Gr_1(C^4) : refutable as an identification ; Gr_1(C^4) is the space of lines in twistor space C^4, and complexified compactified Minkowski space is Gr_2(C^4).
@@ -5825,7 +5970,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "a directed path connects vertices a and b if and only if a →∗ b, i.e. if there exists a finite rewriting sequence of the form"
 - Kind: equivalence
 - Topic: multiway and branchial structure
-- Concepts: MultiwayGraph, ReflexiveTransitiveClosure
+- Concepts: MultiwayGraph
+- Other concepts: ReflexiveTransitiveClosure
 - Readings:
   1. ReflTransGen r a b iff there is a finite list a = a0, a1, ..., ak = b with r a_i a_(i+1) : provable (counting the empty path for a = b).
 - Mathlib: Relation.ReflTransGen; List.Chain and its relation lemmas (not searched by name).
@@ -5836,7 +5982,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "We can therefore achieve discrete covariance by merging state vertices in the multiway system in accordance with isomorphism of the underlying causal networks"
 - Kind: definition
 - Topic: multiway and branchial structure
-- Concepts: DiscreteGeneralCovariance, MultiwayGraph, NaturalLabeling
+- Concepts: MultiwayGraph, NaturalLabeling
+- Other concepts: DiscreteGeneralCovariance
 - Readings:
   1. Quotienting labelled causal sets by order isomorphism yields a growth process whose states do not depend on labels : definitional. That the transition probabilities are label-independent is Rideout and Sorkin's discrete general covariance condition, a constraint on the dynamics, not a consequence of merging.
 - Mathlib: not searched.
@@ -5870,7 +6017,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "points on branchlike hypersurfaces can be shown to correspond to points in a continuous projective Hilbert space, with the combinatorial distance on branchial graphs converging to a smooth Fubini-Study metric on CPn"
 - Kind: theorem-like
 - Topic: multiway and branchial structure
-- Concepts: BranchialGraph, FubiniStudyMetric, ContinuumLimit
+- Concepts: BranchialGraph, FubiniStudyMetric
+- Other concepts: ContinuumLimit
 - Readings:
   1. Branchial graph distances converge to the Fubini-Study distance on CP^n : hole. Mathlib lacks the Fubini-Study metric on projective Hilbert space and any notion of convergence of graph sequences to it; no proof is given (citations to Gorard's quantum paper and to ZX I).
 - Mathlib: none.
@@ -5933,7 +6081,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "one can see rather explicitly that the multiway and branchial structures obtained by the monoidal product of ZX-diagrams are isomorphic to the multiway and branchial structures obtained by rulial composition (i.e. by the disjoint union of rules)"
 - Kind: equivalence
 - Topic: multiway and branchial structure
-- Concepts: MultiwayGraph, RulialMultiwaySystem, MonoidalProduct, BranchialGraph
+- Concepts: MultiwayGraph, RulialMultiwaySystem, BranchialGraph
+- Other concepts: MonoidalProduct
 - Readings:
   1. In general: the multiway graph of D (x) s(D) under a rule R1 (s the color swap) is isomorphic to the multiway graph of D under R1 united with s(R1) : refutable ; the first is the Cartesian product of the multiway graphs of D under R1 and under s(R1), the second their union over shared states. Witness in strings: s swaps B and C, D = A, R1 = {A -> B}; the product "A|A" under R1 has 4 states and 4 edges (a square), A under {A -> B, A -> C} has 3 states and 2 edges.
   2. For the specific two-step ZX example : refutable as stated ; the paper itself says the "cusps" differ by one state and claims isomorphism only "modulo trivial state equivalences", which are not defined.
@@ -5946,7 +6095,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "this composite multiway evolution graph does not correspond to either the Cartesian product nor the Kronecker product of the two constituent evolution graphs"
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: MultiwayGraph, RuleComposition
+- Concepts: MultiwayGraph
+- Other concepts: RuleComposition
 - Readings:
   1. For {A -> AB} and {A -> BA} from AA (the root of Figure 54, read from the rendered PDF page 58) truncated at depth t, the multiway graph of the union is isomorphic to neither the Cartesian nor the Kronecker product of the two : provable ; each single-rule graph has the states A B^i A B^j (respectively B^i A B^j A) with i + j <= t, (t+1)(t+2)/2 of them, so both products have ((t+1)(t+2)/2)^2 vertices, while the union reaches exactly the strings B^a A B^b A B^c with a + b + c <= t, C(t+3,3) of them; at t = 2, 10 against 36.
 - Mathlib: SimpleGraph.boxProd (not searched)
@@ -5971,7 +6121,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In the Wolfram model these are specified via approximate hypergraph isomorphisms, which are based on extensions of standard error-tolerant graph matching algorithms"
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: StateEquivalence, HypergraphIsomorphism
+- Concepts: HypergraphIsomorphism
+- Other concepts: StateEquivalence
 - Readings:
   1. States are identified by an approximate (error-tolerant) isomorphism : open ; A tolerance relation is not transitive in general, so it does not define a quotient of the multiway graph; the paper gives no precise relation to check.
   2. States are identified by exact hypergraph isomorphism : provable ; Isomorphism is an equivalence relation.
@@ -5983,7 +6134,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "On the right, the same multiway evolution graph showing multiple highlighted paths (red and yellow) between vertices AA and ABBBABBB, illustrating the existence of multiple proofs of AA → ABBBABBB."
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: MultiwayEvolutionGraph, Path
+- Concepts: MultiwayEvolutionGraph
+- Other concepts: Path
 - Readings:
   1. In A → AB from AA, there are several directed paths AA → ABBBABBB : provable ; States are A B^k A B^m, indexed by (k, m) ∈ ℕ², the graph is the ℕ² grid, and the number of paths from (0,0) to (3,3) is C(6,3) = 20 (computed). A decide-level fact.
   2. These are distinct proofs : definitional ; Distinct as elements of Quiver.Path; in the thin (ReflTransGen) reading they collapse to one.
@@ -5995,7 +6147,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The two multiway graphs thus constructed are certainly not identical as the new rewriting rules inducing homotopies between the selected paths, are also applicable to other states of the multiway system."
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: HomotopyRule, MultiwayEvolutionGraph
+- Concepts: MultiwayEvolutionGraph
+- Other concepts: HomotopyRule
 - Readings:
   1. The homotopy rules (41) also fire on states off the chosen paths : provable ; In coordinates (k, m), AAB → ABA sends (0, m) to (1, m − 1) for every m ≥ 1, so for example AABB → ABAB is a new edge (0,2) → (1,1); among states with k + m ≤ 6 the rules add 20 edges (computed).
   2. The new arrows are 2-cells between paths : refutable ; Each rule preserves string length, so it joins two states of the same generation: it is a new 1-cell between vertices, not a 2-cell between the red and yellow paths.
@@ -6008,7 +6161,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "inducing a homotopy between two paths (in other words, applying a completion procedure between multiway branches)"
 - Kind: equivalence
 - Topic: multiway and branchial structure
-- Concepts: Homotopy, Completion, ParallelPaths
+- Concepts: Homotopy, Completion
+- Other concepts: ParallelPaths
 - Readings:
   1. Inducing a homotopy between two paths is the same as applying a completion between branches : refutable ; The two come apart both ways. In System A (A → B, A → C from A) the branches end at different states, so no homotopy (a 2-cell between parallel paths) exists, while a completion joining B and C does. In A → AB from AA the system is already confluent, needs no completion, and yet has 20 parallel paths AA → ABBBABBB between which homotopies are added.
   2. A completion adds a 1-cell joining the ends of two branches; a homotopy adds a 2-cell between two paths with common ends : definitional ; The distinction the formalization must keep.
@@ -6020,7 +6174,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "A “multiway evolution graph”, denoted Gmultiway, is a directed, acyclic graph corresponding to the evolution of a (generically non-confluent) abstract rewriting system"
 - Kind: definition
 - Topic: multiway and branchial structure
-- Concepts: MultiwayEvolutionGraph, DirectedAcyclicGraph
+- Concepts: MultiwayEvolutionGraph
+- Other concepts: DirectedAcyclicGraph
 - Readings:
   1. The multiway evolution graph of an abstract rewriting system is acyclic : refutable ; The paper itself adds inverse rules (Notes), and the rules AAB → ABA and ABA → AAB (equations (8) and (9)) give a 2-cycle; already A → B, B → A from A gives a cycle.
   2. For strictly length-increasing rules such as A → AB, the multiway graph is acyclic : provable ; String length strictly increases along edges.
@@ -6033,7 +6188,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "where V is the vertex set of the multiway evolution graph (i.e. the set of reachable Turing machine states), and where each “branchlike hypersurface” is now a level set of this function"
 - Kind: definition
 - Topic: multiway and branchial structure
-- Concepts: Foliation, BranchlikeHypersurface, LevelSet
+- Concepts: Foliation, BranchlikeHypersurface
+- Other concepts: LevelSet
 - Readings:
   1. Branchlike hypersurfaces are level sets of a function on the states of the multiway graph : provable ; As in FoliationAsIntegerTimeFunction, the level sets of any function partition V.
   2. The function is the step number of a state : refutable ; A state can be reached at different steps: with A → B, A → C, C → B from A, the state B is reached at step 1 and at step 2, so step number is not a function on states unless states are tagged by time.
@@ -6045,7 +6201,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the overall non-deterministic/multiway computation can be recast as a deterministic/singleway computation over these tensor products/branchial graphs."
 - Kind: theorem-like
 - Topic: multiway and branchial structure
-- Concepts: Determinization, PowersetConstruction, BranchialGraph
+- Concepts: BranchialGraph
+- Other concepts: Determinization, PowersetConstruction
 - Readings:
   1. A non-deterministic computation is a deterministic one on sets (or multisets) of states : provable ; The powerset construction.
 - Mathlib: NFA.toDFA, NFA.toDFA_correct, NFA.stepSet
@@ -6067,7 +6224,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "with the halt state HALT of the Turing machine playing the role of the unit object I"
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: MonoidalUnit, HaltState
+- Concepts: none
+- Other concepts: MonoidalUnit, HaltState
 - Readings:
   1. HALT is the unit object, X ⊗ HALT ≅ X : refutable ; With disjoint union as tensor the unit must be the empty collection: X ⊗ HALT has one more component than X, and the number of components is invariant under isomorphism. Witness: X = HALT, where HALT ⊗ HALT has two components.
 - Mathlib: monoidalOfHasFiniteCoproducts
@@ -6092,7 +6250,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Upon foliation, these yield the following pair of path-like branchial graphs, which we may interpret as corresponding to simple one-dimensional vector spaces"
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: BranchialGraph, MultiwaySystem, StringReversal
+- Concepts: BranchialGraph, MultiwaySystem
+- Other concepts: StringReversal
 - Readings:
   1. The branchial graph at step t of A -> AB from AA (states A B^i A B^j, i + j = t; edge when two states share a parent) is the path on t + 1 vertices : provable ; two states share a parent iff i differs by 1; computed for t = 8: 9 vertices, 8 edges, degrees 2 (seven) and 1 (two). Low, by induction or decide for fixed t.
   2. The multiway systems of A -> AB and A -> BA from AA are isomorphic : provable ; string reversal maps one to the other.
@@ -6130,7 +6289,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "We can see that there are exactly nine distinct states present at the final evolution step"
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: StringRewritingSystem, MultiwaySystem, StateCount
+- Concepts: MultiwaySystem
+- Other concepts: StringRewritingSystem, StateCount
 - Readings:
   1. Rules Xo -> oX, oX -> Xo, initial "ooooooooXoooooooo" (length 17, X at position 9), step 10: 9 distinct states : provable ; the X moves one cell per step, so at step 10 it sits at an odd position 1, 3, ..., 17 (the even displacements -8..8 inside the string); computed: 9. Decidable by decide (at most 17 states per step).
   2. The same rules on 33 characters with X at position 17, step 16: 17 states (the bulletin: "now containing 17 distinct states at its final evolution step", verified FOUND) : provable ; computed: 17.
@@ -6142,7 +6302,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "its branchial graph (and, therefore, the associated projective Hilbert space that describes this particular quantum system) is strictly one-dimensional"
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: BranchialGraph, ProjectiveHilbertSpace
+- Concepts: BranchialGraph
+- Other concepts: ProjectiveHilbertSpace
 - Readings:
   1. The branchial graph of the final step (states sharing a parent are adjacent) is a path : provable ; two single-X states share a parent iff their X positions differ by 2; computed at step 16 on 33 characters: 17 vertices, 16 edges, degrees 2 (fifteen) and 1 (two). Low, decide.
   2. The projective Hilbert space of the system is one-dimensional : refutable/ill-formed ; with the 17 states as a basis the Hilbert space has dimension 17 and its projective space complex dimension 16; a 1-dimensional Hilbert space has a single point as projective space. Graph dimension is not Hilbert space dimension.
@@ -6154,7 +6315,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "There now exist 35 distinct states at the final evolution step"
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: StringRewritingSystem, MultiwaySystem, StateCount
+- Concepts: MultiwaySystem
+- Other concepts: StringRewritingSystem, StateCount
 - Readings:
   1. Rules Xo -> oX, oX -> Xo, initial "oooooooooXoooXooooooooo" (length 23, X at 10 and 14): 35 states at step 6 : provable ; computed: 35. Decide.
   2. Same system at step 10: 75 states (the bulletin: "Now there are 75 distinct states at the final step", verified FOUND) : provable ; computed: 75.
@@ -6167,7 +6329,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "yielding 162 distinct states at the final evolution step"
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: StringRewritingSystem, MultiwaySystem, StateCount
+- Concepts: MultiwaySystem
+- Other concepts: StringRewritingSystem, StateCount
 - Readings:
   1. Rules Xo -> oX, oX -> Xo, initial "oooooooXXXooooooo" (length 17), step 10: 162 states : provable ; computed: 162. Decide (at most C(17, 3) = 680 states).
 - Mathlib: Finset.card.
@@ -6178,7 +6341,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the branchial graph, and hence the associated projective Hilbert space, is now two-dimensional"
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: BranchialGraph, ProjectiveHilbertSpace, GrowthDimension
+- Concepts: BranchialGraph, GrowthDimension
+- Other concepts: ProjectiveHilbertSpace
 - Readings:
   1. The branchial graph of n exclusion walkers is an n-dimensional grid-like graph : provable in a combinatorial sense ; computed for two X's at step 10: 75 vertices, 250 edges, degrees mostly 8 and 5, a two-dimensional lattice patch; the three-slit case ("a fully three-dimensional projective Hilbert space", verified FOUND) is analogous with three walkers.
   2. The projective Hilbert space has dimension 2 (resp. 3) : refutable/ill-formed ; with states as a basis the Hilbert space has dimension 75 (resp. 162) at step 10; the "dimension" of the branchial graph is a growth dimension, not a Hilbert space dimension. A Fubini-Study reading is a hole.
@@ -6190,7 +6354,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we can change the period of the oscillator by simply modifying the length of the initial string, as shown here (for the case of oscillators corresponding to periods of 4, 6, 8 and 10, respectively)"
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: StringRewritingSystem, PeriodicOrbit
+- Concepts: none
+- Other concepts: StringRewritingSystem, PeriodicOrbit
 - Readings:
   1. Rules Xo -> oX, oY -> Yo, XO -> YO, OY -> OX; from OXoO, OXooO, OXoooO, OXooooO the evolution is deterministic (one event per step) and periodic with periods 4, 6, 8, 10 : provable ; computed. Decide for each.
   2. From O X o^n O the period is 2n + 2 : provable ; induction on n (n steps right, one reflection, n steps left, one reflection).
@@ -6238,7 +6403,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In other words, there is exponentially more data in the global multiway system than is necessary to describe the state of the universe completely."
 - Kind: theorem-like
 - Topic: multiway and branchial structure
-- Concepts: GlobalMultiwaySystem, LocalMultiwaySystem, IndependentEvents
+- Concepts: GlobalMultiwaySystem, LocalMultiwaySystem
+- Other concepts: IndependentEvents
 - Readings:
   1. For k pairwise independent events (disjoint inputs, no other matches) in pairwise non-isomorphic regions, the global states graph has 2^k states (one per subset of events applied) and k 2^(k-1) edges, while the local multiway system has k events : provable ; the reachable states are indexed by subsets, the Boolean lattice.
   2. With isomorphic regions the merging of isomorphic states collapses the count (k identical independent particles give k + 1 states up to isomorphism) : provable ; so the exponential gap needs non-isomorphic regions, which the bulletin's "faraway galaxy" picture assumes.
@@ -6250,7 +6416,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "This deletion causes the system to be singleway, as once an expression is used in an event, it can never be matched again. It is also the reason there is only one destroyer event for each expression."
 - Kind: implication
 - Topic: multiway and branchial structure
-- Concepts: SinglewaySystem, DestroyerEvent, TokenEventSystem
+- Concepts: none
+- Other concepts: SinglewaySystem, DestroyerEvent, TokenEventSystem
 - Readings:
   1. In a run where each event removes its input tokens from the state, every token is consumed by at most one event : provable ; a consumed token is no longer in any later state.
 - Mathlib: not searched
@@ -6261,7 +6428,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "However, imagine that instead of deleting all matches involving the input expressions, we will only remove the instantiated match. [...] It is called match-all because it will match not only the spacelike sets of expressions but also branchlike and even timelike ones."
 - Kind: definition
 - Topic: multiway and branchial structure
-- Concepts: LocalMultiwaySystem, MatchAllMultiwaySystem, ExpressionsEventsGraph
+- Concepts: LocalMultiwaySystem, ExpressionsEventsGraph
+- Other concepts: MatchAllMultiwaySystem
 - Readings:
   1. The match-all system is the least set of events such that for every rule and every tuple of distinct expressions already produced (initial or output of an event in the set) that matches the rule's left-hand side, there is exactly one event with those inputs, whose outputs are fresh expressions : definitional ; well formed as an inductive definition (a least fixed point), finite or infinite; events are identified by (rule, input tuple), which is what makes them non-duplicated.
 - Mathlib: `OrderHom.lfp` (if stated as a least fixed point), or an inductive type
@@ -6273,7 +6441,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "We have started with an initial condition, which is a single expression {1, 2}. We have obtained two events."
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: MatchAllMultiwaySystem
+- Concepts: none
+- Other concepts: MatchAllMultiwaySystem
 - Readings:
   1. For the PatternRules {{1,2}} -> {{2,3}} and {{1,2},{2,3}} -> {{1,2,3}} from {{1,2}}, the match-all system has exactly two events: rule 1 on {1,2}, then rule 2 on ({1,2}, {2,3}) : provable ; decidable: after them, the only expressions matching a left-hand side are already used in exactly those matches.
 - Mathlib: not searched
@@ -6285,7 +6454,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "If, however, we add another rule, {{1, 2}, {1, 2, 3}} → {{2, 3}}, the system will keep evolving indefinitely, as {2, 3} created after applying the new rule is not the same {2, 3} as was created by the first rule."
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: MatchAllMultiwaySystem, Termination
+- Concepts: Termination
+- Other concepts: MatchAllMultiwaySystem
 - Readings:
   1. With the third PatternRule {{1,2},{1,2,3}} -> {{2,3}} added, the match-all system from {{1,2}} has infinitely many events: the n-th {2,3} with the initial {1,2} feeds rule 2, whose {1,2,3} with the initial {1,2} feeds rule 3, giving the (n + 1)-th {2,3} : provable ; induction on n, since each new expression is a distinct token even though its atoms repeat.
 - Mathlib: not searched
@@ -6297,7 +6467,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Further note the obvious feature of the match-all system: it produces expressions and events that would occur in neither the singleway WolframModel nor the global MultiwaySystem."
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: MatchAllMultiwaySystem, GlobalMultiwaySystem, SinglewaySystem, BranchlikeSeparation
+- Concepts: GlobalMultiwaySystem, BranchlikeSeparation
+- Other concepts: MatchAllMultiwaySystem, SinglewaySystem
 - Readings:
   1. For the PatternRules {{1,2}} -> {{2,3}}, {{1,2}} -> {{2,4}} and {{2,3},{2,4}} -> {{2,3,4}} from {{1,2}}, the match-all system has an event of rule 3 whose output {2,3,4} occurs in no singleway run and no state of the global multiway system : provable ; {2,3} and {2,4} are made by two events that both consume the one {1,2}, so no run contains both.
 - Mathlib: not searched
@@ -6309,7 +6480,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In addition, there are only two events instead of four, as the local multiway system does not duplicate identical events."
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: LocalMultiwaySystem, GlobalMultiwaySystem, IndependentEvents
+- Concepts: LocalMultiwaySystem, GlobalMultiwaySystem
+- Other concepts: IndependentEvents
 - Readings:
   1. For the rule {{1,2}} -> {{1,2,3}} from {{1,2},{2,3}}, the global states graph has 4 states and 4 event edges (the two intermediate states {{1,2,x},{2,3}} and {{1,2},{2,3,x}} are not isomorphic; both lead to the same final state), while the local system has 2 events : provable ; decidable, two edges.
 - Mathlib: not searched
@@ -6321,7 +6493,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Spacelike [dash] the expressions were produced (directly or indirectly) by a single event [...] Branchlike [dash] the expressions were made (directly or indirectly) by multiple events that matched the same expression [...] Timelike [dash] the expressions are causally related: one produced or was produced by another"
 - Kind: definition
 - Topic: multiway and branchial structure
-- Concepts: SpacelikeSeparation, BranchlikeSeparation, TimelikeSeparation, ExpressionsEventsGraph
+- Concepts: SpacelikeSeparation, BranchlikeSeparation, ExpressionsEventsGraph
+- Other concepts: TimelikeSeparation
 - Readings:
   1. Taken literally, three predicates on pairs of expressions : definitional, but not a partition ; with an initial event every pair is "produced indirectly by a single event", and the bulletin itself exhibits pairs that are both spacelike and branchlike (MixedSeparationIsBranchlike). Two initial expressions satisfy none of the three when there is no initial event.
   2. The occurrence-net reading: timelike is causal order, branchlike is conflict (two distinct events consuming one common ancestor expression, one below each), spacelike is concurrency (neither) : definitional ; a partition, and the one ExpressionSeparationAlgorithm computes in spacelike-only systems.
@@ -6334,7 +6507,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In this case, we have to define the separation above as branchlike, as the two final expressions can never simultaneously appear in the same singleway system."
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: BranchlikeSeparation, SpacelikeSeparation, SinglewaySystem
+- Concepts: BranchlikeSeparation, SpacelikeSeparation
+- Other concepts: SinglewaySystem
 - Readings:
   1. For the PatternRules {{v,i}} -> {{v,1},{v,2}}, {{v,1}} -> {{v,1,1},{v,1,2}}, {{v,1,1},{v,2}} -> {{v,f,1}} and {{v,1,2},{v,2}} -> {{v,f,2}} from {{v,i}}, no singleway run contains both {v,f,1} and {v,f,2} : provable ; both of their creator events consume the single {v,2}.
 - Mathlib: not searched
@@ -6346,7 +6520,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Compute the past causal cones of both A and B. [...] Compute the intersection between the causal cones. [...] Take all vertices with out-degree zero (the future boundary of the intersection): [...] If the boundary contains either A or B, they are timelike separated. [...] If any vertices on the boundary are expression-vertices, they are branchlike separated. [...] Otherwise, all vertices on the boundary are event-vertices, and they are spacelike separated."
 - Kind: definition
 - Topic: multiway and branchial structure
-- Concepts: SpacelikeSeparation, BranchlikeSeparation, TimelikeSeparation, ExpressionsEventsGraph, PastLightCone
+- Concepts: SpacelikeSeparation, BranchlikeSeparation, ExpressionsEventsGraph
+- Other concepts: TimelikeSeparation, PastLightCone
 - Readings:
   1. The algorithm, with out-degree taken inside the induced subgraph on the intersection, as a definition : definitional ; total and well defined (cases checked in the stated order; empty intersection gives spacelike).
   2. In an expressions-events graph in which no event has inputs in conflict (every spacelike-only system), the algorithm's timelike, branchlike and spacelike are exactly causal order, conflict and concurrency of occurrence-net theory : provable ; if A and B conflict through an expression c consumed by distinct events e1 below A and e2 below B, no consumer of c lies in both past cones (two consumers of c below one expression would be a conflict inside a past cone), so c is on the boundary; conversely an expression c on the boundary, other than A and B, has distinct consumers below A and below B.
@@ -6360,7 +6535,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The only modification we need to do compared to the match-all system is adding matches to the index only if their inputs are pairwise spacelike separated. The expressions we will get then will be exactly the same as in the global MultiwaySystem."
 - Kind: equivalence
 - Topic: multiway and branchial structure
-- Concepts: LocalMultiwaySystem, SpacelikeOnlyMultiwaySystem, GlobalMultiwaySystem, OccurrenceNet, SpacelikeSeparation
+- Concepts: LocalMultiwaySystem, GlobalMultiwaySystem, SpacelikeSeparation
+- Other concepts: SpacelikeOnlyMultiwaySystem, OccurrenceNet
 - Readings:
   1. The events of the spacelike-only system are exactly the events of all singleway runs from the initial state, each identified by its rule and its input tokens (where tokens are identified by their creating events): an event is in the system iff its inputs co-occur in some reachable state of some singleway run : provable ; the system is the unfolding of the rewriting system as an occurrence net, and in an occurrence net a set of pairwise concurrent conditions is a co-set contained in a reachable cut, so "pairwise" spacelike suffices.
   2. The expressions coincide with those of the global MultiwaySystem, which merges isomorphic states : refutable ; the global system identifies isomorphic states and the local one does not, as the bulletin's own Future Research example shows (from {{1}}, the final state {1,2,3,4} appears once in the global states graph, while the local system has two expressions {1,2,3,4} and {1,3,2,4}).
@@ -6373,7 +6549,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "As we shall see, it is multicomputationally reducible, as its paths are all interdeformable."
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: MultiwaySystemOfNumbers, Confluence, MulticomputationalIrreducibility
+- Concepts: Confluence, MulticomputationalIrreducibility
+- Other concepts: MultiwaySystemOfNumbers
 - Readings:
   1. The rule n -> {2n, 4n} (formula image jb060322imgn2n4n.png) from 1 is confluent: the two maps commute, so every branch pair joins in one step (the diamond property), and the values at step t are 2^k for t <= k <= 2t : provable ; hence reducible by ConfluentMulticomputationIsReducible.
 - Mathlib: `Relation.Join`, `Function.Commute`
@@ -6384,7 +6561,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Evidently, the branchial graphs do not evolve whatsoever, and neither do their corresponding distance matrices (given as array plots here):"
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: BranchialGraph, MultiwaySystemOfNumbers
+- Concepts: BranchialGraph
+- Other concepts: MultiwaySystemOfNumbers
 - Readings:
   1. For n -> {2n, 4n} from 1, the branchial graph at step t (values of step t joined when siblings) is the path on t + 1 vertices : provable ; checked for t = 1 to 6 (degree sequences of paths).
   2. The branchial graphs are the same at every step : refutable ; they grow by one vertex per step; only their shape (a path) is constant.
@@ -6396,7 +6574,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The corresponding branchial graphs consist of disconnected graph segments, each containing two vertices:"
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: BranchialGraph, MultiwaySystemOfNumbers
+- Concepts: BranchialGraph
+- Other concepts: MultiwaySystemOfNumbers
 - Readings:
   1. For n -> {2n, Log[2n]} from 1 (code jb060322img9_copy.txt) with values as real numbers merged when equal, the multiway graph is a tree and the branchial graph a perfect matching : refutable ; at step 2, from 2 the rule gives log 4 and from log 2 it gives 2 log 2, the same real number, so two paths merge and the step-2 branchial graph is the path 4, 2 log 2, log(2 log 2), not two segments.
   2. With values as unevaluated Wolfram Language expressions (Log[4] and 2 Log[2] distinct) : provable plausibly ; the graph is then a tree as drawn, but the property is about expression syntax, not numbers.
@@ -6446,7 +6625,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Next, let us consider multicomputations with nontrivial confluence, such as this one, which we run for seven steps:"
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: MultiwaySystemOfNumbers, NumericalConfluence
+- Concepts: NumericalConfluence
+- Other concepts: MultiwaySystemOfNumbers
 - Readings:
   1. For n -> {2n, NextPrime[2n]} from 1 (code jb060322img33_copy.txt), two paths first merge at step 3: NextPrime(8) = NextPrime(10) = 11 : provable by computation ; our check: values {2, 3}, {4, 5, 6, 7}, then 11 reached from 4 and from 5; at step 4, 29 from 12, 13 and 14.
 - Mathlib: `Nat.Prime`, `Nat.exists_infinite_primes` (NextPrime as the least prime above n)
@@ -6468,7 +6648,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "This is because branchial distance is non-Archimedean, unlike most graph distances."
 - Kind: theorem-like
 - Topic: multiway and branchial structure
-- Concepts: BranchialDistance, Ultrametric
+- Concepts: BranchialDistance
+- Other concepts: Ultrametric
 - Readings:
   1. Non-Archimedean as ultrametric, with branchial distance the shortest-path distance in the branchial graph : refutable ; the bulletin's own n -> {2n, 4n} has the path 4, 8, 16 at step 2, with d(4, 16) = 2 > max(1, 1).
   2. Ultrametric, with branchial distance the depth of the nearest common ancestor (BranchialDistanceIsCommonAncestorDepth) : provable for tree-shaped multiway graphs, refutable with merging ; same witness: 4 and 8 share parent 2, 8 and 16 share parent 4, but 4 and 16 first share 1, two steps back.
@@ -6481,7 +6662,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Such a measure of graph distance obeys the Archimedean property in that if the distance d from vertex c to vertex a is greater than the distance d from vertex b to vertex a, it is still the case, for some n, that n×d (b, a) > d (c, a)."
 - Kind: theorem-like
 - Topic: multiway and branchial structure
-- Concepts: Archimedean, BranchialDistance
+- Concepts: BranchialDistance
+- Other concepts: Archimedean
 - Readings:
   1. For finite distances with d(b, a) > 0 there is n with n d(b, a) > d(c, a) : provable ; this is the Archimedean property of the value set ℕ or ℝ, true of any real-valued distance, and says nothing about the metric being ultrametric.
 - Mathlib: `Archimedean`, `exists_nat_gt`
@@ -6504,7 +6686,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Thus we can, in turn, extract from this eight-step multicomputation a ϱ-variety, which is a “subgraph” composed of all vertices with maximal indegree. Indegree must be maximal, for vertices with less than maximal indegree are not numerical values that satisfy all rules."
 - Kind: definition
 - Topic: multiway and branchial structure
-- Concepts: RhoVariety, MultiwaySystemOfNumbers
+- Concepts: RhoVariety
+- Other concepts: MultiwaySystemOfNumbers
 - Readings:
   1. The induced subgraph on vertices whose in-degree equals the number of rules (the code's test) : definitional.
   2. The induced subgraph on values that every rule produces from some vertex : definitional ; equals reading 1 when every rule is injective on the graph and no two rules give the same value from one vertex (true for the bulletin's examples: n^2, n^3, n^4 for |n| >= 2, and the three ceiling rules, each injective since its slope exceeds 1); differs otherwise (from 1, the three ceiling rules all give 2).
@@ -6516,7 +6699,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For instance, it appears to be the case that, if we compute the eight-step ϱ-variety for the rule [] with any two initial conditions, the resulting ϱ-varieties are isomorphic to one another."
 - Kind: theorem-like
 - Topic: multiway and branchial structure
-- Concepts: RhoVariety, MultiwaySystemOfNumbers
+- Concepts: RhoVariety
+- Other concepts: MultiwaySystemOfNumbers
 - Readings:
   1. For n -> {n^2, n^3, n^4} (formula image jb060322imgn123.png) and all integer initial conditions c with |c| >= 2, the eight-step ϱ-varieties are isomorphic : provable ; e -> c^e is injective, so the multiway graph is the image of the exponent graph (e -> 2e, 3e, 4e from 1). Our check: 81 vertices, 192 edges, ϱ-variety 42 vertices and 96 edges for c = 2, 4, 5, -2.
   2. For any two initial conditions : refutable ; c = 0, 1 give a single vertex, c = -1 gives two vertices and an empty ϱ-variety.
@@ -6539,7 +6723,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Now, let us once again examine the nettlesome multicomputation [...] Here are the multicomputations for initial conditions 2, 3 and 4: [...] These are clearly not isomorphic:"
 - Kind: property of a system
 - Topic: multiway and branchial structure
-- Concepts: RhoVariety, MultiwaySystemOfNumbers
+- Concepts: RhoVariety
+- Other concepts: MultiwaySystemOfNumbers
 - Readings:
   1. For n -> {ceil(5n/3), ceil(7n/5), ceil(11n/7)} (formula image jb060322imgnarrow.png), five steps, the ϱ-varieties from 2, 3, 4 have 6, 6, 8 vertices and 3, 2, 3 edges, so they are pairwise non-isomorphic : provable by computation ; reproduced exactly (vertices {5,7,10,19,24,27}, {5,19,24,27,30,35}, {10,19,24,27,30,35,37,40}), matching the graphs in the page's IsomorphicGraphQ code.
 - Mathlib: `Nat.ceil`, `Int.ceil`
@@ -6563,7 +6748,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "There can be timelike separation, in the sense that one event causally depends on another. There can be spacelike separation, in the sense that different events occur in different parts of space that are not causally connected. And then there's a third case, which is that different events can occur on different branches of the multiway graph[dash]in which case we say that they're branchlike separated."
 - Kind: definition
 - Topic: multiway and branchial structure
-- Concepts: TimelikeSeparation, SpacelikeSeparation, BranchlikeSeparation, MultiwayEvolutionGraph, OccurrenceNet
+- Concepts: SpacelikeSeparation, BranchlikeSeparation, MultiwayEvolutionGraph
+- Other concepts: TimelikeSeparation, OccurrenceNet
 - Readings:
   1. On the events of the multiway evolution (all events of all states): timelike = causal dependence; branchlike = the two events cannot both occur in one history; spacelike = neither. This is the trichotomy causality / conflict / concurrency of an occurrence net (the unfolding of a Petri net; Nielsen, Plotkin and Winskel 1981), with conflict inherited along causality : definitional ; well formed, and then the three relations partition the pairs of distinct events by construction.
   2. "Different parts of space that are not causally connected" read as: the two events are causally incomparable and occur in one common history : definitional ; equals the concurrency relation of reading 1.
@@ -6601,7 +6787,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "To figure out the type of separation between events, we just need to look at their first common ancestor. If it's a token, that means the events are branchlike separated (because there must have been some "ambiguity" in how the token was transformed). But if the common ancestor is an event, that means the events we're looking at are spacelike separated."
 - Kind: equivalence
 - Topic: multiway and branchial structure
-- Concepts: TokenEventGraph, BranchlikeSeparation, SpacelikeSeparation, OccurrenceNet
+- Concepts: TokenEventGraph, BranchlikeSeparation, SpacelikeSeparation
+- Other concepts: OccurrenceNet
 - Readings:
   1. "The first common ancestor" as the unique lowest common ancestor in the token-event DAG : refutable (ill-formed) ; lowest common ancestors need not be unique. Witness: initial tokens t and s; event e0 consumes s and outputs u and v; e1 consumes t and u; e2 consumes t and v. The minimal common ancestors of e1 and e2 are the token t and the event e0, so the rule gives both answers. (e1 and e2 consume t, so they are in conflict, i.e. branchlike.)
   2. Occurrence-net reading: e1 and e2 are branchlike iff some ancestors-or-selves e1' and e2' are distinct events consuming a common token (inherited conflict); otherwise, if neither is an ancestor of the other, spacelike : definitional ; well formed, and on the essay's examples (events 1 and 2 branchlike, 4 and 9 spacelike) it agrees with the essay's rule whenever the lowest common ancestor is unique. A theorem then: if the lowest common ancestor of two causally incomparable events is unique and a token, they are in conflict, since both consume descendants of a token consumed by two different events on their paths : provable under the occurrence-net axioms (each token consumed at most once per history).
@@ -6625,11 +6812,12 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Note that if we had a deduplicated token-event graph with markers that is finite then this would basically be a Petri net [...], with decidable reachability results, etc."
 - Kind: implication
 - Topic: multiway and branchial structure
-- Concepts: TokenEventGraph, PetriNet, Reachability
+- Concepts: TokenEventGraph
+- Other concepts: PetriNet, Reachability
 - Readings:
   1. Places = distinct token contents, transitions = distinct events (input and output token contents), markers = a set of currently present token contents (a 1-safe net); reachability of a marking is decidable : provable ; the marking space is finite (2 to the number of places), so reachability is a finite graph search, low difficulty.
   2. Markers as multisets (a token content present several times): a general place/transition net; reachability is decidable : provable but deep ; this is the Petri net reachability theorem (Mayr 1981, Kosaraju 1982), Ackermann-complete (Leroux; Czerwinski and Orlikowski, 2021). Not formalized in any proof assistant to the reader's knowledge: research difficulty.
-  3. Which reading the essay needs : the essay's own example needs reading 2 ; its initial hypergraph has two tokens with the same content {0,0}, so after deduplication one place must hold two markers.
+  3. Which reading the essay needs : definitional, the essay's own example needs reading 2 ; its initial hypergraph has two tokens with the same content {0,0}, so after deduplication one place must hold two markers.
 - Mathlib: Multiset (markings); no Petri nets in Mathlib to the reader's knowledge (not searched by name).
 - Difficulty: low (reading 1); research (reading 2)
 - Notes: the Some Backstory section repeats the claim: "a token-event graph can be "rolled up" into what amounts to a Petri net by completely deduplicating all instances of equivalent tokens" (verified).
@@ -6639,7 +6827,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For integers, the obvious notion of equivalence is numerical equality. For hypergraphs, it's isomorphism. But the important point is that equivalence is what makes the multiway graph nontrivial."
 - Kind: definition
 - Topic: multiway and branchial structure
-- Concepts: MultiwayGraph, StateEquivalence, HypergraphIsomorphism
+- Concepts: MultiwayGraph, HypergraphIsomorphism
+- Other concepts: StateEquivalence
 - Readings:
   1. The multiway graph is the quotient of the tree of histories (the unfolding) by an equivalence on states; without the quotient it is a tree, and merging happens exactly at classes with in-degree above one : provable ; the unfolding of a rooted graph is a tree, and the quotient map is a graph morphism. The essay's example (rules n -> 2n, n -> 3n from 1): the "two ways to get 6" (1 x 2 x 3 and 1 x 3 x 2, verified) merge, by commutativity of multiplication.
 - Mathlib: Quotient, Setoid, Quiver.Path; Quiver.Arborescence for the unfolding (not searched).
@@ -6813,7 +7002,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "it suffices as a minimal representation for all finite, undirected graphs, because any vertex of degree greater than 3 could equivalently be replaced by a cycle of vertices of degree exactly 3, without changing any of the large-scale combinatorial properties of the graph"
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: TrivalentGraph, QuasiIsometry
+- Concepts: none
+- Other concepts: TrivalentGraph, QuasiIsometry
 - Readings:
   1. Every finite graph becomes 3-regular by replacing each vertex of degree above 3 by a cycle : refutable ; vertices of degree 1 or 2 are untouched, so a path graph stays non-regular.
   2. The replacement preserves large-scale geometry (a quasi-isometry with uniform constants) : provable for bounded degree, refutable for unbounded degree ; a vertex of degree d becomes a cycle of diameter about d/2, so a star with d leaves goes from diameter 2 to diameter about d/2.
@@ -6836,7 +7026,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "in each overall step, relations are scanned from oldest to newest, in each case using them in an update event so long as this can be done without using any relation that has already been updated in this overall step"
 - Kind: definition
 - Topic: hypergraph rewriting
-- Concepts: StandardUpdatingOrder, GenerationalStep
+- Concepts: StandardUpdatingOrder
+- Other concepts: GenerationalStep
 - Readings:
   1. A deterministic greedy choice of a maximal set of pairwise relation-disjoint matches per step, ordered by relation age : definitional ; the tie-breaking among matches using the same oldest relation is not specified in the text.
 - Mathlib: none
@@ -6874,7 +7065,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Also: section 6.3: "Of the 4702 inequivalent 2₂ -> 3₂ rules, perhaps 5% are causal invariant."
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: CriticalPair, RuleSignature, RuleEnumeration
+- Concepts: CriticalPair, RuleSignature
+- Other concepts: RuleEnumeration
 - Readings:
   1. The number of inequivalent rules of signature 2₂ -> 3₂ is 4702, and the stated maxima of core branch pair counts hold : provable by computation ; depends on the exact equivalence of rules (TI 3.1, 3.2) and the exact unification procedure; "remain unresolved" is relative to a step bound the sentence does not give, and "perhaps 5%" is an estimate, not a claim.
 - Mathlib: none
@@ -6885,7 +7077,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Rules (such as those with signature 2₂ -> 2₂) that cannot exhibit growth inevitably terminate or repeat"
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: StandardUpdatingOrder, HypergraphIsomorphism, Periodicity
+- Concepts: StandardUpdatingOrder, HypergraphIsomorphism
+- Other concepts: Periodicity
 - Readings:
   1. Under a deterministic updating order, a rule that preserves the number of relations either terminates or reaches a state isomorphic to an earlier one : provable ; there are finitely many isomorphism classes of hypergraphs with n relations of bounded arity (pigeonhole). "Repeat" then means up to isomorphism (fresh elements get new names), and periodic thereafter only if the updating order is itself invariant under the isomorphism.
 - Mathlib: `Finite`, `Fintype.exists_ne_map_eq_of_card_lt`
@@ -6896,7 +7089,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "unless one is dealing with rules with disconnected left-hand sides[dash]any hypergraphs that are disconnected must also be causally disconnected"
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: HypergraphConnectivity, CausalDisconnection
+- Concepts: none
+- Other concepts: HypergraphConnectivity, CausalDisconnection
 - Readings:
   1. For rules with connected left-hand sides, once a state is disconnected, no later event consumes relations produced from two different components, so the components' future events are causally independent : provable ; a match lies in one component and its output attaches only to matched or fresh elements.
 - Mathlib: `SimpleGraph.Connected`, `SimpleGraph.ConnectedComponent`
@@ -6907,7 +7101,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "So given a rule R and a symmetry operation Θ, this means that for any state S, R (Θ S) must be the same as Θ (R S)."
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: RuleSymmetry, Equivariance
+- Concepts: none
+- Other concepts: RuleSymmetry, Equivariance
 - Readings:
   1. If reversing every relation maps the rule to itself up to renaming, the one-step successor relation is equivariant: S -> T iff ΘS -> ΘT : provable.
   2. The same for the deterministic standard updating order : open ; it holds if the order is defined from relation ages only, which reversal does not change, but the text does not fix the tie-breaking.
@@ -6919,7 +7114,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Of the 73 distinct 1₂ -> 2₂ rules, 11 have this symmetry. Of the 4702 2₂ -> 3₂ rules, 92 have the symmetry. Of the 40,405 2₂ -> 4₂ rules, 363 have the symmetry."
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: RuleEnumeration, RuleSymmetry
+- Concepts: none
+- Other concepts: RuleEnumeration, RuleSymmetry
 - Readings:
   1. The counts of inequivalent rules and of reversal-symmetric ones : provable by computation ; needs the canonical-form equivalence of TI 3.1.
 - Mathlib: none
@@ -6930,7 +7126,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For rules with ternary relations, there are six distinct symmetry classes corresponding to the six subgroups of the symmetric group S₃"
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: SymmetricGroup, Subgroup
+- Concepts: none
+- Other concepts: SymmetricGroup, Subgroup
 - Readings:
   1. S3 has exactly six subgroups: the trivial group, three of order 2, A3 and S3 : provable by decide.
 - Mathlib: `Equiv.Perm (Fin 3)`, `Subgroup`, `alternatingGroup`
@@ -6942,7 +7139,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Also: section 6.12: "For 2₂ hypergraphs of which {{x,y},{y,z}} is an example, there are only two possible automorphism groups: the trivial group (i.e. no invariances), and the group S₂"
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: HypergraphAutomorphism, Match
+- Concepts: none
+- Other concepts: HypergraphAutomorphism, Match
 - Readings:
   1. The matches of a left-hand side onto a fixed set of relations form a torsor of its automorphism group (acting on pattern variables) : provable.
   2. Every hypergraph of two binary relations has automorphism group trivial or of order 2 : provable by decide.
@@ -6954,7 +7152,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "If the right-hand side of a rule has at least as high a symmetry as the left-hand side, then any possible permutation of matches of elements will lead to the same result"
 - Kind: implication
 - Topic: hypergraph rewriting
-- Concepts: HypergraphAutomorphism, RuleSymmetry
+- Concepts: none
+- Other concepts: HypergraphAutomorphism, RuleSymmetry
 - Readings:
   1. If every automorphism of the left-hand side, acting on the shared variables, maps the right-hand side to itself up to renaming fresh variables, all matches onto the same relations give the same result : provable.
   2. If the right-hand side's automorphism group is merely at least as large : refutable ; left-hand side {{x,y},{y,x}} (automorphisms swap x and y) with right-hand side {{x,x},{w,w}} (w fresh, also a group of order 2): the two matches put the self-loop on different elements.
@@ -6966,7 +7165,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "As n -> ∞ we can consider this to limit to the Lie group U(1), corresponding to rotations by any angle θ on a circle."
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: CyclicGroup, LieGroup, RootsOfUnity
+- Concepts: none
+- Other concepts: CyclicGroup, LieGroup, RootsOfUnity
 - Readings:
   1. The cyclic groups embed in U(1) as roots of unity and their union is dense : provable.
   2. Collections of permutations converge to a Lie group : hole ; no notion of convergence is given.
@@ -6990,7 +7190,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The order in which these relations are stated is irrelevant, but the order in which elements appear within each relation is considered significant"
 - Kind: definition
 - Topic: hypergraph rewriting
-- Concepts: Hypergraph, Relation, OrderedHypergraph
+- Concepts: Hypergraph, Relation
+- Other concepts: OrderedHypergraph
 - Readings:
   1. Relations are tuples (List or Fin k to elements) and the state is a Multiset of them : definitional ; well formed.
 - Mathlib: Multiset, List (not searched)
@@ -7001,7 +7202,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The rule states that wherever a relation that matches {x,y} appears, it should be replaced by {{x,y},{y,z}}, where z is a new element."
 - Kind: definition
 - Topic: hypergraph rewriting
-- Concepts: Rule, Match, UpdatingEvent, FreshElement
+- Concepts: Rule, UpdatingEvent
+- Other concepts: Match, FreshElement
 - Readings:
   1. An event removes the matched lhs relations and adds the rhs instantiated by the match, with each rhs variable absent from the lhs sent to an element not occurring in the state, distinct variables to distinct fresh elements : definitional ; well formed once states are taken up to renaming (the choice of fresh names does not matter up to isomorphism).
 - Mathlib: not searched; needs a fresh-name supply (e.g. elements in Nat with max + 1, or states up to Equiv.Perm)
@@ -7012,7 +7214,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "(The elements they stand for need not be distinct; for example, x and y could both stand for the element 1.)"
 - Kind: definition
 - Topic: hypergraph rewriting
-- Concepts: Match, PatternVariable
+- Concepts: none
+- Other concepts: Match, PatternVariable
 - Readings:
   1. A match is any function from lhs variables to elements (not required injective) together with an injective map of lhs relations to state relations that commutes with it : definitional ; this is what makes the self-loop initial conditions "fertile" (SelfLoopsMostFertile) and is unusual for graph rewriting (DPO matches are usually injective on nodes).
 - Mathlib: not searched
@@ -7023,7 +7226,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The rule is generating a binomial tree, with 2^(n) edges (relations) and 2^(n+1) nodes (distinct elements) at step n (and with Binomial[n, s[dash]1] nodes at level s)."
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: SingleRelationRule, Hypergraph
+- Concepts: Hypergraph
+- Other concepts: SingleRelationRule
 - Readings:
   1. For the rule {{x,y}} -> {{x,y},{y,z}} from {{1,2}}, after n steps there are 2^n relations and 2^(n+1) elements : refutable ; the element count is 2^n + 1 (each of the 2^(n-1) relations of step n-1 adds one element; simulated for n = 0..8: 2, 3, 5, 9, 17, ...). 2^(n+1) is right only at n = 0. The HTML has 2⟨sup⟩n+1</sup>, so this is in the source, not an extraction error.
   2. Same rule: 2^n relations, 2^n + 1 elements, Binomial[n, s-1] elements at level s for s >= 1 with element 1 at level 0 : provable ; simple induction (checked by simulation for n <= 8).
@@ -7036,7 +7240,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the self-loop effectively [...] to a 2^(n) [dash] gon"
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: SingleRelationRule, SelfLoop
+- Concepts: none
+- Other concepts: SingleRelationRule, SelfLoop
 - Readings:
   1. The rule {{x,y}} -> {{y,z},{z,x}} (rule read from the page's click-to-copy file) from {{1,1}} gives a directed cycle of length 2^n after n steps : provable ; induction (simulated: 2^n vertices of undirected degree 2, connected, for n = 2..6).
 - Mathlib: SimpleGraph.cycleGraph or Walk.IsCycle (not searched)
@@ -7048,7 +7253,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Running this rule produces a structure with 3^(n) edges and [...] nodes at step n"
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: SingleRelationRule, Multiedge
+- Concepts: none
+- Other concepts: SingleRelationRule, Multiedge
 - Readings:
   1. Rule {{x,y}} -> {{x,z},{x,z},{y,z}} from {{1,1}}: 3^n relations and (3^(n+1) + 3)/6 elements after n steps (the omitted formula, paraphrased from the page's image) : provable ; checked by simulation for n <= 7 (1, 2, 5, 14, 41, ...).
 - Mathlib: not searched
@@ -7059,7 +7265,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we will take each step to be what is obtained by scanning the configuration of the system, and finding the largest number of non-overlapping updates that can be made"
 - Kind: definition
 - Topic: hypergraph rewriting
-- Concepts: Step, UpdatingEvent, NonOverlappingUpdates, StandardUpdatingOrder
+- Concepts: Step, UpdatingEvent, StandardUpdatingOrder
+- Other concepts: NonOverlappingUpdates
 - Readings:
   1. A step applies a maximum-cardinality set of pairwise relation-disjoint matches : definitional ; well formed but not unique (several maximum sets), so the step is a relation, not a function, unless a tie-break is fixed.
   2. A step applies a maximal (not extendable) set of disjoint matches found by a greedy scan in a fixed order of relations : definitional ; deterministic given the scan order; a maximal set need not be maximum. The same section also says (verified, section 2.7) "In other words, in a single step, we update as many edges (or hyperedges) as possible, while never updating any edge more than once." which fits reading 1, while "scanning" fits reading 2.
@@ -7084,7 +7291,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "At step n, there are 2^(n+1) components altogether, with the largest component having n + 1 relations."
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: Connectedness, ConnectedComponent, SingleRelationRule
+- Concepts: Connectedness
+- Other concepts: ConnectedComponent, SingleRelationRule
 - Readings:
   1. Rule {{x,y}} -> {{y,y},{x,z}} (wm575, from the click-to-copy file) from {{1,2}}: 2^(n+1) components and a largest component of n + 1 relations at step n : refutable ; there are only 2^n relations at step n, so 2^(n+1) components is impossible (every component contains a relation). Simulated: components 1, 2, 3, 5, 9, 17, ... = 2^(n-1) + 1 for n >= 1, largest component n relations for n >= 1.
   2. Same rule, corrected: 2^(n-1) + 1 components and largest component n relations (n >= 1) : provable ; induction (checked n <= 9).
@@ -7097,7 +7305,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The only way for disconnected components to interact is to have a rule which itself has a disconnected left-hand side."
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: Connectedness, ConnectedComponent, Locality
+- Concepts: Connectedness
+- Other concepts: ConnectedComponent, Locality
 - Readings:
   1. If every lhs is connected, every match lies inside one connected component, the outputs of an event connect only to elements of that component or to fresh elements, so components never merge and the evolution of a disjoint union is the disjoint union of evolutions (any interleaving) : provable ; image of a connected hypergraph under a match is connected. Section 2.9 says the same (verified, section 2.9): "Rules whose left-hand sides are connected in a sense operate locally on hypergraphs."
   2. Converse: with a disconnected lhs components can merge : provable ; witness {{x},{y}} -> {{x,y}} on {{1},{2}}.
@@ -7109,7 +7318,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "It is convenient to introduce the concept of the “signature” of a rule, defined as the number of relations of each arity that appear on the left and right of each transformation."
 - Kind: definition
 - Topic: hypergraph rewriting
-- Concepts: Signature, Rule, Arity
+- Concepts: Signature, Rule
+- Other concepts: Arity
 - Readings:
   1. signature(lhs -> rhs) = (arity multiset of lhs, arity multiset of rhs), written n_k for n relations of arity k : definitional ; well formed.
 - Mathlib: Multiset.map (not searched)
@@ -7143,7 +7353,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In this example, the result is 310528242279018009."
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: RuleNumber, TuplingFunction
+- Concepts: none
+- Other concepts: RuleNumber, TuplingFunction
 - Readings:
   1. The tupling index of {1, 2, 3, 4, 4, 5, 3, 3, 2, 4, 3, 4, 5, 1, 5, 2, 6, 7, 8} is 310528242279018009 : open ; the tupling function is only cited ([3], [4]), not defined in the text, so the number cannot be checked from these sections.
 - Mathlib: Nat.pair (a different pairing function; not searched)
@@ -7169,7 +7380,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Concepts: LeftConnectedRule, Signature
 - Readings:
   1. Left connected = lhs hypergraph connected and at least one lhs element appears on the right (the sentence before the quote: "for elements in these relations to appear in some way on the right"); maximum distinct elements = sum over lhs of n_i(k_i - 1) plus sum over rhs of n_i k_i (the omitted image, paraphrased), 6 for 2_2 -> 2_2 : provable for this definition ; but under this definition the counts of the section's own tables are wrong (2_2 -> 2_2 gives 690, 1_2 -> 2_2 gives 95, 1_1 -> 2_1 gives 2, against the tables' 562, 73, 1).
-  2. Left connected = lhs connected and the whole rule connected (the definition that reproduces every table entry, see LeftConnectedRuleCounts) : under it the maximum is 1 + sum over all relations of (k_i - 1), which is 5 for 2_2 -> 2_2, not 6, and 7 for 2_2 -> 4_2 (as 3.8 says, TwoToFourMaxSevenElements), not the 10 the formula gives.
+  2. Left connected = lhs connected and the whole rule connected (the definition that reproduces every table entry, see LeftConnectedRuleCounts) : refutable ; under it the maximum is 1 + sum over all relations of (k_i - 1), which is 5 for 2_2 -> 2_2, not 6, and 7 for 2_2 -> 4_2 (as 3.8 says, TwoToFourMaxSevenElements), not the 10 the formula gives.
 - Mathlib: not searched
 - Difficulty: low
 - Notes: internal inconsistency: the prose definition and its maximum formula fit reading 1, the tables and section 3.8 fit reading 2. The formalization should fix reading 2 (it is the one the published numbers rest on) and record that the 3.2 formula is for reading 1.
@@ -7190,7 +7401,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For example, it would imply 1,679,616 left-connected 2₂ -> 2₂ rules, but actually there are only 562 canonical such rules."
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: CanonicalRule, LeftConnectedRule, Signature, BurnsideCount
+- Concepts: CanonicalRule, LeftConnectedRule, Signature
+- Other concepts: BurnsideCount
 - Readings:
   1. With "left-connected" = lhs connected and whole rule connected, the number of canonical rules is: 2_2 -> 2_2: 562; and the table values 1_2 -> 1_2: 11, 1_2 -> 2_2: 73, 1_2 -> 3_2: 506, 1_2 -> 4_2: 3740, 1_2 -> 5_2: 28959, 2_2 -> 1_2: 64, 2_2 -> 3_2: 4702, 2_2 -> 4_2: 40405, 3_2 -> 1_2: 416, 3_2 -> 2_2: 4688, 3_2 -> 3_2: 48554, 4_2 -> 1_2: 3011, 4_2 -> 2_2: 42955, 5_2 -> 1_2: 23211, 1_3 -> 1_3: 178, 1_3 -> 2_3: 9373, 1_3 -> 3_3: 637568, 2_3 -> 1_3: 8413, 2_3 -> 2_3: 772696, 1_4 -> 1_4: 3915, 1_4 -> 2_4: 2022956, 2_4 -> 1_4: 1891285, and the 1_1 -> 2_1 value 1 : provable by computation ; I recomputed every one of these exactly (Burnside over the relation permutations, the identity term by enumerating restricted growth strings) and all agree. 6^8 = 1679616 also checks (m = 6, 8 slots).
   2. Unconstrained counts in the same table: 1_1 -> 2_1: 4, 1_2 -> 2_2: 117, 1_2 -> 3_2: 877, 1_3 -> 2_3: 10848, 2_2 -> 2_2: 1252, 2_2 -> 3_2: 12157, 2_2 -> 4_2: 117121 : provable by computation ; all recomputed and agree. The Bell estimates 2.5, 102, 690, 10574, 1035, 9665, 87783 are BellB[sum n_i k_i]/prod n_i!, all recomputed.
@@ -7203,7 +7415,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "for n₁->anything there is always only one inequivalent left-connected rule"
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: LeftConnectedRule, UnaryRelation
+- Concepts: LeftConnectedRule
+- Other concepts: UnaryRelation
 - Readings:
   1. For n_1 -> m_1 (unary to unary) there is exactly one left-connected canonical rule : provable ; a connected lhs of unary relations is n copies of {x}, and whole-rule connectivity forces every rhs relation to be {x}. Checked for 1_1 -> 2_1 and 2_1 -> 3_1 (both 1).
   2. For n_1 -> any signature (any rhs arities) : refutable ; 1_1 -> 1_2 has 3 left-connected rules: {{x}} -> {{x,x}}, {{x,y}}, {{y,x}}.
@@ -7215,7 +7428,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "If one ignores connectivity constraints, the number of canonical rules is bounded below by BellB[∑n_(i) k_(i)]/∏n_(i)!."
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: CanonicalRule, BellNumber, BurnsideCount
+- Concepts: CanonicalRule
+- Other concepts: BellNumber, BurnsideCount
 - Readings:
   1. #orbits >= |X|/|G| with X the set partitions of the slots (|X| = Bell number) and G the product of symmetric groups permuting equal-arity relations on a side, |G| = prod n_i! : provable ; each orbit has at most |G| elements. (Strictly, the group is a product over (side, arity) blocks, so prod n_i! is over those blocks.)
 - Mathlib: MulAction.card_orbit_mul_card_stabilizer_eq_card_group (name not verified); Bell numbers: not searched
@@ -7226,10 +7440,11 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For signature 1_(p) -> 1_(q), the number of unconstrained canonical rules is BellB[p+q], but given the constraint of left-connectedness there is only ever one canonical rule in this case."
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: CanonicalRule, LeftConnectedRule, BellNumber
+- Concepts: CanonicalRule, LeftConnectedRule
+- Other concepts: BellNumber
 - Readings:
-  1. 1_p -> 1_q is one p-ary relation to one q-ary relation: unconstrained count B(p+q), left-connected count 1 : the first half is provable (trivial group), the second refutable ; the section's own table gives 11 left-connected 1_2 -> 1_2 rules, 178 for 1_3 -> 1_3 and 3915 for 1_4 -> 1_4 (all recomputed); e.g. {{x,y}} -> {{x,y}} and {{x,y}} -> {{y,x}} are inequivalent and left-connected.
-  2. 1_p read as p unary relations (p_1 -> q_1) : then the second half is UnaryLhsUniqueLeftConnectedRule (true) but the first is refutable: 1_1 -> 2_1 has 4 unconstrained canonical rules, not B(3) = 5.
+  1. 1_p -> 1_q is one p-ary relation to one q-ary relation: unconstrained count B(p+q), left-connected count 1 : refutable, the first half is provable (trivial group), the second refutable ; the section's own table gives 11 left-connected 1_2 -> 1_2 rules, 178 for 1_3 -> 1_3 and 3915 for 1_4 -> 1_4 (all recomputed); e.g. {{x,y}} -> {{x,y}} and {{x,y}} -> {{y,x}} are inequivalent and left-connected.
+  2. 1_p read as p unary relations (p_1 -> q_1) : refutable ; then the second half is UnaryLhsUniqueLeftConnectedRule (true) but the first is refutable: 1_1 -> 2_1 has 4 unconstrained canonical rules, not B(3) = 5.
 - Mathlib: not searched
 - Difficulty: low
 - Notes: false under either reading; probably a conflation of the two notations.
@@ -7273,7 +7488,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In addition, if a rule is going to have a chance of leading to growth, the number of relations of some arity on the right-hand side must be greater than the number of that arity on the left."
 - Kind: implication
 - Topic: hypergraph rewriting
-- Concepts: Signature, Growth
+- Concepts: Signature
+- Other concepts: Growth
 - Readings:
   1. For a single rule, if for every arity the rhs count is at most the lhs count, then along any evolution the number of relations is non-increasing and the number of elements is bounded by max arity times the initial relation count, so states stay bounded : provable ; per-event counting. Section 3.12 adds (verified, section 3.12) "Continued growth is never possible unless the right-hand side of a rule contains some relations with the same arity as appear on the left.", also provable: if the rhs has no relation of an lhs arity, each event lowers the count of that arity, so only finitely many events occur.
 - Mathlib: not searched
@@ -7284,7 +7500,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the total number of possible inequivalent complete rules is just the product of the number of possible individual inequivalent rules."
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: CanonicalRule, MultipleTransformationRule
+- Concepts: CanonicalRule
+- Other concepts: MultipleTransformationRule
 - Readings:
   1. A complete rule is an ordered tuple of individual rules, one per given signature : provable ; product of orbit sets.
   2. A complete rule is a set of individual rules (order of transformations irrelevant, as for relations) : refutable when two individual signatures coincide ; two rules of the same signature with N choices give N(N+1)/2 unordered pairs (or N(N-1)/2 distinct pairs), not N^2.
@@ -7296,7 +7513,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But it is possible to pick with equal probability among canonical rules by choosing an integer between 1 and the total number of rules, then decoding this integer as discussed above to give the canonical rule."
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: CanonicalRule, RuleNumber
+- Concepts: CanonicalRule
+- Other concepts: RuleNumber
 - Readings:
   1. Decoding means a ranking bijection between {1..N} and the canonical rules : provable given such a ranking ; uniform on {1..N} pushes forward to uniform on rules.
   2. Decoding means the tupling code of 3.1 : refutable ; 3.1 says only a small fraction of codes are canonical, so codes 1..N do not all decode to canonical rules (and N is far below the largest code, e.g. 310528242279018009 against 562 rules of 2_2 -> 2_2... that example is a 2_2 -> 3_2-sized sequence, but the point stands).
@@ -7308,7 +7526,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "There are 102 inequivalent connected 2₃ initial conditions."
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: Hypergraph, HypergraphIsomorphism, BellNumber
+- Concepts: Hypergraph, HypergraphIsomorphism
+- Other concepts: BellNumber
 - Readings:
   1. Connected hypergraphs with two ternary relations up to isomorphism: 102 : provable by computation ; recomputed (102). Also recomputed: 8 connected 2_2 hypergraphs and 32 connected 3_2 hypergraphs (used in 3.16 and 3.17), 928 connected 5_2 hypergraphs (3.17), and 2 inequivalent 1_2 states {{1,1}}, {{1,2}} (3.3, verified quote "The only possible inequivalent 1₂ initial conditions are {{1,1}}, corresponding a graph consisting of a single self-loop, and {{1,2}}, consisting of a single edge.", FOUND section 3.3 Initial Conditions).
   2. The section's general counts (verified, section 3.3): "Ignoring connectivity, the number of possible inequivalent n₁ initial conditions is PartitionsP[n], the number of 1_(n) ones is BellB[n]" : provable ; n unary relations up to renaming are integer partitions of n; one n-ary relation up to renaming is a set partition of n positions.
@@ -7333,7 +7552,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Rules for a single unary relation can never give structures more complex than trees"
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: SingleRelationRule, Tree
+- Concepts: none
+- Other concepts: SingleRelationRule, Tree
 - Readings:
   1. Every state reached from {{0}} by a 1_1 -> anything rule has an acyclic underlying graph : refutable ; {{x}} -> {{x,y},{y,z},{z,x},{y}} gives a triangle after one step.
   2. Every cycle lies inside the image of one rhs instance (the result is a tree of rhs copies glued at single elements; its blocks are subgraphs of the rhs) : provable ; each event attaches a fresh copy of the rhs at the single matched element.
@@ -7345,7 +7565,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "There are 73 inequivalent left-connected 1₂ -> 2₂ rules, but none lead to structures more complex than trees."
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: LeftConnectedRule, Tree
+- Concepts: LeftConnectedRule
+- Other concepts: Tree
 - Readings:
   1. Count 73 : provable by computation ; recomputed.
   2. From a self-loop every 1_2 -> 2_2 rule gives acyclic (undirected) graphs : refutable ; the left-connected rule {{x,y}} -> {{y,z},{z,x}} of section 2.4 gives a 2^n-cycle (SelfLoopInflatesToPolygon), and {{x,y}} -> {{x,y},{y,x}} gives multiedge cycles.
@@ -7358,7 +7579,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "After t steps, there are 3^(t[dash]1) nodes, and [...] edges. The graph diameter is 2t [dash] 1 if directions of edges are taken into account, and t [dash] 1 if they are not."
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: SingleRelationRule, GraphDiameter
+- Concepts: none
+- Other concepts: SingleRelationRule, GraphDiameter
 - Readings:
   1. For {{x,y}} -> {{x,y},{y,z},{z,x}} from {{1,1}} (rule from the click-to-copy file), with the omitted edge count (3^t + 1)/6 (paraphrase of the page's image): nodes 3^(t-1), edges (3^t + 1)/6, directed diameter 2t - 1, undirected diameter t - 1, maximum degree 2^t : refutable ; (3^t + 1)/6 is never an integer for t >= 1. Simulation (s = number of steps): edges 3^s, nodes (3^s + 1)/2, undirected diameter s, largest directed distance 2s - 1, maximum degree 2^(s+1) (self-loop counted twice). With t = s + 1: edges 3^(t-1) (the text's "nodes"), nodes (3^t + 3)/6, undirected diameter t - 1 and maximum degree 2^t as stated, but directed diameter 2t - 3; with t = s the directed diameter fits and the other two do not. No single indexing makes all the numbers right.
   2. Corrected: after s steps 3^s edges, (3^s + 1)/2 nodes, undirected diameter s, directed diameter 2s - 1 (s >= 1), maximum degree 2^(s+1), 3^(s-j) vertices of degree 2^j for 1 <= j <= s plus the root : provable ; induction (simulated s <= 6).
@@ -7371,7 +7593,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Starting from a single self-loop, all 1₂ -> 3₂ rules give after n steps a number of relations that is either constant, or goes like 2t [dash] 1, 2^(t) [dash] 1 or 3^(t[dash]1)."
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: SingleRelationRule, GrowthRate
+- Concepts: none
+- Other concepts: SingleRelationRule, GrowthRate
 - Readings:
   1. With t = 1 the initial state, every left-connected 1_2 -> 3_2 rule from {{0,0}} has relation counts 3 (constant after the first step), 2t - 1, 2^t - 1 or 3^(t-1) : provable ; for lhs {x,y} every relation matches (3^(t-1)); for lhs {x,x} only self-loops match and the count depends only on the number r of self-loops in the rhs (r = 0, 1, 2, 3). All 506 rules simulated: 52 constant, 25 linear, 6 of 2^t - 1, 423 of 3^(t-1).
 - Mathlib: not searched
@@ -7383,7 +7606,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "for the rule {{x,x}}->{{x,x},{x,x},{x,y},{x,y}} the recurrence is f[t]=3f[t[dash]1][dash]2f[t[dash]2] (with f[1]=1, f[2]=4)"
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: SingleRelationRule, LinearRecurrence
+- Concepts: none
+- Other concepts: SingleRelationRule, LinearRecurrence
 - Readings:
   1. f(t) = 3 f(t-1) - 2 f(t-2), f(1) = 1, f(2) = 4, closed form (3 2^t - 4)/2 (the omitted image, paraphrased) : provable ; self-loops double, non-loops gain two per loop. Simulated t <= 9 (1, 4, 10, 22, 46, ...).
 - Mathlib: LinearRecurrence (not re-searched)
@@ -7394,7 +7618,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "each existing “arm” effectively grows by one element each step, and there is one new arm generated, yielding a total size of"
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: SingleRelationRule, GrowthRate
+- Concepts: none
+- Other concepts: SingleRelationRule, GrowthRate
 - Readings:
   1. For {{x,x,y}} -> {{y,y,z},{x,y,x}} from {{0,0,0}} the size is sum_{k=2}^{t} k = (t^2 + t - 2)/2 (the two omitted images, paraphrased) : refutable ; simulated relation and element counts are 1, 2, 4, 7, 11, 16, 22, ... = (s^2 + s + 2)/2 after s steps, which differs from (t^2 + t - 2)/2 by 2 at t = s and from its shift as well (2, 5, 9 against 2, 4, 7).
   2. Corrected: size 1 + s(s+1)/2 after s steps : provable ; the arm description gives increments 1, 2, 3, ....
@@ -7406,7 +7631,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "yields a Fibonacci tree, with size Fibonacci[t+2][dash]1"
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: SingleRelationRule, Fibonacci
+- Concepts: none
+- Other concepts: SingleRelationRule, Fibonacci
 - Readings:
   1. {{x,x,y}} -> {{y,y,y},{x,y,z}} from {{0,0,0}} has F(t+2) - 1 relations, t = 1 the initial state, asymptotically phi^t (image, paraphrased) : provable ; simulated t <= 13 (1, 2, 4, 7, 12, 20, 33, ...).
 - Mathlib: Nat.fib, Real.goldenRatio (not re-searched)
@@ -7417,7 +7643,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The smallest nontrivial signature that can lead to growth (and therefore unbounded evolution) is 2₂ -> 3₂."
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: Signature, Growth
+- Concepts: Signature
+- Other concepts: Growth
 - Readings:
   1. Among binary signatures with at least two lhs relations, 2_2 -> 3_2 is the least that admits unbounded growth : provable ; 2_2 -> 2_2 keeps the relation count, so states stay bounded (GrowthNeedsMoreRelationsOfSomeArity), and a 2_2 -> 3_2 rule with growth exists (e.g. {{x,y},{y,z}} -> {{x,y},{y,z},{z,w}} from a path).
   2. Over all signatures : refutable ; 1_2 -> 2_2 rules grow (BinomialTreeCounts).
@@ -7453,7 +7680,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Among the 73 rules with signature 1₂ -> 2₂, only 33 generate connected results starting from initial condition {{0,0}} (and a further 10 terminate from this initial condition)."
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: Connectedness, Termination, SingleRelationRule
+- Concepts: Connectedness, Termination
+- Other concepts: SingleRelationRule
 - Readings:
   1. Of the 73 left-connected 1_2 -> 2_2 rules from {{0,0}}, 33 stay (weakly) connected forever, 10 terminate, 30 disconnect : provable ; simulated 8 steps: 33 connected, 10 terminating (all with lhs {x,x} and no self-loop on the right, halting after one step), 30 disconnected. "Forever" needs an invariant argument per rule (finite case analysis on the 33).
 - Mathlib: not searched
@@ -7464,7 +7692,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In the first case, at step t there are components of all sizes 1 through t, in exponentially decreasing numbers."
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: ConnectedComponent
+- Concepts: none
+- Other concepts: ConnectedComponent
 - Readings:
   1. For {{x,y}} -> {{y,y},{x,z}} at step t >= 1 the component sizes (in relations) are 1..t, with 2^(t-1-j) components of size j for j < t, and one of size t : provable ; simulated t <= 9 (from {{1,2}}; the page's picture starts from {{0,0}}, not simulated).
 - Mathlib: not searched
@@ -7476,7 +7705,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "(it follows the recurrence f[n]=2f[n[dash]1][dash]f[n[dash]3])"
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: ConnectedComponent, LinearRecurrence
+- Concepts: none
+- Other concepts: ConnectedComponent, LinearRecurrence
 - Readings:
   1. For {{x,y}} -> {{x,x},{y,z}} from {{0,0}}, the number of elements of the largest component is 1, 2, 2, 3, 4, 6, 9, 14, 22, 35, 56, 90, 145, 234, 378 (the page's sequence), satisfies f(n) = 2 f(n-1) - f(n-3), and grows like phi^n : provable ; simulated (exact match) and the characteristic polynomial is (x - 1)(x^2 - x - 1). Size counts elements: in relations the largest component is 1, 2, 3, 5, 8, ... (Fibonacci).
 - Mathlib: Nat.fib (not searched)
@@ -7499,7 +7729,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "If the rule depends only on a single relation, this can only happen at the very first step."
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: Termination, SingleRelationRule, NormalForm
+- Concepts: Termination, NormalForm
+- Other concepts: SingleRelationRule
 - Readings:
   1. A rule whose lhs is one relation either never applies or reaches its fixed point after at most one step : refutable ; the 1_3 -> 1_3 rule {{x,x,y}} -> {{x,y,z}} from {{0,0,0}} fires at steps 1 and 2 ({0,0,0} -> {0,0,1} -> {0,1,2}) and halts after step 2. Among left-connected rules from {{0,0,0}}, 6 of the 178 1_3 -> 1_3 rules and 312 of the 9373 1_3 -> 2_3 rules halt after exactly two steps (simulated).
   2. For binary (k = 2) single-relation rules : provable ; the patterns are {x,y} (always matches) and {x,x} (matches self-loops, and a rhs self-loop is a self-loop whatever the match), so the halting time is 0 or 1.
@@ -7524,7 +7755,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For rules that depend on only a single relation, adding relations to initial conditions always just leads to replication of identical structures"
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: SingleRelationRule, InitialCondition
+- Concepts: none
+- Other concepts: SingleRelationRule, InitialCondition
 - Readings:
   1. The state at step t from an initial multiset S is the union over r in S of the step-t states from {r}, with fresh elements disjoint and the initial elements shared : provable ; each relation evolves independently.
   2. The pieces are identical copies : refutable in general ; with {{x,x}} -> {{x,x},{x,y}}, adding {1,2} to {{0,0}} adds an inert edge, not a copy; true when the added relations have the same equality type as the original.
@@ -7536,7 +7768,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But the most “fertile” initial conditions, with the most possibility for different matches, are always self-loops: in particular, n k-ary self-loops for a rule with signature n_(k) ->"
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: InitialCondition, Match, SelfLoop
+- Concepts: none
+- Other concepts: InitialCondition, Match, SelfLoop
 - Readings:
   1. Among states with n k-ary relations, n self-loops maximize the number of matches of any lhs with n k-ary relations: every injective assignment of lhs relations works, n! matches, the maximum possible : provable ; relies on non-injective matching (NonInjectiveMatching).
 - Mathlib: Fintype.card_perm (not searched)
@@ -7547,7 +7780,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Given that only a finite number of elements and relations are involved, the total number of possible states of the system is finite, so it is inevitable that the evolution of the system must eventually repeat."
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: StateTransitionGraph, Periodicity
+- Concepts: none
+- Other concepts: StateTransitionGraph, Periodicity
 - Readings:
   1. For a deterministic step function that commutes with renaming, on states with a fixed number of relations, the orbit of a state up to isomorphism is eventually periodic, and cycle length is at most the number of isomorphism classes : provable ; pigeonhole. (Labeled states never repeat, since fresh names keep growing.)
   2. If the step depends on the order of relations in a list (as a scan order does), the state must include that order; still finitely many classes : provable.
@@ -7559,7 +7793,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The length is bounded by the number of distinct n_(k) hypergraphs, which grows faster than exponentially with n."
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: Hypergraph, BellNumber
+- Concepts: Hypergraph
+- Other concepts: BellNumber
 - Readings:
   1. For k >= 2, the number of n_k hypergraphs up to isomorphism is at least B(nk)/n!, which grows faster than any c^n : provable ; orbit bound plus B(m) >= (m/e ln m)^m-type estimates (or simply B(2n) >= n^n, since B(2n)/n! >= ...).
   2. For k = 1 : refutable ; n unary relations give p(n) classes (InitialConditionCounts), which is subexponential.
@@ -7575,7 +7810,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Concepts: CanonicalRule, LeftConnectedRule
 - Readings:
   1. There are about 68 million canonical 2_2 -> 7_2 rules : refutable as an exact count ; the exact unconstrained count is 106,013,962 (Burnside over cycle types), and the left-connected count is about 2.9 x 10^7 (sampling estimate; the same method gives 39722 against the exact 40405 for 2_2 -> 4_2). 68 million is the Bell lower bound BellB[18]/(2! 7!) = 67,666,350.
-  2. "Out of 14" : a 2_2 -> 7_2 rule has 18 element positions (4 left, 14 right), so 14 counts the right-hand side only.
+  2. "Out of 14" : provable ; a 2_2 -> 7_2 rule has 18 element positions (4 left, 14 right), so 14 counts the right-hand side only.
 - Mathlib: not searched
 - Difficulty: low (unconstrained), medium (exact left-connected count, 18 slots)
 
@@ -7584,7 +7819,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "As one example, we can ask whether there are rules that preserve the planarity of graphs. All rules with signature 1₂ -> 2₂ inevitably do this."
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: Planarity, SingleRelationRule
+- Concepts: none
+- Other concepts: Planarity, SingleRelationRule
 - Readings:
   1. Any event (and any step) of a 1_2 -> 2_2 rule maps a planar (underlying undirected multi)graph to a planar one : provable ; the rhs is a two-edge gadget on the two matched endpoints and at most two fresh vertices, drawable in a thin neighborhood of the removed edge (also for a self-loop match). The same argument covers the section's 1_2 -> 3_2 example {{x,y}} -> {{x,y},{y,z},{z,x}}, and every single-edge rule whose rhs plus the edge xy is planar with x, y on a common face.
 - Mathlib: not searched; I know of no planar-graph or embedding definition in Mathlib (hole for the infrastructure, the argument itself is elementary)
@@ -7595,7 +7831,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But for example, {{x,y},{x,z}}->{{x,z},{x,w},{y,w},{z,w}} does not, since it transforms the planar graph"
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: Planarity, GraphMinor
+- Concepts: GraphMinor
+- Other concepts: Planarity
 - Readings:
   1. The page's graph G1 (K5 minus an edge, 9 edges) is planar and the page's G2 (8 vertices, 15 edges) is not, and G2 arises from G1 by one step : provable ; checked: G1 has no K5 or K3,3 minor, G2 has a K3,3 minor (branch sets {1,2}, {3}, {4,5} and {6}, {7}, {8}), and G2 is (up to isomorphism) the result of the maximal set of disjoint matches (1,2)+(1,3), (2,3)+(2,4), (5,3)+(5,4) on G1.
 - Mathlib: not searched (minors are not in Mathlib as far as I know)
@@ -7606,7 +7843,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In general, a graph is planar so long as it does not contain as a subgraph either of [37]"
 - Kind: equivalence
 - Topic: hypergraph rewriting
-- Concepts: Planarity, Kuratowski, GraphMinor
+- Concepts: GraphMinor
+- Other concepts: Planarity, Kuratowski
 - Readings:
   1. A graph with no subgraph isomorphic to K5 or K3,3 is planar : refutable ; the section's own nonplanar G2 has neither as a subgraph (checked), nor does the Petersen graph.
   2. Planar iff no subdivision of K5 or K3,3 (Kuratowski) or no K5, K3,3 minor (Wagner) : provable, high ; the following "a rule preserves planarity if (and only if) it never generates either of these subgraphs" holds in this reading only.
@@ -7618,7 +7856,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "It turns out [38] that for any such property it is known that there are in principle only a finite number of subgraphs that can “obstruct” the property"
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: GraphMinor, RobertsonSeymour
+- Concepts: GraphMinor
+- Other concepts: RobertsonSeymour
 - Readings:
   1. Every minor-closed property is characterized by finitely many forbidden minors (Robertson-Seymour) : hole ; true, but its proof (the Graph Minors series) is far beyond any formalization.
   2. Finitely many forbidden subgraphs : refutable ; planarity has infinitely many minimal non-planar subgraphs (all subdivisions of K3,3).
@@ -7630,7 +7869,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For rules that involve only a single relation on the left-hand side, it is inevitable that these numbers must be determined by a linear recurrence (cf. [1:p890]). (For 1_(k) -> n_(k) rules, up to a k-term linear recurrence may be involved.)"
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: SingleRelationRule, LinearRecurrence, EqualityType
+- Concepts: none
+- Other concepts: SingleRelationRule, LinearRecurrence, EqualityType
 - Readings:
   1. For a single-relation rule the relation counts satisfy a linear recurrence with constant coefficients : provable ; a relation's equality type (set partition of its positions) determines whether it matches and the types of what it produces, so type counts evolve by a fixed integer matrix and Cayley-Hamilton gives the recurrence (order at most B(k), and at most B(k-1) + 1 when the lhs has a repeated variable, 1 otherwise).
   2. For 1_k -> n_k rules the minimal recurrence has order at most k : refutable for k = 4 ; the 1_4 -> 2_4 rule {{x,y,x,z}} -> {{y,z,x,w},{z,x,z,y}} from {{0,0,0,0}} has counts 1, 2, 4, 8, 14, 22, 33, 47, 64, 85, 110, 139, ... (relations and elements alike, simulated 22 steps), whose minimal recurrence has order 6, characteristic polynomial (x - 1)^4 (x^2 + x + 1). For k = 2 and k = 3 the bound k holds on all left-connected 1_2 -> 3_2, 1_2 -> 4_2, 1_3 -> 1_3 and 1_3 -> 2_3 rules (checked), as B(k-1) + 1 = k there.
@@ -7642,7 +7882,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "If we are dealing only with binary relations, then our models are immediately equivalent to transformations of directed graphs."
 - Kind: equivalence
 - Topic: hypergraph rewriting
-- Concepts: Hypergraph, DirectedMultigraph
+- Concepts: Hypergraph
+- Other concepts: DirectedMultigraph
 - Readings:
   1. Binary states are exactly finite directed multigraphs with self-loops and no isolated vertices : definitional ; "directed graphs" must allow multi-edges and loops (2.4, 2.5), and isolated vertices cannot be represented.
 - Mathlib: Digraph, Quiver (not searched)
@@ -7653,7 +7894,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "just represent each edge in the undirected graph as a pair of directed binary hyperedges"
 - Kind: equivalence
 - Topic: hypergraph rewriting
-- Concepts: Encoding, SimpleGraph
+- Concepts: none
+- Other concepts: Encoding, SimpleGraph
 - Readings:
   1. the undirected edge u ~ v maps to {u,v}, {v,u}; injective on graphs without isolated vertices, and undirected rewriting corresponds to rewriting of paired edges when every rule keeps edges paired : provable.
 - Mathlib: SimpleGraph (not searched)
@@ -7664,7 +7906,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In the context of ordinary graphs, nothing is lost by this assumption: any higher-valence node can always be represented directly as a combination of trivalent nodes."
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: TrivalentGraph, Encoding
+- Concepts: none
+- Other concepts: TrivalentGraph, Encoding
 - Readings:
   1. Every finite graph has an injective encoding into trivalent graphs (replace a degree-d vertex by a cycle of d trivalent vertices) : provable ; but distances, V_r and dimension estimates change, and vertices of degree 1 or 2 need further gadgets, so "nothing is lost" holds for connectivity, not for geometry.
 - Mathlib: not searched
@@ -7675,7 +7918,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "There is a translation between unordered hypergraphs and ordered ones, or specifically between unordered hypergraphs and directed graphs."
 - Kind: equivalence
 - Topic: hypergraph rewriting
-- Concepts: IncidenceGraph, Hypergraph
+- Concepts: Hypergraph
+- Other concepts: IncidenceGraph
 - Readings:
   1. The incidence (Levi) graph, edges directed from hyperedge-nodes to element-nodes, is an injective encoding of unordered multi-hypergraphs up to isomorphism (repeated elements in a hyperedge become multi-edges) : provable.
 - Mathlib: not searched
@@ -7686,7 +7930,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "even among all the 7992 distinct 2₂ -> 5₂ rules for undirected graphs, no globular structures are seen."
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: CanonicalRule, UnorderedHypergraph
+- Concepts: CanonicalRule
+- Other concepts: UnorderedHypergraph
 - Readings:
   1. There are 7992 canonical 2_2 -> 5_2 rules for undirected graphs (relations up to reversal) : open (not checked) ; provable by computation once the connectivity convention is fixed. Also not checked: "There are altogether 264 rules of this type" for ordered trivalent graphs with 2 -> 4 internal nodes (verified, section 7.2: "which is the smallest class that supports growth from minimal initial conditions. There are altogether 264 rules of this type"), which needs NKS's definition of network rules.
 - Mathlib: not searched
@@ -7697,7 +7942,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The hypergraph obtained after 12 steps has 1651 nodes"
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: Hypergraph, WolframModel, StandardUpdatingOrder
+- Concepts: Hypergraph, StandardUpdatingOrder
+- Other concepts: WolframModel
 - Readings:
   1. The rule's evolution from {{0,0},{0,0}} under the standard updating order has 1651 nodes after 12 generations : provable (or refutable) by finite computation ; needs a formal standard updating order, which the source does not define in this section. Not checked here.
 - Mathlib: not searched
@@ -7709,7 +7955,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the concept of a finite speed of light, leading effectively to locality in the causal graph, is related to the fact that the underlying rules involve rewriting hypergraphs only of bounded size."
 - Kind: implication
 - Topic: hypergraph rewriting
-- Concepts: SpeedOfLight, Locality, CausalGraph, LightCone
+- Concepts: CausalGraph, LightCone
+- Other concepts: SpeedOfLight, Locality
 - Readings:
   1. If every right-hand side has at most k tokens, every event has at most k causal successors (each token is consumed at most once), so the future cone within t edges has at most 1 + k + ... + k^t events : provable ; low, finite combinatorics on token-event systems.
   2. If every left-hand side is connected and of bounded diameter, the events in the t-step future of e lie within hypergraph distance c t of the location of e : provable ; medium/high, needs hypergraph rewriting (roadmap item 2).
@@ -7722,7 +7969,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "rest mass can be thought of as being associated with local collections of nodes in the hypergraph that allow repeated updating events to occur without the involvement of other nodes."
 - Kind: definition
 - Topic: hypergraph rewriting
-- Concepts: RestMass, UpdatingEvent, Hypergraph
+- Concepts: UpdatingEvent, Hypergraph
+- Other concepts: RestMass
 - Readings:
   1. Rest mass as a count of node reuse in events : definitional but undefined ; no count is specified (8.3 says "(rest) mass: numbers of nodes in the hypergraph being reused in updating events", verified, also without a definition of reuse).
   2. Physical identification : hole.
@@ -7734,7 +7982,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "consider rules that operate on an ordinary graph, and have the property of preserving planarity. Such rules can never remove non-planarity from a graph."
 - Kind: implication
 - Topic: hypergraph rewriting
-- Concepts: Planarity, GraphRewriting
+- Concepts: none
+- Other concepts: Planarity, GraphRewriting
 - Readings:
   1. A rule that maps planar graphs to planar graphs never maps a non-planar graph to a planar one : refutable ; deleting an edge ({{x,y}} -> {}) preserves planarity (subgraphs of planar graphs are planar) and maps K5 to K5 minus an edge, which is planar.
   2. A rule that reflects planarity (planar output only from planar input) never removes non-planarity : provable ; a tautology (contrapositive).
@@ -7746,7 +7995,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "it is a basic result of graph theory [37][118] that any non-planarity can always be attributed to one of the two specific subgraphs"
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: Planarity, Kuratowski
+- Concepts: none
+- Other concepts: Planarity, Kuratowski
 - Readings:
   1. Literal: a graph is non-planar iff it contains K5 or K3,3 as a subgraph : refutable ; the Petersen graph is non-planar, triangle-free (no K5) and of girth 5 (no K3,3, which has 4-cycles).
   2. Kuratowski: non-planar iff it contains a subdivision of K5 or K3,3 : provable ; a classical theorem (the source's [37]) not in Mathlib.
@@ -7771,7 +8021,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "assuming that the rule is local (in the sense that its left-hand side is a connected hypergraph), pieces of the hypergraph that become disconnected can never interact again."
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: Hypergraph, ConnectedComponent, Locality
+- Concepts: Hypergraph
+- Other concepts: ConnectedComponent, Locality
 - Readings:
   1. If every left-hand side is connected, a match lies in one connected component, and the event changes only that component (its new hyperedges use matched and fresh nodes only); hence nodes in different components stay in different components and no event consumes hyperedges from two of them : provable ; medium, needs hypergraph rewriting (roadmap item 2).
   2. Without connectedness : refutable ; {{x},{y}} -> {{x,y}} joins two components.
@@ -7783,7 +8034,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Starting from a square, this rule can be applied in two different ways"
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: HypergraphRewriting, Match, Automorphism
+- Concepts: none
+- Other concepts: HypergraphRewriting, Match, Automorphism
 - Readings:
   1. The rule {{x,y},{y,z}} -> {{y,y,z},{x,y,y}} (click-to-copy file local-gauge-invariance_io_1) has exactly two matches in the directed square (2 by 2 directed grid, edges 1->2, 1->3, 2->4, 3->4): the paths 1->2->4 and 1->3->4 : provable ; finite enumeration.
   2. The two results are isomorphic hypergraphs (by the square's automorphism swapping 2 and 3) : provable ; so the "two ways" are two events with one state up to isomorphism, the symmetry the section means.
@@ -7796,7 +8048,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we can think of ourselves as winding up with a very large number of permutations corresponding to equivalent rule applications, which in the limit can potentially correspond to a Lie group."
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: LocalGaugeGroup, Automorphism, LieGroup
+- Concepts: none
+- Other concepts: LocalGaugeGroup, Automorphism, LieGroup
 - Readings:
   1. Limits of automorphism groups of local hypergraph configurations are Lie groups : hole ; no limit notion is given; finite permutation groups do not converge to a Lie group without a topology (e.g. as closed subgroups in some ambient group).
 - Mathlib: `LieGroup` (not searched)
@@ -7831,7 +8084,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "a graph is planar (i.e. can be embedded in the Euclidean plane without any crossings of edges) if and only if it does not contain a subgraph that is a subdivision of either K5 (the complete graph on 5 vertices), or K3,3"
 - Kind: equivalence
 - Topic: hypergraph rewriting
-- Concepts: PlanarGraph, GraphSubdivision, KuratowskiSubgraph
+- Concepts: PlanarGraph, GraphSubdivision
+- Other concepts: KuratowskiSubgraph
 - Readings:
   1. A finite graph embeds in the plane (edges as arcs meeting only at common endpoints) iff it has no subgraph that is a subdivision of K5 or K3,3 : provable ; Kuratowski's theorem (1930), true. A topological definition of planarity needs the Jordan curve theorem; a combinatorial one (rotation systems of Euler genus 0) avoids it, and the two must then be related.
 - Mathlib: no planarity: searched (loogle name search "Planar" returns only `Coplanar`; Lean Finder as above), nothing found. No Jordan curve theorem found either (not searched specifically).
@@ -7843,7 +8097,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "This implies that any nonplanarity in a spatial graph must be associated with a finite set of isolable, nonplanar “tangles”, each of which is a subdivision of either K5 or K3,3"
 - Kind: implication
 - Topic: hypergraph rewriting
-- Concepts: PlanarGraph, KuratowskiSubgraph, NonplanarTangle, ElementaryParticle
+- Concepts: PlanarGraph, NonplanarTangle
+- Other concepts: KuratowskiSubgraph, ElementaryParticle
 - Readings:
   1. A finite nonplanar graph contains at least one subdivision of K5 or K3,3 : provable ; one direction of Kuratowski's theorem, so it inherits its difficulty.
   2. The nonplanarity of a graph is carried by a well-defined finite set of pairwise disjoint ("isolable") Kuratowski subgraphs, whose number could serve as a conserved charge : refutable ; K6 contains six copies of K5 (one per 5-subset of its vertices) and many subdivided K3,3, any two of which share vertices (two disjoint Kuratowski subgraphs need at least 10 vertices), so there is no canonical set of tangles and no well-defined count. Finite and decidable without any notion of planarity.
@@ -7856,7 +8111,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "if the update rules for spatial graphs have the property that they always preserve planarity, then this immediately implies that each such nonplanar tangle will effectively act like an independent persistent structure that can only disappear through some kind of “annihilation” process with a different nonplanar tangle"
 - Kind: implication
 - Topic: hypergraph rewriting
-- Concepts: PlanarGraph, NonplanarTangle, ElementaryParticle, UpdatingEvent
+- Concepts: PlanarGraph, NonplanarTangle, UpdatingEvent
+- Other concepts: ElementaryParticle
 - Readings:
   1. If a rule maps planar graphs to planar graphs, a tangle can disappear only together with another tangle : refutable ; the rule that deletes one edge (on undirected binary edges, the Wolfram model rule {{x,y}} -> {}) maps planar graphs to planar graphs, since subgraphs of planar graphs are planar, yet applied to K5 it yields K5 minus an edge, which is planar: the only tangle vanishes with no other tangle involved.
   2. If a rule preserves planarity in both directions, the number of tangles is conserved : open (ill-posed) ; the number of tangles is not determined by the graph (NonplanarityLocalizedInTangles, reading 2), so there is nothing to conserve until tangles are individuated.
@@ -7868,7 +8124,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "is an abstract rewrite rule of the form H1 → H2 , in which H1 denotes a subhypergraph of H, and H2 denotes a new subhypergraph with identical symmetries and the same number of outgoing edges as H1 ."
 - Kind: definition
 - Topic: hypergraph rewriting
-- Concepts: Hypergraph, HypergraphRewriteRule
+- Concepts: Hypergraph
+- Other concepts: HypergraphRewriteRule
 - Readings:
   1. Hypergraph H = (V, E) with E a set of nonempty subsets of V (equation 6), and a rule H1 -> H2 with H2 having "identical symmetries" and "the same number of outgoing edges" : definitional but ill-formed ; "outgoing edges" has no meaning in an undirected hypergraph, and "identical symmetries" (isomorphic automorphism groups?) is not defined.
   2. Consistency with the paper's own examples : refutable ; with E a set of subsets, two self-loops at one vertex are the same edge {v}, yet Figure 2 starts "from an initial (multi)hypergraph consisting of a single vertex with two self loops" (verified, PDF page 3). Wolfram model hyperedges are ordered and may repeat vertices: Technical Introduction 2.2, "The elements they stand for need not be distinct; for example, x and y could both stand for the element 1." (verified, section 2.2 First Example of a Rule).
@@ -7882,7 +8139,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "such that local gauge invariance in the multiway evolution therefore follows as an inevitable consequence of causal invariance of the underlying replacement rules."
 - Kind: implication
 - Topic: hypergraph rewriting
-- Concepts: GaugeInvariance, CausalInvariance, FiberBundle
+- Concepts: CausalInvariance
+- Other concepts: GaugeInvariance, FiberBundle
 - Readings:
   1. Causal invariance implies a local gauge invariance of multiway evolution : hole ; no bundle, connection or gauge group is defined on hypergraphs (the connection of equation 122 lives on CP^(n-1)).
 - Mathlib: Bundle, FiberBundle exist; nothing connecting them to rewriting.
@@ -7894,7 +8152,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "which states that a graph is planar (i.e. can be embedded in the plane without any crossings of edges) if and only if it does not contain a subgraph that is a subdivision of K5 (the complete graph on 5 vertices) or K3,3"
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: Planarity, GraphSubdivision
+- Concepts: GraphSubdivision
+- Other concepts: Planarity
 - Readings:
   1. Kuratowski's theorem : provable ; high (planarity is not in Mathlib).
   2. "In the particular case of a trivalent spatial graph, this implies that any non-planarity in the graph must be [...] associated with a finite set of isolable non-planar “tangles”, each of which is a subdivision of K3,3" (verified, PDF pages 51-52), read as: a non-planar graph of maximum degree 3 contains a subdivision of K3,3 : provable from Kuratowski ; a subdivision of K5 needs vertices of degree 4.
@@ -7908,7 +8167,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we next examine a stronger variant known as “Wagner’s theorem”[86], which states that a graph is planar if and only if its set of minors does not contain either K5 or K3,3 ."
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: Planarity, GraphMinor
+- Concepts: GraphMinor
+- Other concepts: Planarity
 - Readings:
   1. Wagner's theorem : provable ; high.
   2. Wagner's theorem is "a stronger variant" of Kuratowski's : refutable as an implication ordering ; Kuratowski's sufficiency (no K5 or K3,3 subdivision implies planar) gives Wagner's at once, since a subdivision is a minor; the reverse needs the lemma that a K5 minor yields a K5 or K3,3 subdivision. As characterizations they are equivalent.
@@ -7922,7 +8182,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "which states formally that the set of all undirected graphs, when partially-ordered by the relationship of taking graph minors, forms a wellquasi-ordering."
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: GraphMinor, WellQuasiOrder
+- Concepts: GraphMinor
+- Other concepts: WellQuasiOrder
 - Readings:
   1. Finite graphs are well-quasi-ordered by the minor relation : provable ; research-scale formalization (the proof spans the Graph Minors series).
   2. Minor-closed families have finite sets of forbidden minors ("every family of graphs that [...] is closed under the operation of taking graph minors may be uniquely characterized by some finite set of “forbidden minors”", verified, PDF pages 52-53), and embeddability in the orientable surface of genus n is characterized by a finite set G(n) of forbidden minors ("for every integer n ≥ 0, there exists a finite set of graphs G (n), with the property that a graph G can be embedded on a surface of genus n if and only if G does not contain any of the graphs in G (n) as a minor", verified, PDF page 53) : provable from reading 1.
@@ -7961,7 +8222,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "An example of a multiway evolution graph for a (globally) confluent set substitution system {{x, y} , {z, y}} → {{x, w} , {y, w} , {z, w}}, in which all bifurcations converge after a single step."
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: Confluence, CausalInvariance, HypergraphRewriting, DiamondProperty
+- Concepts: Confluence, CausalInvariance, DiamondProperty
+- Other concepts: HypergraphRewriting
 - Readings:
   1. From every hypergraph, every one-step fork of this rule closes after one step on each side, up to isomorphism (a diamond property), hence the rule is confluent : open; I did not decide it. The rule never terminates (its output again contains two edges sharing their second vertex), so confluence cannot come from Newman's lemma and must come from such a diamond property. Note that old vertices never gain incoming edges, so context around overlapping matches can persist; whether forks close up to isomorphism in every context is the question.
   2. The same rule is causal invariant (page 22: "demonstrating that it also exhibits trivial causal invariance") : open; needs runs of hypergraph rewriting and the causal graph up to isomorphism.
@@ -7973,7 +8235,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Since all graphs and hypergraphs trivially satisfy the axioms of a metric space, this elementary construction suffices for our purposes."
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: GraphMetric, CausalGraph
+- Concepts: CausalGraph
+- Other concepts: GraphMetric
 - Readings:
   1. The path distance of a connected undirected graph is a metric : provable.
   2. All graphs (with their path distance) are metric spaces : refutable. A disconnected graph has infinite distances (an extended metric); a directed graph's distance is not symmetric, and the same paragraph uses the directed geodesic distance Δt of the causal network: for an edge a -> b, d(a, b) = 1 and b cannot reach a.
@@ -8010,7 +8273,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "if there exists a direct derivation from G to H using rule ρ, then there must exist a direct derivation from H to G using the inverse rule ρ−1"
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: DoublePushoutRewriting, DirectDerivation
+- Concepts: DoublePushoutRewriting
+- Other concepts: DirectDerivation
 - Readings:
   1. A DPO direct derivation G => H by (L <- K -> R) at m yields H => G by (R <- K -> L) at the comatch : provable ; swap the two pushout squares.
 - Mathlib: CategoryTheory.IsPushout (not searched)
@@ -8025,7 +8289,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Concepts: AdhesiveCategory, PartialAdhesiveCategory, Hypergraph
 - Readings:
   1. Hypergraphs with ordered hyperedges as functors from a small shape category (objects V and E_n, arrows E_n -> V, one per position) to Type : refutable ; a functor category into Type has all pushouts and is adhesive, and Mathlib proves exactly this.
-  2. Simple hypergraphs (sets of vertex sets, ZX I Definition 1) : the "not adhesive" conclusion plausibly holds, as for simple graphs, but the stated reason does not: pushouts exist by gluing the vertex sets and taking the images of the edges (to be checked for the chosen morphisms).
+  2. Simple hypergraphs (sets of vertex sets, ZX I Definition 1) : open ; the "not adhesive" conclusion plausibly holds, as for simple graphs, but the stated reason does not: pushouts exist by gluing the vertex sets and taking the images of the edges (to be checked for the chosen morphisms).
 - Mathlib: CategoryTheory.adhesive_functor and CategoryTheory.Type.adhesive (searched, found in Mathlib.CategoryTheory.Adhesive.Basic)
 - Difficulty: low (reading 1, given Mathlib)
 - Notes: 2105.04057 repeats it for typed hypergraphs: "the category of typed hypergraphs that we consider here is not fully adhesive, since the arbitrary nature of the connectivity of hypergraph vertices implies that pushouts along monomorphisms are not always guaranteed to exist" (verified, FOUND PDF pages 3). Typed hypergraphs are a slice of a presheaf category, again a presheaf category, so again adhesive.
@@ -8035,7 +8299,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "A Wolfram model hypergraph, denoted H = (V, E), is a finite collection of hyperedges (ordered) [...] where P (V) denotes the power set of V and E is an ordered collection of nodes."
 - Kind: definition
 - Topic: hypergraph rewriting
-- Concepts: Hypergraph, Hyperedge, PowerSet
+- Concepts: Hypergraph
+- Other concepts: Hyperedge, PowerSet
 - Readings:
   1. E is a set of nonempty subsets of V, E ⊆ P(V) minus the empty set : definitional ; As written this cannot hold the objects the paper rewrites: a subset is neither ordered nor able to repeat a vertex, and a set cannot contain the same hyperedge twice. The Wolfram model state {{0,0},{0,0}} (a repeated binary self-loop) has no representation.
   2. E is a finite multiset (or list) of nonempty finite lists of vertices : definitional ; This is the reading the rest of the paper needs, and it agrees with the phrase on 2301 PDF page 29 quoted in Notes.
@@ -8048,7 +8313,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "A match for the rule ρ within an object G is simply a morphism m : L → G, with the rule being applicable if and only if there exists a pair of pushout diagrams"
 - Kind: definition
 - Topic: hypergraph rewriting
-- Concepts: DoublePushoutRewriting, PushoutComplement, Match
+- Concepts: DoublePushoutRewriting
+- Other concepts: PushoutComplement, Match
 - Readings:
   1. A rule L ← K → R applies at a match m : L → G when a pushout complement D exists, making K → D → G a pushout, after which H is the pushout of D ← K → R : definitional ; The standard double-pushout definition.
 - Mathlib: IsPushout, CategoryTheory.Adhesive, IsVanKampenColimit; no pushout complements or DPO derivations (searched the local Mathlib v4.35.0 checkout, nothing found)
@@ -8059,7 +8325,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Moreover, the operations stated above can be explicitly expressed as the following Wolfram model rules applied to any initial graph G [...] where the first rule refers to transitivity and the second to reflexivity."
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: ReflexiveTransitiveClosure, UpdateRule
+- Concepts: UpdateRule
+- Other concepts: ReflexiveTransitiveClosure
 - Readings:
   1. The rules (38) (transitivity) and (39) (reflexivity), run on a graph G, compute its reflexive transitive closure : refutable ; Rule (39) rewrites a unary hyperedge {{a}} and has no match in the binary-edge graph {{1,2}}, so no self-loop is ever produced; and rule (38) keeps re-adding existing edges under multiset semantics, so it never terminates.
   2. Under set semantics with a reflexivity rule matching vertices, the fixed point is the reflexive transitive closure : provable ; Monotone closure on a finite set.
@@ -8071,7 +8338,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Although the category of hypergraphs and subhypergraph inclusion maps considered in the case of Wolfram model evolution is not strictly an adhesive category [...] it constitutes a full subcategory of an adhesive category"
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: AdhesiveCategory, Hypergraph, PresheafCategory
+- Concepts: AdhesiveCategory, Hypergraph
+- Other concepts: PresheafCategory
 - Readings:
   1. The category of hypergraphs and inclusions is a full subcategory of an adhesive category : refutable ; Hypergraphs form a presheaf category, which is adhesive, but the inclusions are not all of its morphisms; the homomorphism collapsing the edge {1,2} onto {1,1} is in the presheaf category and is not an inclusion, so the subcategory is not full.
   2. It is a (non-full) subcategory of monomorphisms of an adhesive category : provable ; Presheaf categories are adhesive.
@@ -8083,7 +8351,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "then the parallelism theorem allows one to compose the productions to obtain a parallel hypergraph production p1 + p2 of the form [...] thus giving rise to the tensor product (parallel) composition of morphisms ⊗ in T , as required."
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: ParallelismTheorem, DoublePushoutRewriting, MonoidalCategory
+- Concepts: DoublePushoutRewriting, MonoidalCategory
+- Other concepts: ParallelismTheorem
 - Readings:
   1. Parallel independent DPO derivations correspond to derivations by the parallel production p1 + p2 : provable ; The parallelism theorem of algebraic graph transformation, known for adhesive categories; Mathlib has no DPO rewriting (hole).
 - Mathlib: CategoryTheory.Adhesive, IsPushout; no DPO derivations
@@ -8094,7 +8363,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For the category of hypergraphs and subhypergraph inclusion maps, every hypergraph has a dual (that is trivially compatible with the dagger structure) given by the interchange of its vertex set V and its hyperedge set E"
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: CompactClosedCategory, Hypergraph, DualHypergraph
+- Concepts: CompactClosedCategory, Hypergraph
+- Other concepts: DualHypergraph
 - Readings:
   1. Interchanging vertices and hyperedges gives compact duals in hypergraphs with inclusions : refutable ; The counit ε : X ⊗ X* → I goes to the unit of disjoint union, the empty hypergraph, and there is no inclusion of a nonempty hypergraph into the empty one. Witness: X a single vertex.
 - Mathlib: CategoryTheory.RigidCategory
@@ -8105,7 +8375,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In our models, however, there’s nothing to say that the spatial hypergraph can’t actually become disconnected [dash] and here’s an example where it does:"
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: Hypergraph, HypergraphConnectivity, WolframModelRule
+- Concepts: Hypergraph
+- Other concepts: HypergraphConnectivity, WolframModelRule
 - Readings:
   1. For the rule {{1,2},{2,3}} -> {{4,1},{4,2},{1,2}} from Automatic, some state of the standard-order evolution within 10 generations is a disconnected hypergraph : provable by computation ; decidable, a few hundred edges at most. The rule can disconnect because vertex 3 of the match is dropped from the new edges.
   2. Order-free: some run of the rule from Automatic reaches a disconnected state : provable by computation ; decidable by a search over runs of bounded length, implied by reading 1.
@@ -8118,7 +8389,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But if the hypergraph is actually disconnected, no such reconnection is ever possible (unless one has a fundamentally nonlocal rule whose left-hand side is itself a disconnected hypergraph, so that it can effectively pick up elements “anywhere in any universe”, regardless of whether there are any existing relations between the elements)."
 - Kind: theorem-like
 - Topic: hypergraph rewriting
-- Concepts: Hypergraph, HypergraphConnectivity, WolframModelRule, UpdatingEvent
+- Concepts: Hypergraph, UpdatingEvent
+- Other concepts: HypergraphConnectivity, WolframModelRule
 - Readings:
   1. If every rule has a connected left-hand side, then two vertices in different connected components of a state are in different components of every state reachable from it, in any run and in the multiway system : provable ; a match of a connected left-hand side lies inside one component, and the new edges use only matched vertices and fresh ones, so the component partition of the surviving old vertices can only be refined. A short induction once hypergraph rewriting is defined.
   2. A rule with a disconnected left-hand side can reconnect components : provable ; witness {{x},{y}} -> {{x,y}} from {{1},{2}}, one event.
@@ -8143,7 +8415,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "To start answering this, we can explicitly look at all 4702 possible 22 → 32 rules."
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: WolframModelRule, RuleSignature, RuleEnumeration
+- Concepts: RuleSignature
+- Other concepts: WolframModelRule, RuleEnumeration
 - Readings:
   1. The rules with two binary edges on the left and three on the right, whose left-hand side is connected and whose left and right sides together form a connected hypergraph, counted up to renaming of vertices and reordering of the edges on each side, number exactly 4702 : provable by computation ; reproduced by our own enumeration, and the page's list allrules32 (click-to-copy file sw0520img57_copy.txt) is exactly this set: 4702 distinct rules, pairwise inequivalent, none missing and none extra. Decidable: 8 left-hand sides times fewer than 10^5 right-hand sides, each canonicalized; a few minutes in Python.
   2. Other conventions give other numbers : provable by computation ; with only the left-hand side required connected: 6946; with any left-hand side: 12157; with both sides separately connected: 3509 (and that set is not the bulletin's list).
@@ -8156,7 +8429,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "However, if one was to deduplicate them, one of the events corresponding to rule 4 will be incorrectly instantiated, as it will match the inputs in the order {{1, 3}, {1, 2}} but will name the outputs as if they were matched in the order {{1, 2}, {1, 3}}."
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: HypergraphIsomorphism, LocalMultiwaySystem, Deduplication
+- Concepts: HypergraphIsomorphism, LocalMultiwaySystem
+- Other concepts: Deduplication
 - Readings:
   1. For the rules {{1}} -> {{1,2,3}}, {{1,2,3}} -> {{1,2},{1,3}}, {{1}} -> {{1,2},{1,3}} and {{1,2},{1,3}} -> {{1,2,3,4}} from {{1}}, the state {{1,2},{1,3}} has the automorphism 2 <-> 3, which exchanges the two matches of rule 4; their outputs {1,2,3,4} and {1,3,2,4} are isomorphic as states but are not related by a renaming that is consistent with both matches, so merging expressions whenever final states agree up to renaming does not give a well-defined event structure : provable ; a finite check of the two matches and the automorphism.
 - Mathlib: `Equiv.Perm`
@@ -8168,7 +8442,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "There are two possible events because the two initial hyperedges given here can in effect be consumed in two different orders."
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: HypergraphRewriting, UpdatingEvent, TokenEventGraph, Hypergraph
+- Concepts: UpdatingEvent, TokenEventGraph, Hypergraph
+- Other concepts: HypergraphRewriting
 - Readings:
   1. For the Wolfram model rule {{x,y},{y,z}} -> {{w,y},{y,z},{z,w},{x,w}} (paraphrase, figure 31) on the initial hypergraph with two hyperedge tokens both equal to {0,0}, a match is an ordered pair of distinct tokens (h1, h2) with h1 = (x, y), h2 = (y, z) for some vertices x, y, z (the essay: "the two instances of y must refer to the same node"); there are exactly two matches, (h1, h2) and (h2, h1), hence two events : provable ; finite enumeration once hyperedges are tokens with identity (a multiset of hyperedges is not enough: the two copies of {0,0} must be distinguishable).
   2. Each event outputs, with the fresh vertex w = 1, the hyperedges {1,0}, {0,0}, {0,1}, {0,1} (the essay: the first event "consumes the hyperedges [...] and generates four new hyperedges", and the second step consumes {1,0} and {0,0}) : provable ; substitution x = y = z = 0, w fresh.
@@ -8219,7 +8494,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "pick up two relations[dash]from anywhere in the collection[dash]and see if the elements in them match the pattern [...] where the two x's can be anything, but both have to be the same, and the y and z can be anything. If there's a match, then replace these two relations with the four relations on the right. The w that appears there is a new element that's being created, and the only requirement is that it's distinct from all other elements."
 - Kind: definition
 - Topic: hypergraph rewriting
-- Concepts: HypergraphRewritingRule, UpdatingEvent, FreshVertex
+- Concepts: HypergraphRewritingRule, UpdatingEvent
+- Other concepts: FreshVertex
 - Readings:
   1. A rule is a pair of lists of tuples of pattern variables, here (paraphrase) {{x,y},{x,z}} -> {{x,z},{x,w},{y,w},{z,w}}. A match picks distinct relations of the state, one for each left-hand relation, and an assignment of vertices to the left-hand variables consistent with them; the event removes the matched relations and adds the right-hand relations under the assignment, extended by vertices not in the state for the variables that occur only on the right (w) : definitional ; well formed. The assignment need not be injective ("the y and z can be anything"), and the essay's self-loop initial conditions need that.
   2. Applied to {{1,2},{2,3},{3,4},{2,4}} with {2,3} and {2,4} matched, the rule gives {{1,2},{3,4},{2,4},{2,5},{3,5},{4,5}} (paraphrase; the essay's sentence "relations get matched, and the rule replaces them with four new relations, so the result is" introduces it, verified FOUND in the same section) : provable ; a one-step computation, reproduced by the re-implementation.
@@ -8232,7 +8508,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Except that in the picture there are 6704 of these points"
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: HypergraphRewritingRule, UpdatingOrder, Generation
+- Concepts: HypergraphRewritingRule
+- Other concepts: UpdatingOrder, Generation
 - Readings:
   1. The rule {{x,y},{x,z}} -> {{x,z},{x,w},{y,w},{z,w}} from {{1,2},{2,3},{3,4},{2,4}}, evolved for 14 generations in WolframModel's standard updating order (figure code: WolframModel[rule, init, 14, "FinalStatePlot"], paraphrase), has 6704 vertices in its final state : provable ; a finite computation: 6700 events, 13404 relations, 6704 vertices. Every event adds exactly one vertex and no vertex ever loses all its relations, so vertices = 4 + events.
   2. Every generation-by-generation evolution of 14 generations has 6704 vertices : refutable ; with other updating orders that still finish each generation before the next (random choice among the matches of the oldest generation) the count was 6568 to 7751 vertices over 6 seeds; at generation 4 there are already orders with 14 events and orders with 15.
@@ -8245,7 +8522,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Not only can the causal graph split; the spatial hypergraph can actually throw off disconnected pieces [...][dash]each of which in effect forms a whole "separate universe""
 - Kind: property of a system
 - Topic: hypergraph rewriting
-- Concepts: Hypergraph, CausalGraph, ConnectedComponent
+- Concepts: Hypergraph, CausalGraph
+- Other concepts: ConnectedComponent
 - Readings:
   1. For {{1,2,3},{4,5,3}} -> {{2,6,4},{6,1,2},{4,2,1}} from {{0,0,0},{0,0,0}} in the standard order (figure: 20 steps, paraphrase), the state is connected through generation 16, has two components at generation 17 (214 and 10 hyperedges) and three at generations 18 to 20 (431, 22 and 3 at generation 20) : provable ; a finite computation.
   2. For any rule whose left-hand side is connected, distinct components of a state never interact again: every later event uses relations from the descendants of one component only, so the components' causal futures are disjoint : provable ; the inputs of an event lie in one component and its outputs use only their vertices and fresh ones, so components are never joined. This rule's left-hand side is connected (the shared vertex 3), so its pieces are causally separate forever.
@@ -8275,7 +8553,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "in general a family of graphs that are going to behave like d-dimensional directed space in the limit will have C_(t)~ t^(d)"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: CausalCone, ConeVolume, GrowthDimension
+- Concepts: CausalCone, GrowthDimension
+- Other concepts: ConeVolume
 - Readings:
   1. In the directed grid N^d, the forward cone of depth t has C(t + d, d) vertices, asymptotic to t^d / d! : provable.
   2. As a definition of the dimension of a causal graph by cone growth : definitional.
@@ -8287,7 +8566,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In particular, the object corresponds to an infinite-order triangular tiling of the hyperbolic plane (with Schläfli symbol {3,∞})."
 - Kind: property of a system
 - Topic: dimension and curvature
-- Concepts: FareyGraph, HyperbolicTiling, SingleRelationRule
+- Concepts: none
+- Other concepts: FareyGraph, HyperbolicTiling, SingleRelationRule
 - Readings:
   1. For the single-relation rule {{x,y}} -> {{z,y,x},{y,z},{z,x}} from {{0,0}} (the section's mixed-arity rule, from its click-to-copy file), with ternary relations drawn as triangles, the graph after s steps is the triangulated 2^s-gon obtained by adding a new vertex on every boundary edge each step, and the union over s is the Farey graph (the text's parenthesis: "The particular graph here happens to be the Farey graph") : provable ; both are generated by the same ear-adding recursion; the binary relations are exactly the boundary edges. Checked by hand for s <= 2.
   2. The Farey graph is the 1-skeleton of the {3, infinity} tiling of the hyperbolic plane : provable in principle ; needs the hyperbolic plane and ideal triangulations (a hole in Mathlib: no hyperbolic plane model).
@@ -8300,7 +8580,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "This is exactly the same as one would get by starting with a tetrahedron graph, and repeatedly replacing every trivalent vertex with a triangle of vertices"
 - Kind: equivalence
 - Topic: dimension and curvature
-- Concepts: SierpinskiGraph, GraphTruncation, SingleRelationRule
+- Concepts: none
+- Other concepts: SierpinskiGraph, GraphTruncation, SingleRelationRule
 - Readings:
   1. The graph of the rule {{1,2,3}} -> {{1,4,6},{2,5,4},{3,6,5}} from {{0,0,0}} (ternary relations drawn as triangles) after s steps is isomorphic to the s-1 fold truncation of K4 : refutable ; the rule's graphs have 4, 13, 40, 121 vertices (one of degree 6, the rest of degree 4), the truncations have 4, 12, 36, 108 vertices, all of degree 3. They agree only at s = 1 (K4).
   2. The two sequences have the same limit shape (both converge, rescaled, to a Sierpinski-gasket surface; the rule gives the gasket-type graph where shared corners are merged, truncation the Hanoi-type graph where they are joined by an edge) : hole ; needs Gromov-Hausdorff limits of graph sequences.
@@ -8312,7 +8593,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But in the structure shown here, all points have the same neighborhoods (so there is an isometry)."
 - Kind: property of a system
 - Topic: dimension and curvature
-- Concepts: VertexTransitiveGraph, SierpinskiGraph
+- Concepts: VertexTransitiveGraph
+- Other concepts: SierpinskiGraph
 - Readings:
   1. The rule's graph is vertex-transitive : refutable ; element 0 has degree 6 and all others degree 4 at every step s >= 2.
   2. The iterated truncations of K4 are vertex-transitive : refutable for two or more truncations ; ball sizes (V_1..V_5) take two values, (4, 8, 13, 18, 26) and (4, 8, 14, 20, 26), so balls of radius 3 differ (computed for 2, 3, 4 truncations). Section 4.17 says exactly this (SphericalSierpinskiNotVertexTransitive), contradicting 4.4.
@@ -8325,7 +8607,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "in these graphs not every vertex has exactly the same neighborhood, at least if one goes beyond geodesic distance 2."
 - Kind: property of a system
 - Topic: dimension and curvature
-- Concepts: VertexTransitiveGraph, GraphTruncation
+- Concepts: VertexTransitiveGraph
+- Other concepts: GraphTruncation
 - Readings:
   1. In the n-fold truncation of K4 (n >= 2) two vertices have non-isomorphic balls of radius 3 : provable ; ball sizes differ at r = 3 (13 against 14), computed for n = 2, 3, 4. Radius-2 balls all agree.
 - Mathlib: not searched
@@ -8359,7 +8642,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the result is a terminating hypergeometric series (and the coefficient of z^(d) in the expansion of (z + 1)^(r)/(z [dash] 1)^(r+1)):"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: BallVolume, CubicLattice
+- Concepts: BallVolume
+- Other concepts: CubicLattice
 - Readings:
   1. In Z^d with the grid graph, V_r = [z^d] (z+1)^r/(z-1)^(r+1) : refutable ; that coefficient is (-1)^(r+1) V_r (e.g. -1, 5, -13, 25 for d = 2, r = 0..3); the correct generating function is (1+z)^r/(1-z)^(r+1).
   2. V_r = sum_k 2^k C(d,k) C(r,k) = 2F1(-d, r+1; r+1-d; -1) C(r,d) (the displayed formula, paraphrased from its image), with leading terms 2^d/d! r^d + 2^(d-1)/(d-1)! r^(d-1) + 2^(d-2)(d+1)/(3(d-2)!) r^(d-2) : provable for r >= d ; checked exactly (d <= 5, r <= 11); for r < d the 2F1 has c = r+1-d <= 0 and is undefined as written, multiplied by C(r,d) = 0. The 2D and 3D formulas 2r^2 + 2r + 1 and 4r^3/3 + 2r^2 + 8r/3 + 1 also check.
@@ -8371,7 +8655,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the leading term[dash]which is computable purely from connectivity information about the graph[dash]is proportional to r^(d)."
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: GrowthDimension, BallVolume, CubicLattice
+- Concepts: GrowthDimension, BallVolume
+- Other concepts: CubicLattice
 - Readings:
   1. V_r(Z^d) is a polynomial in r of degree d with leading coefficient 2^d/d!, so the growth dimension lim log V_r / log r of Z^d is d : provable ; and growth dimension is a quasi-isometry invariant, hence a property of the graph alone.
 - Mathlib: not searched
@@ -8382,7 +8667,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But actually the results for V_(r)(X) for any point on a toroidal graph are exactly the same as those for the center point in an ordinary grid"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: BallVolume, TorusGraph
+- Concepts: BallVolume
+- Other concepts: TorusGraph
 - Readings:
   1. For the n x n torus grid C_n x C_n and the n x n grid with center floor(n/2), V_r(any torus vertex) = V_r(grid center) for every r : provable ; the torus offsets (each residue taken in a window of length n around 0) and the grid offsets from the center are mirror images; checked for n = 10..13 and all r.
 - Mathlib: SimpleGraph.boxProd, SimpleGraph.cycleGraph (not searched)
@@ -8393,7 +8679,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "a convenient way to assess the form of V_(r), and to make estimates of dimension, is to compute log differences as a function of r"
 - Kind: definition
 - Topic: dimension and curvature
-- Concepts: GrowthDimension, LogDifference
+- Concepts: GrowthDimension
+- Other concepts: LogDifference
 - Readings:
   1. Delta(r) = (log V_(r+1) - log V_r)/(log(r+1) - log r) (the displayed formula, paraphrased from its image) : definitional ; if V_r ~ c r^d then Delta(r) -> d (provable), but Delta(r) is not constant for the square grid (Delta(1) = log(13/5)/log 2 = 1.38), so "flat" log differences are only asymptotic.
 - Mathlib: Real.log (not searched)
@@ -8404,7 +8691,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The dotted line indicates the standard Hausdorff dimension log₂(3)≈1.58 for a Sierpiński triangle [23]. And what the pictures suggest is that the growth rate of V_(r) approximates this value."
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: GrowthDimension, HausdorffDimension, SierpinskiGraph
+- Concepts: GrowthDimension
+- Other concepts: HausdorffDimension, SierpinskiGraph
 - Readings:
   1. In the infinite Sierpinski gasket graph, c1 r^(log2 3) <= V_r(X) <= c2 r^(log2 3) uniformly in X, so its growth dimension is log2 3 : provable ; standard self-similarity argument (balls of radius 2^n contain about 3^n vertices).
   2. The Hausdorff dimension of the Sierpinski triangle is log2 3 : provable but heavy ; Mathlib has dimH but not the Moran/Hutchinson open-set theorem.
@@ -8416,7 +8704,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For a tree, V_(r) grows exponentially rather than as a power of r"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: BallVolume, RegularTree
+- Concepts: BallVolume
+- Other concepts: RegularTree
 - Readings:
   1. In the infinite q-regular tree (q >= 3), V_r = 1 + q((q-1)^r - 1)/(q-2) : provable.
   2. Any tree : refutable ; a path (also a tree) has V_r = 2r + 1.
@@ -8428,7 +8717,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "And we see that, as expected, the dimension estimate appears to converge to value 2"
 - Kind: property of a system
 - Topic: dimension and curvature
-- Concepts: GrowthDimension, GraphLimit
+- Concepts: GrowthDimension
+- Other concepts: GraphLimit
 - Readings:
   1. For the grid-knitting 2_3 -> 3_3 rule, the growth dimension of the limiting hypergraph (in a sense to be defined: the union of states, or a scaling limit) is 2 : hole ; needs a notion of the limit of a sequence of growing hypergraphs with changing local structure and a proof about one specific rule's long-run evolution.
   2. Section 4.6 (verified, section 4.6): "with d ≈ 2.7, suggesting that in the limit this rule might produce some kind of emergent geometry with dimension around 2.7." : hole ; same missing notion, and no proof technique.
@@ -8440,7 +8730,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But if the circle is drawn on the surface of a sphere of radius a, the area of the spherical region enclosed by the circle is instead:"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: BallVolume, Curvature
+- Concepts: BallVolume
+- Other concepts: Curvature
 - Readings:
   1. As printed (image, paraphrased): 2 pi^2 (1 - cos(r/a)) = pi r^2 (1 - r^2/(12 a^2) + r^4/(360 a^4) - ...) : refutable ; the left side is about pi^2 r^2/a^2, not pi r^2 (a = 5, r = 1: 0.393 against 3.131).
   2. Corrected: 2 pi a^2 (1 - cos(r/a)) = pi r^2 (1 - r^2/(12 a^2) + r^4/(360 a^4) - ...) : provable ; cap area plus the cosine series (checked numerically).
@@ -8453,10 +8744,11 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "And in general there is a similar correction for the volume of a d-dimensional ball in a curved space (e.g. [24][1:p1050]) [...] where here R is the Ricci scalar curvature of the space"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: BallVolume, RicciScalarCurvature, RiemannianManifold
+- Concepts: BallVolume
+- Other concepts: RicciScalarCurvature, RiemannianManifold
 - Readings:
   1. Vol B_r(p) = (pi^(d/2)/(d/2)!) r^d (1 - R(p) r^2/(6(d+2)) + O(r^4)) on a smooth Riemannian d-manifold (image, paraphrased) : hole ; the formula is correct (Gray 1974), but Mathlib lacks Riemannian volume, curvature tensors and normal coordinates. Its flat part is in Mathlib (volume of Euclidean balls).
-  2. The sphere example (verified, section 4.7: "(For example, for the d-dimensional surface of a (d+1)-dimensional sphere of radius a,"), R = (d-1)d/a^2 (image, paraphrased) : correct; consistent with SphericalCapArea for d = 2 (R = 2/a^2 gives r^2/(12 a^2)).
+  2. The sphere example (verified, section 4.7: "(For example, for the d-dimensional surface of a (d+1)-dimensional sphere of radius a,"), R = (d-1)d/a^2 (image, paraphrased) : provable, correct; consistent with SphericalCapArea for d = 2 (R = 2/a^2 gives r^2/(12 a^2)).
 - Mathlib: EuclideanSpace.volume_ball, InnerProductSpace.volume_ball (flat case; names not re-searched)
 - Difficulty: research
 
@@ -8465,7 +8757,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "there is only one scale defined for the kind of “pure sphere” graphs shown here, so they all have the same curvature, independent of size."
 - Kind: property of a system
 - Topic: dimension and curvature
-- Concepts: SphereGraph, Curvature, AngleDefect
+- Concepts: none
+- Other concepts: SphereGraph, Curvature, AngleDefect
 - Readings:
   1. The Ricci scalar inferred from V_r of a pentagon-hexagon sphere graph, in graph units, does not depend on the graph size : refutable in the natural continuum reading ; a sphere of area N (N vertices) has radius about sqrt N, so R about 1/N decreases with size.
   2. The curvature is concentrated at exactly 12 pentagonal faces, each with the same angle defect pi/3, whatever the size : provable ; Euler's formula for a 3-regular planar graph with only pentagons and hexagons gives exactly 12 pentagons.
@@ -8477,7 +8770,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Curvature can be thought of as associated with the O(r²) term in a Taylor expansion of V_(r) about r = 0, after factoring out r^(d)."
 - Kind: definition
 - Topic: dimension and curvature
-- Concepts: RicciScalarCurvature, BallVolume
+- Concepts: BallVolume
+- Other concepts: RicciScalarCurvature
 - Readings:
   1. Discrete scalar curvature at X := -6(d+2) times the r^2 coefficient of V_r(X)/(omega_d r^d) in a fit over an intermediate range of r : definitional but ill-posed for graphs ; V_r is integer-valued and a Taylor expansion about r = 0 has no meaning on a graph; it needs a scaling limit.
 - Mathlib: not searched
@@ -8488,7 +8782,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In addition to exponentials like λ^(r) it could show an infinite collection of intermediate asymptotic scales, like 2^(r log(r)) or"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: BallVolume, GrowthRate
+- Concepts: BallVolume
+- Other concepts: GrowthRate
 - Readings:
   1. V_r can grow like 2^(r log r) or r^(sqrt r) (second example from the image) : provable for r^(sqrt r) (it lies between polynomial and exponential) ; 2^(r log r) is faster than any exponential, so it is not "intermediate", and it is impossible in a graph of bounded degree (V_r <= 1 + D((D-1)^r - 1)/(D-2)); it needs unbounded degree, which these models do allow.
 - Mathlib: not searched
@@ -8499,7 +8794,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In a torus graph, for example, the symmetry is exact, and all local neighborhoods of a given range are the same"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: VertexTransitiveGraph, TorusGraph, CayleyGraph
+- Concepts: VertexTransitiveGraph, CayleyGraph
+- Other concepts: TorusGraph
 - Readings:
   1. The torus grid is a Cayley graph of Z/m x Z/n, hence vertex-transitive, so all rooted balls of a given radius are isomorphic and V_r(X) is independent of X : provable.
 - Mathlib: not searched
@@ -8510,7 +8806,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "from the rule {{x,y}}->{{x,y},{y,z},{z,x}} one always gets some neighborhoods with new forms at each step"
 - Kind: property of a system
 - Topic: dimension and curvature
-- Concepts: LocalNeighborhood
+- Concepts: none
+- Other concepts: LocalNeighborhood
 - Readings:
   1. At each step some range-1 neighborhood is not isomorphic to any neighborhood of an earlier step : provable ; the maximum degree doubles each step (TriangleRuleCounts), so the root's neighborhood is new.
 - Mathlib: not searched
@@ -8521,7 +8818,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For a uniform graph such as the torus graph, S_(r)(s) always vanishes."
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: VertexTransitiveGraph, BallVolume, CorrelationFunction
+- Concepts: VertexTransitiveGraph, BallVolume
+- Other concepts: CorrelationFunction
 - Readings:
   1. With S_r(s) = (⟨V_r(X) V_r(Y)⟩ - ⟨V_r(X)⟩^2)/⟨V_r(X)⟩^2 averaged over pairs at distance s (definition in the text, paraphrased), S_r(s) = 0 whenever V_r is constant, in particular on vertex-transitive graphs : provable.
   2. The definition subtracts the square of the overall mean rather than the product of the means over the pair distribution; for non-regular graphs this is not a covariance : definitional note.
@@ -8545,7 +8843,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For example, in the case of positive curvature, we can expect that nearby geodesics diverge, while in the case of negative curvature they converge"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: Geodesic, SectionalCurvature, JacobiField
+- Concepts: Geodesic, SectionalCurvature
+- Other concepts: JacobiField
 - Readings:
   1. Positive sectional curvature makes initially parallel geodesics diverge, negative makes them converge : refutable ; it is the reverse: the Jacobi equation J'' + K J = 0 gives J = sin(sqrt K t) for K > 0 (meridians of a sphere reconverge at the pole) and sinh growth for K < 0 (hyperbolic plane).
 - Mathlib: not searched (no Jacobi fields or sectional curvature in Mathlib as far as I know)
@@ -8556,7 +8855,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "If we look at a nearby point X + δx we can expand in a power series in δx"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: RicciTensor, NormalCoordinates
+- Concepts: RicciTensor
+- Other concepts: NormalCoordinates
 - Readings:
   1. In Riemann normal coordinates sqrt(det g(X + dx)) = sqrt(det g(X)) (1 - (1/6) R_ij dx^i dx^j + O(dx^3)) (image, paraphrased), and integrating over a ball gives BallVolumeRicciScalarCorrection : hole ; correct, but needs normal coordinates and curvature, which Mathlib lacks.
 - Mathlib: not searched
@@ -8567,7 +8867,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But now let us consider integrating over a tube of radius r that goes a distance δ along a geodesic starting at X. Then we get a formula for the volume of the tube (cf. [44])"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: GeodesicTube, RicciTensor
+- Concepts: RicciTensor
+- Other concepts: GeodesicTube
 - Readings:
   1. As printed (image, paraphrased): V = (pi^((d-1)/2)/((d-1)/2)!) r^(d-1) delta (1 - ((d-1)/(d+1)) (R - R_ij u^i u^j) r^2 + ...), u the unit tangent : refutable ; on the unit 2-sphere the tube about a great-circle arc has area 2 delta sin r = 2 r delta (1 - r^2/6 + ...), r^2 coefficient 1/6, while the printed formula gives (1/3)(2 - 1) = 1/3; on the unit 3-sphere the exact coefficient is 1/3 (tube volume per length pi sin^2 r) and the printed formula gives 2.
   2. Corrected (my derivation from the Fermi-coordinate volume density 1 - (1/6) Ric(x,x) - (1/3) R(u,x,u,x)): V = omega_(d-1) r^(d-1) delta (1 - (R + Ric(u,u)) r^2/(6(d+1)) + O(r^3)) : provable in principle ; matches both spheres (1/6 and 1/3). A hole for Mathlib (Fermi coordinates, curvature).
@@ -8580,7 +8881,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "On manifolds, the tangent space at a point can be defined in terms of the equivalence class of geodesics passing through that point."
 - Kind: definition
 - Topic: dimension and curvature
-- Concepts: TangentSpace, Geodesic
+- Concepts: Geodesic
+- Other concepts: TangentSpace
 - Readings:
   1. Tangent vectors as equivalence classes of curves through the point (first-order contact) : definitional ; standard, but with curves, not geodesics; geodesics through p correspond to tangent vectors via the exponential map only after a metric is given, and they are parametrized curves, not classes.
 - Mathlib: TangentSpace, mfderiv (not re-searched)
@@ -8591,10 +8893,11 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The analog of Gauss’s theorem then becomes a fairly straightforward “continuity equation” statement about sums of values on edges inside and at the surface of part of a hypergraph."
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: DiscreteDivergence
+- Concepts: none
+- Other concepts: DiscreteDivergence
 - Readings:
   1. For an antisymmetric edge function f and div f(v) = sum of f over edges at v, sum over a vertex set S of div f = sum of f over edges leaving S : provable ; interior edges cancel.
-  2. With the text's own divergence ("the total of the values of the function on all hyperedges in the ball") : ill-formed ; that is a ball sum, not a divergence, and no Gauss identity follows.
+  2. With the text's own divergence ("the total of the values of the function on all hyperedges in the ball") : definitional, ill-formed ; that is a ball sum, not a divergence, and no Gauss identity follows.
 - Mathlib: Finset.sum_comm, Finset.sum_involution (not searched)
 - Difficulty: low
 
@@ -8603,7 +8906,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In standard mathematics, the defining feature of a manifold is that it is locally like Euclidean space (in some number of dimensions d) [45]."
 - Kind: definition
 - Topic: dimension and curvature
-- Concepts: Manifold
+- Concepts: none
+- Other concepts: Manifold
 - Readings:
   1. A (topological) manifold: a Hausdorff second-countable space with charts to R^d : definitional.
 - Mathlib: ChartedSpace, IsManifold (not re-searched)
@@ -8625,7 +8929,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "(Note that not all vertex-transitive graphs are Cayley graphs; the Petersen graph is an example [46]."
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: CayleyGraph, VertexTransitiveGraph, PetersenGraph
+- Concepts: CayleyGraph, VertexTransitiveGraph
+- Other concepts: PetersenGraph
 - Readings:
   1. The Petersen graph is vertex-transitive and is not the Cayley graph of any group of order 10 : provable ; finite (Aut = S5 of order 120 has no subgroup acting regularly; or check Z/10 and D5 directly).
 - Mathlib: not searched
@@ -8636,7 +8941,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "It is also known that there are infinite vertex-transitive graphs that are not Cayley graphs [47], and are not even “close” to any such graphs [48].)"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: VertexTransitiveGraph, QuasiIsometry, CayleyGraph
+- Concepts: VertexTransitiveGraph, CayleyGraph
+- Other concepts: QuasiIsometry
 - Readings:
   1. Some vertex-transitive graph (Diestel-Leader DL(2,3)) is not quasi-isometric to any Cayley graph (Eskin-Fisher-Whyte) : hole ; deep coarse geometry.
 - Mathlib: not searched
@@ -8647,10 +8953,11 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "can have slightly different Cayley graphs, but their infinite limits can be considered the same."
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: CayleyGraph, QuasiIsometry, GrowthDimension
+- Concepts: CayleyGraph, GrowthDimension
+- Other concepts: QuasiIsometry
 - Readings:
   1. Cayley graphs of one finitely generated group for two finite generating sets are bi-Lipschitz equivalent (identity map), hence quasi-isometric, and have equivalent growth functions : provable ; word lengths bound each other linearly.
-  2. Different presentations of different groups : not intended.
+  2. Different presentations of different groups : refutable, not intended.
 - Mathlib: not searched
 - Difficulty: medium
 
@@ -8659,7 +8966,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "If one adds the relation AB = BA, defining an Abelian group, the Cayley graph is instead a grid"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: CayleyGraph, CubicLattice
+- Concepts: CayleyGraph
+- Other concepts: CubicLattice
 - Readings:
   1. The Cayley graph of the presented group with generators A, B and relation AB = BA (isomorphic to Z^2) is the square grid : provable ; PresentedGroup equal to Z^2.
 - Mathlib: PresentedGroup, FreeGroup, Multiplicative (not searched)
@@ -8670,7 +8978,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "If one picks a finite number of generators and relations at random, one will usually get a Cayley graph that has a basically tree-like structure, with a V_(r) that grows exponentially."
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: CayleyGraph, GrowthRate, RandomGroup
+- Concepts: CayleyGraph
+- Other concepts: GrowthRate, RandomGroup
 - Readings:
   1. In the few-relators model, a random group with at least two generators is non-elementary hyperbolic with probability tending to 1, hence of exponential growth : hole ; Gromov-Ol'shanskii; deep.
 - Mathlib: not searched
@@ -8681,7 +8990,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For nilpotent groups, however, V_(r) always has polynomial growth"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: CayleyGraph, GrowthDimension, NilpotentGroup
+- Concepts: CayleyGraph, GrowthDimension
+- Other concepts: NilpotentGroup
 - Readings:
   1. A finitely generated nilpotent group has polynomial growth of integer degree sum_k k rank(G_k/G_(k+1)) (Bass-Guivarc'h; 4 for the Heisenberg group H3, the section's example) : hole ; Mathlib has nilpotent groups but no growth theory.
 - Mathlib: Group.IsNilpotent (not searched)
@@ -8692,7 +9002,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "There are also groups known that yield growth intermediate between polynomial and exponential [50]."
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: GrowthRate, GrigorchukGroup
+- Concepts: none
+- Other concepts: GrowthRate, GrigorchukGroup
 - Readings:
   1. The Grigorchuk group has growth between polynomial and exponential : hole ; formalizable in principle (automaton group), months of work.
 - Mathlib: not searched
@@ -8779,7 +9090,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Concepts: GeodesicBall, ScalarCurvature, GrowthDimension
 - Readings:
   1. Paraphrase of the formula (click-to-copy file the-structure-of-space-incell-2): V_r ~ r^d (1 - r^2 R / (6 (d + 2)) + O(r^4)). In a smooth Riemannian d-manifold, vol B_r(x) = omega_d r^d (1 - R(x) r^2/(6(d+2)) + O(r^4)) : hole ; true (Gray 1974, the source's [24]), but Mathlib has Riemannian metrics (`IsRiemannianManifold`, `Bundle.RiemannianBundle`) and no Levi-Civita connection, curvature tensors or Riemannian volume of balls.
-  2. For a sequence of hypergraphs converging (in some sense) to a manifold, the r^2 coefficient of the node count converges to the scalar curvature : research ; no notion of convergence is given; the discrete-to-continuum statement is formalized nowhere.
+  2. For a sequence of hypergraphs converging (in some sense) to a manifold, the r^2 coefficient of the node count converges to the scalar curvature : hole, research ; no notion of convergence is given; the discrete-to-continuum statement is formalized nowhere.
 - Mathlib: `IsRiemannianManifold`, `Bundle.RiemannianBundle`, `Bundle.ContMDiffRiemannianMetric` (found); curvature: searched, nothing found
 - Difficulty: high (reading 1); research (reading 2)
 - Notes: the ball volume determines only the scalar curvature R. A non-flat manifold with R = 0 (e.g. S^2 x H^2 with equal radii) has balls of Euclidean volume up to O(r^4); this matters for FixedDimensionImpliesVacuumEinstein.
@@ -8789,7 +9100,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "where now R_(ij)δx^(i)δx^(j) is the projection of the Ricci tensor along the direction of the geodesic."
 - Kind: derivation step
 - Topic: dimension and curvature
-- Concepts: GeodesicTube, RicciCurvature
+- Concepts: none
+- Other concepts: GeodesicTube, RicciCurvature
 - Readings:
   1. Paraphrase of the formula (click-to-copy file the-structure-of-space-incell-3): Vtilde_r ~ r^d (1 + (r^2/6) R_ij dx^i dx^j + O(r^4)), the growth of a tube of radius r about a short geodesic : hole ; needs tube volumes in Riemannian manifolds (Gray, Tubes, the source's [44]), which Mathlib lacks.
 - Mathlib: searched for curvature, nothing found
@@ -8801,7 +9113,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "A tangent bundle at each point can be defined in terms of the equivalence class of geodesics through that point"
 - Kind: definition
 - Topic: dimension and curvature
-- Concepts: TangentBundle, Geodesic
+- Concepts: Geodesic
+- Other concepts: TangentBundle
 - Readings:
   1. Discrete: tangent directions at a node are classes of hyperedge sequences through it : definitional but ill-formed ; no equivalence relation is given, and a finite graph has finitely many directions, so no vector space structure arises.
   2. Continuum: tangent vectors as classes of curves : definitional ; standard, Mathlib's `TangentSpace` exists, but the discrete-to-continuum identification is a hole.
@@ -8813,7 +9126,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the Riemann tensor for measuring curvature is precisely the result of computing the commutator of two covariant derivatives."
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: RiemannTensor, CovariantDerivative
+- Concepts: none
+- Other concepts: RiemannTensor, CovariantDerivative
 - Readings:
   1. R(X, Y) Z = nabla_X nabla_Y Z - nabla_Y nabla_X Z - nabla_[X,Y] Z, which for coordinate fields (bracket zero) and a torsion-free connection is the commutator : provable ; standard differential geometry, but Mathlib has no covariant derivative or curvature tensor.
 - Mathlib: searched for Levi-Civita connection and curvature, nothing found
@@ -8824,7 +9138,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the Ricci scalar curvature gives the angle deficit for transport around a loop in spacetime."
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: ScalarCurvature, Holonomy
+- Concepts: ScalarCurvature
+- Other concepts: Holonomy
 - Readings:
   1. In dimension 2 : provable ; the holonomy angle of a small loop is K times the enclosed area, and K = R/2.
   2. In dimension 3 or more (spacetime) : refutable ; the holonomy around a small loop is given by the Riemann tensor on the loop's plane, not by R. Witness: the Schwarzschild exterior is Ricci-flat (R = 0) and its tidal Riemann curvature gives nontrivial holonomy; in Riemannian signature, S^2 x H^2 with equal radii has R = 0 and a loop in the S^2 factor rotates vectors by its enclosed area.
@@ -8836,7 +9151,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the Ricci scalar curvature (i.e. the simplest curvature invariant of the manifold) is related to the ratio of the volume of a ball of radius [...] denoted B ⊂ M, to the volume of a ball of the same radius in flat (Euclidean) space"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: ScalarCurvature, RiemannianManifold, BallVolume
+- Concepts: ScalarCurvature, BallVolume
+- Other concepts: RiemannianManifold
 - Readings:
   1. Paraphrase of (47): Vol(B_ε(p)) / Vol(Euclidean ε-ball in R^n) = 1 − R(p) ε² / (6(n+2)) + O(ε⁴) as ε -> 0 : hole ; true (the classical small-ball expansion); Mathlib has Riemannian metrics but no Levi-Civita connection, curvature or volume expansion.
 - Mathlib: `IsRiemannianManifold`, `Bundle.RiemannianBundle`, `EMetricSpace.ofRiemannianMetric` (Lean Finder, Mathlib v4.28 index); no connection or curvature: searched ("covariant derivative, Christoffel symbols, Levi-Civita connection, sectional curvature"), nothing found.
@@ -8848,7 +9164,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "an equivalent method of defining R, which extends more readily to the discrete case of a directed hypergraph, is related to the ratio of the average distance between points on two balls to the distance between their centres, when those balls are sufficiently small and close together"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: ScalarCurvature, RicciTensor, ParallelTransport, OllivierRicciCurvature
+- Concepts: ScalarCurvature, RicciTensor, OllivierRicciCurvature
+- Other concepts: ParallelTransport
 - Readings:
   1. The average distance between a point of B_ε(p) and its parallel transport in B_ε(q) is δ(1 − ε² Ric(v,v) / (2(n+2)) + O(ε³ + ε²δ)), v the unit vector from p towards q, δ = d(p,q) : hole ; true (Ollivier 2009, Example 7 and its proof in section 8, p. 56); needs Riemannian curvature.
   2. Paraphrase of (48) as printed: the same with R, "the Ricci scalar curvature", in place of Ric(v,v) : refutable ; on S² × R (unit round sphere times a line) the scalar curvature is 2 everywhere, but for p, q on one line {s} × R one has Ric(v,v) = 0, so the average distance is δ(1 + O(ε³ + ε²δ)), not δ(1 − ε²/5 + ...). The witness needs Riemannian geometry, so formally this is still a hole.
@@ -8862,7 +9179,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For a Polish metric space (X, d), equipped with its Borel σ-algebra, a “random walk” on X, denoted m, is a family of probability measures [...] each satisfying the requirement that mx has a finite first moment, and that the map x → mx is measurable."
 - Kind: definition
 - Topic: dimension and curvature
-- Concepts: RandomWalk, MarkovKernel, PolishSpace
+- Concepts: RandomWalk
+- Other concepts: MarkovKernel, PolishSpace
 - Readings:
   1. A Markov kernel m from X to X such that every m_x has finite first moment : definitional ; matches Ollivier 2009, Definition 1 (p. 4) item for item (Polish space, Borel σ-algebra, measurable dependence on x, finite first moment).
 - Mathlib: `ProbabilityTheory.Kernel`, `ProbabilityTheory.IsMarkovKernel`, `PolishSpace`, `BorelSpace`, `MeasureTheory.Integrable` (first moment as integrability of `fun y => dist o y`). Not searched by tool; these are long-standing Mathlib names.
@@ -8873,7 +9191,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The “1-Wasserstein distance”, denoted W1 (mx , my ), between two probability measures mx and my on a metric space X, is the optimal transportation distance between those measures"
 - Kind: definition
 - Topic: dimension and curvature
-- Concepts: WassersteinDistance, Coupling
+- Concepts: WassersteinDistance
+- Other concepts: Coupling
 - Readings:
   1. Paraphrase of (50): W1(μ,ν) = inf over probability measures ξ on X × X with marginals μ and ν of ∫ d dξ : definitional ; well-defined: the product measure is a coupling, so the infimum is over a nonempty set, and it is finite under the first-moment condition of Definition 29. Matches Ollivier 2009, Definition 2.
 - Mathlib: no Wasserstein distance or coupling notion: searched (Lean Finder twice, loogle name search "Wasserstein" returns nothing); the only metric on probability measures found is `MeasureTheory.levyProkhorovDist` (`MeasureTheory.LevyProkhorov`). Couplings can be built from `MeasureTheory.Measure.map Prod.fst`, `Prod.snd` and `MeasureTheory.lintegral`.
@@ -8897,7 +9216,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In the particular case in which (X, d) is a Riemannian manifold, and m is the standard Riemannian volume measure, the Ollivier-Ricci scalar curvature κ (p, q) reduces (up to some arbitrary scaling factor) to the standard Riemannian Ricci scalar curvature R (p, q)."
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: OllivierRicciCurvature, RicciTensor, ScalarCurvature, RiemannianManifold
+- Concepts: OllivierRicciCurvature, RicciTensor, ScalarCurvature
+- Other concepts: RiemannianManifold
 - Readings:
   1. For m^ε_x the uniform probability measure on the ball B(x,ε), κ(x,y) = ε² / (2(N+2)) (Ric(v,v) + O(ε) + O(d(x,y))) : hole ; true, Ollivier 2009, Example 7 (p. 7); needs Ricci curvature.
   2. With m "the standard Riemannian volume measure" : definitional, ill-formed ; the volume measure is neither a probability measure nor a family indexed by points, so it is not a random walk in the sense of Definition 29.
@@ -8911,7 +9231,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The “discrete 1-Wasserstein distance”, denoted W1 (mx , my ), between two discrete probability measures mx and my on a discrete metric space X, is the multi-marginal (i.e. discrete) optimal transportation distance between those measures"
 - Kind: definition
 - Topic: dimension and curvature
-- Concepts: DiscreteWassersteinDistance, Coupling
+- Concepts: DiscreteWassersteinDistance
+- Other concepts: Coupling
 - Readings:
   1. Paraphrase of (52) to (54): W1(m_x, m_y) = inf over nonnegative μ on X × X with row sums m_x and column sums m_y of Σ d(x',y') μ(x',y') : definitional ; on a finite space a linear program over a nonempty compact polytope, so the infimum is a minimum; weak duality against 1-Lipschitz functions gives lower bounds.
 - Mathlib: `PMF` for discrete probability measures; no transport (searched, as WassersteinDistanceDefinition).
@@ -8937,7 +9258,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "where d (u, v) represents the minimum number of directed hyperedges that must be traversed when travelling from vertex u ∈ Ain (u → A) to vertex v ∈ B out (B → v)"
 - Kind: definition
 - Topic: dimension and curvature
-- Concepts: DiscreteWassersteinDistance, DirectedHypergraph, DirectedDistance
+- Concepts: DiscreteWassersteinDistance, DirectedHypergraph
+- Other concepts: DirectedDistance
 - Readings:
   1. W(μ_A^in, μ_B^out) = min over couplings ε with marginals (61), (62) of Σ d(u,v) ε(u,v), d the directed hyperedge distance : provable (well-defined) when the two measures have equal mass ; then it is a finite linear program, and d(u,v) ≤ 3 on the supports (u -> x_i -e-> y_j -> v), so −2 ≤ κ(e) ≤ 1.
   2. W is a 1-Wasserstein distance : definitional, misnamed ; d is asymmetric, so W is an optimal transport cost, not a metric on measures (Eidi and Jost, Remark 3.6: verified "Since the distance function on the vertices is not necessarily symmetric", FOUND PDF pages 7).
@@ -8963,7 +9285,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "a two-dimensional spatial hypergraph can be thought of as consisting entirely of hexagons, in which case N (r) will scale asymptotically like the area of a circle, i.e. πr2"
 - Kind: property of a system
 - Topic: dimension and curvature
-- Concepts: GrowthDimension, BallVolume, HoneycombLattice
+- Concepts: GrowthDimension, BallVolume
+- Other concepts: HoneycombLattice
 - Readings:
   1. N(r) ~ π r² on the honeycomb lattice : refutable ; its coordination sequence is 1, 3, 6, 9, ..., 3k, so N(r) = 1 + 3r(r+1)/2 ~ (3/2) r² (checked to r = 8 on the brick-wall model, scripts/checks.py). The constant depends on the lattice (the triangular lattice gives 3r² + 3r + 1), and graph balls are hexagons, not discs.
   2. N(r) = Θ(r²) : provable ; from the closed form.
@@ -8975,7 +9298,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "a curved spatial hypergraph in two dimensions will also contain pentagonal (corresponding to regions of positive Ollivier-Ricci scalar curvature) and/or heptagonal (corresponding to regions of negative Ollivier-Ricci scalar curvature) structures"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: OllivierRicciCurvature, CombinatorialCurvature, HoneycombLattice
+- Concepts: OllivierRicciCurvature
+- Other concepts: CombinatorialCurvature, HoneycombLattice
 - Readings:
   1. For the combinatorial (Descartes, Gauss-Bonnet) curvature of a trivalent planar graph, a k-gonal face contributes in proportion to 6 − k: positive for pentagons, zero for hexagons, negative for heptagons : provable ; definitional bookkeeping.
   2. For the Ollivier-Ricci curvature of Definition 31 with the uniform random walk on neighbours, hexagonal regions are flat and pentagons or heptagons make it positive or negative : refutable ; on the honeycomb lattice every edge x y has κ = −2/3: W1 = 5/3, attained by moving y to b1, a1 to x and a2 to b2 (a_i, b_j the other neighbours of x, y; d(a_i, b_j) = 3 by girth 6), and certified by the 1-Lipschitz function f = d(·, {b1, b2}) with values 1, 3, 3 on y, a1, a2 and 2, 0, 0 on x, b1, b2. With the half-lazy walk κ = −1/3. The square grid has κ = 0. So the paper's flat model is not Ollivier-flat. Checked exactly (scripts/hc.py).
@@ -9001,7 +9325,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In other words, the correction factor to the dimensionality calculation is found to be proportional to the Ollivier-Ricci scalar curvature, as required."
 - Kind: derivation step
 - Topic: dimension and curvature
-- Concepts: GrowthDimension, OllivierRicciCurvature, ScalarCurvature, ContinuumLimit
+- Concepts: GrowthDimension, OllivierRicciCurvature, ScalarCurvature
+- Other concepts: ContinuumLimit
 - Readings:
   1. Paraphrase of (65), N(r) = a r^n (1 − R r²/(6(n+2)) + O(r⁴)), in a continuum limit, with R the direction-averaged Ollivier curvature : hole ; the r² coefficient of the ball volume is the scalar curvature (47), and Ollivier's κ gives Ric(v,v), whose average over unit v is R/n, so the statement is true up to that factor in the limit; it needs the continuum limit and Riemannian curvature.
   2. The same on graphs : refutable ; DiscreteBallVolumeRatioExactAtRadiusOne (K5 against K4,4) and PolygonsSignOfOllivierCurvature (the honeycomb has flat growth and κ = −2/3).
@@ -9013,7 +9338,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "due to the intrinsic symmetries of the Riemann curvature tensor, it is not difficult to prove that any other choice of contraction will either yield zero, or ±Rab"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: AlgebraicCurvatureTensor, RicciTensor
+- Concepts: RicciTensor
+- Other concepts: AlgebraicCurvatureTensor
 - Readings:
   1. For a 4-tensor R_abcd on R^n with R_abcd = −R_bacd = −R_abdc = R_cdab and a symmetric nondegenerate g, Ric_bd := g^ac R_abcd (the paper's (67), first and third indices); then g^ab R_abcd = g^cd R_abcd = 0, g^bd R_abcd = Ric_ac, g^ad R_abcd = −Ric_bc and g^bc R_abcd = −Ric_ad : provable ; finite sums over Fin n, by the antisymmetries and swapping summation indices. The Bianchi identity is not needed.
 - Mathlib: `Finset.sum_comm`, `Matrix`, `LinearMap.BilinForm`; no curvature tensor (searched, see SmallBallVolumeScalarCurvature).
@@ -9024,7 +9350,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the Riemann curvature tensor is the commutator of the covariant derivative operator acting on an arbitrary vector"
 - Kind: definition
 - Topic: dimension and curvature
-- Concepts: RiemannCurvatureTensor, CovariantDerivative, Holonomy
+- Concepts: RiemannCurvatureTensor
+- Other concepts: CovariantDerivative, Holonomy
 - Readings:
   1. Paraphrase of (69): ∇_c∇_d v^a − ∇_d∇_c v^a = R^a_bcd v^b for the Levi-Civita connection : hole ; standard (torsion-free connection; the commutator of vector fields drops out). Mathlib has no affine connection on manifolds.
 - Mathlib: `VectorField.mlieBracket` and related lemmas exist (Lean Finder); no connection or curvature found.
@@ -9035,7 +9362,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In a locally flat, inertial reference frame (i.e. one in which the Christoffel symbols, but not their derivatives, [...] all vanish), these components can be expressed in lowered-index form as"
 - Kind: derivation step
 - Topic: dimension and curvature
-- Concepts: RiemannCurvatureTensor, ChristoffelSymbols, LocallyInertialFrame
+- Concepts: RiemannCurvatureTensor
+- Other concepts: ChristoffelSymbols, LocallyInertialFrame
 - Readings:
   1. Paraphrase of (72): where Γ = 0, R_αβγδ = ½(∂β∂γ g_αδ − ∂β∂δ g_αγ + ∂α∂δ g_βγ − ∂α∂γ g_βδ) : provable ; it follows from (70) and (71) by lowering with g at a point where Γ vanishes (I rederived it; the ∂γ∂δ g_αβ terms cancel). As an identity between second derivatives it needs only symmetric second derivatives.
 - Mathlib: `fderiv`, `second_derivative_symmetric`/`IsSymmSndFDerivAt` (the Lie bracket results Lean Finder returned rely on it); no Christoffel symbols.
@@ -9047,7 +9375,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The correction factor can be determined explicitly by performing a Taylor expansion of the metric tensor along a radial geodesic in geodesic normal coordinates"
 - Kind: derivation step
 - Topic: dimension and curvature
-- Concepts: RiemannCurvatureTensor, NormalCoordinates
+- Concepts: RiemannCurvatureTensor
+- Other concepts: NormalCoordinates
 - Readings:
   1. Paraphrase of (74) as printed: g_ij = δ_ij − ⅓ R_ijkl x^k x^l + O(|x|³) : refutable ; R_ijkl is antisymmetric in (k,l) by (72) and x^k x^l is symmetric, so the quadratic term is identically zero and the printed formula says g_ij = δ_ij + O(|x|³). That is false wherever the curvature is nonzero: on the unit round S², in normal coordinates, g_ij = δ_ij − ⅓(|x|² δ_ij − x_i x_j) + O(|x|⁴). The vanishing is a two-line lemma.
   2. Corrected, g_ij = δ_ij − ⅓ R_ikjl x^k x^l + O(|x|³) : hole ; standard, needs normal coordinates.
@@ -9060,7 +9389,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Expanding the square root of the determinant of the metric tensor hence yields an expansion of the metric volume element of (M, g)"
 - Kind: derivation step
 - Topic: dimension and curvature
-- Concepts: RicciTensor, NormalCoordinates, VolumeElement
+- Concepts: RicciTensor
+- Other concepts: NormalCoordinates, VolumeElement
 - Readings:
   1. Paraphrase of (76): dμ_g = (1 − ⅙ R_jk x^j x^k + O(|x|³)) dμ_Euclid in normal coordinates : hole ; true, from the corrected (74) (the trace of −⅓ R_ikjl x^k x^l is −⅓ R_kl x^k x^l and the square root halves it); it does not follow from (74) as printed.
 - Mathlib: `Matrix.det`; no normal coordinates.
@@ -9071,7 +9401,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the sectional curvature at point p ∈ M designates the Gaussian curvature of the surface obtained from the set of all geodesics starting at p, and proceeding in the directions of the tangent plane σp defined by the tangent vectors u and v"
 - Kind: definition
 - Topic: dimension and curvature
-- Concepts: SectionalCurvature, AlgebraicCurvatureTensor
+- Concepts: SectionalCurvature
+- Other concepts: AlgebraicCurvatureTensor
 - Readings:
   1. Paraphrase of (77): K(u,v) = ⟨R(u,v)v,u⟩ / (⟨u,u⟩⟨v,v⟩ − ⟨u,v⟩²) for linearly independent u, v; it depends only on the plane spanned by u and v : provable ; linear algebra on an algebraic curvature tensor.
   2. K(σ) is the Gaussian curvature of the surface swept by geodesics tangent to σ : hole ; standard, needs geodesics.
@@ -9083,7 +9414,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Now, a natural generalization of the Riemannian sectional curvature, K (u, v), to the metric space (X, d) is as follows"
 - Kind: definition
 - Topic: dimension and curvature
-- Concepts: SectionalCurvature, ParallelTransport, ExponentialMap
+- Concepts: SectionalCurvature
+- Other concepts: ParallelTransport, ExponentialMap
 - Readings:
   1. Paraphrase of (79) on a Riemannian manifold: d(exp_x(ε w_x), exp_y(ε w_y)) = δ(1 − ε² K(v,w)/2 + O(ε³ + ε²δ)) : hole ; true, Ollivier 2009, Proposition 6, and Ollivier's visual introduction, p. 4.
   2. As a definition on an arbitrary metric space : definitional, ill-formed ; (79) uses tangent vectors, the exponential map and parallel transport, which a general metric space does not have. Ollivier states it only for Riemannian manifolds, and defines coarse Ricci curvature through W1 because sectional curvature does not extend this way.
@@ -9108,7 +9440,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "if Sx is the set of all tangent vectors of length [...] at point x ∈ X, and similarly for Sy , and if Sx is mapped to Sy via parallel transport, then the average distance between a point in Sx and its image is given by"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: OllivierRicciCurvature, RicciTensor, ParallelTransport
+- Concepts: OllivierRicciCurvature, RicciTensor
+- Other concepts: ParallelTransport
 - Readings:
   1. Paraphrase of (80) as printed: average distance δ(1 − ε² R/(2(n+2)) + O(ε³ + ε²δ)) for S_x the sphere of radius ε, R "the Ollivier-Ricci scalar curvature" : refutable ; for spheres the constant is 2n and the curvature is Ric(v,v); 2(n+2) is the constant for balls. The core is E[w_j w_k] = δ_jk/n on the unit sphere against δ_jk/(n+2) on the unit ball. Ollivier's visual introduction, Corollary 1.3 (verified "Let Sx be the set of endpoints of all tangent vectors at x with norm ε, and likewise let Sy be the set of endpoints of the sphere of radius ε in the tangent space at y. Then, if Sx is mapped to Sy using parallel transport, the average distance between a point of Sx and its image is", FOUND PDF pages 4) gives δ(1 − ε² Ric(v,v)/(2N) + ...), and adds "If balls are used instead of spheres, the scaling factor is" ε²/(2(N+2)) instead of ε²/(2N) (verified, FOUND PDF pages 4); Eidi and Jost repeat both (verified "If balls are used instead of spheres, the scaling factor is", FOUND PDF pages 3).
   2. Corrected: δ(1 − ε² Ric(v,v)/(2n) + O(ε³ + ε²δ)) : hole ; needs Riemannian curvature.
@@ -9133,7 +9466,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "We also assume that all pairs of hyperedges which are not parallel (i.e. incident to the same set of vertices) can be considered to be orthonormal."
 - Kind: definition
 - Topic: dimension and curvature
-- Concepts: SpatialHypergraph, TangentSpace, GrowthDimension
+- Concepts: SpatialHypergraph, GrowthDimension
+- Other concepts: TangentSpace
 - Readings:
   1. At each vertex the non-parallel incident hyperedges are orthonormal vectors of a tangent space : refutable (inconsistent with the paper's own dimension) ; in the bi-infinite path, 1-dimensional by N(r) = 2r + 1, each vertex has two non-parallel edges, which would span 2 dimensions; in Z² the edges to x + e1 and x − e1 would be orthogonal although they point in opposite directions; a vertex of degree d gets a d-dimensional tangent space, while the honeycomb (degree 3) and the triangular lattice (degree 6) both have growth dimension 2.
 - Mathlib: `Orthonormal`, `EuclideanSpace`.
@@ -9144,7 +9478,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "since the components of the sectional curvature tensor completely determine the components of the Riemann curvature tensor"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: SectionalCurvature, AlgebraicCurvatureTensor, RiemannCurvatureTensor
+- Concepts: SectionalCurvature, RiemannCurvatureTensor
+- Other concepts: AlgebraicCurvatureTensor
 - Readings:
   1. An algebraic curvature tensor (both antisymmetries, pair symmetry and the first Bianchi identity) on a finite-dimensional real inner product space is determined by its sectional curvatures : provable ; polarization (do Carmo's lemma), linear algebra.
   2. The same without the Bianchi identity : refutable ; on R⁴ the 4-form dx¹∧dx²∧dx³∧dx⁴ has both antisymmetries and pair symmetry, is nonzero, and has ⟨R(u,v)v,u⟩ = 0 for all u, v. The paper's statement leaves the hypothesis implicit.
@@ -9157,7 +9492,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "one immediately obtains discrete analogs of the Riemann curvature and Ricci curvature tensors for the case of (directed) hypergraphs"
 - Kind: implication
 - Topic: dimension and curvature
-- Concepts: DiscreteRicciTensor, SectionalCurvature, SpatialHypergraph
+- Concepts: SectionalCurvature, SpatialHypergraph
+- Other concepts: DiscreteRicciTensor
 - Readings:
   1. A hypergraph has well-defined discrete Riemann and Ricci tensors, recovered from its sectional curvatures : open (ill-posed) ; polarization needs K on every 2-plane of a vector space, including planes spanned by sums such as u + w, whereas a hypergraph supplies at most one number per pair of hyperedges at a vertex, with no linear structure. The paper defines no discrete K, no components and no tensor, yet (84) to (91) use R_ij.
 - Mathlib: none.
@@ -9181,11 +9517,12 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the function f : M → R, mapping every point in M to the dimensionality of its neighborhood, is locally constant [...] which, in turn, entails that every connected component of M must have a fixed dimensionality"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: TopologicalManifold, LocalDimension
+- Concepts: none
+- Other concepts: TopologicalManifold, LocalDimension
 - Readings:
   1. For a space locally homeomorphic to Euclidean spaces of possibly different dimensions, the local dimension is well defined and locally constant : provable ; needs invariance of domain (Brouwer).
   2. A locally constant function is constant on each connected component : provable ; in Mathlib.
-  3. For Mathlib's manifolds (a `ChartedSpace` over one fixed model) : trivial, the dimension is fixed by the model.
+  3. For Mathlib's manifolds (a `ChartedSpace` over one fixed model) : provable, trivial, the dimension is fixed by the model.
 - Mathlib: `IsLocallyConstant.apply_eq_of_preconnectedSpace`, `LocallyConstant.exists_eq_const` (Lean Finder); invariance of domain: searched (Lean Finder, "Brouwer invariance of domain"), found only results for linear maps and local homeomorphisms, nothing for invariance of domain.
 - Difficulty: low (reading 2); high (reading 1)
 
@@ -9206,7 +9543,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "An atlas of M is then an indexed family of charts"
 - Kind: definition
 - Topic: dimension and curvature
-- Concepts: CoordinateChart, Atlas, TopologicalManifold
+- Concepts: CoordinateChart, Atlas
+- Other concepts: TopologicalManifold
 - Readings:
   1. Charts are homeomorphisms from open subsets of M onto open subsets of R^n, and an atlas is a family of charts whose domains cover M : definitional ; standard.
 - Mathlib: `ChartedSpace`, `atlas`, `chartAt`, `OpenPartialHomeomorph` (loogle, current Mathlib; the type was called `PartialHomeomorph` before its rename).
@@ -9240,7 +9578,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "in the case where the base space X is a Riemannian manifold, then so too is its universal cover C, and the map p becomes a local isometry"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: UniversalCover, RiemannianManifold
+- Concepts: UniversalCover
+- Other concepts: RiemannianManifold
 - Readings:
   1. The pullback of the metric along the covering makes C Riemannian and p a local isometry : hole ; true; needs the smooth structure on the cover and pullback of Riemannian metrics along local diffeomorphisms.
 - Mathlib: `IsRiemannianManifold`, `Bundle.RiemannianBundle`; pullbacks not searched.
@@ -9251,7 +9590,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "one fixes a base space of a fixed dimensionality, and then allows for a universal covering space of variable dimensionality, with the universal cover of the space playing the role of the coordinate chart of the manifold"
 - Kind: definition
 - Topic: dimension and curvature
-- Concepts: UniversalCover, CoveringMap, LocalDimension
+- Concepts: UniversalCover, CoveringMap
+- Other concepts: LocalDimension
 - Readings:
   1. A covering space of an n-dimensional base can have points of local dimension other than n : refutable ; a covering map is a local homeomorphism, so every point of the cover has a neighbourhood homeomorphic to an open subset of the base, hence of R^n, and by invariance of domain its local dimension is n. The local-homeomorphism step is in Mathlib; the dimension step needs invariance of domain.
   2. The resulting "curvature", the discrepancy between the cover's local dimension and the base's (verified: "Thus, the “curvature” of such a generalized manifold becomes a measure of the discrepancy between the local dimensionality of the universal covering space and the global dimensionality of the base space.", FOUND PDF pages 45) : refutable ; by reading 1 it is identically zero.
@@ -9275,7 +9615,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the Bethe lattice with coordination number z = 2n may be considered to be the Cayley graph of the free group on n generators"
 - Kind: property of a system
 - Topic: dimension and curvature
-- Concepts: BetheLattice, CayleyGraph, FreeGroup
+- Concepts: BetheLattice, CayleyGraph
+- Other concepts: FreeGroup
 - Readings:
   1. The undirected Cayley graph of the free group F_n with respect to a free basis is the 2n-regular tree : provable ; reduced words give the tree structure.
 - Mathlib: `FreeGroup`, `FreeGroup.reduce`, `IsFreeGroup`, `FreeGroupBasis`; no Cayley graph: searched (Lean Finder), nothing found.
@@ -9286,7 +9627,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In algebraic topology, this map is interpreted as the universal cover of the Cayley graph (i.e. the base space), where the Bethe lattice (the universal covering space) is guaranteed to be simply connected, even though the corresponding Cayley graph is not."
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: CayleyGraph, BetheLattice, UniversalCover, FreeGroup
+- Concepts: CayleyGraph, BetheLattice, UniversalCover
+- Other concepts: FreeGroup
 - Readings:
   1. With Cay(G,S) taken as a 1-dimensional complex with one edge (g, gs) for every g and s (loops and multiple edges kept), the map from the 2n-regular tree induced by F_n -> G is a covering, and the tree is simply connected : provable ; standard; needs graph coverings, done combinatorially.
   2. The Cayley graph is not simply connected : refutable ; for G = Z with S = {1}, or any free group with a free basis, the Cayley graph is the tree itself.
@@ -9300,7 +9642,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "We begin by assuming that the initial condition for the universe consists of a spatial hypergraph with an abnormally high vertex connectivity, perhaps corresponding to a complete graph. As such, the universe starts off with some arbitrarily large number of spatial dimensions"
 - Kind: property of a system
 - Topic: dimension and curvature
-- Concepts: GrowthDimension, CompleteGraph, AsymptoticDimensionalityPreservation
+- Concepts: GrowthDimension, AsymptoticDimensionalityPreservation
+- Other concepts: CompleteGraph
 - Readings:
   1. The growth dimension (limit of log N(r)/log r as r -> ∞) of a complete graph is large : refutable ; in K_N, N(r) = N for all r ≥ 1, so the limit is 0, as for every finite graph.
   2. A fixed-scale estimate log N(r)/log r at a fixed r ≥ 2 grows without bound with N : provable ; it is log N / log r; at r = 1 it is undefined (log 1 = 0).
@@ -9314,7 +9657,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "if A is a symmetric matrix defining some quadratic form, then, for every invertible matrix S such that [...] is diagonal, the number of negative (respectively, positive) elements of D is always the same."
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: QuadraticForm, Signature
+- Concepts: Signature
+- Other concepts: QuadraticForm
 - Readings:
   1. Sylvester's law of inertia for real symmetric matrices : provable ; standard, medium.
 - Mathlib: QuadraticForm.isometryEquivSignWeightedSumSquares and QuadraticForm.equivalent_signType_weighted_sum_squared (existence of a sign-weighted diagonal form); the uniqueness of the signature was not found by one leanfinder search.
@@ -9326,10 +9670,11 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "A generalization of this theorem, due to Ikramov[41], extends to any normal matrices A and B satisfying the property that [...] for some non-singular complex matrix S, and states that A and B are congruent if and only if the number of eigenvalues on each open ray in C is the same for each."
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: Congruence, NormalMatrix
+- Concepts: none
+- Other concepts: Congruence, NormalMatrix
 - Readings:
   1. Normal complex matrices A and B are *-congruent (B = S A S* for invertible S) iff they have the same number of eigenvalues on each open ray from 0 : provable ; Ikramov 2001, high.
-  2. As printed, B = S A S* is assumed and congruence is the conclusion : circular ; B = S A S* is the definition of *-congruence.
+  2. As printed, B = S A S* is assumed and congruence is the conclusion : definitional, circular ; B = S A S* is the definition of *-congruence.
 - Mathlib: Matrix.IsHermitian, IsStarNormal, the spectral theorem for self-adjoint operators; not searched further.
 - Difficulty: high
 - Notes: none.
@@ -9353,7 +9698,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "and where all of the blocks are interpreted as lines, the Steiner system yields a discrete model for the finite projective plane"
 - Kind: equivalence
 - Topic: dimension and curvature
-- Concepts: SteinerSystem, ProjectivePlane
+- Concepts: SteinerSystem
+- Other concepts: ProjectivePlane
 - Readings:
   1. For n >= 2, an S(2, n+1, n^2+n+1) with blocks as lines is a projective plane of order n, and conversely : provable ; standard, medium.
   2. The Fano plane is an S(2, 3, 7): 7 lines of 3 points, every two points on exactly one line ("The Fano plane represented using the Steiner system S (2, 3, 7) [...]", Figure 11) : provable ; decide.
@@ -9366,10 +9712,11 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Myrheim[8] demonstrated that the following quantity [...] is a function purely of the dimensionality d of the manifold (M, g) into which C faithfully embeds"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: OrderingFraction, MyrheimMeyerDimension, FaithfulEmbedding
+- Concepts: OrderingFraction, FaithfulEmbedding
+- Other concepts: MyrheimMeyerDimension
 - Readings:
   1. Equations 77 and 78 (paraphrase): r = 2R / (n(n − 1)) with R the number of related pairs; for any causal set faithfully embedded in any (M, g), r depends only on dim M : refutable. The expected ordering fraction depends on the shape of the region: for a sprinkling of a 1+1 rectangle of width W and height h, two points are related only if |Δx| ≤ |Δt| ≤ h, so the expected fraction tends to 0 as h/W → 0, while for a causal diamond it is 1/2. (Continuum statement, provable with Mathlib's Lebesgue measure on ℝ²; medium.)
-  2. For Poisson sprinklings of an Alexandrov interval of d-dimensional Minkowski space, the expected ordering fraction tends to 2 f0(d) as the density grows (Myrheim; Meyer) : true; hole for Lean (point processes); its deterministic core is entry ExpectedRelationsInInterval.
+  2. For Poisson sprinklings of an Alexandrov interval of d-dimensional Minkowski space, the expected ordering fraction tends to 2 f0(d) as the density grows (Myrheim; Meyer) : provable, true; hole for Lean (point processes); its deterministic core is entry ExpectedRelationsInInterval.
 - Mathlib: MeasureTheory.volume on ℝ²; not searched further.
 - Difficulty: medium (weeks, new but standard infrastructure) for reading 1.
 - Notes: Surya's review, which this section follows, restricts the statement to Minkowski space: "It was shown by Myrheim (1978) that r is dependent only on the dimension when C faithfully embeds into Md" (Surya1903.11544, PDF page 27, printed 27, FOUND PDF pages 27). The paper's generalization to an arbitrary (M, g) is its own and false. The paper also says R is "the number of elements that are related" where equation 78 counts pairs (verified quote, FOUND PDF pages 33).
@@ -9390,7 +9737,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The probability that a randomly chosen pair of elements e1 , e2 ∈ A [p, q] are related by the causal partial order is a function of the probability of choosing e1 , which is proportional to the volume of the spacetime region A [p, q], and the conditional probability of choosing an e2 that lies in the future of e1 , which is proportional to the volume of the spacetime region J + (e1 ) ∩ J − (p)."
 - Kind: derivation step
 - Topic: dimension and curvature
-- Concepts: MyrheimMeyerDimension, AlexandrovInterval, OrderingFraction
+- Concepts: AlexandrovInterval, OrderingFraction
+- Other concepts: MyrheimMeyerDimension
 - Readings:
   1. Equations 82 to 84 (paraphrase): ⟨R⟩ = ρc² ∫_A ∫_(J+(x1) ∩ J−(q)) dx2 dx1 = ρc² v² Γ(d+1) Γ(d/2) / (4 Γ(3d/2)). The deterministic core, vol{(x1, x2) ∈ A × A : x1 ≺ x2} = f0(d) vol(A)² with f0(d) = Γ(d+1) Γ(d/2) / (4 Γ(3d/2)) : provable. For d = 2 it is elementary: in null coordinates the diamond is a square and x1 ≺ x2 iff both null coordinates increase, so the fraction is (1/2)² = 1/4 = f0(2).
   2. The Poisson expectation of R equals ρc² times that integral : hole (second factorial moment measure of a Poisson process).
@@ -9403,7 +9751,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we can therefore estimate the dimensionality d of the manifold (M, g) by simply solving the following equation for d"
 - Kind: definition
 - Topic: dimension and curvature
-- Concepts: MyrheimMeyerDimension
+- Concepts: none
+- Other concepts: MyrheimMeyerDimension
 - Readings:
   1. Equation 86 (paraphrase): the Myrheim-Meyer dimension of a finite causal set is the d solving R / n² = f0(d) = Γ(d+1) Γ(d/2) / (4 Γ(3d/2)) : definitional; identical to Meyer's estimator as given by Surya's equation 18.
   2. The equation has at most one solution for d > 1, so the estimator is well defined there : provable (medium). The derivative of log f0 is ψ(d+1) + ψ(d/2)/2 − 3ψ(3d/2)/2, negative for d > 1 by concavity of the digamma function ψ (Jensen at the weighted mean 5d/6 + 2/3 < 3d/2).
@@ -9416,9 +9765,10 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Using Ck to denote the number (or abundance) of chains of length k in the causal set C [...] by inductively evaluating the resulting k nested integrals to yield [...] is purely a function of the manifold dimension d"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: ChainAbundance, MyrheimMeyerDimension
+- Concepts: ChainAbundance
+- Other concepts: MyrheimMeyerDimension
 - Readings:
-  1. Equation 89 (paraphrase): ⟨C_k⟩ = ρc^k χ_k v^k with χ_k = (1/k) (Γ(d+1)/2)^(k−1) Γ(d/2) Γ(d) / (Γ(kd/2) Γ((k+1)d/2)); hence ⟨C_k⟩^(1/k) / ⟨C_k'⟩^(1/k') depends only on d : the formula matches Meyer's as given by Surya's equation 19; the deterministic integral identity is provable; the Poisson expectation is a hole. Checks: χ_1 = 1, χ_2 = f0(d), and for d = 2, χ_k = 1/(k!)², which is the probability that k uniform points of a square, taken in a given order, increase in both null coordinates.
+  1. Equation 89 (paraphrase): ⟨C_k⟩ = ρc^k χ_k v^k with χ_k = (1/k) (Γ(d+1)/2)^(k−1) Γ(d/2) Γ(d) / (Γ(kd/2) Γ((k+1)d/2)); hence ⟨C_k⟩^(1/k) / ⟨C_k'⟩^(1/k') depends only on d : hole ; the formula matches Meyer's as given by Surya's equation 19; the deterministic integral identity is provable; the Poisson expectation is a hole. Checks: χ_1 = 1, χ_2 = f0(d), and for d = 2, χ_k = 1/(k!)², which is the probability that k uniform points of a square, taken in a given order, increase in both null coordinates.
 - Mathlib: Real.Gamma, MeasureTheory.volume.
 - Difficulty: medium (weeks) for d = 2; high for general d.
 - Notes: equation 88 has the nested intervals as A[p, q] ⊃ I(x1, w) ⊃ I(x2, q); "w" should be q (Surya: "Ad [p, q] ⊃ I(x1 , q) ⊃ I(x2 , q) . . . I(xk , q)", FOUND PDF pages 29). Equation 87 counts chains with C_k as k-tuples, which for k = 2 counts R, consistent with equation 84.
@@ -9428,7 +9778,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "As shown by Roy, Sinha and Surya[36], the expectation value of the abundance of chains of length k within a small causal diamond A [p, q] in an arbitrary Lorentzian manifold (M, g) can thus be computed using the standard Riemann normal coordinate expansion of the metric in curved spacetime[37], yielding (up to the lowest-order correction)"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: ChainAbundance, RiemannNormalCoordinates, CausalDiamondVolume
+- Concepts: ChainAbundance, CausalDiamondVolume
+- Other concepts: RiemannNormalCoordinates
 - Readings:
   1. Equations 90 and 91 (paraphrase): ⟨C_k⟩ = ⟨C_k⟩_flat [1 + T² α_k R(0) + T² β_k R_00(0)] + O(T^(kd+3)), α_k = −dk / (12 (kd + 2)((k+1)d + 2)), β_k = dk / (12 ((k+1)d + 2)) : hole (Lorentzian manifolds, normal coordinates). Internal check: at k = 1 these give α_1 = −d / (24 (d+1)(d+2)) and β_1 = d / (24 (d+1)), exactly the small-diamond volume coefficients of the paper's equation 246 (Gibbons and Solodukhin), so the two formulas are consistent.
 - Mathlib: none.
@@ -9440,9 +9791,10 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Therefore, when combined with the previous flat spacetime expansion, one obtains the following dimension estimator"
 - Kind: derivation step
 - Topic: dimension and curvature
-- Concepts: MyrheimMeyerDimension, ChainAbundance
+- Concepts: ChainAbundance
+- Other concepts: MyrheimMeyerDimension
 - Readings:
-  1. Equation 92 (paraphrase): f0(d)² [−(d+2)/(3(3d+2)) − ((4d+2)/(2d+2)) (⟨C3⟩/χ3)^(4/3)/⟨C1⟩⁴ + ((4d+2)(5d+2)/(3(2d+2)(3d+2))) (⟨C4⟩/χ4)/⟨C1⟩⁴] = −⟨C2⟩²/⟨C1⟩⁴ : the curvature cancellation is a hole; its flat-space consistency is provable. With ⟨C_k⟩ = χ_k ⟨C1⟩^k the bracket equals −1 identically (over the common denominator 6(d+1)(3d+2) the numerator is −6(3d+2)(d+1)), so the equation reduces to f0² = ⟨C2⟩²/⟨C1⟩⁴, the Myrheim-Meyer estimator, as Surya states for her equation 20.
+  1. Equation 92 (paraphrase): f0(d)² [−(d+2)/(3(3d+2)) − ((4d+2)/(2d+2)) (⟨C3⟩/χ3)^(4/3)/⟨C1⟩⁴ + ((4d+2)(5d+2)/(3(2d+2)(3d+2))) (⟨C4⟩/χ4)/⟨C1⟩⁴] = −⟨C2⟩²/⟨C1⟩⁴ : hole ; the curvature cancellation is a hole; its flat-space consistency is provable. With ⟨C_k⟩ = χ_k ⟨C1⟩^k the bracket equals −1 identically (over the common denominator 6(d+1)(3d+2) the numerator is −6(3d+2)(d+1)), so the equation reduces to f0² = ⟨C2⟩²/⟨C1⟩⁴, the Myrheim-Meyer estimator, as Surya states for her equation 20.
 - Mathlib: field_simp and ring suffice for the algebra.
 - Difficulty: low (days, finite combinatorics or decide) for the flat check.
 
@@ -9451,9 +9803,10 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "this expansion of the metric around a small causal diamond A [p, q] in Riemann normal coordinates can be used to estimate the proper time distance T between elements p and q as"
 - Kind: derivation step
 - Topic: dimension and curvature
-- Concepts: ChainAbundance, ProperTime
+- Concepts: ChainAbundance
+- Other concepts: ProperTime
 - Readings:
-  1. Equations 95 and 96 (paraphrase): T^(3d) = (J1 − 2 J2 + J3) / (2 d² ρc³), J_k = (kd + 2)((k+1)d + 2) ζ_d^(−3) (⟨C_k⟩/χ_k)^(3/k) : flat check provable; with ⟨C_k⟩ = χ_k (ρc ζ_d T^d)^k, J_k = (kd+2)((k+1)d+2) ρc³ T^(3d) and J1 − 2 J2 + J3 = 2 d² ρc³ T^(3d) exactly. The curved statement (curvature terms cancel) is a hole.
+  1. Equations 95 and 96 (paraphrase): T^(3d) = (J1 − 2 J2 + J3) / (2 d² ρc³), J_k = (kd + 2)((k+1)d + 2) ζ_d^(−3) (⟨C_k⟩/χ_k)^(3/k) : provable ; flat check provable; with ⟨C_k⟩ = χ_k (ρc ζ_d T^d)^k, J_k = (kd+2)((k+1)d+2) ρc³ T^(3d) and J1 − 2 J2 + J3 = 2 d² ρc³ T^(3d) exactly. The curved statement (curvature terms cancel) is a hole.
 - Mathlib: ring.
 - Difficulty: low (days, finite combinatorics or decide) for the flat check.
 - Notes: matches Surya's equations 23 and 24.
@@ -9477,7 +9830,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Concepts: PredistanceFunction, CausalSet
 - Readings:
   1. The discrete Brightwell-Gregory predistance d_s(p, q) = min over r ∈ J+(p) ∩ J+(q), s ∈ J−(p) ∩ J−(q) of the longest-chain length from s to r can violate the triangle inequality : provable with a finite witness. Predistance10: p, q, r pairwise incomparable; d_s(p, q) = 2 (via b and a), d_s(q, r) = 2 (via d and c), but the only common future of p and r is T and the only common past is B, and the longest chain B < b < p < a < x < T has 5 links, so d_s(p, r) = 5 > 4.
-  2. Identity of indiscernibles, symmetry and non-negativity hold "trivially" : symmetry and non-negativity are provable; d_s is undefined (a minimum over an empty set) whenever the common future or past is empty, as for a 2-element antichain, so the claim fails on finite causal sets unless d_s is given the value ∞ there.
+  2. Identity of indiscernibles, symmetry and non-negativity hold "trivially" : provable ; symmetry and non-negativity are provable; d_s is undefined (a minimum over an empty set) whenever the common future or past is empty, as for a 2-element antichain, so the claim fails on finite causal sets unless d_s is given the value ∞ there.
 - Mathlib: Finset.min, WithTop; decide on a 10-element order.
 - Difficulty: low (days, finite combinatorics or decide)
 - Notes: the paper attributes the failure to "the lack of sub-additivity of the associated continuous function for Lorentzian manifolds with non-vanishing extrinsic curvature"; the discrete witness needs no curvature.
@@ -9487,7 +9840,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In the above, T denotes the height of the cone, i.e. the proper time distance between event p and Σ, ζd has its usual form"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: CausalDiamondVolume, PastCone
+- Concepts: CausalDiamondVolume
+- Other concepts: PastCone
 - Readings:
   1. Equations 110 and 111 (paraphrase): the past cone of p above a flat slice Σ at height T has volume ζ'_d T^d = ζ'_d (D/2)^d, with ζ'_d = π^((d−1)/2) / (d Γ((d+1)/2)) and D the diameter of its base : provable (a cone over a (d−1)-ball of radius T). 
   2. That ζ'_d is the ζ_d of equations 81 and 97 ("has its usual form") : refutable; at d = 2 the cone constant is 1 (a triangle of base 2T and height T) and the diamond constant is 1/2.
@@ -9500,7 +9854,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "by definition, d˜ reduces exactly to the spatial distance function dδ on Σ, and so (in particular) satisfies the triangle inequality, as required"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: InducedSpatialDistance, PastCone
+- Concepts: none
+- Other concepts: InducedSpatialDistance, PastCone
 - Readings:
   1. In Minkowski space with Σ = {t = 0}, for p, q ∈ Σ the point r of ∂J+(p) ∩ ∂J+(q) with least time has t(r) = |p − q|/2, so d̃(p, q) = 2 (vol J−(r) ∩ J+(Σ) / ζ'_d)^(1/d) = |p − q| : provable (medium; continuum geometry).
 - Mathlib: EuclideanSpace, inner product; no Minkowski space.
@@ -9512,9 +9867,10 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "one thus obtains the standard volume formula for a small geodesic ball"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: GeodesicBallVolume, RicciScalar
+- Concepts: none
+- Other concepts: GeodesicBallVolume, RicciScalar
 - Readings:
-  1. Equation 124 (paraphrase): vol B_ε(p) = (π^(d/2) / Γ(d/2 + 1)) ε^d (1 − R ε² / (6(d+2)) + O(ε⁴)) : true (standard); hole for Lean (Riemannian curvature).
+  1. Equation 124 (paraphrase): vol B_ε(p) = (π^(d/2) / Γ(d/2 + 1)) ε^d (1 − R ε² / (6(d+2)) + O(ε⁴)) : provable, true (standard); hole for Lean (Riemannian curvature).
 - Mathlib: EuclideanSpace.volume_ball for the flat leading term; no Riemannian curvature.
 - Difficulty: research (needs mathematics not formalized anywhere; a hole)
 - Notes: equation 122 expands √det g in Riemann normal coordinates without saying so.
@@ -9524,7 +9880,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the growth of finite geodesic balls in grid-like hypergraphs corresponding to very coarse approximations to one-, two- and three-dimensional Euclidean space are shown in Figures 38, 39 and 40, respectively, with growth rates given by"
 - Kind: property of a system
 - Topic: dimension and curvature
-- Concepts: GrowthDimension, GraphMetric, GridGraph
+- Concepts: GrowthDimension
+- Other concepts: GraphMetric, GridGraph
 - Readings:
   1. Equations 127 to 129 (paraphrase): in ℤ, ℤ² and ℤ³ with nearest-neighbour edges, the ball of radius ε has 2ε + 1, 2ε² + 2ε + 1 and 4ε³/3 + 2ε² + 8ε/3 + 1 points : provable (the L1 ball counts; checked for ε = 3 in three dimensions: 63).
   2. In ℤ^d the count is Σ_k 2^k C(d, k) C(ε, k) (a Delannoy number), with leading term 2^d ε^d / d! : provable.
@@ -9538,7 +9895,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "More generally, a d-dimensional grid-like hypergraph will have a discrete volume element given by a terminating hypergeometric series"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: GrowthDimension, GridGraph
+- Concepts: GrowthDimension
+- Other concepts: GridGraph
 - Readings:
   1. Equation 130 (paraphrase, read from the page image): vol B_ε = 2F1(−d, ε + 1; ε + 1 − d; −1) C(r, d), with r presumably ε : provable as an identity of polynomials in ε for ε ≥ d (checked for d = 1, 2 symbolically and d = 3, ε = 3); ill-formed for ε < d, where the lower parameter ε + 1 − d is a nonpositive integer that makes the series hit a zero denominator before it terminates while C(ε, d) = 0.
   2. Equation 131: the expansion 2^d ε^d / Γ(d+1) + 2^(d−1) ε^(d−1) / Γ(d) + 2^(d−2) (d+1) ε^(d−2) / (3 Γ(d−1)) + ... : provable (coefficients checked for d = 2 and d = 3).
@@ -9562,7 +9920,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "whose resulting hypergraphs are known to limit to two-dimensional Riemannian manifold-like structures [...] whose resulting causal networks are known to limit to two-dimensional Lorentzian manifold-like structures"
 - Kind: property of a system
 - Topic: dimension and curvature
-- Concepts: ContinuumLimit, GrowthDimension
+- Concepts: GrowthDimension
+- Other concepts: ContinuumLimit
 - Readings:
   1. The hypergraphs of {{x, y, y}, {z, x, w}} -> {{y, v, y}, {y, z, v}, {w, v, v}} and {{x, x, y}, {x, z, w}} -> {{w, w, v}, {v, w, y}, {z, y, v}}, and the causal networks of {{x, y, y}, {x, z, u}} -> {{u, v, v}, {v, z, y}, {x, y, v}} and {{x, y, x}, {x, z, u}} -> {{u, v, u}, {v, u, z}, {x, y, v}}, converge to 2-dimensional manifolds : hole (continuum limits of graph sequences, e.g. Gromov-Hausdorff convergence, are not in Mathlib) and unproved in the source, which offers simulations.
   2. Their ball-growth estimators tend to 2 : open; a finite computation can only show values at finite steps.
@@ -9574,7 +9933,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "thus formally justifying the aforementioned relationship between the correction factor for the volume of an infinitesimal geodesic cone Ct and a timelike projection of the Ricci curvature tensor"
 - Kind: derivation step
 - Topic: dimension and curvature
-- Concepts: GeodesicConeVolume, RicciTensor
+- Concepts: RicciTensor
+- Other concepts: GeodesicConeVolume
 - Readings:
   1. Equations 135 and 221 (paraphrase): vol C_t(p) = a t^n (1 − R_ij t^i t^j / 6 + O(|t|³)), derived from the volume-element expansion of equation 220 : refutable as a derivation. Equation 220's 1/6 is the pointwise density; integrating over a region changes the coefficient (over a ball it becomes 1/(6(d+2)), the paper's equation 124; over a small causal diamond the coefficients are d/(24(d+1)(d+2)) and d/(24(d+1)), the paper's equation 246). The true cone formula is a hole (Lorentzian geometry).
 - Mathlib: none.
@@ -9612,7 +9972,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the geodesic ball and geodesic cone approaches to local dimension estimation in causal networks generated by Wolfram model evolution are effective generalizations of the midpoint scaling estimator proposed by Bombelli, which is in turn compatible with the generalized Myrheim-Meyer global dimension estimators based on abundances of k-chains in causal sets"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: GrowthDimension, MidpointScalingDimension, MyrheimMeyerDimension
+- Concepts: GrowthDimension, MidpointScalingDimension
+- Other concepts: MyrheimMeyerDimension
 - Readings:
   1. A precise statement that the geodesic-cone estimator specializes to, or agrees asymptotically with, the midpoint-scaling estimator : hole, and not stated precisely anywhere in the paper. Both are logarithmic ratios of volumes under scaling (equations 133 and 140), which is the only argument given; the paper itself reports that the two disagree on algorithmically generated causal sets (page 52) and that Myrheim-Meyer underestimates (page 50).
 - Mathlib: not applicable.
@@ -9648,10 +10009,11 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Thus, we have remarkably been able to recover an “effectively local” kinematics, despite the explicitly non-local nature of the discrete d’Alembertian operator B (4)"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: DiscreteDAlembertian, ContinuumLimit, PoissonSprinkling
+- Concepts: DiscreteDAlembertian, PoissonSprinkling
+- Other concepts: ContinuumLimit
 - Readings:
   1. Equation 158 as printed (from the page image): lim_(ρc → ∞) (1/√ρc) ⟨B^(4)φ(x)⟩ = □φ(x) : refutable by the paper's own normalization. Equation 142 already carries the factor l^(−2) = √ρc (d = 4, ρc = l^(−4)), so ⟨B^(4)φ⟩ has the dimension of □φ and (1/√ρc)⟨B^(4)φ⟩ is dimensionless; the printed limit can hold together with the standard one only where □φ(x) = 0.
-  2. The standard result (Sorkin 2D, Benincasa and Dowker 4D): for smooth compactly supported φ on Minkowski space, lim_(ρc → ∞) ⟨B φ(x)⟩ = □φ(x) for the dimensionful B of equations 141 and 142 : true; hole for Lean (Poisson point processes, Lorentzian analysis).
+  2. The standard result (Sorkin 2D, Benincasa and Dowker 4D): for smooth compactly supported φ on Minkowski space, lim_(ρc → ∞) ⟨B φ(x)⟩ = □φ(x) for the dimensionful B of equations 141 and 142 : provable, true; hole for Lean (Poisson point processes, Lorentzian analysis).
 - Mathlib: none.
 - Difficulty: research (needs mathematics not formalized anywhere; a hole)
 - Notes: the 1/√ρc is inherited from Surya's review, whose equations 28 to 32 have the same factor with an operator it calls dimensionless and then "dimensionful" ("We have also made the expression dimensionful, in order to be able to make a direct comparison with the continuum.", Surya1903.11544, FOUND PDF pages 35); Gorard's equation 142 makes the factor double-counted. Equation 157 integrates over W2 ∩ W3, which equation 153 declares empty; it should be W2 ∪ W3.
@@ -9661,9 +10023,10 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "for d = 2 or d = 4, in the limit of an infinite sprinkling density, where R (x) denotes the spacetime Ricci scalar curvature at event x"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: DiscreteDAlembertian, RicciScalar, ContinuumLimit
+- Concepts: DiscreteDAlembertian
+- Other concepts: RicciScalar, ContinuumLimit
 - Readings:
-  1. Equation 172 (paraphrase): the W1 contribution to lim (1/√ρc) ⟨B_k φ(x)⟩ is □φ(x) − R(x) φ(x)/2 in d = 2 and d = 4 : the right-hand side is the standard Benincasa-Dowker result for the dimensionful operator; the 1/√ρc factor is wrong as in the previous entry (for d = 2 the needed factor would differ again, since there ρc = l^(−2)). Hole for Lean.
+  1. Equation 172 (paraphrase): the W1 contribution to lim (1/√ρc) ⟨B_k φ(x)⟩ is □φ(x) − R(x) φ(x)/2 in d = 2 and d = 4 : refutable ; the right-hand side is the standard Benincasa-Dowker result for the dimensionful operator; the 1/√ρc factor is wrong as in the previous entry (for d = 2 the needed factor would differ again, since there ρc = l^(−2)). Hole for Lean.
 - Mathlib: none.
 - Difficulty: research (needs mathematics not formalized anywhere; a hole)
 
@@ -9672,7 +10035,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "It was proved by Belenchia, Benincasa and Dowker[48] that, in the limit of an approximately flat region of 4-dimensional spacetime, this cancellation does indeed occur [...] However, the problem of how to extend this argument to arbitrary spacetimes without approximate flatness still remains open."
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: DiscreteDAlembertian, NullFermiCoordinates
+- Concepts: DiscreteDAlembertian
+- Other concepts: NullFermiCoordinates
 - Readings:
   1. In an approximately flat 4-dimensional region the down-the-light-cone contribution vanishes in the limit (Belenchia, Benincasa and Dowker 2016) : hole (Lorentzian geometry).
   2. The same in arbitrary curved spacetimes : open, as the paper says.
@@ -9685,9 +10049,10 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "and setting φ (x) = 1 for all events x (which, strictly speaking, violates the requirement that φ should be of compact support"
 - Kind: derivation step
 - Topic: dimension and curvature
-- Concepts: DiscreteDAlembertian, RicciScalar
+- Concepts: DiscreteDAlembertian
+- Other concepts: RicciScalar
 - Readings:
-  1. Equation 188 (paraphrase): with φ = 1 near x and the W2 assumption of equation 187, lim (1/√ρc) ⟨B φ(x)⟩ = −R(x)/2 : the standard statement (without the 1/√ρc) is Benincasa and Dowker's; hole for Lean, and the normalization caveat of DAlembertianContinuumLimitFlat applies.
+  1. Equation 188 (paraphrase): with φ = 1 near x and the W2 assumption of equation 187, lim (1/√ρc) ⟨B φ(x)⟩ = −R(x)/2 : refutable ; the standard statement (without the 1/√ρc) is Benincasa and Dowker's; hole for Lean, and the normalization caveat of DAlembertianContinuumLimitFlat applies.
 - Mathlib: none.
 - Difficulty: research (needs mathematics not formalized anywhere; a hole)
 
@@ -9696,9 +10061,10 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the Ricci curvature quantifies the discrepancy between the volume of an infinitesimal geodesic ball in M and the volume of a ball of the same radius in ordinary (flat) Euclidean space"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: RicciScalar, GeodesicBallVolume
+- Concepts: none
+- Other concepts: RicciScalar, GeodesicBallVolume
 - Readings:
-  1. Equation 196 (paraphrase): vol B_ε(p) / vol B_ε(0) = 1 − R ε² / (6(d+2)) + O(ε⁴) : true (standard); hole for Lean.
+  1. Equation 196 (paraphrase): vol B_ε(p) / vol B_ε(0) = 1 − R ε² / (6(d+2)) + O(ε⁴) : provable, true (standard); hole for Lean.
 - Mathlib: none (no Riemannian curvature).
 - Difficulty: research (needs mathematics not formalized anywhere; a hole)
 
@@ -9707,10 +10073,11 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Alternatively, one can reformulate this as a mathematically equivalent definition in terms of the discrepancy between the average distance W between points on the ball"
 - Kind: equivalence
 - Topic: dimension and curvature
-- Concepts: RicciScalar, RicciCurvature, OllivierRicciCurvature
+- Concepts: OllivierRicciCurvature
+- Other concepts: RicciScalar, RicciCurvature
 - Readings:
   1. Equation 197 with R the scalar curvature, equivalent to equation 196 : refutable. Ollivier's transport formula has the Ricci curvature Ric(v, v) in the direction v of pq, not the scalar curvature; on S² × ℝ the scalar curvature is constant while Ric(v, v) is 1 along the sphere and 0 along the line, so one number cannot serve both.
-  2. Equation 197 with Ric(v, v) in place of R (Ollivier 2009) : true; hole for Lean.
+  2. Equation 197 with Ric(v, v) in place of R (Ollivier 2009) : provable, true; hole for Lean.
 - Mathlib: none.
 - Difficulty: research (needs mathematics not formalized anywhere; a hole)
 
@@ -9731,10 +10098,11 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Clearly, in the special case where (X, d) is a Riemannian manifold (M, g), such that the measure m becomes the standard Riemannian volume measure Vol, the Ollivier-Ricci scalar κ (p, q) reduces to the ordinary Riemannian Ricci scalar R (p, q)"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: OllivierRicciCurvature, RicciScalar
+- Concepts: OllivierRicciCurvature
+- Other concepts: RicciScalar
 - Readings:
   1. κ equals the scalar curvature : refutable. With m_x uniform on the ε-ball, Ollivier's expansion is κ(x, y) = ε² Ric(v, v) / (2(N+2)) + O(ε³ + ε² δ), which tends to 0 as ε → 0 and depends on the direction v; on the unit 2-sphere the scalar curvature is 2 everywhere.
-  2. κ / ε² converges to Ric(v, v) / (2(N+2)) : true (Ollivier); hole for Lean.
+  2. κ / ε² converges to Ric(v, v) / (2(N+2)) : provable, true (Ollivier); hole for Lean.
 - Mathlib: none.
 - Difficulty: research (needs mathematics not formalized anywhere; a hole)
 
@@ -9767,7 +10135,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "such that each hyperedge corresponds to a single unit of spatial distance, thus forcing the induced metric connection to be torsion-free (i.e. Levi-Civita)"
 - Kind: implication
 - Topic: dimension and curvature
-- Concepts: Connection, GraphMetric
+- Concepts: none
+- Other concepts: Connection, GraphMetric
 - Readings:
   1. Unit edge weights force a torsion-free metric connection : hole, and ill-posed; no connection on a hypergraph is defined in the paper.
 - Mathlib: not applicable.
@@ -9778,10 +10147,11 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "indicating that the correction factor is proportional to a projection of the Riemann curvature tensor"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: RiemannNormalCoordinates, RiemannTensor
+- Concepts: none
+- Other concepts: RiemannNormalCoordinates, RiemannTensor
 - Readings:
   1. Equation 218 as printed (page image): g_ij = δ_ij − (1/3) R_ijkl x^k x^l + O(|x|²) : refutable; R_ijkl x^k x^l = 0 by antisymmetry of R in its last two indices, and an O(|x|²) error would absorb the quadratic correction anyway. The antisymmetry step is provable in linear algebra (low).
-  2. The standard expansion g_ij = δ_ij − (1/3) R_ikjl x^k x^l + O(|x|³) : true; hole for Lean.
+  2. The standard expansion g_ij = δ_ij − (1/3) R_ikjl x^k x^l + O(|x|³) : provable, true; hole for Lean.
 - Mathlib: none for curvature tensors.
 - Difficulty: low for the antisymmetry; research for reading 2.
 - Notes: equation 243 repeats the same formula.
@@ -9791,7 +10161,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Note, in particular, that the components of the sectional curvature tensor K (u, v) completely determine the components of the Riemann curvature tensor R (u, v)"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: SectionalCurvature, RiemannTensor
+- Concepts: SectionalCurvature
+- Other concepts: RiemannTensor
 - Readings:
   1. An algebraic curvature tensor (the symmetries of R plus the first Bianchi identity) on a real inner product space is determined by its sectional curvatures : provable (standard linear algebra, by polarization).
 - Mathlib: InnerProductSpace; no algebraic curvature tensors (not searched).
@@ -9802,7 +10173,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "As an important consistency condition, we can confirm that taking an average of K (u, v) across all vectors v (which is equivalent to taking a trace) does indeed yield the previous definition of the Ollivier-Ricci scalar"
 - Kind: derivation step
 - Topic: dimension and curvature
-- Concepts: SectionalCurvature, RicciCurvature, OllivierRicciCurvature
+- Concepts: SectionalCurvature, OllivierRicciCurvature
+- Other concepts: RicciCurvature
 - Readings:
   1. Averaging K(u, v) over unit v gives the scalar curvature : refutable; it gives Ric(u, u)/(N − 1), the Ricci curvature in the fixed direction u. Averaging over u as well gives the scalar curvature up to normalization.
   2. Averaging over v orthogonal to u yields Ric(u, u)/(N − 1) : provable (linear algebra, medium).
@@ -9814,10 +10186,11 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Since the volume Vol (A [p, q]) can be approximated by the volume of the discrete interval Vol (I [p, q]), and the timelike distance T can be approximated by the length of the longest chain between elements p and q, one thus obtains an approximation for the Ricci scalar R"
 - Kind: derivation step
 - Topic: dimension and curvature
-- Concepts: CausalDiamondVolume, RicciScalar, ProperTime
+- Concepts: CausalDiamondVolume
+- Other concepts: RicciScalar, ProperTime
 - Readings:
-  1. Equation 246 (paraphrase): vol A[p, q] = vol_flat (1 − d R T² / (24(d+1)(d+2)) + d R_00 T² / (24(d+1))) : the Gibbons-Solodukhin expansion; hole for Lean. Consistent with the paper's equation 91 at k = 1 (entry CurvedChainAbundance).
-  2. The longest chain approximates the proper time : true for sprinklings up to a dimension-dependent constant (Brightwell and Gregory); hole.
+  1. Equation 246 (paraphrase): vol A[p, q] = vol_flat (1 − d R T² / (24(d+1)(d+2)) + d R_00 T² / (24(d+1))) : provable ; the Gibbons-Solodukhin expansion; hole for Lean. Consistent with the paper's equation 91 at k = 1 (entry CurvedChainAbundance).
+  2. The longest chain approximates the proper time : provable, true for sprinklings up to a dimension-dependent constant (Brightwell and Gregory); hole.
 - Mathlib: none.
 - Difficulty: research (needs mathematics not formalized anywhere; a hole)
 - Notes: equation 244 writes R_ij T^j T^k (indices do not match).
@@ -9827,7 +10200,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "An exponentially-growing causal network with no finite-dimensional limit (for which projections of the Ollivier-Ricci curvature tensor Rab grow without bound in all timelike directions), generated by the set substitution system {{x} , {x}} → {{x} , {x} , {x}}."
 - Kind: property of a system
 - Topic: dimension and curvature
-- Concepts: GrowthDimension, CausalGraph, HypergraphRewriting
+- Concepts: GrowthDimension, CausalGraph
+- Other concepts: HypergraphRewriting
 - Readings:
   1. Under the standard updating order (all non-overlapping matches at each step), the number of events per generation grows geometrically (k unary edges give ⌊k/2⌋ events and become k + ⌊k/2⌋ edges), so cone volumes in the causal network grow exponentially and the cone-growth dimension estimator diverges : provable (medium), once runs and the causal network of this rule are defined; the states are just multisets of copies of {x}.
   2. Curvature projections "grow without bound" : hole (no defined curvature on the causal network).
@@ -9840,7 +10214,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "given a pair of graph geodesics g1 and g2 in an arbitrary spatial hypergraph, we can compute an inner product [...] by minimizing over the lengths of all geodesics gn from the endpoint of g1 to any point on g2 [...] This inner product structure is trivially positive-definite, and will satisfy the requisite axioms of linearity and conjugate symmetry if and only if the hypergraph has a reasonable interpretation as a continuous manifold in the continuum limit"
 - Kind: definition
 - Topic: dimension and curvature
-- Concepts: HypergraphGeodesicInnerProduct, GraphGeodesic, ContinuumLimit
+- Concepts: HypergraphGeodesicInnerProduct
+- Other concepts: GraphGeodesic, ContinuumLimit
 - Readings:
   1. Perpendicular-length reading: ⟨g1, g2⟩ := the minimum over vertices v of g2 of d(end of g1, v), the length of the dropped perpendicular : refutable ; then ⟨g, g⟩ = 0 for every geodesic g, because its endpoint lies on g, so the form is not positive definite. It is not symmetric either. On GraphP4, g1 = 0-1 and g2 = 2-3 give ⟨g1, g2⟩ = d(1, {2,3}) = 1 but ⟨g2, g1⟩ = d(3, {0,1}) = 2. On a path of 2n+2 vertices with g1 = 0..n and g2 = n+1..2n+1, the values are 1 and n+1. Path graphs have the real line as their continuum limit, so the "if" direction fails too.
   2. Projection reading: ⟨g1, g2⟩ is the position (normalized or not) of the foot of that perpendicular along g2 : definitional, ill-formed ; the source gives no formula, geodesics form no vector space so "linearity" has no meaning, and the value reported for Figure 2 (rendered "34" by the text extraction, presumably 3/4) cannot be recomputed.
@@ -9854,7 +10229,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "since the standard hypergraph distance ∆l (i.e. the number of hyperedges that must be traversed when constructing a path from one vertex to another) can be computed between any pair of spacelike-separated rewrite events on a hypergraph, each spacelike hypersurface is equipped with a natural spatial metric tensor γij [...] for some choice of assignments of spatial coordinates xi (t) to the vertices"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: HypergraphDistance, SpatialMetricTensor, DiscreteADMDecomposition
+- Concepts: HypergraphDistance
+- Other concepts: SpatialMetricTensor, DiscreteADMDecomposition
 - Readings:
   1. Global reading of eq. 333 (paraphrase: Δl^2 = γ_ij Δx^i Δx^j). For a spatial hypergraph there are coordinates x : V -> ℝ^n and a positive definite symmetric γ with d(u,v)^2 = γ(x_u - x_v, x_u - x_v) for all vertices u and v : refutable ; GraphC4. With γ, ℝ^n is a Euclidean space. d(1,2) = d(2,3) = 1 and d(1,3) = 2 force x2 to be the midpoint of x1 and x3, and likewise x4, so x2 = x4, contradicting d(2,4) = 2. Every grid-like hypergraph of the paper's Figure 1 contains such a 4-cycle.
   2. Local or asymptotic reading: in a continuum limit, graph distances approximate the distance of a Riemannian metric γ : hole ; needs Gromov-Hausdorff limits of graph sequences and Riemannian distance. Eq. 333 also measures distance "between any pair of spacelike-separated rewrite events", mixing events (vertices of the causal graph) with hypergraph vertices.
@@ -9867,7 +10243,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Therefore, the growth rate of a small geodesic ball in a hypergraph allows us effectively to probe the value of its limiting Ricci scalar"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: GeodesicBall, RicciScalar, GrowthDimension, ContinuumLimit
+- Concepts: GeodesicBall, GrowthDimension
+- Other concepts: RicciScalar, ContinuumLimit
 - Readings:
   1. The Riemannian fact, eq. 340 (paraphrase): Vol(B_ε(p)) = π^(d/2) ε^d / Γ(d/2 + 1) (1 - R ε^2 / (6(d+2)) + O(ε^4)) : hole ; true (classical), but Mathlib's Riemannian manifolds (IsRiemannianManifold) have no curvature and no volume expansions.
   2. Discrete reading: for hypergraphs converging to a d-manifold, the growth of graph balls determines the scalar curvature of the limit : hole ; needs continuum limits of graph sequences. The source gives no convergence theorem, and vertex counts in graph balls relate to Riemannian volume only under a uniform-density (sprinkling) hypothesis.
@@ -9893,7 +10270,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In the case where (X, d) reduces to a Riemannian manifold (M, g), then the probability measure m reduces to the usual Riemannian volume measure Vol, and so the Ollivier-Ricci curvature scalar κ (p, q) reduces to the usual Riemannian Ricci curvature scalar R (p, q) (up to a multiplicative constant)"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: OllivierRicciCurvature, RicciCurvature
+- Concepts: OllivierRicciCurvature
+- Other concepts: RicciCurvature
 - Readings:
   1. Ollivier's theorem: on a Riemannian N-manifold with the ε-ball random walk, κ(x, y) = ε^2 Ric(v, v) / (2(N + 2)) + O(ε^3 + ε^2 δ) for y = exp_x(δ v) : hole ; true (Ollivier 2009), but Mathlib has no Ricci curvature.
   2. As written, κ reduces to "the usual Riemannian Ricci curvature scalar R(p, q)" : definitional, ill-formed ; the limit is the Ricci curvature in the direction v, Ric(v, v), which depends on a point and a direction; it is not the scalar curvature R. The measure becomes the normalized volume of ε-balls, not "the usual Riemannian volume measure".
@@ -9906,7 +10284,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "By choosing coupling constants [...] = 1 for all such vertices u and v, such that each directed hyperedge corresponds to a single unit of spatial distance, we thus force the induced metric tensor to be torsion-free, and therefore we implicitly enforce the Levi-Civita connection"
 - Kind: implication
 - Topic: dimension and curvature
-- Concepts: Coupling, WassersteinDistance, LeviCivitaConnection
+- Concepts: WassersteinDistance
+- Other concepts: Coupling, LeviCivitaConnection
 - Readings:
   1. Setting ε(u, v) = 1 for all pairs gives a coupling of μ_A^in and μ_B^out : refutable ; a coupling of two probability measures has total mass 1. The all-ones array has mass |supp μ_A^in| times |supp μ_B^out|, which is 1 only when both supports are single points. Witness: the directed graph a -> x, b -> x, x -> y with e = {x} -> {y}. Here μ_A^in has support {a, b}, so the all-ones array has mass at least 2.
   2. Unit couplings (or unit edge lengths) make the induced metric torsion-free and therefore select the Levi-Civita connection : hole, and false as an inference in the continuum ; the Levi-Civita connection is the unique connection that is both torsion-free and metric compatible, so torsion-freeness alone does not determine it. A formal treatment needs connections on manifolds, which Mathlib lacks.
@@ -9946,7 +10325,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "any Riemannian manifold whose Ricci curvature is bounded below by a positive constant must either be compact or geodesically incomplete"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: RicciCurvature, GeodesicCompleteness, RiemannianManifold
+- Concepts: none
+- Other concepts: RicciCurvature, GeodesicCompleteness, RiemannianManifold
 - Readings:
   1. A Riemannian manifold with Ric ≥ (n - 1) k g for a constant k > 0 is compact or geodesically incomplete : hole ; true (Myers 1941, via Hopf-Rinow), but Mathlib has Riemannian metrics and no curvature tensor.
 - Mathlib: IsRiemannianManifold, Manifold.riemannianEDist (Lean Finder); no Ricci curvature
@@ -9958,7 +10338,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "graph and hypergraph limits often assumed to exist in discrete spacetime models are well-defined only when relevant homotopical structures are admissible within those models."
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: GraphLimit, GromovHausdorffDistance, HomotopyHypothesis
+- Concepts: HomotopyHypothesis
+- Other concepts: GraphLimit, GromovHausdorffDistance
 - Readings:
   1. Graph and hypergraph limits are well defined only when homotopical structure is admissible : refutable ; The n by n grid graphs with path metric scaled by 1/n converge in the Gromov-Hausdorff sense to the unit square with the ℓ1 metric; no homotopy rules or higher cells are involved.
 - Mathlib: GromovHausdorff.GHSpace, GromovHausdorff.ghDist
@@ -9969,7 +10350,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "One thing that’s fairly clear is that a region of higher dimension will tend to involve more causal edges than the surrounding hypergraph, and will therefore behave like a region of higher energy"
 - Kind: implication
 - Topic: dimension and curvature
-- Concepts: GrowthDimension, CausalEdgeFlux, Energy
+- Concepts: GrowthDimension, CausalEdgeFlux
+- Other concepts: Energy
 - Readings:
   1. A region of the spatial hypergraph whose growth dimension exceeds its surroundings carries more causal edges per unit volume, hence more energy in the sense of EnergyAndMomentumAreCausalEdgeFlux : hole ; "region of higher dimension" needs growth dimension of subsets of an infinite hypergraph sequence, and "per unit volume" a volume; neither is defined, and the implication from dimension to update rate is not argued (a high-dimensional region could be inactive).
 - Mathlib: not searched
@@ -10022,7 +10404,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The leading term in the growth of number of states is then determined by the orders of these polynomials, which turn out to be just PrimePi [...] [s]"
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: Multiplicad, GrowthDimension, GeodesicBall, PrimeCountingFunction
+- Concepts: Multiplicad, GrowthDimension, GeodesicBall
+- Other concepts: PrimeCountingFunction
 - Readings:
   1. |B_s(t)| is between c1 t^k and c2 t^k for k = pi(s), so the growth dimension (GrowthDimensionOfSpatialHypergraph, reading 1) of the multiplicad with multipliers 2..s is pi(s) : provable ; the primes up to s are multipliers, giving at least binomial(t + k, k) states, and each multiplier has at most log2(s) prime factors with multiplicity, so every state within t steps has an exponent vector of l1 norm at most t log2(s), giving at most binomial(t log2(s) + k, k). Low to medium difficulty.
   2. |B_s(t)| equals a polynomial in t of degree pi(s) for all large t (the essay: "Each of these sequences is generated by a linear recurrence relation with a kernel given by a sequence of signed binomial coefficients", verified) : provable ; Khovanskii's theorem on sumsets (|tA| is eventually a polynomial of degree the dimension of the affine span of A) applied to the exponent vectors of 1..s; high difficulty, not in Mathlib.
@@ -10050,7 +10433,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "If we keep on going longer and longer it'll make a finer and finer mesh, to the point where what we have is almost indistinguishable from a piece of a continuous plane."
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: Hypergraph, ContinuumLimit, GromovHausdorffConvergence, GrowthDimension
+- Concepts: Hypergraph, GrowthDimension
+- Other concepts: ContinuumLimit, GromovHausdorffConvergence
 - Readings:
   1. For the rule {{x,y,y},{z,x,u}} -> {{y,v,y},{y,z,v},{u,v,v}} from {{0,0,0},{0,0,0}} (paraphrase), the vertex sets of the states, with graph distance rescaled by a suitable factor, converge in Gromov-Hausdorff distance to a compact region of the Euclidean plane : open ; the statement is expressible in Mathlib (GromovHausdorff.GHSpace) once the rescaling and the target region are fixed, which the essay does not do; no proof is known.
   2. The growth dimension of the limit is 2 (the Dimensionality section says of the same rule, run 500 to 2500 steps, "it's limiting to dimension 2, as it should", verified FOUND) : open ; needs the limit of reading 1 or a double limit of ball counts (see HypergraphBallAndGrowthDimension).
@@ -10063,7 +10447,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Now to work out effective dimension, we in principle just have to fit the results to [...]. It's a bit complicated [...], though, because we need to avoid small r (where every detail of the hypergraph is going to matter) and large r (where we're hitting the edge of the hypergraph)"
 - Kind: definition
 - Topic: dimension and curvature
-- Concepts: GrowthDimension, HypergraphBall
+- Concepts: GrowthDimension
+- Other concepts: HypergraphBall
 - Readings:
   1. The ball B(v, r) is the set of vertices within distance r of v in the undirected 2-section of the hypergraph (two vertices adjacent when they share a hyperedge; the figure code converts with HypergraphToGraph and UndirectedGraph) : definitional ; well formed.
   2. The effective dimension of a finite hypergraph is the d of a fit of |B(v, r)| to r^d over a middle range of r : definitional but ill-formed ; no range, fitting rule or limit is specified, so it is not a function of the hypergraph.
@@ -10077,7 +10462,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "And if you now count the number of points reached by going "graph distance [...] r" (i.e. by following r connections in the graph) you'll find in these two cases that they indeed grow like"
 - Kind: property of a system
 - Topic: dimension and curvature
-- Concepts: GrowthDimension, HypergraphBall
+- Concepts: GrowthDimension
+- Other concepts: HypergraphBall
 - Readings:
   1. In the infinite square and cubic lattices (Z^2 and Z^3 with nearest-neighbour edges) the ball of radius r has 2r^2 + 2r + 1 and (2r + 1)(2r^2 + 2r + 3)/3 points, so it grows like r^2 and r^3 : provable ; a counting argument (L1 balls), low to medium in Lean.
   2. In the finite grids of the figures (11 by 11 to radius 7, 7 by 7 by 7 to radius 5, from the centre) the counts grow like r^2 and r^3 : refutable as an exact statement ; the balls are full only up to radius 5 and 3, after which the boundary truncates them. The growth law is about the infinite lattices.
@@ -10091,7 +10477,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But in the end we can generate a series of fits for the effective dimension[dash]and in this case these say that the effective dimension is about 2.7"
 - Kind: property of a system
 - Topic: dimension and curvature
-- Concepts: GrowthDimension, HypergraphBall
+- Concepts: GrowthDimension
+- Other concepts: HypergraphBall
 - Readings:
   1. For the rule {{x,y},{x,z}} -> {{x,z},{x,w},{y,w},{z,w}} from {{1,2},{1,3}}, the log-difference estimates of the mean neighbourhood volumes of the states at steps 5 to 16 lie near 2.7 (figure code, paraphrase) : provable in principle ; a finite computation, but its estimator (the Function Repository functions HypergraphNeighborhoodVolumes and LogDifferences, averaged with MeanAround) is defined only by its implementation, so the statement is not mathematical until that estimator is written down.
   2. The growth dimension of the limit of this evolution is about 2.7 (the essay: "when we keep running the rule it produces something that's like 2.7-dimensional space") : open ; no limit object is defined, the existence of the limit is unknown, and "about" admits no exact statement; a fractional value is not excluded by anything, since growth dimensions of graphs need not be integers.
@@ -10104,12 +10491,13 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "If we measure the dimension here we get 1.58[dash]the usual fractal dimension [...] for a Sierpiński structure"
 - Kind: property of a system
 - Topic: dimension and curvature
-- Concepts: GrowthDimension, SierpinskiGasket, HausdorffDimension
+- Concepts: GrowthDimension
+- Other concepts: SierpinskiGasket, HausdorffDimension
 - Readings:
   1. The rule {{x,y,z}} -> {{x,u,w},{y,v,u},{z,w,v}} from {{0,0,0}} (paraphrase) gives after n steps the level-n Sierpinski gasket graph with its three outer corners identified: 3^n hyperedges and (3^(n+1) - 1)/2 vertices : provable ; each hyperedge is replaced by its three corner triangles; the counts were checked for n = 0 to 6 with the re-implementation.
   2. The infinite gasket graph has ball growth exponent log 3 / log 2 = log2(3), about 1.585 : provable ; corner-to-corner distance at level n is 2^n while the vertex count is of order 3^n; identifying the three corners changes ball sizes by at most a bounded factor, so not the exponent. Medium to high: no gasket in Mathlib.
   3. The Hausdorff dimension of the Sierpinski gasket is log2(3) : provable in principle ; Mathlib has dimH and the Hausdorff measure but no self-similar sets and no Moran open-set-condition theorem (searched), so the proof needs that theory first.
-  4. The estimator applied to the 8-step states gives 1.58 : implementation-defined, as in BasicRuleEffectiveDimensionAbout2Point7.
+  4. The estimator applied to the 8-step states gives 1.58 : provable in principle, implementation-defined, as in BasicRuleEffectiveDimensionAbout2Point7.
 - Mathlib: dimH, dimH_of_hausdorffMeasure_ne_zero_ne_top, MeasureTheory.Measure.hausdorffMeasure (searched, found); nothing on self-similar sets.
 - Difficulty: medium (readings 1 and 2); high (reading 3)
 - Notes: 1.58 truncates log2(3) = 1.58496; not an error.
@@ -10119,7 +10507,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "If we generalize to d dimensions, it turns out the formula for the growth rate [...] of the volume is [...], where R is a mathematical object known as the Ricci scalar curvature."
 - Kind: theorem-like
 - Topic: dimension and curvature
-- Concepts: RicciScalarCurvature, GrowthDimension, HypergraphBall
+- Concepts: GrowthDimension
+- Other concepts: RicciScalarCurvature, HypergraphBall
 - Readings:
   1. Case d = 2 on a round sphere of radius a (the essay's preceding paragraph; "Instead it's [...], where a is the radius of the sphere", verified FOUND): the area of a geodesic disk of radius r is 2 pi a^2 (1 - cos(r/a)) = pi r^2 (1 - r^2/(12 a^2) + r^4/(360 a^4) - ...) (paraphrase of the image formula) : provable ; the series identity follows from the cosine power series (low); the area formula itself needs surface measure on the sphere (medium to high).
   2. On a smooth d-dimensional Riemannian manifold, the volume of the geodesic ball of radius r at p is c_d r^d (1 - R(p) r^2 / (6(d + 2)) + O(r^4)) (paraphrase of the image formula r^d (1 - r^2 R / (6(d+2)) + ...)) : hole ; a classical result, but Mathlib has Riemannian metrics and the induced distance only, with no Levi-Civita connection, no Riemann, Ricci or scalar curvature, and no volume of geodesic balls. Consistency check: d = 2 with R = 2/a^2 gives r^2/(12 a^2), matching reading 1.
@@ -10137,7 +10526,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In Wolfram models, relativistic invariance is a consequence of causal invariance."
 - Kind: implication
 - Topic: relativity and Lorentz covariance
-- Concepts: CausalInvariance, LorentzCovariance, Foliation
+- Concepts: CausalInvariance, Foliation
+- Other concepts: LorentzCovariance
 - Readings:
   1. Graph causal invariance gives independence of the causal graph from the updating order (foliation) : definitional ; a discrete general covariance of the updating order, as CausalInvariance.md says.
   2. Graph causal invariance gives Lorentz symmetry in a continuum limit : hole ; needs continuum limits of causal graphs and Lorentzian geometry, which Mathlib lacks; CausalInvariance.md records that the diamond lattice of Z^2 is causal invariant and has preferred directions, so the statement needs at least a statistical (sprinkling) hypothesis.
@@ -10149,7 +10539,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we prove that causal invariance (namely, the requirement that all causal graphs be isomorphic, irrespective of the choice of hypergraph updating order) is equivalent to a discrete version of general covariance, with changes to the updating order corresponding to discrete gauge transformations"
 - Kind: equivalence
 - Topic: relativity and Lorentz covariance
-- Concepts: GraphCausalInvariance, GeneralCovariance, Foliation
+- Concepts: GraphCausalInvariance, Foliation
+- Other concepts: GeneralCovariance
 - Readings:
   1. Discrete general covariance defined as independence of the causal graph from the updating order : definitional ; the equivalence is then the definition of graph causal invariance restated.
   2. Equivalence with a physical general covariance (diffeomorphism invariance in a continuum limit) : hole ; no continuum limit is defined.
@@ -10161,7 +10552,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "a pair of updating events are causally related (i.e. connected by a directed edge in the causal graph) if and only if the corresponding vertices are timelike-separated in the embedding of the causal graph into the discrete Minkowski lattice Z1,n"
 - Kind: equivalence
 - Topic: relativity and Lorentz covariance
-- Concepts: CausalGraph, LayeredGraphEmbedding, DiscreteMinkowskiNorm, TimelikeSeparation
+- Concepts: CausalGraph, LayeredGraphEmbedding, DiscreteMinkowskiNorm
+- Other concepts: TimelikeSeparation
 - Readings:
   1. For a layered embedding of a causal graph in Z^(1,n), an edge joins two events iff their coordinate difference has negative discrete Minkowski norm : refutable both ways ; the two independent events of System B's run AB, XB, XY sit in successive layers and can be placed at the same x, so they are timelike separated with no edge; and an edge between successive layers drawn with |Δx| ≥ 2 is spacelike. Events two layers apart on one causal path are timelike with no direct edge, so even "causally related" read as the transitive closure fails the converse.
 - Mathlib: `QuadraticForm` (for the norm); no graph embeddings
@@ -10172,7 +10564,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The “discrete Minkowski norm” is given by"
 - Kind: definition
 - Topic: relativity and Lorentz covariance
-- Concepts: DiscreteMinkowskiNorm, MinkowskiQuadraticForm
+- Concepts: DiscreteMinkowskiNorm
+- Other concepts: MinkowskiQuadraticForm
 - Readings:
   1. ||(t, x)|| = |x|^2 - t^2 on Z^(1+n) (equation 17, paraphrased) : definitional but misnamed ; it is an indefinite quadratic form, negative on timelike vectors, so not a norm; Definitions 13 and 14 classify vectors by its sign, which is well defined.
 - Mathlib: `QuadraticForm`, `QuadraticMap`
@@ -10183,7 +10576,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "A “discrete spacetime” is any pair (M, g), where M is a discrete metric space (taken to be the discrete analog of a pseudo-Riemannian manifold), and g is a discrete Lorentzian metric of signature (− + ++)."
 - Kind: definition
 - Topic: relativity and Lorentz covariance
-- Concepts: DiscreteSpacetime, DiscreteMinkowskiNorm
+- Concepts: DiscreteMinkowskiNorm
+- Other concepts: DiscreteSpacetime
 - Readings:
   1. As stated : definitional but ill-formed ; a metric space has a non-negative distance function, so it cannot carry a Lorentzian metric of signature (-+++) as its metric, and "discrete Lorentzian metric" is not defined in the paper. The workable reading is a causal graph (or locally finite partial order) with the indefinite quadratic form of Definition 12 on the coordinates of a layered embedding.
 - Mathlib: `MetricSpace`, `QuadraticForm`
@@ -10206,7 +10600,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the statement of causal invariance reduces to a statement of discrete Lorentz covariance. Since the other fundamental postulate of special relativity - namely constancy of the speed of light - is enforced axiomatically by our definition of the edge lengths in causal graphs, this completes the proof."
 - Kind: theorem-like
 - Topic: relativity and Lorentz covariance
-- Concepts: GraphCausalInvariance, LorentzCovariance, Foliation, InertialFrame
+- Concepts: GraphCausalInvariance, Foliation, InertialFrame
+- Other concepts: LorentzCovariance
 - Readings:
   1. Causal invariance implies invariance of physics under discrete Lorentz transformations : hole ; "flat" hypersurfaces are only defined in the next section, and no group of discrete transformations acting on causal graphs is defined. The argument does not prove a statement that could be formalized as given; the claim belongs in the catalog as a hole with the caveat of CausalInvariance.md (the diamond lattice is causal invariant with preferred directions).
 - Mathlib: none
@@ -10217,7 +10612,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The “discrete Lorentz transformation” expresses the F 0 coordinates in terms of the F coordinates as"
 - Kind: definition
 - Topic: relativity and Lorentz covariance
-- Concepts: DiscreteLorentzTransformation, DiscreteMinkowskiLattice
+- Concepts: DiscreteLorentzTransformation
+- Other concepts: DiscreteMinkowskiLattice
 - Readings:
   1. t' = cosh(ρ) t - sinh(ρ) x·u with v = tanh(ρ) u, u ∈ Z^n (equations 40 to 43, paraphrased) maps Z^(1,n) to itself : refutable ; with the paper's own v = 5/13 (Figures 11 and 12) and u a unit vector, cosh ρ = 13/12 and sinh ρ = 5/12, so the event (t, x) = (1, 0) goes to t' = 13/12. In 1+1 dimensions the only integer Lorentz transformations are trivial, since cosh^2 - sinh^2 = 1 has no other integer solutions.
   2. As a real Lorentz boost when u is a unit vector : definitional ; the transformation of x is not given, and for an integer u with |u| > 1 the formula is not a boost.
@@ -10230,7 +10626,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Also: section 5.14: "This function is exactly the standard Minkowski metric for a Lorentzian manifold"
 - Kind: theorem-like
 - Topic: relativity and Lorentz covariance
-- Concepts: Foliation, MinkowskiMetric, LorentzBoost
+- Concepts: Foliation
+- Other concepts: MinkowskiMetric, LorentzBoost
 - Readings:
   1. Up to a constant factor, the only quadratic form on R^2 invariant under the linear maps that take one family of slices to another (boosts) is Δt^2 - Δx^2 : provable ; linear algebra on 2 by 2 matrices.
   2. The same as a statement about the discrete grid and its limit : hole ; the "distance function" of the limit is not defined.
@@ -10242,7 +10639,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In the case of physical space, one can view different choices of updating orders as corresponding to different reference frames[dash]with causal invariance implying equivalence between them."
 - Kind: definition
 - Topic: relativity and Lorentz covariance
-- Concepts: ReferenceFrame, UpdatingOrder, CausalInvariance
+- Concepts: ReferenceFrame, CausalInvariance
+- Other concepts: UpdatingOrder
 - Readings:
   1. A reference frame is an updating order, i.e. a run (a linear extension of the causal order of the events) : definitional ; well-formed for finite runs.
   2. "Equivalence" = all runs give isomorphic causal graphs : definitional under the graph reading; refutable under the branch-pair reading (systems B, B').
@@ -10268,7 +10666,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "causal invariance implies that even though the sequences of instantaneous states are different, the causal graphs representing the causal relationships between events that occur in them are always the same. And this is the essence of how the phenomena of relativistic invariance[dash]and general covariance[dash]are achieved."
 - Kind: implication
 - Topic: relativity and Lorentz covariance
-- Concepts: CausalInvariance, Foliation, GeneralCovariance, CausalGraph
+- Concepts: CausalInvariance, Foliation, CausalGraph
+- Other concepts: GeneralCovariance
 - Readings:
   1. Discrete covariance: under graph causal invariance (or reachable non-overlap), every foliation of every complete run yields the same causal graph : provable ; definitional under the graph reading, milestone 2 under non-overlap.
   2. Same under branch-pair causal invariance : refutable ; systems B and B'.
@@ -10293,7 +10692,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The unique way to do it (if we want to preserve straight lines) is to transform a point {t,x} to"
 - Kind: theorem-like
 - Topic: relativity and Lorentz covariance
-- Concepts: LorentzTransformation, InertialFrame, Foliation
+- Concepts: InertialFrame, Foliation
+- Other concepts: LorentzTransformation
 - Readings:
   1. Paraphrase of the formula image (motion-and-special-relativity_none_1): {t, x} -> {t - beta x, x - beta t}/sqrt(1 - beta^2). Claim: a linear map of R^2 that (a) sends the slices t - beta x = const to horizontal lines, (b) sends the worldline x = beta t to the t-axis and (c) maps the cone |x| <= t onto itself, is the Lorentz boost : refutable as stated ; (a) and (b) force rows proportional to (1, -beta) and (-beta, 1) and (c) forces equal factors up to a reflection, so the solutions are lambda B_beta and lambda P B_beta for every lambda > 0 (P: x -> -x). The dilation 2 B_beta is a witness.
   2. Adding det = 1 (the map preserves the density of grid events) and orientation : provable ; then the map is exactly B_beta. A short linear-algebra lemma over R.
@@ -10306,7 +10706,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "one now has to go through a sequence of events that is longer by a factor of"
 - Kind: derivation step
 - Topic: relativity and Lorentz covariance
-- Concepts: TimeDilation, LorentzTransformation
+- Concepts: none
+- Other concepts: TimeDilation, LorentzTransformation
 - Readings:
   1. Paraphrase of the formula image (motion-and-special-relativity_none_2): gamma = 1/sqrt(1 - beta^2). The event (t, 0) has boosted time coordinate gamma t : provable ; one line of algebra.
   2. On the grid causal graph, the number of events along a chain from the origin to the slice through (t, 0) grows by gamma : open ; on a lattice, counts are integers and only asymptotically proportional; needs a precise statement about chains between tilted slices.
@@ -10318,7 +10719,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "if the underlying rule has causal invariance, its limiting behavior will show relativistic invariance, and (so long as it has limiting geometry corresponding to flat d-dimensional space) all the usual phenomena of special relativity."
 - Kind: implication
 - Topic: relativity and Lorentz covariance
-- Concepts: CausalInvariance, LorentzCovariance, ContinuumLimit
+- Concepts: CausalInvariance
+- Other concepts: LorentzCovariance, ContinuumLimit
 - Readings:
   1. Discrete: the causal graph is independent of the foliation (CausalInvarianceGivesGeneralCovariance, reading 1) : provable under graph causal invariance; refutable under the branch-pair reading.
   2. Continuum: a causal invariant rule whose causal graphs converge to flat (d+1)-dimensional spacetime has a Lorentz-invariant limit : hole ; needs continuum limits of graph sequences and Lorentzian geometry. Caveat of CausalInvariance.md: the Z^2 diamond lattice (the BAtoAB grid) is causal invariant and has preferred directions; Lorentz invariance is at best statistical, as for Poisson sprinkling (Bombelli, Henson and Sorkin 2009).
@@ -10331,7 +10733,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "thus showing that our crossing densities transform like energy and momentum for a particle with mass"
 - Kind: derivation step
 - Topic: relativity and Lorentz covariance
-- Concepts: CausalEdgeFlux, InvariantMass, LorentzTransformation
+- Concepts: CausalEdgeFlux
+- Other concepts: InvariantMass, LorentzTransformation
 - Readings:
   1. Paraphrase of the formulas (click-to-copy files matter-energy-and-gravitation-incell-1 to -3 and image _none_1): for edges of speed alpha, E(beta) = (1 - alpha beta)/sqrt(1 - beta^2), p(beta) = (alpha - beta)/sqrt(1 - beta^2), hence E^2 - p^2 = 1 - alpha^2 and the mass is sqrt(1 - alpha^2); for alpha = 1, E = p = (1 - beta)/sqrt(1 - beta^2). As an identity in real numbers for |beta| < 1 : provable ; (1 - alpha beta)^2 - (alpha - beta)^2 = (1 - alpha^2)(1 - beta^2); field_simp and ring.
   2. That the boosted crossing densities of a family of parallel worldlines of speed alpha are these expressions : provable ; it is the Lorentz transformation of the current n (1, alpha) of uniform dust, a short computation.
@@ -10345,7 +10748,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "establishing in our model the relation E = m c² between energy and rest mass."
 - Kind: derivation step
 - Topic: relativity and Lorentz covariance
-- Concepts: Energy, RestMass, CausalEdgeFlux
+- Concepts: CausalEdgeFlux
+- Other concepts: Energy, RestMass
 - Readings:
   1. Paraphrase of the formulas (click-to-copy files matter-energy-and-gravitation-incell-4 to -7, images _none_2 and _none_3): E(beta) = c mu/sqrt(1 - beta^2) = c mu (1 + beta^2/2 + O(beta^4)) and p(beta) = mu beta/sqrt(1 - beta^2) = mu beta (1 + O(beta^2)); with m = mu/c and beta = v/c, E = m c^2 + (1/2) m v^2 and p = m v to leading order : provable ; Taylor expansion of (1 - x)^(-1/2) at 0.
   2. That this establishes E = m c^2 in the model : hole ; the identifications (flux = energy, mu/c = mass) are assumptions, so the "derivation" is the textbook one with new names.
@@ -10357,7 +10761,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In our models, there is a fundamental unit of time (that we will call [...]) that represents the interval of time corresponding to a single updating event."
 - Kind: definition
 - Topic: relativity and Lorentz covariance
-- Concepts: ElementaryTime, ElementaryLength, ElementaryEnergy
+- Concepts: ElementaryTime
+- Other concepts: ElementaryLength, ElementaryEnergy
 - Readings:
   1. Paraphrase of the formula (click-to-copy file units-and-scales-incell-1): Lbar = c Tbar. Tbar, Lbar = c Tbar and Ebar (the energy of one causal edge) as primitive constants : definitional.
   2. "A single updating event" takes Tbar : definitional but frame-dependent ; in a causal graph events have no duration, only an order; Tbar is the time per causal edge along a chain.
@@ -10370,7 +10775,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "elementary particles will appear to be “heavier” (i.e. to have more vertices associated with them) on [...] steeper “slices” in the foliation of the causal graph, without changing the eventual outcomes of the updating events. This is the discrete analog of relativistic mass increase due to a Lorentz transformation"
 - Kind: implication
 - Topic: relativity and Lorentz covariance
-- Concepts: ElementaryParticle, Foliation, CausalGraph, CausalInvariance, RelativisticMass
+- Concepts: Foliation, CausalGraph, CausalInvariance
+- Other concepts: ElementaryParticle, RelativisticMass
 - Readings:
   1. Different foliations of one causal graph give runs that create different numbers of vertices : refutable ; under graph causal invariance (the paper's Definition 9) all complete runs have isomorphic causal graphs, hence the same events; for a single rule creating k fresh vertices per event the total is k times the number of events, the same for every foliation. Any finite system with one rule, such as System B' of CausalInvariance.md read as a hypergraph rule, witnesses it.
   2. The number of vertices of a particle intersected by one slice grows with the slope of the slice, reproducing the Lorentz factor : hole ; "the vertices associated with" a particle on a slice is not defined, and the Lorentz factor needs the continuum limit of the causal graph.
@@ -10383,7 +10789,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "proved it to be equivalent to a discrete version of general covariance, with changes in updating order corresponding to discrete gauge transformations"
 - Kind: equivalence
 - Topic: relativity and Lorentz covariance
-- Concepts: CausalInvariance, GeneralCovariance
+- Concepts: CausalInvariance
+- Other concepts: GeneralCovariance
 - Readings:
   1. Causal invariance (isomorphic causal graphs for every updating order) is equivalent to a discrete general covariance : hole ; a recap of Gorard 2004.14810, where the primary statement lives. If discrete general covariance means "the causal graph is independent of the updating order (foliation)", the equivalence is definitional; anything continuous is a hole.
 - Mathlib: none.
@@ -10395,7 +10802,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the causal structure (as defined through the chronological and causal precedence relations on events) is precisely the structure that is kept invariant under conformal transformations of the form [...] since the timelike, null and spacelike qualities of tangent vectors X [...] are kept invariant under this map"
 - Kind: theorem-like
 - Topic: relativity and Lorentz covariance
-- Concepts: ConformalTransformation, CausalStructure
+- Concepts: none
+- Other concepts: ConformalTransformation, CausalStructure
 - Readings:
   1. Equations 9 to 11: for a symmetric bilinear form g and Ω ≠ 0, the sign of Ω² g(X, X) equals the sign of g(X, X) : provable, one line.
   2. "precisely the structure kept invariant": conformally related metrics have the same causal relations, and conversely the causal relations determine the metric up to a conformal factor (Hawking, King and McCarthy; Malament) : hole. Mathlib has no Lorentzian manifolds or causal curves.
@@ -10418,7 +10826,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "such that the measure is trivially invariant under Lorentz boosts [...] depends only upon the spacetime volume v[26], and so the measure must be preserved by any volume-preserving map"
 - Kind: theorem-like
 - Topic: relativity and Lorentz covariance
-- Concepts: PoissonSprinkling, LorentzGroup
+- Concepts: PoissonSprinkling
+- Other concepts: LorentzGroup
 - Readings:
   1. Lorentz transformations of R^(1,n−1) have determinant ±1 and so preserve Lebesgue measure : provable from Mathlib's change of variables for linear maps.
   2. The law of the Poisson point process on R^(1,n−1) is invariant under SO+(1, n−1) (equation 33) : hole. Mathlib has no Poisson point processes.
@@ -10430,7 +10839,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The proof of compatibility of the sprinkled causal set C with Lorentz symmetry now proceeds by showing that no preferred direction map D can be defined in C for any n > 1"
 - Kind: theorem-like
 - Topic: relativity and Lorentz covariance
-- Concepts: PoissonSprinkling, LorentzGroup, Hyperboloid, EquivariantMap
+- Concepts: PoissonSprinkling
+- Other concepts: LorentzGroup, Hyperboloid, EquivariantMap
 - Readings:
   1. Bombelli, Henson and Sorkin: there is no measurable D from the space of sprinklings of R^(1,n−1) to the hyperboloid H^(n−1) with D ∘ Λ = Λ ∘ D for all Λ in SO+(1, n−1) : hole (point processes); the paper's proof sketch (equations 35 to 44) is the BHS argument and is sound in outline.
   2. The core lemma: there is no SO+(1, n−1)-invariant probability measure on H^(n−1) : provable, medium. For n = 2, H^1 is a line on which boosts act by translation of rapidity, and a translation-invariant probability measure on ℝ is impossible (the unit intervals [k, k+1) would have equal mass summing to 1).
@@ -10443,9 +10853,10 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "If, on the other hand, we had considered Ω to be the space of all possible sprinklings into the Euclidean plane R2 , then we can show that there may exist an equivariant measurable map"
 - Kind: theorem-like
 - Topic: relativity and Lorentz covariance
-- Concepts: PoissonSprinkling, EquivariantMap
+- Concepts: PoissonSprinkling
+- Other concepts: EquivariantMap
 - Readings:
-  1. For Poisson sprinklings of the Euclidean plane there is an SO(2)-equivariant measurable map to the circle (for instance the direction from the origin to the nearest sprinkled point, defined almost surely) : true, hole for formalization (point processes).
+  1. For Poisson sprinklings of the Euclidean plane there is an SO(2)-equivariant measurable map to the circle (for instance the direction from the origin to the nearest sprinkled point, defined almost surely) : hole ; true, hole for formalization (point processes).
   2. The paper's argument (equations 45 to 51) proves it : refutable as an inference. It shows only that the contradiction used for the hyperboloid does not arise on the compact circle; the absence of a contradiction is not a construction.
 - Mathlib: not searched.
 - Difficulty: research (needs mathematics not formalized anywhere; a hole)
@@ -10455,7 +10866,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "by exploiting the bijective correspondence between hypergraph updating orders and spacetime reference frames"
 - Kind: equivalence
 - Topic: relativity and Lorentz covariance
-- Concepts: UpdatingOrder, Foliation, ReferenceFrame
+- Concepts: Foliation, ReferenceFrame
+- Other concepts: UpdatingOrder
 - Readings:
   1. Literal: a bijection between the updating orders of a given evolution and the Lorentz frames : refutable. The updating orders of a finite causal network form a finite set and the frames of a Lorentzian spacetime do not; distinct total orders of the events within one level set also give the same foliation.
   2. Each updating order determines a discrete foliation, read as a discrete reference frame : definitional; the correspondence with continuum frames is a hole (continuum limits).
@@ -10467,9 +10879,10 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Therefore, the overall discrete spacetime line element may be written in the following general form"
 - Kind: derivation step
 - Topic: relativity and Lorentz covariance
-- Concepts: ADMDecomposition, Foliation, GraphMetric
+- Concepts: ADMDecomposition, Foliation
+- Other concepts: GraphMetric
 - Readings:
-  1. Equations 59 to 62 (paraphrase): Δl² = γ_ij Δx^i Δx^j for the hypergraph distance and Δs² = (−α² + β^i β_i) Δt² + 2 β_i Δx^i Δt + γ_ij Δx^i Δx^j : the continuum formula is the standard ADM form; as an exact statement about a hypergraph distance with a constant positive definite γ it is refutable. Witness: the star K_(1,3) (center at distance 1 from three leaves at mutual distance 2) has no isometric embedding in any Euclidean space, since each pair of leaves would have to be antipodal through the center.
+  1. Equations 59 to 62 (paraphrase): Δl² = γ_ij Δx^i Δx^j for the hypergraph distance and Δs² = (−α² + β^i β_i) Δt² + 2 β_i Δx^i Δt + γ_ij Δx^i Δx^j : refutable ; the continuum formula is the standard ADM form; as an exact statement about a hypergraph distance with a constant positive definite γ it is refutable. Witness: the star K_(1,3) (center at distance 1 from three leaves at mutual distance 2) has no isometric embedding in any Euclidean space, since each pair of leaves would have to be antipodal through the center.
   2. In a continuum limit the hypergraph distance approximates a Riemannian metric γ : hole (continuum limits of graph sequences).
 - Mathlib: SimpleGraph.dist; EuclideanSpace; no ADM.
 - Difficulty: low (days, finite combinatorics or decide) for the K_(1,3) refutation; research otherwise.
@@ -10479,7 +10892,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Transformations between reference frames in general relativity [...] are given by diffeomorphism transformations corresponding to arbitrary actions of the conformal group C (1, n) on a Lorentzian manifold, and hence causal invariance corresponds precisely to a statement of conformal invariance of the causal network"
 - Kind: equivalence
 - Topic: relativity and Lorentz covariance
-- Concepts: CausalInvariance, ConformalGroup, Diffeomorphism
+- Concepts: CausalInvariance
+- Other concepts: ConformalGroup, Diffeomorphism
 - Readings:
   1. Changes of reference frame in general relativity are actions of the conformal group C(1, n) : refutable as mathematics. Frame changes are arbitrary diffeomorphisms, an infinite-dimensional group, while the conformal group of a Lorentzian manifold of dimension at least 3 is finite-dimensional (Liouville). Formalizing the refutation needs manifolds, so it is a hole for Lean.
   2. Causal invariance is equivalent to conformal invariance of the causal network : hole. "Conformal invariance of a causal network" is not defined; the paper's gloss ("defining all pairs of non-parallel causal edges emanating from a single updating event to be orthogonal") is not a definition.
@@ -10491,11 +10905,12 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we can see that both Lorentz and Poincaré symmetry follow immediately from the requirement of causal invariance (since causal invariance guarantees that the ordering of non-spacelike-separated updating events is always preserved under arbitrary changes of foliation)"
 - Kind: implication
 - Topic: relativity and Lorentz covariance
-- Concepts: CausalInvariance, LorentzCovariance, Foliation
+- Concepts: CausalInvariance, Foliation
+- Other concepts: LorentzCovariance
 - Readings:
   1. Under any updating order the causal order of the events is the same : provable under the graph reading for one run (the causal order does not depend on how it is foliated); false under the branch-pair reading across runs (System B').
   2. Causal invariance implies Lorentz and Poincaré symmetry of the continuum limit : hole (continuum limits, Lorentzian manifolds). With the caveat of CausalInvariance.md: the diamond lattice of ℤ² is foliation-independent and has preferred directions; the paper's own grid rule {{x, y, y}, {y, z}} -> {{x, y}, {y, z, z}}, which "is known to produce a simple grid-like causal network" (verified, FOUND PDF pages 30), would be such a case if it is causal invariant, as its use as the toy example presupposes.
-  3. O(1, n) and the Poincaré group are subgroups of the conformal group C(1, n) (equation 63) : true; hole for Lean (no conformal group).
+  3. O(1, n) and the Poincaré group are subgroups of the conformal group C(1, n) (equation 63) : provable, true; hole for Lean (no conformal group).
 - Mathlib: not searched.
 - Difficulty: research (needs mathematics not formalized anywhere; a hole)
 
@@ -10504,7 +10919,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The “discrete Minkowski norm” is given by"
 - Kind: definition
 - Topic: relativity and Lorentz covariance
-- Concepts: MinkowskiQuadraticForm
+- Concepts: none
+- Other concepts: MinkowskiQuadraticForm
 - Readings:
   1. Equation 66 (paraphrase): ||(t, x)|| = x_1² + ... + x_n² − t² on ℤ^(1+n) : definitional but ill-formed as a "norm"; it takes negative values (||(1, 0)|| = −1) and vanishes on nonzero null vectors. It is the Minkowski quadratic form restricted to the integer lattice.
 - Mathlib: QuadraticForm (standard; not searched).
@@ -10515,7 +10931,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "By construction, this norm allows us to separate updating events in such a way that they are causally related (i.e. connected by a directed path in the causal network) if and only if they are timelike- or lightlike-separated"
 - Kind: property of a system
 - Topic: relativity and Lorentz covariance
-- Concepts: CausalGraph, MinkowskiQuadraticForm, DiamondLattice
+- Concepts: CausalGraph
+- Other concepts: MinkowskiQuadraticForm, DiamondLattice
 - Readings:
   1. For the diamond lattice ℤ² with edges (t, x) -> (t+1, x±1) and the coordinates of equation 64, q is reachable from p iff the quadratic form of q − p is ≤ 0 with Δt ≥ 0 : refutable; (0, 0) to (1, 0) is "timelike" by the form but unreachable (parity). Restricted to the sublattice t + x even, the statement is provable.
   2. The causal network of the rule {{x, y, y}, {y, z}} -> {{x, y}, {y, z, z}} is such a lattice : open; I did not compute it, and the paper does not say which grid it is.
@@ -10528,7 +10945,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The “discrete Lorentz transformation” expresses the [...] coordinate system in terms of the F coordinate system as"
 - Kind: definition
 - Topic: relativity and Lorentz covariance
-- Concepts: LorentzBoost, DiscreteLorentzTransformation
+- Concepts: DiscreteLorentzTransformation
+- Other concepts: LorentzBoost
 - Readings:
   1. Equation 72 (paraphrase, read from the page image): t' = ⌊cosh(ρ) t − sinh(ρ) x·u⌋ with v = tanh(ρ) u ∈ ℤ^n and tanh(ρ) = ||v||/||u|| < 1 : definitional but ill-formed. Only t' is given (no x'), so it is not a transformation of ℤ^(1+n); the floor breaks the group law and the invariance of the form; and u is not normalized, so even before rounding it is not a boost unless ||u|| = 1. Witness: n = 1, u = 2, v = 1, tanh ρ = 1/2, (t, x) = (0, 1): the boost gives t' = −sinh ρ ≈ −0.577, the formula gives ⌊−2 sinh ρ⌋ = −2.
 - Mathlib: Int.floor; Real.cosh, Real.sinh.
@@ -10539,7 +10957,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Thus, in the case of causal networks generated by causal invariant Wolfram model systems, we can prove that no equivariant measurable map exists that could be used to construct a preferred direction map on the causal network"
 - Kind: theorem-like
 - Topic: relativity and Lorentz covariance
-- Concepts: CausalInvariance, EquivariantMap, LorentzCovariance
+- Concepts: CausalInvariance
+- Other concepts: EquivariantMap, LorentzCovariance
 - Readings:
   1. An analog of the Bombelli-Henson-Sorkin theorem for causal networks of causal invariant systems : hole, and ill-posed as stated. No probability space of causal networks and no action of the Lorentz group on it is defined; a deterministic system gives one network, on which SO+(1, n−1) does not act.
 - Mathlib: not applicable.
@@ -10550,7 +10969,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "there exists a bijective correspondence between gauge choices in general relativity and evaluation orders on hypergraphs, since in order to specify a particular set of spacelike-separated rewrite events to be applied simultaneously at each evolution step, it suffices to define a non-degenerate universal time function, denoted t, mapping rewrite events to integers"
 - Kind: equivalence
 - Topic: relativity and Lorentz covariance
-- Concepts: UniversalTimeFunction, Foliation, EvaluationOrder, GaugeChoice
+- Concepts: UniversalTimeFunction, Foliation
+- Other concepts: EvaluationOrder, GaugeChoice
 - Readings:
   1. Fix a causal graph C. A gauge choice is a non-degenerate time function t : C -> ℤ, reading eq. 329's "Δt ≠ 0 everywhere" as "t strictly increases along causal edges". An evaluation order is the sequence of its level sets, applied in turn. Claim: the map from t to its level-set sequence is a bijection : refutable ; t and t + 1 (or 2t) give the same sequence of nonempty level sets, so the map is not injective.
   2. The same, with t taken up to strictly increasing reparametrization of ℤ: these classes are in bijection with the ordered partitions of C into nonempty antichains in which every causal predecessor of an event lies in an earlier block, and each such partition is a valid batched updating order of the events of C : provable ; finite order combinatorics (antichains and linear extensions).
@@ -10564,7 +10984,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "where the level sets of t effectively foliate the causal graph into a non-intersecting collection of spacelike hypersurfaces"
 - Kind: derivation step
 - Topic: relativity and Lorentz covariance
-- Concepts: UniversalTimeFunction, Foliation, Antichain
+- Concepts: UniversalTimeFunction, Foliation
+- Other concepts: Antichain
 - Readings:
   1. Eq. 330 as printed (paraphrase): for all t1, t2 in ℤ, Σ_{t1} ∩ Σ_{t2} = ∅ iff t1 ≠ t2, where Σ_t is the level set of t : refutable ; right to left always holds. Left to right requires every level set to be nonempty, so t must map onto ℤ, which is impossible for finite C. Take t1 outside the range of t: then Σ_{t1} ∩ Σ_{t1} = ∅ although t1 = t1. Every finite causal graph is a witness.
   2. The intended reading: the level sets of t are pairwise disjoint and cover C, and if t strictly increases along causal edges each level set is an antichain ("spacelike") : provable ; the fibers of a function partition its domain, and comparable events have different values of t.
@@ -10577,7 +10998,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "causal sets produced via Poisson sprinkling into a 3 + 1-dimensional Minkowski spacetime are provably compatible with the action of the restricted Lorentz group SO+ (1, 3), in the limit of infinite sprinkling density"
 - Kind: theorem-like
 - Topic: relativity and Lorentz covariance
-- Concepts: PoissonSprinkling, CausalSet, LorentzInvariance
+- Concepts: PoissonSprinkling, CausalSet
+- Other concepts: LorentzInvariance
 - Readings:
   1. The Poisson point process in Minkowski space is invariant in distribution under SO+(1,3) : hole ; true at every density, because the intensity measure is the Lorentz-invariant volume, so no infinite-density limit is needed. Bombelli, Henson and Sorkin (2009) add that no Lorentz-equivariant direction can be assigned to the points. Needs point processes on ℝ^4 and the Lorentz group; Mathlib has the Poisson distribution on ℕ only.
   2. Truncation breaks the symmetry, as the next sentence says: "these symmetries do not hold generically when the process is truncated after a finite number of steps" (FOUND PDF pages 5) : hole ; for a sprinkling into a bounded region, invariance fails because the region is not invariant.
@@ -10590,7 +11012,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For specific models of ∞-categories, these structures correspond precisely to topological spaces, hence allowing one to make formal connections between the abstract computational framework of Wolfram model multiway systems and the topological spaces (such as Lorentzian manifolds, or projective Hilbert spaces) upon which laws of physics are traditionally instantiated."
 - Kind: implication
 - Topic: relativity and Lorentz covariance
-- Concepts: HomotopyHypothesis, LorentzianManifold, HomotopyType
+- Concepts: HomotopyHypothesis
+- Other concepts: LorentzianManifold, HomotopyType
 - Readings:
   1. Through the homotopy hypothesis the ∞-groupoid connects to Lorentzian manifolds or projective Hilbert spaces : refutable ; The homotopy hypothesis sees a space only up to weak homotopy equivalence: Minkowski space is convex, hence contractible, with the homotopy type of a point, so no metric, signature or causal structure survives.
 - Mathlib: Convex.contractibleSpace, ContractibleSpace
@@ -10601,7 +11024,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "energy has a rather simple (and generic) interpretation [...]: it is effectively just the "density of activity" in the multicomputational system[dash]or the number of events in a certain "region of space"."
 - Kind: definition
 - Topic: relativity and Lorentz covariance
-- Concepts: Energy, CausalGraph, Foliation, UpdatingEvent
+- Concepts: CausalGraph, Foliation, UpdatingEvent
+- Other concepts: Energy
 - Readings:
   1. Energy of a region R of a slice = the number of events in a fixed number of slices above R (event count per unit spatial volume per unit time) : definitional ; well formed once a foliation and a region are fixed, but frame dependent, and the essay does not say which count (events, or causal edges crossing a slice, as the 2020 announcement uses).
   2. This count transforms like the time component of an energy-momentum vector, and sources gravity through the Einstein equations : hole ; needs the continuum limit and Lorentzian geometry (see EinsteinEquationsIndependentOfRule).
@@ -10626,7 +11050,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But now there's a purely geometrical fact: to make this rearrangement, while preserving the basic structure (and here, angles) of the causal graph, each moment of time has to sample fewer events in the causal graph, by a factor of [...] where β is the angle that represents the velocity of the observer."
 - Kind: derivation step
 - Topic: relativity and Lorentz covariance
-- Concepts: Foliation, ReferenceFrame, LorentzBoost
+- Concepts: Foliation, ReferenceFrame
+- Other concepts: LorentzBoost
 - Readings:
   1. Continuum: for the Lorentz boost of velocity beta (|beta| < 1, c = 1), the proper time of the moving observer over coordinate time t is t sqrt(1 - beta^2), so the time dilation factor is 1/sqrt(1 - beta^2), the gamma the essay names later ("it's exactly the amount [...] that relativity says it should be", verified FOUND; the formula gamma = 1/sqrt(1 - v^2/c^2) is an image) : provable ; algebra with Real.sqrt on a 2 by 2 matrix preserving t^2 - x^2.
   2. Discrete, as an asymptotic density: on the infinite diamond lattice, the events between consecutive slices of the boosted foliation, per unit length, are fewer by the factor sqrt(1 - beta^2) : provable ; lattice points in parallelograms, with boosts preserving area; medium.
@@ -10640,7 +11065,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But here's the thing: this derivation isn't specific to the toy model; it applies to any rule that has causal invariance."
 - Kind: implication
 - Topic: relativity and Lorentz covariance
-- Concepts: CausalInvariance, Foliation, ReferenceFrame, LorentzCovariance, ContinuumLimit
+- Concepts: CausalInvariance, Foliation, ReferenceFrame
+- Other concepts: LorentzCovariance, ContinuumLimit
 - Readings:
   1. Graph reading, discrete content: for a causal invariant rule, every foliation-induced updating order gives the same causal graph, so the causal graph does not depend on the reference frame : definitional ; it is the definition of graph causal invariance (a discrete general covariance of the updating order).
   2. Graph reading, physical content: any rule with graph causal invariance has, in a continuum limit, Lorentz covariant physics : hole ; needs a continuum limit of causal graphs and a Lorentz group action on it, neither in Mathlib. The Open questions of CausalInvariance.md record the caveat: the diamond lattice is causal invariant with preferred directions, and statistical Lorentz invariance needs Poisson sprinkling (Bombelli, Henson and Sorkin 2009). The essay's own caveat is "possible wildness in the causal graph".
@@ -10654,7 +11080,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "And now we're saying that the flux of causal edges specifically in the timelike direction corresponds to rest mass. [...] we've managed to derive a basic (and famous) fact about the relation between energy and mass"
 - Kind: derivation step
 - Topic: relativity and Lorentz covariance
-- Concepts: CausalEdgeFlux, Foliation, LorentzBoost
+- Concepts: CausalEdgeFlux, Foliation
+- Other concepts: LorentzBoost
 - Readings:
   1. For v small against c, p = gamma m v = m v + O(v^3) and E = gamma m c^2 = m c^2 + (1/2) m v^2 + O(v^4) (paraphrase of the image formulas p = m v + ... and E = m c^2 + (1/2) m v^2 + ...) : provable ; Taylor expansion of 1/sqrt(1 - x) at 0; low to medium with Mathlib's asymptotics.
   2. These formulas, and E = m c^2 at rest, follow from the counts of causal edges under tipped foliations, with the timelike flux as rest mass : hole ; the essay's earlier step, that the fluxes "transform with velocity basically just like we saw distance and time transform" (verified FOUND), has no definition behind it: it needs a continuum limit of fluxes, and on the diamond lattice, the one exactly computable case, the flux count has a preferred frame.
@@ -10683,7 +11110,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "where R_(μν) is the spacetime Ricci tensor, and δt^(μ) δt^(ν)R_(μν) is effectively its projection along the infinitesimal timelike vector δt^(μ)."
 - Kind: derivation step
 - Topic: gravity and the Einstein equations
-- Concepts: SpacetimeConeVolume, RicciCurvature, LorentzianManifold
+- Concepts: SpacetimeConeVolume
+- Other concepts: RicciCurvature, LorentzianManifold
 - Readings:
   1. Paraphrase of the formula (click-to-copy file the-vacuum-einstein-equations-incell-2): C_t(X) ~ t^(d+1) (1 - (1/6) dt^mu dt^nu R_mu nu(X) + ...). For a Lorentzian manifold, the volume of a small cone (cut by a slice orthogonal to a unit timelike u, or a causal diamond) has a t^2 correction linear in curvature : hole ; Mathlib has no Lorentzian manifolds or curvature. Published causal-diamond expansions (e.g. Gibbons and Solodukhin 2007) also involve the scalar curvature, not only R_mu nu u^mu u^nu; the exact form here is unproved in the source.
 - Mathlib: searched for curvature and Lorentz group, nothing found
@@ -10694,11 +11122,12 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "And so the only way a fixed limiting dimension can be achieved is for the Ricci curvature to vanish, just as it does according to the vacuum Einstein equations."
 - Kind: implication
 - Topic: gravity and the Einstein equations
-- Concepts: GrowthDimension, RicciCurvature, VacuumEinsteinEquations, CausalInvariance
+- Concepts: GrowthDimension, CausalInvariance
+- Other concepts: RicciCurvature, VacuumEinsteinEquations
 - Readings:
   1. Algebraic step: if a symmetric bilinear form R on a Lorentzian vector space satisfies R(u, u) = 0 for all timelike u, then R = 0; and Ric = 0 iff Ric - (1/2) R g = 0 when the spacetime dimension n is not 2 (take the trace: (1 - n/2) R = 0) : provable ; low, linear algebra (timelike vectors form an open cone, and polarization).
   2. Continuum: in a Lorentzian manifold, vanishing of the t^2 coefficient of C_t(X) for every X and every timelike direction forces Ric = 0 : hole ; given the expansion of ConeVolumeRicciExpansion it reduces to reading 1, but the expansion itself is missing (no Lorentzian geometry in Mathlib).
-  3. Discrete: causal graphs whose cone counts keep a fixed exponent d + 1 converge to Ricci-flat spacetimes : research ; needs a notion of convergence of causal graphs and a discrete Ricci curvature; the source defers to [113] (Gorard 2004.14810).
+  3. Discrete: causal graphs whose cone counts keep a fixed exponent d + 1 converge to Ricci-flat spacetimes : hole, research ; needs a notion of convergence of causal graphs and a discrete Ricci curvature; the source defers to [113] (Gorard 2004.14810).
   4. Riemannian analog with balls (8.4) : provable from Gray's expansion but gives only scalar curvature R = 0, not Ric = 0 ; S^2 x H^2 with equal radii is a non-Ricci-flat witness; so the directional cone version is essential.
 - Mathlib: `LinearMap.BilinForm`, `QuadraticMap.polar` (not searched); curvature: searched, nothing found
 - Difficulty: low (1); research (2, 3)
@@ -10709,7 +11138,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The requirement that this average not grow when t is scaled up can then be expressed as the vanishing of the variation of [...] which is precisely the usual Einstein[dash]Hilbert action"
 - Kind: derivation step
 - Topic: gravity and the Einstein equations
-- Concepts: EinsteinHilbertAction, RicciCurvature
+- Concepts: EinsteinHilbertAction
+- Other concepts: RicciCurvature
 - Readings:
   1. Paraphrase of the formula images (the-vacuum-einstein-equations_none_1 and _none_2): the volume element is sqrt(g) and the action is the integral of R sqrt(g). Stationarity of the Einstein-Hilbert action under metric variations is equivalent to the vacuum Einstein equations : hole ; standard (Hilbert 1915), but needs calculus of variations on Lorentzian manifolds.
   2. "The direction- and position-averaged t^2 coefficient does not grow" is equivalent to stationarity of the action : open ; not a mathematical statement in the source (the averaging over timelike directions is over a non-compact hyperboloid and undefined without a cutoff); the source cites [113] for "a full derivation".
@@ -10721,7 +11151,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "T_(μν) turns out to correspond exactly to the standard energy-momentum tensor of general relativity."
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: EnergyMomentumTensor, CausalEdgeFlux
+- Concepts: CausalEdgeFlux
+- Other concepts: EnergyMomentumTensor
 - Readings:
   1. Paraphrase of the formula (click-to-copy file matter-energy-and-gravitation-incell-8): rho(X) = rho_0 (1 + sigma dt^mu dt^nu T_mu nu + ...). A tensor of causal-edge fluxes in a continuum limit equals the stress-energy tensor of some matter model : hole ; T_mu nu is introduced only as a coefficient of an expansion; no definition from the graph is given, and Mathlib has no Lorentzian tensors.
 - Mathlib: not searched
@@ -10732,7 +11163,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "then to maintain limiting fixed dimension we get the condition [...] which has exactly the form of Einstein’s equations in the presence of matter"
 - Kind: implication
 - Topic: gravity and the Einstein equations
-- Concepts: EinsteinEquations, EnergyMomentumTensor, GrowthDimension
+- Concepts: GrowthDimension
+- Other concepts: EinsteinEquations, EnergyMomentumTensor
 - Readings:
   1. Paraphrase of the formulas (click-to-copy files matter-energy-and-gravitation-incell-9 and -10): C_t(X) = rho_0 (1 + sigma dt^i dt^j T_ij + ...) t^(d+1) (1 - (1/6) dt^i dt^j R_ij + ...), and the condition R_mu nu - (1/2) R g_mu nu = sigma' T_mu nu. Algebraic step: the t^2 coefficient vanishes for all timelike u iff R_mu nu = 6 sigma T_mu nu, which is a trace-reversed Einstein equation only if T is replaced by T - (1/(n-2)) (tr T) g : open ; as written, "the same argument" gives Ric = 6 sigma T, which is not R_mu nu - (1/2) R g_mu nu = sigma' T_mu nu unless the trace terms are matched; the source does not show this step.
   2. Continuum derivation : hole ; as FixedDimensionImpliesVacuumEinstein.
@@ -10745,7 +11177,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The elementary length is given in dimension d = 3 by"
 - Kind: derivation step
 - Topic: gravity and the Einstein equations
-- Concepts: ElementaryLength, ElementaryTime, ElementaryEnergy, BranchialStateCount
+- Concepts: ElementaryTime, BranchialStateCount
+- Other concepts: ElementaryLength, ElementaryEnergy
 - Readings:
   1. Paraphrase of the formulas (click-to-copy files units-and-scales-incell-2 and -4 to -6): from (G/c^4) Ebar/Lbar^d = 1/Lbar^2, Ebar Xi = hbar/Tbar and Lbar = c Tbar it follows that Lbar^(d-1) = G hbar/(c^3 Xi); for d = 3, Lbar = l_P/sqrt(Xi), Tbar = t_P/sqrt(Xi), Ebar = E_P/sqrt(Xi) : provable ; algebra over positive reals (the source writes approximate equalities, having dropped numerical factors; as equalities the algebra is exact).
 - Mathlib: `Real.sqrt`, `Real.rpow` (not searched)
@@ -10756,7 +11189,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the correction factor is indeed found to be a coefficient of tn+2 , and is proportional to the projection of the discrete spacetime Ollivier-Ricci curvature tensor along the discrete time vector, t, defined by the particular choice of foliation of the causal graph into discrete spacelike hypersurfaces"
 - Kind: derivation step
 - Topic: gravity and the Einstein equations
-- Concepts: CausalConeVolume, DiscreteRicciTensor, Foliation, ContinuumLimit
+- Concepts: CausalConeVolume, Foliation
+- Other concepts: DiscreteRicciTensor, ContinuumLimit
 - Readings:
   1. Paraphrase of (84), C(t) = a t^n (1 − ⅙ R_jk t^j t^k + O(|t|³)), derived from (83) by substituting t^j for x^j : refutable (as a derivation) ; (83) is the Riemannian volume element at one point in normal coordinates; a cone's volume is its integral over the cone, whose t^{n+2} coefficient integrates R_jk x^j x^k over the cone's cross-sections, and causal cones live in Lorentzian signature. The (83) step does not give (84).
   2. In a Lorentzian manifold, the t^{n+2} correction to the volume of a small causal region depends on the direction of its axis through the Ricci tensor : hole ; true for causal diamonds (Gibbons and Solodukhin, The Geometry of Small Causal Diamonds, Phys. Lett. B 649 (2007) 317-324, arXiv hep-th/0703098; its abstract says "the directional dependence of the volume allows one to regard the volumes of causal diamonds as an observable providing a measurement of the Ricci tensor"), with coefficients obtained by Lorentzian integration, not from (83). Mathlib has no Lorentzian manifolds.
@@ -10808,7 +11242,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In the continuum limit of an arbitrarily large causal graph, this sum becomes (subject to a weak ergodicity assumption on the dynamics of the causal graph) an integral"
 - Kind: derivation step
 - Topic: gravity and the Einstein equations
-- Concepts: ContinuumLimit, EinsteinHilbertAction, CausalGraph
+- Concepts: EinsteinHilbertAction, CausalGraph
+- Other concepts: ContinuumLimit
 - Readings:
   1. Paraphrase of (88): Σ dμ_g R over the causal graph converges to ∫ d⁴x √(−g) R : hole ; neither the continuum limit of a causal graph sequence nor the "weak ergodicity assumption" is defined; this is a hidden hypothesis on which the main theorem rests.
 - Mathlib: none (no convergence of graphs to Lorentzian manifolds).
@@ -10820,7 +11255,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "taking a functional derivative of the Einstein-Hilbert action with respect to the inverse metric tensor, and enforcing the assumption of zero surface terms [...] with minimization of the action hence yielding the vacuum Einstein field equations"
 - Kind: derivation step
 - Topic: gravity and the Einstein equations
-- Concepts: EinsteinHilbertAction, EinsteinFieldEquations
+- Concepts: EinsteinHilbertAction
+- Other concepts: EinsteinFieldEquations
 - Readings:
   1. Paraphrase of (90), (91): δ(√(−g) R)/δg^ab = √(−g)(R_ab − ½ R g_ab) up to a divergence, so stationary points satisfy R_ab − ½ R g_ab = 0 : hole ; true (Hilbert); needs Lorentzian manifolds and the calculus of variations on them.
   2. In dimension n ≠ 2, (91) holds iff R_ab = 0; in dimension 2 the Einstein tensor vanishes identically : provable ; take the trace: (1 − n/2) R = 0. So for the 1+1-dimensional causal graphs of the paper's string examples, (91) constrains nothing.
@@ -10833,10 +11269,11 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Thus, for any set of hypergraph updating rules that are both causal-invariant and asymptotically dimensionality preserving, then if a continuum limit exists in which the causal graph becomes a Riemannian manifold, that limiting manifold must satisfy the vacuum Einstein field equations, as required."
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: CausalInvariance, AsymptoticDimensionalityPreservation, ContinuumLimit, EinsteinFieldEquations, HypergraphRewritingSystem
+- Concepts: CausalInvariance, AsymptoticDimensionalityPreservation
+- Other concepts: ContinuumLimit, EinsteinFieldEquations, HypergraphRewritingSystem
 - Readings:
   1. As a theorem about Wolfram models : hole ; none of its hypotheses is defined precisely (the continuum limit, asymptotic dimensionality preservation, the discrete Ricci tensor), and the derivation passes through the non sequitur of DimensionPreservationIsStationaryAction; what is missing is a theory of continuum limits of causal graphs to Lorentzian manifolds with curvature.
-  2. With "Riemannian manifold" taken literally : the conclusion is Ricci-flatness (in dimension ≠ 2), but the derivation used √(−g), a Lorentzian density; the statement is internally inconsistent in signature.
+  2. With "Riemannian manifold" taken literally : refutable ; the conclusion is Ricci-flatness (in dimension ≠ 2), but the derivation used √(−g), a Lorentzian density; the statement is internally inconsistent in signature.
   3. With the hypothesis read as vanishing total scalar curvature : refutable (informally) ; S² × H² as in DimensionPreservationIsStationaryAction.
 - Mathlib: none.
 - Difficulty: research
@@ -10847,7 +11284,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the trajectory, denoted x (s), of a test particle (e.g. a persistent nonplanar tangle embedded within a spatial hypergraph) through a causal graph, will, in the continuum limit and in the absence of any non-gravitational forces, obey the relativistic geodesic equation"
 - Kind: implication
 - Topic: gravity and the Einstein equations
-- Concepts: Geodesic, NonplanarTangle, ContinuumLimit
+- Concepts: Geodesic, NonplanarTangle
+- Other concepts: ContinuumLimit
 - Readings:
   1. Extremals of the proper-time functional (93) to (95) satisfy the geodesic equation (92) in affine parametrization : hole ; true and standard; Mathlib has no geodesics or Euler-Lagrange equations on manifolds.
   2. Trajectories of nonplanar tangles converge to timelike geodesics of the limiting spacetime : hole ; research. The paper's proof ("This fact can be proved in the usual way, by considering, for instance, a geodesic between a pair of timelike-separated events in the causal graph.", verified, FOUND PDF pages 38) proves only reading 1.
@@ -10872,7 +11310,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Now, minimization of the combined action yields to the full (non-vacuum) Einstein field equations [...] so long as the energy-momentum tensor is taken to be of the following general form in terms of the matter Lagrangian density"
 - Kind: derivation step
 - Topic: gravity and the Einstein equations
-- Concepts: EinsteinFieldEquations, EnergyMomentumTensor, EinsteinHilbertAction
+- Concepts: EinsteinHilbertAction
+- Other concepts: EinsteinFieldEquations, EnergyMomentumTensor
 - Readings:
   1. With L = √(−g) R + C_M L_M and (90), stationarity gives √(−g) G_ab + C_M ∂L_M/∂g^ab = 0, which is (97), G_ab = 8π T_ab, exactly when T_ab is defined by (98), T_ab = −(C_M/(8π√(−g))) ∂L_M/∂g^ab : provable ; algebra given the variational identity as a hypothesis. It is a definition of T chosen so that (97) holds: the "arbitrary constant" C_M is absorbed into T, and C_M = 16π (verified: "where CM is an arbitrary constant (which we assume, by convention, to be equal to 16π in the case of scalar field matter)", FOUND PDF pages 39) gives the usual T_ab = −(2/√(−g)) ∂L_M/∂g^ab for a density L_M.
 - Mathlib: field arithmetic.
@@ -10884,7 +11323,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Note that this entire derivation defines the Einstein field equations only up to an integration constant [...] thus yielding the new field equations"
 - Kind: derivation step
 - Topic: gravity and the Einstein equations
-- Concepts: CosmologicalConstant, EinsteinFieldEquations, EinsteinHilbertAction
+- Concepts: EinsteinHilbertAction
+- Other concepts: CosmologicalConstant, EinsteinFieldEquations
 - Readings:
   1. Paraphrase of (101), (102): the Lagrangian √(−g)(R + 2Λ) yields R_ab − ½ R g_ab + Λ g_ab = 8π T_ab : refutable (as a derivation step) ; with δ√(−g) = −½ √(−g) g_ab δg^ab, the variation of √(−g)(R + 2Λ) is √(−g)(R_ab − ½ R g_ab − Λ g_ab) δg^ab, so the equations are G_ab − Λ g_ab = 8π T_ab. The printed (102) needs √(−g)(R − 2Λ), the usual convention. Low as algebra over the two variational identities taken as hypotheses.
   2. Λ enters "only up to an integration constant" : definitional, misnamed ; the added term 2Λ Σ dμ_g is the total volume, which depends on the metric, so Λ is a coupling in the action, not an integration constant of the constraint.
@@ -10897,7 +11337,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Therefore, we can conclude that the Wolfram Model is consistent with both zero and non-zero values of the cosmological constant."
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: CosmologicalConstant, WolframModel
+- Concepts: none
+- Other concepts: CosmologicalConstant, WolframModel
 - Readings:
   1. Λ is a free parameter of the continuum action : hole ; it follows from (100) only as freedom in choosing the constraint, with no Wolfram model exhibited for either value; it inherits every gap of MainEinsteinFieldEquationsTheorem.
 - Mathlib: none.
@@ -10908,7 +11349,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "our derivation of the Einstein field equations in the continuum limit of causal-invariant and asymptotically dimensionality preserving Wolfram Model systems is essentially equivalent to a Chapman-Enskog hydrodynamic expansion"
 - Kind: equivalence
 - Topic: gravity and the Einstein equations
-- Concepts: ChapmanEnskogExpansion, ContinuumLimit, CausalConeVolume
+- Concepts: CausalConeVolume
+- Other concepts: ChapmanEnskogExpansion, ContinuumLimit
 - Readings:
   1. The derivation is a Chapman-Enskog expansion with C(t) as the distribution function : hole ; no small parameter, phase space or kinetic equation is defined, and C(t) is a count of events in a cone, not a distribution on a phase space; an analogy, not a statement.
 - Mathlib: none.
@@ -10919,7 +11361,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "One then recovers the dynamics of the Ricci curvature tensor (standard general relativity) as the zeroth-order term in the expansion [...] and the dynamics of the Weyl curvature tensor (higher-order general relativity) as the corresponding first-order term"
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: WeylTensor, RicciTensor, ChapmanEnskogExpansion
+- Concepts: WeylTensor, RicciTensor
+- Other concepts: ChapmanEnskogExpansion
 - Readings:
   1. A defined expansion whose zeroth order gives the Einstein equations and whose first order constrains the Weyl tensor : hole ; speculative; no expansion is defined (ChapmanEnskogEquivalence).
 - Mathlib: none.
@@ -10930,7 +11373,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The second-order solution, given by: [...] yields the dissipative full Navier-Stokes equations"
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: ChapmanEnskogExpansion, BoltzmannEquation
+- Concepts: none
+- Other concepts: ChapmanEnskogExpansion, BoltzmannEquation
 - Readings:
   1. In the Chapman-Enskog expansion of the Boltzmann equation, the zeroth-order (local Maxwellian) solution gives the Euler equations and the first-order correction the Navier-Stokes equations : hole ; standard kinetic theory (Chapman and Cowling, ref [46]); Mathlib has no Boltzmann equation.
 - Mathlib: none.
@@ -10942,7 +11386,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "denotes the double dot product between tensors"
 - Kind: definition
 - Topic: gravity and the Einstein equations
-- Concepts: DoubleDotProduct
+- Concepts: none
+- Other concepts: DoubleDotProduct
 - Readings:
   1. Paraphrase of (108): T : T' = Σ_i Σ_j T_ij T'_ji, which is the trace of T T' : definitional ; conventions differ (some authors use T_ij T'_ij).
 - Mathlib: `Matrix.trace`, `Matrix.trace_mul_comm`.
@@ -10953,7 +11398,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "one possible way in which they may manifest is in the form of higher-order contractions of the Riemann curvature tensor, as in the Lovelock theory of [...] higher-dimensional gravity"
 - Kind: property of a system
 - Topic: gravity and the Einstein equations
-- Concepts: LovelockGravity, HigherDerivativeGravity
+- Concepts: none
+- Other concepts: LovelockGravity, HigherDerivativeGravity
 - Readings:
   1. The displayed field equations (110) to (112) are those of a Lovelock theory : refutable ; they contain ∇_ν∇_μ R and □R terms, fourth derivatives of the metric, whereas Lovelock theories (ref [52]) are exactly those with second-order field equations; (110) to (112) are field equations of a quadratic-curvature, higher-derivative gravity. Checkable by derivative order; formal only with Lorentzian geometry.
 - Mathlib: none.
@@ -10965,7 +11411,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the Einstein field equations provide constraints on the Ricci curvature tensor, and hence on the volumes of geodesic bundles in spacetime, but do not provide any explicit constraints on the shapes of those bundles, which are instead described by the Weyl curvature tensor"
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: WeylTensor, RicciTensor, AlgebraicCurvatureTensor
+- Concepts: WeylTensor, RicciTensor
+- Other concepts: AlgebraicCurvatureTensor
 - Readings:
   1. Paraphrase of (114), (115): C_iklm = R_iklm + (R_im g_kl − R_il g_km + R_kl g_im − R_km g_il)/(n−2) + R (g_il g_km − g_im g_kl)/((n−1)(n−2)) is trace-free under the contraction convention (67) : provable ; I checked g^il C_iklm = 0 by hand (the Ricci terms give R_km − R_km − R g_km/(n−2), the scalar term + R g_km/(n−2)). Finite sums, low.
   2. The Einstein equations constrain the Ricci part and leave the Weyl part free : provable (the algebraic content) ; the Ricci decomposition (next claim).
@@ -10977,7 +11424,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the Riemann curvature tensor in general relativity can be decomposed into a sum of a trace part (i.e. the Ricci curvature tensor, a sum of Kronecker delta functions) and a trace-free part (i.e. the Weyl curvature tensor)"
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: WeylTensor, RicciTensor, AlgebraicCurvatureTensor
+- Concepts: WeylTensor, RicciTensor
+- Other concepts: AlgebraicCurvatureTensor
 - Readings:
   1. For n ≥ 3, every algebraic curvature tensor is uniquely the sum of a trace-free one (Weyl) and one built from Ric and g by the Kulkarni-Nomizu product : provable ; linear algebra.
   2. The descriptions "the trace part is the Ricci curvature tensor" and "a sum of Kronecker delta functions" : definitional, inaccurate ; the trace part is a 4-tensor built from Ric and g, not Ric itself; in dimension 3 the Weyl part vanishes identically.
@@ -10989,7 +11437,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the total viscous stress tensor (i.e. the tensor describing the stresses within the fluid due purely to its strain rate) can be exactly decomposed into a sum of a trace part (i.e. a scalar multiple of the identity tensor, manifesting as a bulk hydrostatic pressure), and a trace-free part (i.e. the viscous shear stress tensor)"
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: TraceDecomposition
+- Concepts: none
+- Other concepts: TraceDecomposition
 - Readings:
   1. Every n × n real matrix A is uniquely (tr A / n) I plus a trace-free matrix : provable ; immediate.
 - Mathlib: `Matrix.trace`, `Matrix.trace_smul`, `Matrix.trace_one`.
@@ -11000,7 +11449,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Therefore, when γ → ∞, the size of the proper horizon becomes arbitrarily large, hence allowing all observers to be in causal contact."
 - Kind: derivation step
 - Topic: gravity and the Einstein equations
-- Concepts: HorizonDistance, VariableSpeedOfLight, FLRWMetric
+- Concepts: none
+- Other concepts: HorizonDistance, VariableSpeedOfLight, FLRWMetric
 - Readings:
   1. With a(t) = t^(1/2), c(t) = c0 for t < tc and cm for t > tc, d_H(t) = a(t) ∫_0^t c(t')/a(t') dt' = 2√t (c0 √tc + cm (√t − √tc)) for t > tc, which tends to ∞ as c0 -> ∞ at fixed cm, tc, t : provable ; an interval integral of t^(−1/2).
   2. All observers are then in causal contact : hole ; physics.
@@ -11013,7 +11463,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In a radiation-dominated universe, ä (t) < 0, and when the speed of light decreases from c0 to cm , one has [...] and therefore [...] This corresponds to a cosmological attractor solution"
 - Kind: derivation step
 - Topic: gravity and the Einstein equations
-- Concepts: FlatnessParameter, VariableSpeedOfLight, FLRWMetric
+- Concepts: none
+- Other concepts: FlatnessParameter, VariableSpeedOfLight, FLRWMetric
 - Readings:
   1. Paraphrase of (138) to (140): with Λ = 0, the Friedmann equation gives ε = |Ω − 1| = c²|k|/ȧ², and ε̇ = −2c²|k|ä/ȧ³ + 2(ċ/c) c²|k|/ȧ² : provable ; algebra and one derivative.
   2. ä < 0 and ċ/c < 0 imply ε̇ < 0 : refutable ; with ä < 0 and ȧ > 0 the first term of (140) is positive, so ε̇ < 0 needs ċ/c < ä/ȧ, which is not implied. With the paper's own step function c(t), ċ = 0 for t ≠ tc, and with a = t^(1/2), ε = 4c²|k| t, so ε̇ = 4c²|k| > 0 whenever k ≠ 0.
@@ -11026,7 +11477,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "this yields a reduced form for the higher-dimensional Einstein field equations, with n-dimensional gravitational constant Gn"
 - Kind: derivation step
 - Topic: gravity and the Einstein equations
-- Concepts: FLRWMetric, EinsteinFieldEquations
+- Concepts: none
+- Other concepts: FLRWMetric, EinsteinFieldEquations
 - Readings:
   1. (144) and (145) imply the continuity equation (143), ρ̇ + n(ρ + p) ȧ/a = 0 : provable ; differentiate (144) and use (145): 8πG_n(ρ + p) = (n−1)(k/a² − Ḣ), and the claim follows (I checked it by hand).
   2. (144), (145) are the FLRW reduction of the (n+1)-dimensional Einstein equations : hole ; standard; needs Lorentzian curvature.
@@ -11038,7 +11490,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "thus implying higher early-time expansion rates and lower late-time expansion rates for increasing values of n, and consequently allowing one to reproduce the effects of initially exponential expansion rates from cosmic inflation with arbitrarily high-dimensional initial spatial hypergraphs"
 - Kind: property of a system
 - Topic: gravity and the Einstein equations
-- Concepts: FLRWMetric, HubbleParameter, GrowthDimension
+- Concepts: GrowthDimension
+- Other concepts: FLRWMetric, HubbleParameter
 - Readings:
   1. Paraphrase of (147): a(t) is proportional to sinh^p(x) with p = 2/(n(1+ω_n)), x = (n(1+ω_n)/2) H_Λ t and H_Λ = √(2Λ/(n(n−1))) (the printed bracket [exp(2x) − 1]^p divided by exp(xp) is this, up to a constant). So H(t) = H_Λ coth(x). Late time H -> H_Λ, decreasing in n : provable, true. Early time H(t) ~ 2/(n(1+ω_n) t) as t -> 0, decreasing in n at fixed ω_n (with radiation, ω_n = 1/n, it is 2/((n+1) t)) : so "higher early-time expansion rates for increasing values of n" is refutable ; n = 3 against n = 4 with dust (ω = 0) gives 2/(3t) against 1/(2t).
   2. High n reproduces initially exponential (inflationary) expansion : refutable ; at early times a ∝ t^p is a power law, decelerating (ä < 0) whenever p < 1, that is n(1+ω_n) > 2, and more so for larger n.
@@ -11051,7 +11504,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "is compatible with a model of cosmology which [...] yields identical observational consequences to inflation, and hence also constitutes a valid solution to the horizon and flatness problems"
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: VariableSpeedOfLight, GrowthDimension, WolframModel
+- Concepts: GrowthDimension
+- Other concepts: VariableSpeedOfLight, WolframModel
 - Readings:
   1. A Wolfram model with dimension decreasing from very large to 3 has the observational consequences of inflation : hole ; speculative; the flatness argument it relies on fails (VariableSpeedOfLightSolvesFlatness, reading 2) and the high-dimension argument contradicts its own formula (HigherDimensionGivesFasterEarlyExpansion).
 - Mathlib: none.
@@ -11062,7 +11516,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "exhibiting discrete analogs of many (and possibly all) of the salient mathematical features of Lorentzian and pseudo-Riemannian manifolds in limiting cases"
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: WolframModel, ContinuumLimit, CausalGraph
+- Concepts: CausalGraph
+- Other concepts: WolframModel, ContinuumLimit
 - Readings:
   1. Summary of sections 2 and 3 : hole ; inherits every hole and refutation above.
 - Mathlib: none.
@@ -11073,7 +11528,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Our central conjecture, just as that of superrelativity, is that this tensor plays the same role in geometric quantum mechanics as the Einstein curvature tensor plays in general relativity."
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: FubiniStudyMetric, EinsteinFieldEquations, Superrelativity
+- Concepts: FubiniStudyMetric
+- Other concepts: EinsteinFieldEquations, Superrelativity
 - Readings:
   1. The abstract says the paper will "proceed to use this information to derive the analog of the Einstein field equations [...] for the overall multiway system." (verified, PDF pages 1-2) and the introduction promises "explicitly deriving the multiway variant of the Einstein field equations using the methods of superrelativity." (verified, PDF page 4) : hole ; the body states only the conjecture quoted above about the generalized Fubini-Study tensor of equation 120; no field equation is written or derived.
   2. Equation 119 (paraphrase), the Fubini-Study metric in the affine chart pi^i = psi^i / psi^0: g_(ik*) = 2 hbar ((1 + sum |pi^s|^2) delta_ik - pi^(i*) pi^k) / (1 + sum |pi^s|^2)^2 ("In this specific instance, the Fubini-Study metric tensor on CPn may be written in the following form", verified, PDF page 44) : definitional ; the standard local form, up to the normalization 2 hbar.
@@ -11086,7 +11542,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "which is provably not a physical feature of the underlying spacetime, since it disappears for alternative coordinate frames, such as in the Gullstrand-Painlevé coordinates"
 - Kind: derivation step
 - Topic: gravity and the Einstein equations
-- Concepts: SchwarzschildMetric, CoordinateSingularity
+- Concepts: none
+- Other concepts: SchwarzschildMetric, CoordinateSingularity
 - Readings:
   1. The horizon singularity of the Schwarzschild metric is a coordinate singularity, removed in Gullstrand-Painleve coordinates : hole ; needs Lorentzian metrics and coordinate changes on manifolds, which Mathlib lacks.
   2. Equation 142 (paraphrase), with y = sqrt(c^2 r / (2GM)): the antiderivative of -sqrt(2GM/(c^2 r)) / (1 - 2GM/(c^2 r)) is 2M(-2y + log((y+1)/(y-1))) ("with the new time coordinate defined by", verified, PDF page 49) : provable for r > 2GM/c^2 in units G = c = 1 ; differentiating the right side in r gives -y/(y^2 - 1), which equals the integrand. The right side drops G and c that the integrand keeps.
@@ -11111,7 +11568,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "We used this fact to prove that the condition that the causal graph should limit to a manifold of fixed dimensionality is equivalent to the condition that the discrete Einstein field equations are satisfied in the causal graph, and therefore that general relativity must hold."
 - Kind: equivalence
 - Topic: gravity and the Einstein equations
-- Concepts: CausalGraph, ContinuumLimit, EinsteinFieldEquations
+- Concepts: CausalGraph
+- Other concepts: ContinuumLimit, EinsteinFieldEquations
 - Readings:
   1. Causal graphs limiting to a manifold of fixed dimension iff discrete Einstein equations : hole ; recap of 2004.14810; continuum limits of graph sequences and Lorentzian manifolds are not in Mathlib.
 - Mathlib: none.
@@ -11137,7 +11595,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "under the assumption that the contribution to the integral from the W2 region down the light cone vanishes, the discrete action S (4) limits (assuming zero surface terms) to the continuum Einstein-Hilbert action for the Lorentzian manifold (M, g) in the limit of infinite sprinkling density"
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: BenincasaDowkerAction, EinsteinHilbertAction, ContinuumLimit
+- Concepts: BenincasaDowkerAction, EinsteinHilbertAction
+- Other concepts: ContinuumLimit
 - Readings:
   1. Equation 194 (paraphrase): lim_(ρc → ∞) ħ (l²/l_p²) ⟨S^(4)(C)⟩ = S_EH(g), under the W2 assumption and ignoring boundary terms : hole (Lorentzian manifolds, point processes); open in general, as the paper itself says of the W2 assumption.
 - Mathlib: none.
@@ -11148,7 +11607,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Thus, we see that the condition that the causal network converges to a finite-dimensional manifold-like structure becomes, in the continuum limit, equivalent to the statement of extremization of the classical [...] (vacuum) Einstein-Hilbert action, with the standard choice of relativistic Lagrangian density"
 - Kind: equivalence
 - Topic: gravity and the Einstein equations
-- Concepts: ContinuumLimit, EinsteinHilbertAction, OllivierRicciCurvature
+- Concepts: EinsteinHilbertAction, OllivierRicciCurvature
+- Other concepts: ContinuumLimit
 - Readings:
   1. Convergence to a finite-dimensional manifold is equivalent to stationarity of the Einstein-Hilbert action : hole, and unsupported. The argument passes from bounded average curvature (equation 226) to a vanishing variation (equation 228) by asserting that each new causal edge is an infinitesimal metric perturbation, and then replaces the sum by an integral under a "weak ergodicity assumption"; none of these steps is defined, and a bounded quantity need not be stationary.
 - Mathlib: none.
@@ -11160,9 +11620,10 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "with minimization hence yielding the vacuum Einstein field equations"
 - Kind: derivation step
 - Topic: gravity and the Einstein equations
-- Concepts: EinsteinHilbertAction, EinsteinEquations
+- Concepts: EinsteinHilbertAction
+- Other concepts: EinsteinEquations
 - Readings:
-  1. Equations 231 and 232: the variation of ∫ √−g R with respect to g^ab is √−g (R_ab − R g_ab / 2), so stationarity gives R_ab − R g_ab / 2 = 0 : true (standard, up to boundary terms); hole for Lean (no Lorentzian manifolds or variational calculus on metrics).
+  1. Equations 231 and 232: the variation of ∫ √−g R with respect to g^ab is √−g (R_ab − R g_ab / 2), so stationarity gives R_ab − R g_ab / 2 = 0 : provable, true (standard, up to boundary terms); hole for Lean (no Lorentzian manifolds or variational calculus on metrics).
 - Mathlib: none.
 - Difficulty: research (needs mathematics not formalized anywhere; a hole)
 - Notes: "minimization": the Einstein-Hilbert action is not bounded below; the equations come from stationarity.
@@ -11185,9 +11646,10 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Therefore, by assuming that these topological obstructions obey an equation of state that forces Tab to take the following form in terms of the matter Lagrangian density [...] the minimization of the combined action hence yields the full (non-vacuum) Einstein field equations"
 - Kind: derivation step
 - Topic: gravity and the Einstein equations
-- Concepts: EinsteinEquations, TopologicalObstruction, EnergyMomentumTensor
+- Concepts: none
+- Other concepts: EinsteinEquations, TopologicalObstruction, EnergyMomentumTensor
 - Readings:
-  1. With T_ab = −(C_M / (8π √−g)) δS_M/δg^ab, stationarity of S_EH + C_M S_M gives R_ab − R g_ab / 2 = 8π T_ab (and with Λ, equation 242) : the variational algebra is standard; the identification of T_ab with fluxes of causal edges and of matter with "topological obstructions" is a hole (undefined notions).
+  1. With T_ab = −(C_M / (8π √−g)) δS_M/δg^ab, stationarity of S_EH + C_M S_M gives R_ab − R g_ab / 2 = 8π T_ab (and with Λ, equation 242) : hole ; the variational algebra is standard; the identification of T_ab with fluxes of causal edges and of matter with "topological obstructions" is a hole (undefined notions).
 - Mathlib: none.
 - Difficulty: research (needs mathematics not formalized anywhere; a hole)
 
@@ -11196,7 +11658,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the natural formulation of the Einstein field equations in Wolfram model systems is as a discrete Cauchy problem, in which the initial hypergraph defines the Cauchy initial data, and the hypergraph transformation rules define the time evolution dynamics"
 - Kind: definition
 - Topic: gravity and the Einstein equations
-- Concepts: Hypergraph, HypergraphRewritingRule, DiscreteCauchyProblem, MultiwaySystem
+- Concepts: Hypergraph, HypergraphRewritingRule, MultiwaySystem
+- Other concepts: DiscreteCauchyProblem
 - Readings:
   1. Determinism. Given a rule set, an initial hypergraph and a deterministic updating order (the generational order the paper uses), the sequence of states is a function of these data. Without an updating order, the multiway system is a function of the rule and the initial hypergraph : definitional ; this is how an evolution is defined.
   2. Initial-value analogy with constraints. The initial hypergraph is admissible Cauchy data (it satisfies some discrete Hamiltonian and momentum constraint) and the rules preserve that constraint : hole ; the source defines no discrete constraint on a hypergraph, so every hypergraph counts as "initial data". Stating constraint preservation needs the ADM constraints (eqs. 42, 43), and so curved Riemannian 3-manifolds, which Mathlib lacks.
@@ -11209,7 +11672,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "all constraint-related modes are damped whenever κ2 > −1 and κ1 > 0 [...] For instance, for the case κ2 = 0, the eigenvalues s have the form: [...] each with algebraic multiplicity two"
 - Kind: derivation step
 - Topic: gravity and the Einstein equations
-- Concepts: Z4Formulation, ConstraintDamping
+- Concepts: Z4Formulation
+- Other concepts: ConstraintDamping
 - Readings:
   1. Root location. Paraphrase of eq. 32, writing k1, k2 for the damping constants and w = |omega|: the plane-wave ansatz (eq. 31) reduces the (Z0, Zn) block of eq. 32 to the quartic P(s) = (s^2 + w^2 + k1(2 + k2)s)(s^2 + w^2 + k1 s) - k1^2 k2 w^2. The claim reads: for k1 > 0 and k2 > -1, every root has negative real part when w ≠ 0 : refutable ; P(0) = w^2(w^2 - k1^2 k2) is negative when k2 > 0 and w^2 < k1^2 k2, and P(s) -> +infinity, so there is a positive real root, a growing constraint mode. Witness: k1 = 1, k2 = 1, w = 1/2, where P(0) = -3/16, P(1) > 0 and the root is s ≈ 0.125. The Routh-Hurwitz conditions give the correct statement: for k1 > 0, all modes with w ≠ 0 are damped iff k2 > -1 and w^2 > k1^2 k2. So the claim holds for -1 < k2 ≤ 0 and fails at low frequency for every k2 > 0. I checked the roots numerically at several parameter values.
   2. The k2 = 0 spectrum (eq. 35). The claim reads: the four eigenvalues of the block are -k1 ± sqrt(k1^2 - w^2), each with multiplicity two : refutable ; at k2 = 0 the quartic factors as (s^2 + 2 k1 s + w^2)(s^2 + k1 s + w^2), so its roots are -k1 ± sqrt(k1^2 - w^2), each once, and -k1/2 ± sqrt(k1^2/4 - w^2). Witness: k1 = 1, w = 1/2 gives simple roots -1 ± sqrt(3)/2 and a double root -1/2. The conclusion that every mode with w ≠ 0 is damped does hold at k2 = 0.
@@ -11224,7 +11688,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "By rewriting the spatial coordinates on the hypergraph between the t and t + ∆t hypersurfaces in accordance with the scheme: [...] for the family of discrete gauge variables β i , we thus obtain a discrete form the spacetime line element for the (3 + 1) ADM decomposition of the metric"
 - Kind: derivation step
 - Topic: gravity and the Einstein equations
-- Concepts: DiscreteADMDecomposition, DiscreteLapse, DiscreteShift
+- Concepts: DiscreteLapse
+- Other concepts: DiscreteADMDecomposition, DiscreteShift
 - Readings:
   1. The algebra of eqs. 334 to 336 (paraphrase). With γ symmetric and β_i = γ_ij β^j: -α^2 Δt^2 + γ_ij (Δx^i + β^i Δt)(Δx^j + β^j Δt) = (-α^2 + β^i β_i) Δt^2 + 2 β_i Δx^i Δt + γ_ij Δx^i Δx^j : provable ; a polynomial identity over finite sums.
   2. Eq. 335 as printed, x^i(t + Δt) = x^i(t) - β^i(t), with no factor Δt : refutable as stated ; eq. 336 follows only with the shift multiplied by Δt (or with Δt = 1). A typo.
@@ -11238,7 +11703,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "then the expectation value of the discrete action S (4) will converge to the continuum Einstein-Hilbert action SEH (g) on the manifold (M, g) in the continuum limit ρc → ∞"
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: BenincasaDowkerAction, PoissonSprinkling, EinsteinHilbertAction, ContinuumLimit
+- Concepts: BenincasaDowkerAction, PoissonSprinkling, EinsteinHilbertAction
+- Other concepts: ContinuumLimit
 - Readings:
   1. The expected Benincasa-Dowker action of a Poisson sprinkling of density ρc into (M, g) converges to the Einstein-Hilbert action as ρc -> ∞ : open ; the source itself conditions it on zero surface terms and on vanishing contributions from beyond the normal neighborhood, citing numerical evidence (Cunningham), so it is a conjecture of causal set theory. Stating it formally needs Lorentzian manifolds and Poisson point processes on them (a hole).
 - Mathlib: ProbabilityTheory.poissonPMF, ProbabilityTheory.poissonMeasure (Lean Finder; on ℕ only); no point processes on manifolds; nothing Lorentzian
@@ -11250,7 +11716,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "by selecting a hypergraph transformation rule that provably satisfies the Einstein field equations in the continuum limit, which can in turn be done by locating rules which satisfy weak ergodicity and asymptotic dimension preservation (which have previously been shown to yield extremization of the discrete Einstein-Hilbert action)"
 - Kind: implication
 - Topic: gravity and the Einstein equations
-- Concepts: WeakErgodicity, AsymptoticDimensionPreservation, EinsteinFieldEquations, ContinuumLimit
+- Concepts: WeakErgodicity, AsymptoticDimensionPreservation
+- Other concepts: EinsteinFieldEquations, ContinuumLimit
 - Readings:
   1. A hypergraph rule whose evolution is weakly ergodic and asymptotically dimension preserving has a continuum limit satisfying the vacuum Einstein equations : hole ; neither hypothesis is defined precisely here or in Gorard2303.07282 (PDF page 83 glosses them), and the conclusion needs Lorentzian manifolds and continuum limits of graphs.
   2. The inference "the dimension converges to a finite value, therefore the discrete Einstein-Hilbert action is extremized" : open, and unsupported ; no variational argument connects a dimension hypothesis to a stationarity condition. Gorard2303.07282 states it the same way: "then it follows that the discrete Einstein-Hilbert action must be extremized in this limit" (part of a verified quote, FOUND PDF pages 83).
@@ -11263,7 +11730,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "These comparisons show that the discrete spacetimes produced by numerical solution of the CCZ4 equations and the discrete spacetimes produced by pure Wolfram model evolution are asymptotically equivalent (i.e. they yield the same sets of Lorentzian manifolds in the continuum limit)"
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: ContinuumLimit, DiscreteCauchyProblem, LorentzianManifold
+- Concepts: none
+- Other concepts: ContinuumLimit, DiscreteCauchyProblem, LorentzianManifold
 - Readings:
   1. The hypergraph sequences produced by the CCZ4 finite-difference code and by pure Wolfram model evolution converge to the same Lorentzian manifolds : hole ; the evidence is numerical: approximately second-order convergence of the Hamiltonian constraint residual for 100 to 1600 vertices (Tables 6 and 7). Convergence of hypergraph sequences to a Lorentzian manifold is never defined. A formal statement needs continuum limits and Lorentzian geometry.
 - Mathlib: none
@@ -11280,7 +11748,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
   1. Candidate discrete statement (mine; the source states none). Let G be the causal graph of an evolution, a past-finite DAG. Suppose G has an infinite discrete Cauchy surface S, the analog of global hyperbolicity with a non-compact Cauchy surface (Gorard2102.09363, eqs. 331 and 332). Suppose G satisfies a discrete null energy condition and contains a discrete trapped set T. Then G has a sink : open, with undefined hypotheses ; the Cauchy surface and its infiniteness are well defined on a causal graph, but the sources define neither a discrete energy condition nor a discrete trapped surface. On energy conditions: "there has as of yet been no systematic investigation of discrete analogs of standard general relativistic energy conditions" (FOUND PDF pages 6). On trapped surfaces: "no appropriate translation is known" (TrappedSurfaceDefinition). The paper claims no answer: "Though we do not claim to be able to answer this question with any generality as of yet" (FOUND PDF pages 5).
   2. A provable discrete core, using the incompleteness of DiscreteGeodesicIncompleteness: if some nonempty set of events T has a finite causal future J+(T), then G has a sink : provable ; a maximal element of the finite nonempty set J+(T) has no out-neighbour, since its successors would lie in J+(T). So any "trapped" condition that bounds the future of T gives future incompleteness by finite combinatorics, with no analog of focusing needed.
   3. Past version (Hawking analog): every causal graph of an evolution from an initial hypergraph is past incomplete : provable, and trivial ; see DiscreteGeodesicIncompleteness, reading 2.
-  4. Whether the continuum theorem being imitated is stated correctly : see PenroseSingularityTheoremAsStated.
+  4. Whether the continuum theorem being imitated is stated correctly : refutable ; see PenroseSingularityTheoremAsStated, reading 1.
 - Mathlib: Finset.exists_maximal (confirmed), Set.Finite, IsAntichain, Digraph
 - Difficulty: low (readings 2 and 3); open, with undefined terms (reading 1)
 - Notes: Both ends of the paper frame the theorem as future work. On PDF page 2: "they nevertheless offer hope that a more general, perhaps ultimately “Penrose-like”, singularity theorem may be provable in the discrete spacetime case too" (FOUND PDF pages 2). On PDF page 99: "it might conceivably be possible to formulate a more global topological theorem regarding geodesic incompleteness in generic Wolfram model systems, in a similar style to Penrose’s original 1964 singularity theorem" (FOUND PDF pages 99). Penrose's proof needs the boundary of J+(T) to be a topological hypersurface that projects onto the Cauchy surface. A DAG has no such topology, so reading 1 needs a new proof, not a translation.
@@ -11290,7 +11758,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "for others, such as the definition of a trapped null surface, no appropriate translation is known for the general discrete case due to a lack of a priori coordinate information [...] a trapped null/timelike surface (i.e. a compact, spacelike surface at which all outward-pointing null/timelike geodesics become convergent)"
 - Kind: definition
 - Topic: gravity and the Einstein equations
-- Concepts: TrappedSurface, NullGeodesicCongruence
+- Concepts: TrappedSurface
+- Other concepts: NullGeodesicCongruence
 - Readings:
   1. The continuum definition as written: a compact spacelike surface on which all outward-pointing null (or timelike) geodesics converge : definitional, ill-formed ; Penrose's closed trapped surface is a compact spacelike 2-surface on which both future-directed null normal congruences, ingoing and outgoing, have negative expansion. Requiring only the outgoing family defines an outer trapped surface, and a "trapped timelike surface" is not a standard notion. Formalizing either needs Lorentzian manifolds (a hole).
   2. A discrete definition : open ; the source says no translation is known, and suggests a route "though equivalent descriptions in terms of cross-sectional areas of null congruences may be more amenable to immediate discretization" (FOUND PDF pages 6).
@@ -11303,7 +11772,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Penrose proceeded to prove that, so long as the spacetime is globally hyperbolic (and thus admits a foliation into non-overlapping spacelike hypersurfaces) and the matter distribution obeys either the null energy condition [...] or the strong energy condition [...] the resulting spacetime is necessarily geodesically incomplete"
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: GeodesicIncompleteness, GlobalHyperbolicity, TrappedSurface, NullEnergyCondition, StrongEnergyCondition
+- Concepts: GeodesicIncompleteness, TrappedSurface, NullEnergyCondition, StrongEnergyCondition
+- Other concepts: GlobalHyperbolicity
 - Readings:
   1. As stated: global hyperbolicity, plus the null or strong energy condition, plus a trapped surface (assumed in the preceding sentence), implies geodesic incompleteness : refutable in the continuum ; de Sitter space is globally hyperbolic with compact Cauchy surface S^3, satisfies the null energy condition (its stress-energy is proportional to the metric), contains closed trapped surfaces, and is geodesically complete. Penrose's 1965 theorem also requires a non-compact Cauchy surface, which the statement omits. A formal refutation needs Lorentzian manifolds (a hole for formalization).
   2. Penrose's theorem with the non-compact Cauchy surface and the null convergence condition : hole ; true, but needs Lorentzian geometry, which Mathlib lacks.
@@ -11316,7 +11786,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Such energy conditions would naturally be satisfied by any perfect fluid distribution with non-negative density and pressure [...] in which the dominant energy condition must assumed [...] for a perfect fluid, this corresponds to the density being at least as large as the absolute value of the pressure"
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: NullEnergyCondition, StrongEnergyCondition, DominantEnergyCondition, PerfectFluid
+- Concepts: NullEnergyCondition, StrongEnergyCondition, DominantEnergyCondition
+- Other concepts: PerfectFluid
 - Readings:
   1. Pointwise, on Minkowski space (ℝ^4 with η = diag(-1, 1, 1, 1)), with T = (ρ + p) u⊗u + p η for a unit timelike u. The null energy condition holds iff ρ + p ≥ 0. The strong energy condition ((T - (1/2)(tr T) η)(X, X) ≥ 0 for timelike X) holds iff ρ + p ≥ 0 and ρ + 3p ≥ 0. So ρ, p ≥ 0 gives both : provable ; finite-dimensional linear algebra: T(k, k) = (ρ + p) η(u, k)^2 for null k, and (T - (1/2)(tr T) η)(u, u) = (ρ + 3p)/2.
   2. The dominant energy condition holds iff ρ ≥ |p| for a perfect fluid : provable ; the same setting.
@@ -11329,7 +11800,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "By the Einstein field equations, the non-negativity of the Raychaudhuri scalar [...] is equivalent to the satisfaction of the null energy condition"
 - Kind: equivalence
 - Topic: gravity and the Einstein equations
-- Concepts: RaychaudhuriScalar, NullEnergyCondition, EinsteinFieldEquations
+- Concepts: RaychaudhuriScalar, NullEnergyCondition
+- Other concepts: EinsteinFieldEquations
 - Readings:
   1. Pointwise: if R_μν - (1/2) R g_μν = 8π T_μν (with or without a cosmological term) and X is null, then R_μν X^μ X^ν = 8π T_μν X^μ X^ν, so one is non-negative iff the other is : provable ; g(X, X) = 0 removes the trace terms. Linear algebra on one tangent space.
   2. For timelike X, the corresponding equivalence is with the strong energy condition, not the null one : provable ; R(X, X) = 8π (T - (1/2)(tr T) g)(X, X).
@@ -11342,7 +11814,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "then it will continue to converge for as long as the Raychaudhuri scalar is non-negative [...] these imply that the null geodesic congruence will “collapse” to have zero volume within some finite value of the affine parameter λ: a crucial lemma known as the focusing theorem"
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: FocusingTheorem, RaychaudhuriEquation, GeodesicCongruence
+- Concepts: GeodesicCongruence
+- Other concepts: FocusingTheorem, RaychaudhuriEquation
 - Readings:
   1. The ODE core: if θ is differentiable on [0, L] with θ' ≤ -θ^2/2 (the null Raychaudhuri equation with zero twist, any shear and R(X, X) ≥ 0) and θ(0) = θ0 < 0, then L < 2/|θ0| : provable ; θ is non-increasing and so negative. Then (1/θ)' = -θ'/θ^2 ≥ 1/2, so 1/θ(L) ≥ 1/θ0 + L/2, and 1/θ(L) < 0 forces L < -2/θ0.
   2. Geometric focusing: a twist-free null congruence with negative initial expansion has a conjugate point within affine parameter 2/|θ0| : hole ; needs Lorentzian geometry, Jacobi fields and the Raychaudhuri equation.
@@ -11356,7 +11829,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "it is far from obvious that singularities are even a well-defined concept in a (finite) discrete spacetime model, since if the number of gravitational degrees of freedom is necessarily finite, then all components and projections of discrete metric and curvature tensors will also be finite"
 - Kind: implication
 - Topic: gravity and the Einstein equations
-- Concepts: DiscreteCurvature, Singularity
+- Concepts: none
+- Other concepts: DiscreteCurvature, Singularity
 - Readings:
   1. On a finite causal graph or hypergraph, every real-valued discrete curvature (Ollivier-Ricci, Benincasa-Dowker) is bounded : provable ; any real function on a finite set is bounded. So curvature blow-up cannot signal a singularity in a finite discrete spacetime.
   2. The inference that singularities are therefore not well defined in finite discrete models : refutable ; incompleteness is a well-defined structural notion on causal graphs, and the paper adopts it a page later (DiscreteGeodesicIncompleteness). Under it every finite model is singular, the opposite extreme.
@@ -11369,7 +11843,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The main result presented within this article is that, for a massive scalar field “bubble collapse” problem obeying one of two approximate spatial symmetries, when formulated and discretized as a Wolfram model evolution problem, the resulting discrete spacetime converges to one of two standard black hole spacetimes (namely either Schwarzschild or extremal Kerr)"
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: GravitationalCollapse, ContinuumLimit, ScalarField
+- Concepts: none
+- Other concepts: GravitationalCollapse, ContinuumLimit, ScalarField
 - Readings:
   1. Continuum statement: an approximately spherically symmetric massive scalar field bubble collapses to Schwarzschild, and an approximately axially symmetric one to extremal Kerr, stably under perturbations of discretization size : hole ; needs Lorentzian geometry and PDE theory. The analysis is WKB-asymptotic and numerical, so "rigorous" in the abstract (PDF page 2) overstates it.
   2. The axially symmetric half as a generic outcome : refutable on physical grounds, not formally ; by continuity from the spherical case, a slowly rotating collapse should end in a sub-extremal Kerr black hole (a < M). The Neugebauer-Meinel disk sequence the paper follows reaches extremal Kerr only in its limit, "On the other hand, the extremal Kerr black hole limit is recovered as µ → µ0 ≈ 4.63" (FOUND PDF pages 65). That is the endpoint of a one-parameter family, not the outcome of every axisymmetric collapse.
@@ -11383,7 +11858,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Thus, any Wolfram model rule which is causal invariant, weakly ergodic and asymptotically dimension preserving will be consistent with the Einstein field equations in the continuum limit."
 - Kind: implication
 - Topic: gravity and the Einstein equations
-- Concepts: CausalInvariance, WeakErgodicity, AsymptoticDimensionPreservation, EinsteinFieldEquations
+- Concepts: CausalInvariance, WeakErgodicity, AsymptoticDimensionPreservation
+- Other concepts: EinsteinFieldEquations
 - Readings:
   1. The implication as stated : hole ; the hypotheses are informal and the conclusion needs Lorentzian manifolds and continuum limits. Weak ergodicity is glossed as "the net flux of causal edges through any given hypersurface in the causal graph eventually converges to zero" (part of a verified quote, FOUND PDF pages 83). In a DAG every edge crosses a Cauchy surface in the same direction, so the "net flux" is the number of crossing edges, which typically grows. Asymptotic dimension preservation is glossed as "the dimension of the limiting hypergraph converges to some fixed, finite value" (FOUND PDF pages 83).
   2. The step "dimension preserving, hence the action is extremized" : open, and unsupported ; see WeakErgodicityAndDimensionPreservationImplyEinstein, reading 2.
@@ -11396,7 +11872,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "and tµ is any non-vanishing null vector field (this effectively translates to a weak constraint on the permitted choices of ADM gauge conditions), then the surface in phase space on which the constraint equations Zµ = 0 are satisfied will provably form a set of attractor solutions for the corresponding λ-system, thus guaranteeing symmetric hyperbolicity of the (constrained) evolution equations"
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: Z4Formulation, ConstraintDamping
+- Concepts: Z4Formulation
+- Other concepts: ConstraintDamping
 - Readings:
   1. t is a null vector field : refutable against its own source ; Gorard2102.09363 states the same damped equations "for real constants κ1 ≥ 0 and κ2 , and for a non-vanishing timelike vector field" (FOUND PDF pages 8) and then sets t = n, the unit normal, which is timelike. This paper also calls the unit normal null: "the futurepointing (null) unit normal vector n to the spacelike hypersurfaces" (FOUND PDF pages 9), although n·n = -1.
   2. The constraint surface Z = 0 is an attractor : refutable for κ2 > 0 in the linearized analysis ; see Z4ConstraintDampingSpectrum, reading 1.
@@ -11410,7 +11887,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The finite-difference stencils for second derivatives (both for derivatives purely in x, and for mixed derivatives in x and y) can be deduced by applying the first derivative stencils sequentially, in any order"
 - Kind: derivation step
 - Topic: gravity and the Einstein equations
-- Concepts: FiniteDifferenceStencil
+- Concepts: none
+- Other concepts: FiniteDifferenceStencil
 - Readings:
   1. Pure second derivative: applying the fourth-order centered first-derivative stencil (eq. 59, coefficients (1, -8, 0, 8, -1)/(12h) at offsets -2 to 2) twice yields eq. 62, (-1, 16, -30, 16, -1)/(12h^2) : refutable ; the composition is the 9-point stencil (1, -16, 64, 16, -130, 16, 64, -16, 1)/(144h^2) at offsets -4 to 4 (exact computation over ℚ). Both are fourth-order approximations of f'', but they are different stencils.
   2. Mixed derivative: applying the x and y stencils in either order yields eq. 63 : provable ; operators on different indices compose to the tensor product of their coefficient vectors, and they commute.
@@ -11423,7 +11901,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "yielding the desired breakdown of the WKB approximation on the interior of the [...] event horizon [...] Thus, any constant configuration of a massive scalar field [...] with total ADM mass M , must collapse to form a black hole whenever this inequality is satisfied"
 - Kind: derivation step
 - Topic: gravity and the Einstein equations
-- Concepts: WKBApproximation, EventHorizon, GravitationalCollapse
+- Concepts: EventHorizon
+- Other concepts: WKBApproximation, GravitationalCollapse
 - Readings:
   1. The algebra of eqs. 180 to 182 and the unnumbered inequality that follows (paraphrase). Take λ > 2M > 0, µ > 0 and T = tan(η*/2) > 0 with T(1 + T^2) = (µ/3) sqrt(λ^3/(2M)). Then T > sqrt(λ/(2M) - 1) iff µM > (3/2) sqrt(1 - 2M/λ) : provable ; T maps to T + T^3 strictly increasingly on [0, ∞), and T0 = sqrt(λ/(2M) - 1) gives T0(1 + T0^2) = (λ/(2M)) T0. I re-derived the stated inequality.
   2. Every such configuration "must collapse to form a black hole whenever this inequality is satisfied" : hole, and a non sequitur ; the inequality says where the WKB approximation breaks down relative to the horizon, not whether collapse happens, which needs the Einstein-Klein-Gordon dynamics. Eq. 183, printed lim_{λ->∞}[µM] > 3/2, is meant as the large-λ form µM > 3/2.
@@ -11436,7 +11915,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But recall that while the flux of causal edges through spacelike surfaces corresponds to energy, the flux of causal edges through timelike surfaces corresponds to momentum."
 - Kind: definition
 - Topic: gravity and the Einstein equations
-- Concepts: CausalEdgeFlux, Energy, Momentum, Foliation, CausalGraph
+- Concepts: CausalEdgeFlux, Foliation, CausalGraph
+- Other concepts: Energy, Momentum
 - Readings:
   1. For a cut of the causal graph (a down-closed set of events), the energy crossing it is the number of causal edges from inside to outside; momentum likewise for a timelike cut : definitional ; finite counting once "spacelike surface" is a down-closed set and "timelike surface" is given (the latter needs a notion of spatial region, not defined in the bulletin).
   2. These counts behave as relativistic energy and momentum (conserved, a 4-vector in the continuum limit) : hole ; needs continuum limits of causal graphs and Lorentzian geometry, absent from Mathlib.
@@ -11449,7 +11929,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "This theorem is known to apply in any number of dimensions (with codimension-2 trapped hypersurfaces)."
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: PenroseSingularityTheorem, TrappedSurface, LorentzianManifold
+- Concepts: TrappedSurface
+- Other concepts: PenroseSingularityTheorem, LorentzianManifold
 - Readings:
   1. Penrose's singularity theorem (a globally hyperbolic spacetime with a non-compact Cauchy surface, the null energy condition and a closed trapped surface of codimension 2 is null geodesically incomplete) holds in every spacetime dimension n >= 3 : hole ; the statement is standard in the general relativity literature, but Lorentzian manifolds, geodesic completeness, Cauchy surfaces and trapped surfaces are not in Mathlib.
 - Mathlib: searched in spirit only, nothing expected (no Lorentzian geometry)
@@ -11461,7 +11942,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But while the Einstein equations support the formation of event horizons and causal disconnection, they do not support “forming a new universe” with its own topologically distinct disconnected manifold."
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: LorentzianManifold, TopologyChange, EinsteinEquations
+- Concepts: none
+- Other concepts: LorentzianManifold, TopologyChange, EinsteinEquations
 - Readings:
   1. In general relativity the spacetime manifold is fixed in advance, so its topology does not change dynamically : definitional ; true by the setup of the theory.
   2. No solution of the Einstein equations has spatial slices whose topology changes from connected to disconnected : hole ; a topology-change statement of the kind proved by Geroch (it needs closed timelike curves or a failure of time orientability for compact regions); Lorentzian manifolds and Cauchy surfaces are not in Mathlib.
@@ -11474,7 +11956,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "An important result is that (subject to various assumptions) there is a continuum limit in which the emergent spacetime follows Einstein’s equations from general relativity."
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: ContinuumLimit, CausalGraph, EinsteinEquations
+- Concepts: CausalGraph
+- Other concepts: ContinuumLimit, EinsteinEquations
 - Readings:
   1. Under the assumptions of Gorard 2004.14810 and the Technical Introduction, the large-scale limit of causal graphs satisfies the Einstein field equations : hole ; needs continuum limits of graph sequences, Ricci curvature of the limit and Lorentzian manifolds, none in Mathlib. The derivation belongs to those sources.
 - Mathlib: not searched
@@ -11486,7 +11969,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we can infer that a generalization of the Einstein field equations should hold within this space of all possible mathematical proofs"
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: ProofSpace, AbstractionTensor, EinsteinEquations
+- Concepts: none
+- Other concepts: ProofSpace, AbstractionTensor, EinsteinEquations
 - Readings:
   1. A relation between "abstraction density" (causal edges between lemmas) and "critical pair lemma density" holds in proof space : hole ; neither side is defined as a tensor, there is no metric, and the bulletin's next steps list this as an empirical study to be done.
 - Mathlib: not searched.
@@ -11497,7 +11981,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "as I proved formally in the context of our models, the most general set of constraints needed to guarantee this limit correspond exactly to the Einstein field equations of ordinary general relativity"
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: CausalGraph, ContinuumLimit, LorentzianManifold, EinsteinEquations
+- Concepts: CausalGraph
+- Other concepts: ContinuumLimit, LorentzianManifold, EinsteinEquations
 - Readings:
   1. The constraints that make large causal graphs limit to a Lorentzian manifold are exactly the Einstein equations : hole ; needs continuum limits of graph sequences and Lorentzian geometry, neither in Mathlib; the derivation referred to is Gorard's arXiv 2004.14810, catalogued separately.
 - Mathlib: not searched.
@@ -11508,7 +11993,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "they'll perceive average behavior that's simple enough to describe mathematically, and specifically to describe as following Einstein's equations from general relativity [...] And the key point is that this is in a sense a generic result (a bit like the gas laws in thermodynamics) that's independent of the details of the underlying rule."
 - Kind: implication
 - Topic: gravity and the Einstein equations
-- Concepts: CausalGraph, ContinuumLimit, EinsteinEquations, Foliation
+- Concepts: CausalGraph, Foliation
+- Other concepts: ContinuumLimit, EinsteinEquations
 - Readings:
   1. For every hypergraph rule, the large-scale limit of its causal graph satisfies the vacuum Einstein equations : refutable ; a rule with no large-scale limit is a witness, e.g. {{x,y}} -> {} (each event deletes an edge), whose evolution terminates on any finite hypergraph, so there is no large universe to perceive. The essay's preceding "With a variety of caveats" signals that this reading is not intended.
   2. For every rule whose evolution has a manifold-like limit (finite growth dimension, causal invariance in the graph reading, suitable curvature limits), the limit satisfies the Einstein equations : hole ; needs a definition of the continuum limit of a sequence of causal graphs, Lorentzian manifolds and Ricci curvature of them, none of which Mathlib has; this is Gorard's derivation (arXiv 2004.14810), catalogued by the papers reader.
@@ -11520,7 +12006,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "at a coarse-grained level there are much simpler ("bulk") laws of behavior that one can identify. And the remarkable thing is that these turn out to be exactly general relativity and quantum mechanics"
 - Kind: theorem-like
 - Topic: gravity and the Einstein equations
-- Concepts: Hypergraph, MultiwaySystem, CausalGraph, ContinuumLimit, Observer
+- Concepts: Hypergraph, MultiwaySystem, CausalGraph, Observer
+- Other concepts: ContinuumLimit
 - Readings:
   1. For hypergraph rewriting rules (causal invariant, with suitable growth), the continuum limit of the causal graph is a Lorentzian manifold satisfying the Einstein equations, and the limit of the multiway system is quantum mechanics : hole ; stated as fact here with no argument. Needs a defined continuum limit of graph sequences to Lorentzian manifolds, the Einstein equations on such limits, and a Hilbert space structure on multiway branches; Mathlib has none of these.
 - Mathlib: not searched (no Lorentzian manifolds or graph limits in Mathlib)
@@ -11532,7 +12019,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "This puts a constraint on the growth rates of our light cone volumes, and when one works everything out, it implies that the following equation must hold"
 - Kind: derivation step
 - Topic: gravity and the Einstein equations
-- Concepts: CausalGraph, LightCone, RicciTensor, EnergyMomentumTensor, ContinuumLimit
+- Concepts: CausalGraph, LightCone, RicciTensor
+- Other concepts: EnergyMomentumTensor, ContinuumLimit
 - Readings:
   1. Derivation step: the volume of a light cone of the causal graph, followed for t steps, grows like t^(d+1) (1 - (1/6) t^i t^j R_ij + ...) with t^i timelike vectors (paraphrase of the image formula; the essay calls it "roughly" the expression) : hole ; in Lorentzian geometry it is a known kind of expansion for small causal regions, but Mathlib has no pseudo-Riemannian or Lorentzian metric, no causal structure, no Ricci tensor; and the step from causal graphs to such a manifold is the undefined continuum limit.
   2. In the limit of a large causal graph, requiring that the light cone volumes have the d-dimensional growth with their energy-momentum contribution forces R_mu nu - (1/2) R g_mu nu = sigma T_mu nu (paraphrase of the image formula; no cosmological term; sigma a constant) : hole ; needs (a) a continuum limit of causal graphs to Lorentzian manifolds, (b) the energy-momentum tensor as the limit density of "additional" causal edges, (c) the precise growth constraint. None is defined in the essay or in Mathlib.
@@ -11561,7 +12049,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we can use distance between states in multiway space, and computing this in terms of the vectors [...] the expected Hilbert space norm [122][123] appears"
 - Kind: derivation step
 - Topic: quantum mechanics
-- Concepts: BranchialDistance, HilbertSpace, FubiniStudyMetric
+- Concepts: BranchialDistance, FubiniStudyMetric
+- Other concepts: HilbertSpace
 - Readings:
   1. Paraphrase of the formula images (quantum-formalism_none_3 and _none_4): with xi_i = (t_i, b_i), (xi_1 - xi_2)^2 = xi_1^2 + xi_2^2 - 2 xi_1 . xi_2. In a real inner product space : provable ; it is `norm_sub_sq_real`, true of any vectors and saying nothing about multiway systems.
   2. Branchial graph distance is the restriction of a Hilbert space distance (isometric embedding) : refutable in general ; the 4-cycle metric is not isometrically embeddable in any Hilbert space (each of the two opposite pairs would need both other vertices as its midpoint), and neither is the claw K(1,3); a finite search for a multiway system with such a branchial slice would complete the witness.
@@ -11575,7 +12064,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we can expect transition amplitudes to have the basic form e^(i H t)[dash]in agreement with the result from quantum mechanics."
 - Kind: derivation step
 - Topic: quantum mechanics
-- Concepts: TransitionAmplitude, Hamiltonian, CausalEdgeFlux
+- Concepts: CausalEdgeFlux
+- Other concepts: TransitionAmplitude, Hamiltonian
 - Readings:
   1. The turning angle of a multiway path is proportional to energy times time : hole ; "turning angle" is never defined for a graph path, and energy is the flux identification; no mathematical statement to prove.
 - Mathlib: not searched
@@ -11586,7 +12076,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we suppose that the Lagrangian density ℒ corresponds to the total flux in all directions (or, in other words, the divergence) of causal edges at each point in multiway space."
 - Kind: definition
 - Topic: quantum mechanics
-- Concepts: LagrangianDensity, CausalEdgeFlux, MultiwayCausalGraph
+- Concepts: CausalEdgeFlux, MultiwayCausalGraph
+- Other concepts: LagrangianDensity
 - Readings:
   1. A discrete definition: L(v) = in-degree plus out-degree (or out minus in) of a node of the multiway causal graph : definitional ; the source does not say which; "divergence" suggests out minus in, which sums to zero over a closed region (provable, low) and so cannot be a nonnegative density.
   2. As the physical Lagrangian : hole.
@@ -11598,7 +12089,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "And this will give us something of the form e^(i S), where S is the action. But this is exactly what we see in the standard path integral formulation of quantum mechanics"
 - Kind: derivation step
 - Topic: quantum mechanics
-- Concepts: PathIntegral, Action, MultiwayGraph
+- Concepts: MultiwayGraph
+- Other concepts: PathIntegral, Action
 - Readings:
   1. Sums over multiway paths weighted by e^(i S(path)), S the sum of a local Lagrangian along the path, converge in a limit to the Feynman path integral : hole ; the path integral itself has no general rigorous definition, Mathlib has none, and the discrete weights are not defined in the source.
   2. On a finite multiway graph, the sum over paths of products of edge phases is a matrix entry of a product of transfer matrices : provable ; a finite identity (sum over paths = matrix power entry), the discrete skeleton any reading would rest on.
@@ -11611,7 +12103,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "one might imagine that a natural norm which allows the contributions of t, x and b components to be appropriately distinguished would be t² [dash] x² + i b²."
 - Kind: definition
 - Topic: quantum mechanics
-- Concepts: MultiwayCausalSpace
+- Concepts: none
+- Other concepts: MultiwayCausalSpace
 - Readings:
   1. q(t, x, b) = t^2 - x^2 + i b^2 is a norm : refutable ; it is complex-valued; q(1, 1, 0) = 0 for a nonzero vector and q(0, 1, 0) = -1 < 0.
   2. q as a complex-valued quadratic form on R^3 : definitional ; well-formed, but not a norm or a metric.
@@ -11623,7 +12116,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In effect, we can represent this by saying that O₁ and O₂ commute"
 - Kind: equivalence
 - Topic: quantum mechanics
-- Concepts: Operator, Commutator, BranchPair
+- Concepts: BranchPair
+- Other concepts: Operator, Commutator
 - Readings:
   1. Linear reading: O_i is the linear operator on the free vector space over strings sending s to the sum of its one-step O_i-successors (one term per position); [O1, O2] = O1 O2 - O2 O1 = 0 : refutable ; at ABA, O2 O1 |ABA> = O2 |ABAA> = |ABABA>, while O1 O2 |ABA> = O1 |ABAB> = |ABAAB> + |ABABA>, so [O1, O2] |ABA> = plus or minus |ABAAB>, which is nonzero. Leftmost-occurrence operators fail too (ABAAB against ABABA).
   2. Relational reading: "commute" means the branch pair (O1 s, O2 s) is joinable : provable ; it is ABtoABABranchPairResolves; then "commute" is a name for local confluence at s, not an operator identity.
@@ -11636,7 +12130,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the rate at which they turn in multiway space will be proportional to the rate at which events happen, or in other words, to energy[dash]yielding the standard E ∝ ω proportionality between particle energy and wave frequency."
 - Kind: derivation step
 - Topic: quantum mechanics
-- Concepts: Energy, CausalEdgeFlux, MultiwayGraph
+- Concepts: CausalEdgeFlux, MultiwayGraph
+- Other concepts: Energy
 - Readings:
   1. E proportional to omega from the turning rate of geodesic bundles : hole ; "turning" and "geodesic bundle" in a multiway graph are undefined.
 - Mathlib: not searched
@@ -11647,7 +12142,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the result of this will be to produce an O(1/Δ x) spread in the multiway causal graph, which then leads to an O(1/Δ x) uncertainty in the measurement of momentum."
 - Kind: derivation step
 - Topic: quantum mechanics
-- Concepts: UncertaintyPrinciple, MultiwayCausalGraph
+- Concepts: MultiwayCausalGraph
+- Other concepts: UncertaintyPrinciple
 - Readings:
   1. Delta x Delta p bounded below via a count of branching events : hole ; a heuristic; neither the spread nor the uncertainty is defined. The Robertson inequality for operators on a Hilbert space is provable in Mathlib terms, but no map from multiway systems to such operators is given.
 - Mathlib: not searched
@@ -11659,7 +12155,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the operators corresponding to position and momentum must generate events that correspond to moving at different angles; as a result the operators do not commute."
 - Kind: implication
 - Topic: quantum mechanics
-- Concepts: Operator, Commutator, MultiwayCausalGraph
+- Concepts: MultiwayCausalGraph
+- Other concepts: Operator, Commutator
 - Readings:
   1. Non-commutation from different angles in multiway causal space : hole ; neither the operators nor the angles are defined.
 - Mathlib: not searched
@@ -11670,7 +12167,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In effect, ℏ sets a scale for measured energies, but ℏ/Ξ sets a scale for energies of individual causal edges in the multiway causal graph."
 - Kind: definition
 - Topic: quantum mechanics
-- Concepts: ElementaryEnergy, BranchialStateCount
+- Concepts: BranchialStateCount
+- Other concepts: ElementaryEnergy
 - Readings:
   1. Paraphrase of the formula (click-to-copy file units-and-scales-incell-3): Ebar Xi = hbar/Tbar, with Xi the number of states in the current branchial slice : definitional ; a modelling assumption, not derived.
 - Mathlib: not searched
@@ -11681,7 +12179,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "where W is the product log function [138] that solves w e^(w) = z."
 - Kind: derivation step
 - Topic: quantum mechanics
-- Concepts: BranchialStateCount, LambertW
+- Concepts: BranchialStateCount
+- Other concepts: LambertW
 - Readings:
   1. Paraphrase of the formulas (click-to-copy files units-and-scales-incell-7 to -11): Xi = kappa^(t_H/(Xi Tbar)) becomes, with Tbar = t_P/sqrt(Xi) and sigma = t_H/t_P, Xi = kappa^(sigma/sqrt(Xi)); for sigma > 0 and kappa > 1 its unique positive solution is Xi = exp(2 W(sigma log(kappa)/2)), asymptotic to (sigma log kappa)^2/(4 log^2(sigma log(kappa)/2)) : provable ; with u = sqrt(Xi) the equation is u log u = sigma log(kappa)/2, i.e. log u = W(...); uniqueness because u log u is increasing for u >= 1. Needs a definition of the principal Lambert W branch.
   2. Same section, verified: "If κ = 1, then we would have Ξ = 1, and for κ extremely close to 1, Ξ ≈ 1 + σ (κ [dash] 1) + ..." : provable ; kappa = 1 gives Xi = 1, and the first-order expansion holds only while sigma (kappa - 1) is small.
@@ -11706,7 +12205,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "it seems better to quote it in terms of the energy associated with edges in the causal graph, in which case the result based on our estimates is"
 - Kind: derivation step
 - Topic: quantum mechanics
-- Concepts: MaximumEntanglementSpeed, ElementaryEnergy, ElementaryTime
+- Concepts: MaximumEntanglementSpeed, ElementaryTime
+- Other concepts: ElementaryEnergy
 - Readings:
   1. Paraphrase of the formula (click-to-copy file units-and-scales-incell-14): zeta = Ebar/Tbar, about 10^62 GeV/s, 10^52 W, 10^5 solar masses per second. Since Ebar = E_P/sqrt(Xi) and Tbar = t_P/sqrt(Xi), zeta = E_P/t_P = c^5/G exactly, independent of Xi : provable ; algebra; numerically 3.6e52 W, 2.3e62 GeV/s, 2.0e5 solar masses per second, matching the source.
   2. That this is a physical maximum rate of entanglement : hole.
@@ -11719,7 +12219,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Our estimates indicate that the mass of the electron is > 10³⁶ times the quantized unit of mass"
 - Kind: property of a system
 - Topic: quantum mechanics
-- Concepts: ElementaryEnergy, RestMass
+- Concepts: none
+- Other concepts: ElementaryEnergy, RestMass
 - Readings:
   1. m_e c^2 / Ebar > 10^36 with Ebar = E_P/sqrt(Xi) and Xi = 10^116 : refutable by arithmetic ; Ebar = 1.22e-30 eV and m_e c^2 = 5.11e5 eV give 4.2e35, below 10^36. The section dropped numerical factors, so this is an order-of-magnitude slip rather than an error of substance.
 - Mathlib: not needed
@@ -11730,7 +12231,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Our conjecture, which we formalize and prove below, is that this procedure is formally equivalent to wave function collapse in quantum mechanics"
 - Kind: theorem-like
 - Topic: quantum mechanics
-- Concepts: Completion, WaveFunctionCollapse, Observable
+- Concepts: Completion
+- Other concepts: WaveFunctionCollapse, Observable
 - Readings:
   1. Knuth-Bendix completion on a multiway system is formally equivalent to wave function collapse : hole ; neither side is given a formal statement: no Hilbert space is built from the multiway system, and on PDF page 17 the identification is an interpretation ("then we can interpret the completion procedure as being a measurement of the observable corresponding to Q̂.", verified). The promised formalization and proof do not appear.
   2. "since, post-completion, there exists only a single effective branch of multiway evolution." (verified, PDF page 17), read as: after successful oriented completion of a terminating system each state has a unique normal form : provable (confluence plus termination give unique normal forms) ; for the paper's symmetric completion it is refutable (SymCompletion keeps the two normal forms D and E).
@@ -11744,11 +12246,12 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "for some eigenvalue a, which itself corresponds to the measured value of A; this fact follows immediately [...] from the linearity of Â"
 - Kind: derivation step
 - Topic: quantum mechanics
-- Concepts: Observable, MultiwayOperator
+- Concepts: none
+- Other concepts: Observable, MultiwayOperator
 - Readings:
   1. "we may interpret rewrite relations as being linear operators Â acting upon this space" (verified, PDF page 20) : hole ; no vector space is built from the multiway system and a rewrite relation is not a function. A natural candidate is the free vector space on states with T(e_s) the sum of e_s' over one-step successors s' (the multiway adjacency operator), definable with Finsupp.
   2. With A = sum_i e_i A_i, e_i scalars and A_i psi = a_i psi, then A psi = (sum_i e_i a_i) psi : provable ; linearity, trivial.
-  3. As written, with e_i "basis vectors" (verified: "for basis vectors ei , and with each component operator Âi yielding a corresponding eigenvalue ai when applied to the wave function ψ", PDF page 20) : ill-formed ; then A psi = (sum_i a_i e_i) tensor psi and the "eigenvalue" is a vector. Either way the eigenvector property is the hypothesis that psi is an eigenvector of every A_i, not a consequence of linearity.
+  3. As written, with e_i "basis vectors" (verified: "for basis vectors ei , and with each component operator Âi yielding a corresponding eigenvalue ai when applied to the wave function ψ", PDF page 20) : definitional, ill-formed ; then A psi = (sum_i a_i e_i) tensor psi and the "eigenvalue" is a vector. Either way the eigenvector property is the hypothesis that psi is an eigenvector of every A_i, not a consequence of linearity.
 - Mathlib: Module.End.HasEigenvector, Module.End.eigenspace, Finsupp.
 - Difficulty: low (reading 2), research (reading 1 as physics)
 - Notes: none.
@@ -11758,7 +12261,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we can define their commutator as being the distance in the neighboring branchlike hypersurface (with respect to the multiway norm, defined in the next section) between the state obtained by applying first Â and then B̂, and the state obtained by applying first B̂ and then Â"
 - Kind: definition
 - Topic: quantum mechanics
-- Concepts: Commutator, MultiwayNorm
+- Concepts: MultiwayNorm
+- Other concepts: Commutator
 - Readings:
   1. The commutator is a distance between two states : definitional but ill-formed ; it is then set equal to the operator AB - BA (equation 41); a nonnegative number is not an operator, and the "multiway norm" is not a distance (MultiwayNormDefinition).
   2. "by linearity of Â and B̂, it follows that their commutator is itself a linear operator on our Hilbert space" (verified, PDF page 21) : provable ; trivial for linear maps.
@@ -11771,10 +12275,11 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "implies that quantities A and B can be measured simultaneously with infinite precision, since, by linearity"
 - Kind: derivation step
 - Topic: quantum mechanics
-- Concepts: Commutator, Observable
+- Concepts: none
+- Other concepts: Commutator, Observable
 - Readings:
   1. If psi is an eigenvector of A and B, then [A, B] psi = 0 (equation 44) : provable ; a(b psi) - b(a psi) = 0.
-  2. The stated direction, [A, B] psi = 0 implies simultaneous measurability : not what equation 44 shows ; it shows the converse of the claim, under the extra hypothesis that psi is a common eigenvector.
+  2. The stated direction, [A, B] psi = 0 implies simultaneous measurability : refutable, not what equation 44 shows ; it shows the converse of the claim, under the extra hypothesis that psi is a common eigenvector.
 - Mathlib: Module.End.HasEigenvector.
 - Difficulty: low
 - Notes: equation 44 writes the operator [A, B] equal to the vector AB psi - BA psi (a typo).
@@ -11784,7 +12289,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "This consequently places a limit on the precision with which observables A and B can be simultaneously prepared and measured"
 - Kind: theorem-like
 - Topic: quantum mechanics
-- Concepts: UncertaintyPrinciple, Commutator
+- Concepts: none
+- Other concepts: UncertaintyPrinciple, Commutator
 - Readings:
   1. Equation 46 as printed (paraphrase): Delta A Delta B is not equal to <[A, B]>/2 : refutable ; for A = B = 0 (or any commuting pair with psi a common eigenvector) both sides are 0. The relation sign is "≠" in the preprint and also in the published version (journal page 557, checked in the published text), so it is not a pdftotext artefact.
   2. Robertson's relation Delta A Delta B >= |<[A, B]>|/2 for self-adjoint A, B and a unit vector psi : provable ; Cauchy-Schwarz, medium. Nothing about multiway systems enters it.
@@ -11798,7 +12304,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "this allows us to interpret all pairs of single-step updating events Â and B̂ that do not commute as abstract rewriting systems as being canonically-conjugate"
 - Kind: theorem-like
 - Topic: quantum mechanics
-- Concepts: CanonicalCommutationRelation, Commutator, MultiwayOperator
+- Concepts: none
+- Other concepts: CanonicalCommutationRelation, Commutator, MultiwayOperator
 - Readings:
   1. [A, B] = i hbar for operators on a finite-dimensional space (any finite stage of a multiway system) : refutable ; the trace of a commutator is 0, the trace of i hbar times the identity on C^n is i hbar n, nonzero for n >= 1 and hbar > 0.
   2. For bounded operators on any normed space : refutable ; Wintner-Wielandt theorem.
@@ -11813,7 +12320,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "this corresponds to the rather elementary statement that any state x in the multiway system can be constructed using an “ex-nihilo” updating event of the form"
 - Kind: property of a system
 - Topic: quantum mechanics
-- Concepts: MultiwaySystem, OperatorStateCorrespondence
+- Concepts: MultiwaySystem
+- Other concepts: OperatorStateCorrespondence
 - Readings:
   1. For every state x, a rule with empty left-hand side and right-hand side x produces x from the empty state : provable ; trivial.
   2. Every state of a given multiway system is produced by an ex-nihilo event of that system : refutable ; System A has no rule with empty left-hand side.
@@ -11827,7 +12335,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "then the Fisher information metric itself extends to become the so-called “Fubini-Study metric”, i.e. the natural Kähler metric on projective Hilbert spaces"
 - Kind: theorem-like
 - Topic: quantum mechanics
-- Concepts: FisherInformationMetric, FubiniStudyMetric, BuresMetric, ProjectiveHilbertSpace
+- Concepts: FubiniStudyMetric
+- Other concepts: FisherInformationMetric, BuresMetric, ProjectiveHilbertSpace
 - Readings:
   1. On pure states the quantum Fisher information metric is a constant multiple of the Fubini-Study metric : provable in principle ; known (Facchi et al. 2010), but a hole for Mathlib, which has no Fubini-Study metric or Kähler structure on CP^n.
   2. Definition 44, the Fubini-Study line element in homogeneous coordinates (equations 95-96, 98) : definitional ; standard.
@@ -11841,7 +12350,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the following section will show that the continuum limit of a non-causal invariant multiway system does indeed correspond to a quantum mechanical path integral in the usual sense."
 - Kind: theorem-like
 - Topic: quantum mechanics
-- Concepts: PathIntegral, ContinuumLimit, MultiwaySystem
+- Concepts: MultiwaySystem
+- Other concepts: PathIntegral, ContinuumLimit
 - Readings:
   1. The continuum limit of a non-causal-invariant multiway system is a path integral (equation 7) : hole ; the path integral measure is not in Mathlib, no limit is constructed, and what section 3.3 delivers is a dimensional argument: "thus endowing the elementary distance in the multiway graph, i.e. Planck’s constant, with units of action (as required), and hence finally justifying (at least dimensionally) our interpretation of the multiway [...] graph as a path integral in the first place." (verified, PDF pages 45-46).
 - Mathlib: MeasureTheory; no Feynman path integral.
@@ -11853,7 +12363,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "which, using the trigonometric inequality"
 - Kind: theorem-like
 - Topic: quantum mechanics
-- Concepts: MargolusLevitinBound
+- Concepts: none
+- Other concepts: MargolusLevitinBound
 - Readings:
   1. For all real x >= 0, cos x >= 1 - (2/pi)(x + sin x) (equation 129, paraphrase) : provable ; on [0, pi] by calculus (equality at 0 and pi), and for x >= pi because x + sin x is nondecreasing, so the right side is at most -1.
 - Mathlib: Real.cos, Real.sin, Real.pi, Real.cos_le_one, monotonicity from derivatives (MonotoneOn via deriv); the inequality itself not found.
@@ -11865,7 +12376,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "assuming throughout that the average energy is non-negative [...] If the initial and final states are orthogonal, then by definition S (t) = 0, and therefore also Re (S (t)) = Im (S (t)) = 0, allowing us to rearrange the above inequality to yield a minimum evolution time between the two orthogonal states"
 - Kind: derivation step
 - Topic: quantum mechanics
-- Concepts: MargolusLevitinBound
+- Concepts: none
+- Other concepts: MargolusLevitinBound
 - Readings:
   1. With only the average energy ⟨H⟩ >= 0 assumed, orthogonality at time t implies t >= pi hbar / (2 ⟨H⟩) (equation 132, paraphrase) : refutable ; TwoLevel has ⟨H⟩ = 0 and S(t) = cos(E t / hbar), which vanishes at t = pi hbar / (2E), while the bound would forbid orthogonality at any finite time. Equation 130 applies the inequality of equation 129 termwise at x = E_n t / hbar, which needs every E_n >= 0.
   2. With every E_n >= 0 (energy measured from the ground state, as Margolus and Levitin assume), the bound holds for a finite superposition : provable ; low-medium (finite sums of the inequality above).
@@ -11878,7 +12390,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "in the limit as n → ∞. The convergence to unity of the survival probability of the initial state indicates that the evolution of the quantum system slows down as the rate of application of measurement operations increases"
 - Kind: derivation step
 - Topic: quantum mechanics
-- Concepts: QuantumZenoEffect
+- Concepts: none
+- Other concepts: QuantumZenoEffect
 - Readings:
   1. For fixed c and t, (1 - c (t/n)^2)^n tends to 1 (equation 138, paraphrase) : provable ; low.
   2. For a finite-dimensional Hamiltonian H and a unit vector psi, |<psi, exp(-i H t / (n hbar)) psi>|^(2n) tends to 1 : provable ; medium, the rigorous form of the approximations 135-138.
@@ -11904,7 +12417,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Consequently, one is able to prove violation of the CHSH inequality in much the same way as one does for other standard deterministic and nonlocal interpretations of quantum mechanics"
 - Kind: theorem-like
 - Topic: quantum mechanics
-- Concepts: CHSHInequality, BellTheorem, MultiwayCausalGraph
+- Concepts: MultiwayCausalGraph
+- Other concepts: CHSHInequality, BellTheorem
 - Readings:
   1. The CHSH bound |E(a,b) - E(a,b') + E(a',b) + E(a',b')| <= 2 for local hidden variables with outcomes in {+1, -1} (equation 146, paraphrase) : provable ; in Mathlib in operator form.
   2. Wolfram models violate CHSH ("it allowed the model to violate the CHSH inequality", verified as "This was a welcome observation, since it allowed the model to violate the CHSH inequality", PDF page 53) : hole ; no probability space, measurement settings or correlation functions are defined on multiway systems, and no violation is computed. The abstract's "the proof of compatibility with Bell’s theorem and violation of the CHSH inequality" (verified, PDF page 2) is not delivered.
@@ -11931,7 +12445,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Our diffusion equation assumes the form of a Schrödinger equation rather than a regular heat equation because of the presence of imaginary branchlike distances in the discrete multiway metric."
 - Kind: derivation step
 - Topic: quantum mechanics
-- Concepts: DiscreteSchrodingerOperator, DiscreteLaplacian
+- Concepts: DiscreteLaplacian
+- Other concepts: DiscreteSchrodingerOperator
 - Readings:
   1. H = Delta + P with P a diagonal potential "has the form of the discrete Schrödinger operator" (verified: "which has the form of the discrete Schrödinger operator, i.e. the discrete analog of the regular (continuous) Schrödinger operator", PDF page 55) : definitional ; standard.
   2. The propagation of a perturbation obeys i d/dt phi = H phi because of the imaginary branchlike distances : hole ; no time-evolution equation for phi is written, phi is N-valued, and the imaginary part of Definition 39 is not connected to phi. The abstract's "derivation of the discrete Schrödinger equation" consists of the definition in reading 1.
@@ -11944,7 +12459,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For a given vertex w ∈ V , and a complex number λ ∈ C, this Green’s function may be considered to be a function of v that is the unique solution to the equation"
 - Kind: theorem-like
 - Topic: quantum mechanics
-- Concepts: GreensFunction, DiscreteSchrodingerOperator
+- Concepts: none
+- Other concepts: GreensFunction, DiscreteSchrodingerOperator
 - Readings:
   1. For every complex lambda, (H - lambda) G = delta_w has a unique solution : refutable ; take P = 0 and lambda = 0 on any finite nonempty graph: H = Delta is singular (constants are in its kernel), and since the entries of Delta G sum to 0 while delta_w sums to 1, there is no solution.
   2. For lambda not an eigenvalue of H (finite graph), the solution exists and is unique, G = (H - lambda)^(-1) delta_w : provable ; low.
@@ -11957,7 +12473,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Our central conjecture here (which we intend to explore more fully in a subsequent publication) is therefore that, in the continuum limit, this discrete Green’s function is related to the standard propagator from nonrelativistic quantum mechanics"
 - Kind: theorem-like
 - Topic: quantum mechanics
-- Concepts: GreensFunction, Propagator, ContinuumLimit
+- Concepts: none
+- Other concepts: GreensFunction, Propagator, ContinuumLimit
 - Readings:
   1. The continuum limit of the discrete Green's function is the non-relativistic propagator : open ; stated as a conjecture here, while the abstract lists "the derivation of the non-relativistic propagator" (verified, PDF page 2) as a result. A hole for Mathlib (no distributions, no propagator).
   2. Equations 158-159: G = (1/(i hbar)) Theta(t - t0) K solves (i hbar d/dt - H) G = delta delta : provable in principle ; standard, but needs distributions (hole for Mathlib).
@@ -11970,7 +12487,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "by repeated application of a root-NOT quantum gate [...] In this toy example, it is trivial to prove that the multiway representation of the quantum evolution is faithful"
 - Kind: property of a system
 - Topic: quantum mechanics
-- Concepts: MultiwayGraph, QuantumGate, PathWeight
+- Concepts: MultiwayGraph, PathWeight
+- Other concepts: QuantumGate
 - Readings:
   1. Equation 255 (paraphrase): √NOT = (1/2)[[1+i, 1−i], [1−i, 1+i]] squares to the Pauli X matrix : provable (a 2 by 2 computation).
   2. The initial state (|0⟩ + |1⟩)/√2 is an eigenvector of √NOT with eigenvalue 1, so repeated application leaves it unchanged : provable; the quantum evolution the example represents is constant, which makes "faithful" easy but uninformative.
@@ -11983,9 +12501,10 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the category of finite-dimensional Hilbert spaces, denoted FdHilb, is itself a dagger-symmetric monoidal category[70] [...] This formally justifies our interpretation of each branchial graph as being a subspace of a finite-dimensional Hilbert space"
 - Kind: implication
 - Topic: quantum mechanics
-- Concepts: DaggerSymmetricMonoidalCategory, BranchialGraph, HilbertSpace
+- Concepts: BranchialGraph
+- Other concepts: DaggerSymmetricMonoidalCategory, HilbertSpace
 - Readings:
-  1. FdHilb is dagger symmetric monoidal (indeed dagger compact) : true; hole for Lean only because Mathlib has no dagger categories.
+  1. FdHilb is dagger symmetric monoidal (indeed dagger compact) : provable, true; hole for Lean only because Mathlib has no dagger categories.
   2. That two categories share this structure justifies reading a branchial graph as a subspace of a Hilbert space : hole, and a non sequitur; sharing a kind of structure gives no functor between the categories, let alone one sending branchial graphs to subspaces.
 - Mathlib: FGModuleCat and its monoidal structure (not searched); no dagger categories.
 - Difficulty: research (needs mathematics not formalized anywhere; a hole)
@@ -11995,7 +12514,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we shall refer to as a quantum additivity rule [...] More formally, this measure [...] can be derived from a decoherence functional"
 - Kind: theorem-like
 - Topic: quantum mechanics
-- Concepts: QuantumMeasure, DecoherenceFunctional
+- Concepts: QuantumMeasure
+- Other concepts: DecoherenceFunctional
 - Readings:
   1. If D is finitely biadditive on disjoint sets and μ(α) = D(α, α), then μ satisfies Sorkin's grade-2 sum rule μ(α ∪ β ∪ γ) = μ(α ∪ β) + μ(α ∪ γ) + μ(β ∪ γ) − μ(α) − μ(β) − μ(γ) for pairwise disjoint α, β, γ (equation 272) : provable; both sides expand to the sum of D over all ordered pairs from {α, β, γ}.
   2. The path-weight measure on a multiway graph with merged states is such a μ : hole; the paper defines neither Σ nor D.
@@ -12008,7 +12528,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "and by noting that path weights can only ever add (i.e. there is no subtractive operation on path weights in the multiway evolution graph), it follows that, for all finite collections {αi }, the associated matrix [...] is positive semi-definite"
 - Kind: derivation step
 - Topic: quantum mechanics
-- Concepts: DecoherenceFunctional, PositiveSemidefinite, PathWeight
+- Concepts: PathWeight
+- Other concepts: DecoherenceFunctional, PositiveSemidefinite
 - Readings:
   1. Nonnegative entries D(α_i, α_j) imply that the matrix M_ij = D(α_i, α_j) is positive semidefinite : refutable. Witness: the symmetric matrix [[0, 1], [1, 0]] has nonnegative entries and eigenvalue −1 (the vector (1, −1) gives −2).
 - Mathlib: Matrix.PosSemidef, Matrix.posSemidef_iff_dotProduct_mulVec (found by leanfinder).
@@ -12020,7 +12541,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Finally, the existence of the involutive dagger structure on the category of multiway evolution graphs guarantees the Hermiticity of the functional"
 - Kind: implication
 - Topic: quantum mechanics
-- Concepts: DaggerCategory, DecoherenceFunctional
+- Concepts: DaggerCategory
+- Other concepts: DecoherenceFunctional
 - Readings:
   1. The dagger structure implies D(α, β) = conj(D(β, α)) : hole, and a non sequitur; D is not defined in terms of the dagger, and equation 278 writes D(α, β) = D†(β, α) with D† undefined.
 - Mathlib: none.
@@ -12031,7 +12553,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "thus demonstrating that the resultant dynamics corresponds precisely to a quantum sequential growth model, of exactly the kind described by Sorkin"
 - Kind: theorem-like
 - Topic: quantum mechanics
-- Concepts: QuantumSequentialGrowth, QuantumMeasure, MultiwayGraph
+- Concepts: QuantumMeasure, MultiwayGraph
+- Other concepts: QuantumSequentialGrowth
 - Readings:
   1. Multiway evolution with path weights is a quantum sequential growth model : hole; it rests on the PSD and Hermiticity steps, the first of which is refuted above and the second unsupported.
 - Mathlib: none.
@@ -12042,7 +12565,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the discrete branchial distance metric defined above converging to a Fubini-Study metric on CPn in the continuum limit"
 - Kind: theorem-like
 - Topic: quantum mechanics
-- Concepts: BranchialGraph, FubiniStudyMetric, ContinuumLimit
+- Concepts: BranchialGraph, FubiniStudyMetric
+- Other concepts: ContinuumLimit
 - Readings:
   1. Branchial graph distances converge, in some limit of graph sequences, to the Fubini-Study metric of CP^n : hole ; no limit notion is defined, and Mathlib lacks Gromov-Hausdorff-type convergence of graph sequences to Riemannian manifolds and the Fubini-Study metric on projective space.
 - Mathlib: Projectivization, GromovHausdorff (not searched)
@@ -12053,7 +12577,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "under the interpretation that each branchial graph designates a superposition of eigenstates, the path weights of the vertices naturally play the role of the quantum amplitudes, as required"
 - Kind: theorem-like
 - Topic: quantum mechanics
-- Concepts: MultiwayGraph, PathWeight, Amplitude
+- Concepts: MultiwayGraph, PathWeight
+- Other concepts: Amplitude
 - Readings:
   1. For the root-NOT example of Figures 50 and 51 : open ; the construction (QuantumToMultiwaySystem) is not given in the text. Note that sqrt(NOT) fixes (|0> + |1>)/sqrt(2) (eigenvalue 1), so the true state never changes.
   2. In general, normalized counts of paths to each state equal the amplitudes : refutable ; path counts are positive integers and cannot cancel. Witness: H applied twice to |0>; the amplitude of |1> after two steps is 1/2 - 1/2 = 0, while |1> is reached by a path.
@@ -12065,7 +12590,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "then the resulting Clifford+T circuits can be used to simulate an arbitrary unitary transformation on n qubits to an arbitrary degree of precision"
 - Kind: theorem-like
 - Topic: quantum mechanics
-- Concepts: CliffordCircuit, CliffordTCircuit, Universality
+- Concepts: none
+- Other concepts: CliffordCircuit, CliffordTCircuit, Universality
 - Readings:
   1. The group generated by CNOT, H, S, T on n qubits is dense in U(2^n) up to global phase : provable ; standard (Boykin et al.; Solovay-Kitaev for efficiency).
   2. With all Z(a) gates, CNOT and H every unitary is exactly a finite circuit ("for all possible phase values α, then such arbitrary unitary transformations may be constructed exactly", verified, PDF page 83) : provable ; Euler decomposition plus two-level decomposition.
@@ -12078,7 +12604,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "is a functor, i.e. (at least in this context) locality is functoriality."
 - Kind: equivalence
 - Topic: quantum mechanics
-- Concepts: TimeEvolution, Functor, UnitaryGroup
+- Concepts: none
+- Other concepts: TimeEvolution, Functor, UnitaryGroup
 - Readings:
   1. Z : B → Hilb sending an interval of length t to U(t) is a functor exactly when U(s + t) = U(t) U(s) : provable ; For U(t) = exp(−itH/ħ) this is exp of a sum of commuting operators.
   2. 'Locality is functoriality' : definitional ; A slogan; locality in quantum field theory is a different condition.
@@ -12091,7 +12618,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "although it is not necessarily the case that Z will always be a strict inverse of Z 0 : T → B, the two functors will at least be adjoint to one another."
 - Kind: theorem-like
 - Topic: quantum mechanics
-- Concepts: Adjunction, GaloisConnection, Functor
+- Concepts: none
+- Other concepts: Adjunction, GaloisConnection, Functor
 - Readings:
   1. Z′ : T → B and Z : B → T are adjoint : refutable ; For thin T and B an adjunction is a Galois connection. In System A (A → B, A → C from A) T is the poset A < B, A < C and Z′ is 0, 1, 1. A right adjoint would send 1 to the greatest x with Z′(x) ≤ 1, a join of B and C, which does not exist; Z′ is not a right adjoint either, since it would preserve the meet A = B ∧ C, but Z′(A) = 0 while min(Z′(B), Z′(C)) = 1.
 - Mathlib: GaloisConnection, GaloisConnection.adjunction, CategoryTheory.Adjunction, Monotone.functor
@@ -12103,7 +12631,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "multicomputational irreducibility may be said to be formally dual/adjoint to adherence to the Atiyah-Segal sewing laws"
 - Kind: equivalence
 - Topic: quantum mechanics
-- Concepts: AtiyahSegalAxioms, TopologicalQuantumFieldTheory, Adjunction
+- Concepts: none
+- Other concepts: AtiyahSegalAxioms, TopologicalQuantumFieldTheory, Adjunction
 - Readings:
   1. Multicomputational irreducibility is dual or adjoint to the Atiyah-Segal sewing laws : open ; No precise statement is given, and the adjunction it would rest on fails (ComplexityFunctorAdjointToQuantumEvolution).
 - Mathlib: none
@@ -12114,7 +12643,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "quantum measurement, at least within our formalism, is simply “applied univalence” in a very precise sense"
 - Kind: equivalence
 - Topic: quantum mechanics
-- Concepts: QuantumMeasurement, UnivalenceAxiom, Completion
+- Concepts: UnivalenceAxiom, Completion
+- Other concepts: QuantumMeasurement
 - Readings:
   1. Critical pair completion (the bulletin's model of measurement) is an instance of univalence : hole ; completion identifies states (a quotient), while univalence identifies equivalent types in a universe; no map between the two is defined, and univalence is unavailable in Lean (see UnivalenceAxiomStatement).
 - Mathlib: not searched.
@@ -12137,7 +12667,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Abramsky and Coecke’s formulation of categorical quantum mechanics is precisely the formulation that we obtain upon foliating the rulial multiway system to obtain ordinary (quantum mechanical) multiway systems"
 - Kind: equivalence
 - Topic: quantum mechanics
-- Concepts: DaggerSymmetricMonoidalCategory, CategoricalQuantumMechanics, Foliation, RulialMultiwaySystem
+- Concepts: Foliation, RulialMultiwaySystem
+- Other concepts: DaggerSymmetricMonoidalCategory, CategoricalQuantumMechanics
 - Readings:
   1. Foliating the rulial multiway system yields a dagger symmetric monoidal category : open ; the bulletin itself says the dagger structure is not identified ("will require further work"), and the monoidal part is refuted as a tensor product in RuleConcatenationGivesSymmetricMonoidalCategory.
 - Mathlib: CategoryTheory.SymmetricCategory (from memory); dagger categories not searched.
@@ -12148,7 +12679,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "This corresponds precisely to the statement in ordinary quantum mechanics that any attempt to partially trace out one subsystem from a pair of entangled subsystems will necessarily cause the state to lose purity etc."
 - Kind: equivalence
 - Topic: quantum mechanics
-- Concepts: PartialTrace, Entanglement, Purity, BranchialGraph
+- Concepts: Entanglement, BranchialGraph
+- Other concepts: PartialTrace, Purity
 - Readings:
   1. A pure state of a finite-dimensional bipartite system is entangled iff its reduced density matrix is mixed : provable ; Schmidt decomposition; medium (partial trace and purity over Matrix).
   2. Fibrations of the rulial multiway system are generalized partial traces, and branchial edges are entanglement : hole ; neither notion is defined.
@@ -12171,7 +12703,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "these normalized state weights correspond neatly to the magnitudes (squared) of the quantum amplitudes for the associated eigenstates"
 - Kind: equivalence
 - Topic: quantum mechanics
-- Concepts: PathWeight, NormalizedStateWeight, QuantumAmplitude, BornRule
+- Concepts: PathWeight, NormalizedStateWeight
+- Other concepts: QuantumAmplitude, BornRule
 - Readings:
   1. Define the amplitude magnitude of a state as the square root of its normalized weight : definitional.
   2. These magnitudes are the squared amplitudes quantum mechanics assigns : hole ; needs a Hilbert space, a Hamiltonian and the Born rule tied to the multiway system; none is defined. Note that normalized weights are sums of nonnegative path counts, so no cancellation between paths can occur in them; destructive interference must come from the separately defined phases.
@@ -12183,7 +12716,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Our multiway approximation does indeed seem to be converging to the known analytical result!"
 - Kind: theorem-like
 - Topic: quantum mechanics
-- Concepts: PathWeight, BinomialDistribution, SingleSlitDiffraction
+- Concepts: PathWeight
+- Other concepts: BinomialDistribution, SingleSlitDiffraction
 - Readings:
   1. Away from the string's ends the weights at step t are exactly the binomial coefficients C(t, k) out of 2^t : provable ; one X does a simple random walk; computed at step 16 on 33 characters: 1, 16, 120, 560, 1820, 4368, 8008, 11440, 12870, ... total 65536.
   2. The normalized weights converge to the single-slit intensity sinc(0.35 x)^2 : refutable ; rescaled binomial weights converge to a Gaussian (de Moivre-Laplace), which is unimodal with no zeros, whereas sinc^2 vanishes at x = k pi / 0.35 (k nonzero) and has side lobes. Already at finite t every reachable position has positive weight.
@@ -12196,7 +12730,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we see astonishingly good convergence to the analytical result, with correct prediction of the relative positions of the minima and the fringe maxima"
 - Kind: theorem-like
 - Topic: quantum mechanics
-- Concepts: PathWeight, DoubleSlitInterference, PositionBasisEncoding
+- Concepts: PathWeight, PositionBasisEncoding
+- Other concepts: DoubleSlitInterference
 - Readings:
   1. The probability of finding a photon at a screen position (the weight of all states with an X in that cell) shows double-slit fringes : refutable ; computed at step 10 for "oooooooooXoooXooooooooo": the occupation per cell is 20, 190, 1140, 4844, 15484, 38570, 76380, 121455, 156240, 166103, 156240, 148680, 156240, 166103, 156240, ... (symmetric), a smooth two-humped profile with no fringes; every state weight is a positive path count (minimum 10), so there is no cancellation.
   2. The minima and maxima of the plotted curve are those of the analytic pattern : refutable as physics ; the plotted x-axis is the index of the state in the sorted list of strings, which is not monotone in position (see SortedWeightsAreMonotoneScreenPositions), so the oscillations are an artifact of the ordering.
@@ -12210,7 +12745,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "diffraction and interference patterns are governed (at least in the case of near-field Fresnel diffraction phenomena, which is the case that we consider in this bulletin) by the transcendental Fresnel integrals, which can in turn be approximated by products of Chebyshev polynomials (of the second kind) with the Sinc function"
 - Kind: theorem-like
 - Topic: quantum mechanics
-- Concepts: FraunhoferDiffraction, ChebyshevPolynomial, MultiSlitInterference
+- Concepts: none
+- Other concepts: FraunhoferDiffraction, ChebyshevPolynomial, MultiSlitInterference
 - Readings:
   1. ((1/N) U_(N-1)(cos x))^2 = (sin(N x) / (N sin x))^2, the N-slit array factor (paraphrase of the plotted expression ((1/N) ChebyshevU[N - 1, Cos[x]] Sinc[0.35 x])^2) : provable ; from U_(n-1)(cos x) sin x = sin(n x). Low.
   2. The plotted formula approximates near-field (Fresnel) diffraction : refutable as physics ; the product of the array factor with sinc^2 is the far-field (Fraunhofer) N-slit intensity, exact in that limit; near-field patterns depend on the Fresnel number and are not of this form. The optics is a hole in Mathlib.
@@ -12234,7 +12770,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "these weights will necessarily correspond to the intensities of incident photons at monotonically increasing positions on the fictional experimental “screen”, starting from the center and ending at the far right, exactly as required"
 - Kind: property of a system
 - Topic: quantum mechanics
-- Concepts: PositionBasisEncoding, PathWeight, StringOrder
+- Concepts: PositionBasisEncoding, PathWeight
+- Other concepts: StringOrder
 - Readings:
   1. For "ooooooooXXoooooooo" at step 6 (28 states, computed, as the bulletin says), the last 14 states in the order the weights are listed are monotone in the encoded position (region p + q, then offset q - p) : refutable ; in Wolfram's canonical string order (case-insensitive, o before X) the region sums of the last 14 states are 21, 19, 17, 15, 19, 17, 15, 13, 17, 15, 13, 15, 13, 13; in code-point order (X before o) they are 17, 19, 21, 23, 19, 21, 23, 25, 21, 23, 25, 23, 25, 25. Neither is monotone; lexicographic order on strings sorts by the first X, then the second, not by (sum, difference). Decide.
   2. The offsets take the values 1, 3, 5, 7 : provable ; computed in both orders.
@@ -12261,7 +12798,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Since the periods of the two oscillators differ by a factor of 1/2, we can see that the two multiway branches are therefore exactly π radians out of phase"
 - Kind: derivation step
 - Topic: quantum mechanics
-- Concepts: QuantumPhase, PeriodicOrbit
+- Concepts: QuantumPhase
+- Other concepts: PeriodicOrbit
 - Readings:
   1. phase offset := 2 pi (T2 - T1) / T1: periods 2 and 3 give pi, periods 2 and 4 give 2 pi ("back in phase", as the bulletin says later) : definitional ; consistent with both of the bulletin's cases.
   2. Two oscillators of periods 2 and 3 are exactly pi out of phase in the usual sense : refutable ; their phase difference 2 pi t (1/2 - 1/3) = pi t / 3 drifts with t; oscillators of different frequency have no constant phase difference.
@@ -12275,9 +12813,10 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the weights associated with states “AB” and “CDE” appear to be converging to zero, corresponding to the phenomenon of perfect destructive interference"
 - Kind: property of a system
 - Topic: quantum mechanics
-- Concepts: PathWeight, Completion, DestructiveInterference
+- Concepts: PathWeight, Completion
+- Other concepts: DestructiveInterference
 - Readings:
-  1. In S -> AB, S -> CDE, identity rules, completed with AB <-> CD and the empty-string rules "" -> E and E -> "", the normalized weights of AB and CDE tend to 0 : depends on semantics ; decidable once fixed. If the empty left-hand side matches at every position (E inserted anywhere), the number of states grows without bound (computed: 1, 4, 15, 33, 61, 101, 155 at steps 0 to 6) and both weights fall toward 0 (computed through step 6). If it never matches, the reachable states are S, AB, CD, CDE, ABE and the limits are 1/4 and 1/4 when every event counts as a path, or AB to 1/2 and CDE to 0 (like 1/t) when parallel events are merged (computed to step 20).
+  1. In S -> AB, S -> CDE, identity rules, completed with AB <-> CD and the empty-string rules "" -> E and E -> "", the normalized weights of AB and CDE tend to 0 : open, depends on semantics ; decidable once fixed. If the empty left-hand side matches at every position (E inserted anywhere), the number of states grows without bound (computed: 1, 4, 15, 33, 61, 101, 155 at steps 0 to 6) and both weights fall toward 0 (computed through step 6). If it never matches, the reachable states are S, AB, CD, CDE, ABE and the limits are 1/4 and 1/4 when every event counts as a path, or AB to 1/2 and CDE to 0 (like 1/t) when parallel events are merged (computed to step 20).
   2. The decay witnesses destructive interference caused by the pi phase difference : refutable as an explanation ; only the insertion semantics reproduces "both converge to zero", and there the decay comes from the unbounded growth of the state count caused by the empty-left-hand-side rule, which would occur whatever the periods; path weights are nonnegative sums and cannot cancel.
 - Mathlib: Matrix (transfer matrices), not searched.
 - Difficulty: low (finite transfer-matrix computations); medium for a limit proof
@@ -12288,7 +12827,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the weights associated with states “AB” and “CDEF” now converge to finite (nonzero) values, unlike in the destructive example previously shown"
 - Kind: property of a system
 - Topic: quantum mechanics
-- Concepts: PathWeight, Completion, ConstructiveInterference
+- Concepts: PathWeight, Completion
+- Other concepts: ConstructiveInterference
 - Readings:
   1. S -> AB, S -> CDEF, identity rules, completed with A <-> CD and B <-> EF: the normalized weights of AB and CDEF converge to positive limits : provable ; the reachable states are S, AB, CDB, AEF, CDEF (computed), strongly connected after S with self-loops, so the transfer matrix is primitive and Perron-Frobenius gives positive limits: computed 0.1459 and 0.382 counting every event, 0.25 and 0.25 merging parallel events.
   2. The contrast with CoprimePeriodsDestructiveInterference is due to phase : refutable as an explanation ; the difference is that this completion has no empty-left-hand-side rule and a finite state space.
@@ -12300,7 +12840,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the diffraction and interference of photons passing through parallel slits, are ultimately just elementary corollaries of this derivation of the Schrödinger equation"
 - Kind: implication
 - Topic: quantum mechanics
-- Concepts: SchrodingerEquation, MultiwaySystem, PathIntegral
+- Concepts: MultiwaySystem
+- Other concepts: SchrodingerEquation, PathIntegral
 - Readings:
   1. Slit interference follows from the Schroedinger equation derived from multiway systems (Gorard's quantum mechanics paper) : hole ; the derivation is the paper's, catalogued from gorard-qm; it needs continuum limits and Hilbert-space dynamics absent from Mathlib. The bulletin's own computations (single and double slit) are refuted as interference in SingleSlitConvergesToSinc and DoubleSlitConvergesToFringes.
 - Mathlib: not searched.
@@ -12322,7 +12863,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "since each cycle ultimately corresponds to a single eigenstate of the associated quantum system, we can collapse each cycle down to occupy only a single state vertex in the multiway system"
 - Kind: derivation step
 - Topic: quantum mechanics
-- Concepts: Eigenstate, PeriodicOrbit, MultiwaySystem
+- Concepts: MultiwaySystem
+- Other concepts: Eigenstate, PeriodicOrbit
 - Readings:
   1. Replacing the cycle A -> B -> A by the single state AB with identity rules preserves the relevant structure : refutable as a reduction ; the collapsed system S -> AB, A -> A, B -> B has no dynamics: its states never change after step 1 and its causal and branchial structure differ from the cycle's; nothing about phase survives except string length.
   2. A cycle of the multiway system is an eigenstate : hole ; no operator is defined.
@@ -12334,7 +12876,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "when there are different numbers of paths that lead to different states, this can affect the weightings of these different states[dash]and indeed in our model of physics this is where the different magnitudes of quantum amplitudes for different states come from."
 - Kind: theorem-like
 - Topic: quantum mechanics
-- Concepts: MultiwayGraph, PathWeight, QuantumAmplitude
+- Concepts: MultiwayGraph, PathWeight
+- Other concepts: QuantumAmplitude
 - Readings:
   1. The number of paths from the initial state to each state at step t of a finite acyclic multiway graph is well defined and computable (a sum over in-edges) : provable ; low difficulty, a Finset sum recursion.
   2. These counts, suitably normalized, are the moduli of quantum amplitudes of the corresponding states (with the Born rule giving probabilities) : hole ; needs a defined map from multiway states to vectors of a Hilbert space and a derivation of phases; Mathlib has Hilbert spaces (InnerProductSpace) but no account of where phases come from in this model, and the essay gives none.
@@ -12347,7 +12890,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "it's then a basic consequence of the multicomputational nature of fundamental physics that quantum mechanics is the same theory as general relativity[dash]though operating in branchial space rather than ordinary space."
 - Kind: equivalence
 - Topic: quantum mechanics
-- Concepts: BranchialSpace, BranchialGraph, MultiwayCausalGraph, PathIntegral, GeodesicEquation
+- Concepts: BranchialSpace, BranchialGraph, MultiwayCausalGraph
+- Other concepts: PathIntegral, GeodesicEquation
 - Readings:
   1. The geodesic equation of the continuum limit of the multiway causal graph, projected onto branchial space, is the path integral of quantum mechanics (the same section: "what was interpreted as the geodesic equation of general relativity now essentially gets interpreted as [...] the path integral of quantum mechanics", verified, the [...] marking a hyperlink URL) : hole ; needs a continuum limit of branchial graphs, a Fubini-Study (projective Hilbert space) structure on it, and the Feynman path integral; Mathlib has none of the three.
   2. Literal identity of theories (same axioms) : refutable in spirit but not formally statable ; general relativity is a classical field theory on a Lorentzian manifold and quantum mechanics a linear theory on a Hilbert space, so "the same theory" can only mean an analogy between two limits.
@@ -12360,7 +12904,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "And in our model of physics, this kind of phenomenon not only yields gravity in physical space, but also yields things like the uncertainty principle when applied to branchial space."
 - Kind: implication
 - Topic: quantum mechanics
-- Concepts: BranchialSpace, OllivierRicciCurvature, UncertaintyPrinciple
+- Concepts: BranchialSpace, OllivierRicciCurvature
+- Other concepts: UncertaintyPrinciple
 - Readings:
   1. Non-closure of geodesic squares in branchial space (the phenomenon of the preceding sentence) implies non-commutation of measurement operators, hence an uncertainty relation : hole ; needs branchial geometry with a curvature, an identification of measurements with operators, and the relation between holonomy and commutators; none is in Mathlib, and the essay gives no derivation.
   2. The Robertson uncertainty relation itself (for self-adjoint operators on a Hilbert space) : provable ; standard functional analysis, medium difficulty with Mathlib's InnerProductSpace, but it is not what the claim connects to multiway systems.
@@ -12375,7 +12920,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Concepts: MultiwaySystem, QuantumObservationFrame, CausalInvariance, Observer
 - Readings:
   1. Quantum mechanics (a Hilbert space of amplitudes on multiway states, unitary evolution, the Born rule) follows from the multiway systems of the models : hole ; there is no statement to prove: the essay assigns no amplitudes to multiway states, and Mathlib has inner product spaces, unitary operators and projectivization but nothing that builds a quantum system from a rewriting system.
-  2. Observers see one objective reality because causal invariance makes the causal network the same on every multiway path (same section; and "both theories are consequences of causal invariance", section General Relativity and Quantum Mechanics Are the Same Idea!, verified FOUND) : graph reading, definitional (it is the definition); branch-pair reading, refutable (Systems B and B'). The physical conclusions are a hole.
+  2. Observers see one objective reality because causal invariance makes the causal network the same on every multiway path (same section; and "both theories are consequences of causal invariance", section General Relativity and Quantum Mechanics Are the Same Idea!, verified FOUND) : definitional ; graph reading, definitional (it is the definition); branch-pair reading, refutable (Systems B and B'). The physical conclusions are a hole.
   3. A quantum measurement is a foliation of the multiway graph that "freezes time" for one state : definitional but ill-formed ; the essay's figure foliations of the multiway graph are drawn by hand, with no constraint stated beyond respecting the graph's order.
 - Mathlib: InnerProductSpace, unitary, Projectivization (known); not searched further.
 - Difficulty: research
@@ -12400,7 +12945,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Alright, so the next question might be: what's the analog of the Einstein equations in branchial space? And again, it's quite wonderful: at least in some sense, the answer is that it's the path integral"
 - Kind: equivalence
 - Topic: quantum mechanics
-- Concepts: BranchialSpace, CausalEdgeFlux, PathIntegral, MultiwayCausalGraph
+- Concepts: BranchialSpace, CausalEdgeFlux, MultiwayCausalGraph
+- Other concepts: PathIntegral
 - Readings:
   1. The analogue in branchial space (or branchtime) of the Einstein equations is the Feynman path integral : hole ; needs a metric and curvature on branchial space, a definition of branchlike hypersurfaces, and a path integral, none of which exists in Mathlib (and the path integral has no general rigorous construction).
   2. The flux of causal edges through branchlike hypersurfaces is the action, and it determines the rate at which branchial geodesics turn (same section: "our fluxes of causal edges correspond to the action, but are also exactly what determine the rate of turning of geodesics", verified FOUND) : hole ; the flux is definable as in EnergyMomentumAsCausalEdgeFlux once branchlike hypersurfaces are, but "turning" of geodesics in a graph has no definition here.
@@ -12417,7 +12963,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The Principle of Computational Equivalence implies a fixed maximum speed ρ in rulial space."
 - Kind: implication
 - Topic: rulial space
-- Concepts: RulialSpace, PrincipleOfComputationalEquivalence, MaximumRulialSpeed
+- Concepts: RulialSpace, MaximumRulialSpeed
+- Other concepts: PrincipleOfComputationalEquivalence
 - Readings:
   1. As stated : open, not formalizable ; the Principle of Computational Equivalence has no formal statement in the sources, so the implication has no hypothesis to formalize. A finite combinatorial core (in a rulial multiway graph whose edges change one rule application at a time, the rulial distance covered per step is at most 1) is provable and trivial.
 - Mathlib: none
@@ -12467,7 +13014,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "across all the different possible sequences of rules that can be applied in the rule-space multiway system there is fundamental equivalence[dash]with the result that one can expect causal invariance."
 - Kind: implication
 - Topic: rulial space
-- Concepts: RuleSpaceMultiwaySystem, CausalInvariance, ComputationalEquivalence
+- Concepts: RuleSpaceMultiwaySystem, CausalInvariance
+- Other concepts: ComputationalEquivalence
 - Readings:
   1. The rule-space multiway system over all rules (of some class) is branch-pair causal invariant : provable for natural classes ; if the class contains, with each rule l -> r, every rule l' -> r' of the same signature, then any two strings of equal length (both sides bounded by the signature) are mutually reachable within a connected class of states, so branch pairs join trivially; this needs no Principle of Computational Equivalence. RuleSpace22 shows that an "inequivalent representatives" class need not be confluent.
   2. Causal invariance follows from the Principle of Computational Equivalence : hole ; the principle is not a mathematical statement.
@@ -12480,7 +13028,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Trivially, the parallel composition of rules in the context of a rulial multiway system is both symmetric and associative (since it is merely a disjoint union of rule sets)"
 - Kind: theorem-like
 - Topic: rulial space
-- Concepts: RulialMultiwaySystem, RuleComposition
+- Concepts: RulialMultiwaySystem
+- Other concepts: RuleComposition
 - Readings:
   1. Union (or disjoint union, up to isomorphism) of rule sets is commutative and associative, and the multiway relation of R1 ∪ R2 is the union of the two relations : provable ; set algebra.
 - Mathlib: Set.union_comm, Set.union_assoc, Equiv.sumComm (not searched)
@@ -12502,7 +13051,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The rulial space of Wolfram model systems functorially acquires the structure of a selective adhesive category. Indeed, as a consequence of the concurrency and parallelism theorems of algebraic graph transformation theory [39], the rulial space also inherits a natural monoidal structure"
 - Kind: theorem-like
 - Topic: rulial space
-- Concepts: RulialSpace, AdhesiveCategory, MonoidalCategory, ParallelismTheorem
+- Concepts: RulialSpace, AdhesiveCategory, MonoidalCategory
+- Other concepts: ParallelismTheorem
 - Readings:
   1. The category of hypergraphs (a presheaf category) is adhesive and carries the coproduct monoidal structure : provable ; Presheaf categories are adhesive and have finite coproducts.
   2. The cospan category over it is 'selective adhesive' and monoidal as a consequence of the concurrency and parallelism theorems : hole ; 'Selective adhesive' is undefined in the source, and the parallelism theorem concerns derivations, not a monoidal structure on cospans.
@@ -12525,7 +13075,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "We define the ‘Rulial Multiway System’ as the multiway system equipped with higher homotopies up to order n > 1. In other words, these systems are homotopy n-types."
 - Kind: definition
 - Topic: rulial space
-- Concepts: RulialMultiwaySystem, HigherHomotopy, HomotopyNType
+- Concepts: RulialMultiwaySystem, HomotopyNType
+- Other concepts: HigherHomotopy
 - Readings:
   1. A multiway system with homotopy rules up to order n > 1 : definitional ; A definition by the authors; the gloss 'these systems are homotopy n-types' inherits the mismatch in HomotopyNTypesAsTypesWithOrderNHomotopies.
 - Mathlib: none
@@ -12636,7 +13187,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "If the tape has length n, the total number of possible configurations of the machine is n s k^(n)."
 - Kind: property of a system
 - Topic: rulial space
-- Concepts: TuringMachineConfiguration
+- Concepts: none
+- Other concepts: TuringMachineConfiguration
 - Readings:
   1. |Fin n x Fin s x (Fin n -> Fin k)| = n s k^n; for n = 3, s = 1, k = 2 this is the bulletin's 24 : provable.
 - Mathlib: `Fintype.card_prod`, `Fintype.card_fun`, `Fintype.card_fin`
@@ -12721,10 +13273,11 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Calling our “move-right” generator R, and “bit-flip” generator F, the group then satisfies at least the relations:"
 - Kind: theorem-like
 - Topic: rulial space
-- Concepts: TuringMachineGroup, GroupPresentation
+- Concepts: TuringMachineGroup
+- Other concepts: GroupPresentation
 - Readings:
   1. Paraphrase of the formula image sw0608img166.png: R^n = F^2 = 1 and R F R^-1 F = F R F R^-1 hold in Z_2 wr Z_n : provable.
-  2. They present the group, the presented group being isomorphic to Z_2 wr Z_n : true for n = 2 and 3, where all conjugates R^i F R^-i commute already; refutable for n >= 4. Witness for n = 4: the permutations r = (0 3 2 5)(1 4) and f = (0 1) of six points satisfy r^4 = f^2 = 1 and r f r^-1 f = f r f r^-1, but f does not commute with r^2 f r^-2 = (1 2), whereas F commutes with R^2 F R^-2 in Z_2 wr Z_4; the group generated by r and f has order 72, which does not divide 64 (rulialtm_group.out). For every n >= 4 the normal closure of F in the presented group is the right-angled Coxeter group of the n-cycle, which is infinite; the missing relations are [F, R^i F R^-i] = 1 for 2 <= i <= n/2.
+  2. They present the group, the presented group being isomorphic to Z_2 wr Z_n : refutable ; true for n = 2 and 3, where all conjugates R^i F R^-i commute already; refutable for n >= 4. Witness for n = 4: the permutations r = (0 3 2 5)(1 4) and f = (0 1) of six points satisfy r^4 = f^2 = 1 and r f r^-1 f = f r f r^-1, but f does not commute with r^2 f r^-2 = (1 2), whereas F commutes with R^2 F R^-2 in Z_2 wr Z_4; the group generated by r and f has order 72, which does not divide 64 (rulialtm_group.out). For every n >= 4 the normal closure of F in the presented group is the right-angled Coxeter group of the n-cycle, which is infinite; the missing relations are [F, R^i F R^-i] = 1 for 2 <= i <= n/2.
 - Mathlib: `PresentedGroup`, `PresentedGroup.toGroup`, `Equiv.Perm`, `RegularWreathProduct`
 - Difficulty: low (the refutation is a homomorphism to `Equiv.Perm (Fin 6)` checked by `decide`)
 - Notes: The bulletin hedges with "at least"; reading 2 is what a formalizer taking the relations as a presentation would assume. The same two relations are offered for the infinite limit (LamplighterLimitGroup).
@@ -12734,7 +13287,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "And we can express it as a semidirect product (or wreath product):[...]The normal subgroup (₂)^(n) here represents states of the tape, and corresponds to a Boolean n-cube. The cyclic group _(n) represents the position of the head, and acts on the Boolean n-cube by rotating its coordinates."
 - Kind: equivalence
 - Topic: rulial space
-- Concepts: TuringMachineGroup, WreathProduct
+- Concepts: TuringMachineGroup
+- Other concepts: WreathProduct
 - Readings:
   1. Paraphrase of the formula image sw0608img173.png: TM^n_{1,2} = Z_n semidirect (Z_2)^n with Z_n rotating coordinates, that is the regular wreath product Z_2 wr Z_n : provable ; with the group law of reading 2 of TuringMachineGroupMultiplicationNotAGroup this is definitional.
 - Mathlib: `RegularWreathProduct`, `SemidirectProduct`
@@ -12746,7 +13300,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Undirected versions of these are exactly the cube-connected cycle graphs that have arisen in studying communications networks"
 - Kind: equivalence
 - Topic: rulial space
-- Concepts: CubeConnectedCycles, CayleyGraph, TuringMachineGroup
+- Concepts: CayleyGraph, TuringMachineGroup
+- Other concepts: CubeConnectedCycles
 - Readings:
   1. For n >= 3, the simple graph underlying the Cayley digraph of Z_2 wr Z_n for R and F is the cube-connected cycles graph CCC(n) (vertices (x, i), x in (Z_2)^n, i in Z_n; edges to (x, i +- 1) and (x + e_i, i)) : provable ; the identity map works (checked n = 3, 4, 5 in rulialtm_group.out).
   2. n = 2 : definitional caveat ; R and R^-1 coincide and the multigraph has a double edge; CCC is usually defined from n = 3 (the bulletin's picture fetches the n = 2 case separately).
@@ -12758,7 +13313,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "So now what about the limit n → ∞? Now, the group is no longer finite, but we’ve still got the relations[...]and in the end, we can see that the group can be described as a semidirect product:"
 - Kind: theorem-like
 - Topic: rulial space
-- Concepts: TuringMachineGroup, WreathProduct, GroupPresentation
+- Concepts: TuringMachineGroup
+- Other concepts: WreathProduct, GroupPresentation
 - Readings:
   1. Paraphrase of the formula images sw0608img187.png (F^2 = 1, R F R^-1 F = F R F R^-1) and sw0608img189.png (TM_{1,2} = Z semidirect (Z_2)^Z). With (Z_2)^Z read as finitely supported tapes (the restricted wreath product Z_2 wr Z, the lamplighter group), the rulial multiway digraph of s = 1, k = 2 machines on the unbounded tape is its Cayley digraph for the write-then-move generators : provable.
   2. With (Z_2)^Z the full product of all bi-infinite tapes (Mathlib's `RegularWreathProduct` over Z) : refutable as the group of the rulial graph ; it is uncountable, R and F generate only the countable lamplighter subgroup, and the graph from a blank tape is the Cayley graph of that subgroup.
@@ -12772,11 +13328,12 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For arbitrary s and k, we can potentially generalize to get:"
 - Kind: theorem-like
 - Topic: rulial space
-- Concepts: TuringMachineGroup, WreathProduct
+- Concepts: TuringMachineGroup
+- Other concepts: WreathProduct
 - Readings:
   1. Paraphrase of the formula image sw0608img193.png: TM_{s,k} = (Z_s x Z) semidirect (Z_k)^Z. With Z_s acting trivially and a finitely supported base, TM_{s,k} = Z_s x (Z_k wr Z), and the rulial multiway digraph of s-state k-color machines is its Cayley digraph for the 2sk write-then-move generators : provable ; the state coordinate is independent of the rest because any state can follow any state. Checked numerically only for s = 1; the table's M_t(s, k) = s M_t(1, k) for t >= 2 agrees.
-  2. With a nontrivial action of Z_s on the tape : not supported by the configuration graph ; the bulletin says "potentially".
-  3. Unrestricted (Z_k)^Z : as reading 2 of LamplighterLimitGroup.
+  2. With a nontrivial action of Z_s on the tape : open, not supported by the configuration graph ; the bulletin says "potentially".
+  3. Unrestricted (Z_k)^Z : refutable, as reading 2 of LamplighterLimitGroup.
 - Mathlib: `RegularWreathProduct`, `SemidirectProduct`, `Prod` groups
 - Difficulty: medium
 
@@ -12842,7 +13399,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "in time t, there’s a maximum rulial distance that can be traversed, which we can call ρ t. But here the Principle of Computational Equivalence makes it a crucial contribution: it implies that throughout rulial space, and in all situations, ρ is fixed."
 - Kind: theorem-like
 - Topic: rulial space
-- Concepts: MaximumRulialSpeed, PrincipleOfComputationalEquivalence
+- Concepts: MaximumRulialSpeed
+- Other concepts: PrincipleOfComputationalEquivalence
 - Readings:
   1. In the rulial multiway graph, a path of t steps ends at graph distance at most t from its start : provable ; trivial, but this distance is between configurations, not between rules.
   2. The Principle of Computational Equivalence implies one constant rho bounding the rate of translation between rules everywhere : hole ; needs definitions of rulial distance between rules, of the cost of emulation, and of the Principle itself, none formal anywhere.
@@ -12876,7 +13434,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Causal invariance in the rulial multiway graph then implies “rule space relativity” which is what allows us to use different possible reference frames to describe the universe."
 - Kind: implication
 - Topic: rulial space
-- Concepts: CausalInvariance, RulialFrame, RuleSpaceRelativity
+- Concepts: CausalInvariance, RulialFrame
+- Other concepts: RuleSpaceRelativity
 - Readings:
   1. As stated : hole ; "rule space relativity" and rulial reference frames are not defined. The nearest formal content, independence of results from the updating order, needs the graph reading of causal invariance, which branch-pair resolution does not give (RulialMultiwayCausalInvariance, reading 2).
 - Mathlib: not searched
@@ -12899,7 +13458,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In the end, the Principle of Computational Equivalence implies a certain invariance to the limiting structure of the rulial multiway graph, independent of the particular parametrization of the set of possible rules."
 - Kind: implication
 - Topic: rulial space
-- Concepts: PrincipleOfComputationalEquivalence, RulialMultiwayGraph, Ruliad
+- Concepts: RulialMultiwayGraph, Ruliad
+- Other concepts: PrincipleOfComputationalEquivalence
 - Readings:
   1. As stated : hole ; the Principle of Computational Equivalence is not a mathematical statement and "limiting structure" is not defined. A testable fragment: for two families of rules simulating each other with bounded overhead, the rulial multiway graphs are quasi-isometric; not stated in the source and open.
 - Mathlib: not searched
@@ -12921,7 +13481,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "If Grothendieck’s hypothesis is true, it therefore provides rigorous justification for the claim that the rulial multiway system (which, as we have established, admits a natural interpretation as an infinity-groupoid) is itself a topological space"
 - Kind: implication
 - Topic: rulial space
-- Concepts: RulialMultiwaySystem, HomotopyHypothesis, GeometricRealization
+- Concepts: RulialMultiwaySystem, HomotopyHypothesis
+- Other concepts: GeometricRealization
 - Readings:
   1. The rulial multiway graph has a topological realization : provable ; every graph realizes as a 1-dimensional CW complex, with no hypothesis needed, which makes the claim uninformative.
   2. The inherited spatial structure is that of projective Hilbert spaces, Lorentzian manifolds and Riemannian manifolds for branchial graphs, causal graphs and hypergraphs : hole ; requires continuum limits of graph sequences and the geometry of those targets, none of which is in Mathlib, and no map from the realization to them is defined.
@@ -12933,7 +13494,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "And, being a rulial space, it follows that all other groups on two generators can be constructed via an appropriate fibration of this “maximally non-free” group structure"
 - Kind: theorem-like
 - Topic: rulial space
-- Concepts: FreeGroup, GroupQuotient, KnuthBendixCompletion, RulialSpace
+- Concepts: KnuthBendixCompletion, RulialSpace
+- Other concepts: FreeGroup, GroupQuotient
 - Readings:
   1. The Knuth-Bendix completion of the bulletin's system is the trivial group (see MultiwaySystemIsFreeGroup), in which A and B commute : provable ; trivially.
   2. Every group on two generators is obtained from that "maximally non-free" group by a fibration : refutable ; two-generated groups are the quotients of the free group F2 (its universal property), while the trivial group is terminal: every group maps onto it, and it carries no information from which a nontrivial group could be recovered.
@@ -12946,7 +13508,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the rulial multiway system invokes all possible rules of a particular size, so if there exists a rule mapping state A to state B, then there will always necessarily exist another rule mapping state B back to state A etc."
 - Kind: property of a system
 - Topic: rulial space
-- Concepts: RulialMultiwaySystem, TuringMachine, Reversibility
+- Concepts: RulialMultiwaySystem, TuringMachine
+- Other concepts: Reversibility
 - Readings:
   1. For the bulletin's example, the rulial multiway system of 2-state 2-color Turing machines: any one-step transition between configurations is undone by one step of some rule : refutable ; a step writes the cell under the head and moves; any one step from the result writes the new head cell (an adjacent one) and leaves the previously written cell unchanged. Witness: head at cell 0 reading 0 in state 1, a rule that writes 1 and moves right; no 2-state 2-color rule returns to the configuration with 0 at cell 0 in one step. Decidable: 4096 rules, one configuration.
   2. For string rewriting with all rules l -> r with |l|, |r| <= n, the rule set is closed under reversal, so every step has a reversing rule : provable ; immediate.
@@ -12971,7 +13534,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "I propose that ancestorless theorems in metamathematics are a particular case of rulial primes, objects in entailment fabrics (coarsened slices of the Ruliad that serve as reference frames for observers) that are not constructed from the application of a rule to another object."
 - Kind: definition
 - Topic: rulial space
-- Concepts: RulialPrime, EntailmentFabric, Ruliad
+- Concepts: Ruliad
+- Other concepts: RulialPrime, EntailmentFabric
 - Readings:
   1. A rulial prime of a directed graph is a vertex of in-degree zero (a source) : definitional.
   2. As objects of entailment fabrics of the Ruliad : hole ; the Ruliad and entailment fabrics have no formal definition.
@@ -12983,7 +13547,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "in addition to being timelike, spacelike or branchlike separated, the events can also be rulelike separated (i.e. be based on different rules)."
 - Kind: definition
 - Topic: rulial space
-- Concepts: RulialMultiwaySystem, RulelikeSeparation, UpdatingEvent
+- Concepts: RulialMultiwaySystem, UpdatingEvent
+- Other concepts: RulelikeSeparation
 - Readings:
   1. In a rulial multiway system whose events are labeled by the rule they apply, two events are rulelike separated iff their labels differ : definitional ; well formed, and then it is not exclusive with the other three (two rulelike separated events can also be timelike), unlike the trichotomy of ThreeKindsOfEventSeparation, so it is a fourth relation, not a fourth case.
 - Mathlib: not needed.
@@ -13008,7 +13573,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The full ruliad involves taking the infinite limits of all possible rules, all possible initial conditions and all possible steps."
 - Kind: theorem-like
 - Topic: rulial space
-- Concepts: Ruliad, RulialMultiwaySystem, Colimit
+- Concepts: Ruliad, RulialMultiwaySystem
+- Other concepts: Colimit
 - Readings:
   1. Index the finite approximations by (r, i, t) in N^3 (rule size, initial-condition size, step bound), ordered componentwise, with G(r, i, t) the multiway graph of all rules of size at most r from all initial strings of size at most i run t steps; the inclusions make a directed diagram, and the ruliad is its colimit (union) : definitional ; well formed, and it is provable that the colimit does not depend on the order or rate in which the three bounds go to infinity (any cofinal chain in N^3 has the same colimit), which settles the essay's worry, in the following section, that assembling the ruliad "involves making particular choices about how we take those infinite limits".
   2. The same with the essay's later resource measures (section The View from Computation Theory: "The ruliad is what is obtained by taking all these computational resource measures to infinity", verified: time, space, rule complexity) : definitional ; again a filtered colimit, order-independent.
@@ -13032,7 +13598,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "At some level this is a simple structure, and[dash]as is inevitable for any finite approximation to the ruliad[dash]its transitive closure [...] is just the complete graph"
 - Kind: property of a system
 - Topic: rulial space
-- Concepts: RulialMultiwaySystem, Ruliad, Reachability
+- Concepts: RulialMultiwaySystem, Ruliad
+- Other concepts: Reachability
 - Readings:
   1. The essay's example (figure 13: all 16 rules of signature 2 -> 2 over A and B, from all 16 strings of length 4): reachability is the complete relation on the 16 strings : provable ; any adjacent pair can be rewritten to any pair, so every string reaches every other in at most 2 steps; decidable.
   2. For any rule set closed under inversion (with u -> v also v -> u), reachability is symmetric, so its transitive closure is complete on each connected component : provable ; complete overall iff connected.
@@ -13046,7 +13613,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "A very important claim about the ruliad is that it's unique. [...] Yes, it can be coordinatized and sampled in different ways. But ultimately there's only one ruliad."
 - Kind: theorem-like
 - Topic: rulial space
-- Concepts: Ruliad, ComputationalEquivalence, Colimit
+- Concepts: Ruliad
+- Other concepts: ComputationalEquivalence, Colimit
 - Readings:
   1. Colimit-relation reading (RuliadAsLimitOverRulesInitialConditionsAndSteps): for any two computational bases (string rewriting over at least two letters, Turing machines, hypergraph rewriting), the colimit reachability relations are complete relations on countably infinite sets, hence isomorphic : provable but trivial ; uniqueness holds because the object has no structure.
   2. Infinity-groupoid reading: the result is contractible, equivalent to the point (RuliadIsTheInfinityGroupoid, reading 2) : provable but trivial, for the same reason.
@@ -13072,7 +13640,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But how fast will the translator run? Effectively that's what distance in rulial space measures."
 - Kind: definition
 - Topic: rulial space
-- Concepts: RulialSpace, RulialDistance, Emulation
+- Concepts: RulialSpace
+- Other concepts: RulialDistance, Emulation
 - Readings:
   1. d(R1, R2) = log of the least slowdown factor of an emulation of rule R2 by rule R1 : definitional but not a metric ; composition of emulations multiplies slowdowns, so d satisfies the triangle inequality, but it is not symmetric (a universal rule emulates a weak one cheaply, not conversely) and may be infinite: a quasi-metric (Lawvere metric) at best.
   2. Symmetrized max(d(R1,R2), d(R2,R1)) : definitional ; a pseudometric with infinite values on rules that cannot emulate each other with bounded slowdown.
@@ -13085,7 +13654,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Clearly no primes appear here, but some numbers can appear multiple times (e.g. 12 appears 4 times). In general, the number of times that the number will show up is the number of proper divisors it has, or DivisorSigma [...] [0, n][dash]2"
 - Kind: property of a system
 - Topic: rulial space
-- Concepts: Multiplicad, RulialMultiwaySystem, DivisorCount
+- Concepts: Multiplicad, RulialMultiwaySystem
+- Other concepts: DivisorCount
 - Readings:
   1. The numbers reached in exactly two steps from 1 with multipliers 2..s are the entries i·j (2 <= i, j <= s) of the s x s table (paraphrase of the preceding sentence and figure 33, table from 2 to 12), and no prime is among them : provable ; a prime is not a product of two integers at least 2.
   2. For n >= 2, the number of ordered pairs (i, j) with i, j >= 2 and i·j = n is d(n) - 2, where d(n) = DivisorSigma[0, n] is the number of divisors : provable ; the pairs are (d, n/d) for the divisors d other than 1 and n. For 12: (2,6), (6,2), (3,4), (4,3).
@@ -13099,7 +13669,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "And from this we can deduce that 12 appears once at [...] (i.e. with 1 factor), 4 times at [...] (i.e. with 2 factors) and 3 times at [...] (i.e. with 3 factors)."
 - Kind: property of a system
 - Topic: rulial space
-- Concepts: Multiplicad, OrderedFactorization
+- Concepts: Multiplicad
+- Other concepts: OrderedFactorization
 - Readings:
   1. The ordered factorizations of 12 into factors at least 2 are: one with 1 factor (12), four with 2 factors (2·6, 6·2, 3·4, 4·3) and three with 3 factors (2·2·3, 2·3·2, 3·2·2), eight in all : provable ; by decide.
 - Mathlib: Nat.divisors; List.prod.
@@ -13110,7 +13681,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Because in embodying all possible computational processes the ruliad also necessarily embodies the consequences of all possible axiom systems."
 - Kind: implication
 - Topic: rulial space
-- Concepts: Ruliad, AxiomSystem, EntailmentCone
+- Concepts: Ruliad, EntailmentCone
+- Other concepts: AxiomSystem
 - Readings:
   1. If the ruliad is defined concretely as the union (disjoint sum, or colimit along inclusions) of the multiway or token-event systems of all rules over a fixed universal representation (for instance all finite sets of two-way rules on symbolic expressions), then the entailment cone of every finite axiom system is a subsystem of it : provable ; true by construction once such a definition is fixed, and trivial then.
   2. With the ruliad as "the entangled limit of all possible computations" : hole ; neither the limit nor "entangled" is defined, so there is no object to state the embedding about. Mathlib lacks any notion of a limit of multiway systems.
@@ -13139,7 +13711,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Concepts: RulialMultiwaySystem, CausalInvariance, Confluence
 - Readings:
   1. Branch-pair reading: if the rule class is closed under inversion (l -> r in it implies r -> l in it), the rulial multiway system is locally confluent, indeed confluent, from every state : provable ; the one-step relation is symmetric, so its reflexive-transitive closure is symmetric and any two reducts reach each other. Without closure under inversion it can still hold for rich classes: with all string rules, any nonempty string rewrites to any other in one step. It fails for a class that is not closed under inversion and not rich, such as a single signature of rules; the essay's argument needs the inverse rules.
-  2. Graph reading, complete runs : vacuous ; with inverse rules nothing terminates (only states no rule applies to are normal forms), so there are no complete runs to compare.
+  2. Graph reading, complete runs : provable, vacuous ; with inverse rules nothing terminates (only states no rule applies to are normal forms), so there are no complete runs to compare.
   3. Graph reading, fair infinite runs (the working reading of CausalInvariance.md) : refutable ; strings over {A} with all rules, from AA. Run X applies AA -> AA to the whole string forever: its causal graph is one infinite chain. Run Y alternates A -> A at position 0 and at position 1: its causal graph is two disjoint infinite chains. Both are fair (every enabled event is disabled at once by a conflicting one, or executed), and the graphs are not isomorphic (connected against two components).
 - Mathlib: Relation.ReflTransGen.symmetric, Relation.Join (known); local confluence in formal/.
 - Difficulty: low
@@ -13154,7 +13726,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "provably both complete and sound[8][9][10], such that two ZX-diagrams represent the same linear map if and only if they can be transformed into one another via the rules of the ZX-calculus"
 - Kind: theorem-like
 - Topic: ZX calculus
-- Concepts: ZXDiagram, ZXSemantics, ZXRuleSet, Soundness, Completeness
+- Concepts: ZXDiagram, ZXSemantics
+- Other concepts: ZXRuleSet, Soundness, Completeness
 - Readings:
   1. Soundness: for every rule l = r of the rule set the papers implement (S1, S2, B1, B2, K1, K2, C, D1, D2), the interpretations of l and r agree up to a nonzero scalar, and equality is a congruence for composition and tensor : provable ; each rule is a finite family of matrix identities for fixed arities, and the schemas follow by induction on arity. I checked every operator form of ZX II below.
   2. Completeness of the rule set the papers implement, for all phases : refutable ; the cited results [8], [9], [10] (Jeandel, Perdrix and Vilmart; Hadzihasanovic, Ng and Wang, all 2018) prove completeness for larger axiomatizations. From the literature (not in these sources, to be checked): Duncan and Perdrix (2009) showed the Euler decomposition of the Hadamard gate is not derivable from the original Coecke and Duncan rules, which are the rules listed here.
@@ -13168,7 +13741,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The Z- and X-spiders are represented internally by operators of the form Z [n, i, o, p] and X [n, i, o, p], respectively, where n designates the 'name' of the spider"
 - Kind: definition
 - Topic: ZX calculus
-- Concepts: ZXDiagram, Spider, Wire, MultiwayOperatorSystem
+- Concepts: ZXDiagram, Spider, Wire
+- Other concepts: MultiwayOperatorSystem
 - Readings:
   1. A ZX diagram is a finite multiset of spider atoms Z[n,i,o,p], X[n,i,o,p], Hadamard atoms H[h], diamonds B[d] and wires W[s,t] combined with an associative and commutative product, such that the wire endpoints of each spider match its declared arities : definitional ; well formed once the arity condition is imposed, which the syntax does not enforce (ZX II equations 261 and 282 violate it by typos).
 - Mathlib: Multiset, Real.Angle (not searched; Real.Angle is the right type for phases)
@@ -13202,7 +13776,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "and therefore any phaseless Z- or X-spider can be replaced by the identity map"
 - Kind: theorem-like
 - Topic: ZX calculus
-- Concepts: Spider, IdentityRule
+- Concepts: Spider
+- Other concepts: IdentityRule
 - Readings:
   1. Every phaseless spider, of any arity, equals an identity wire : refutable ; a phaseless green spider with one input and two outputs is the copy map |00><0| + |11><1|, of a different type from any wire bundle it could replace, and a phaseless green spider with three outputs and no input is the GHZ state |000> + |111>, which is no product of cups.
   2. Every phaseless spider with exactly two legs (types 1 to 1, 0 to 2, 2 to 0) equals the identity, the cup or the cap : provable ; finite matrix identities, and these are exactly ZX II equations 263 to 268, which I checked.
@@ -13215,7 +13790,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "an X-spider of arity 1 is proportional to a computational basis state [...] up to a multiplicative constant (i.e. up to a black diamond), and therefore arity 1 Z-spiders get 'copied through' X-spiders, and vice versa"
 - Kind: theorem-like
 - Topic: ZX calculus
-- Concepts: CopyRule, Spider, BlackDiamond
+- Concepts: Spider, BlackDiamond
+- Other concepts: CopyRule
 - Readings:
   1. For phase 0: a red state into a green spider with k outputs equals k red states, and dually, up to the scalar the diamonds record : provable ; the red phase-0 state is sqrt(2)|0> and the green copy sends |0> to |0...0>. For phase pi the state is |1> and the rule also holds; for other phases it fails (|+> + e^{ia}|-> is not a computational basis state).
 - Mathlib: not searched
@@ -13227,7 +13803,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "there exist two other cases in which the bialgebra rule holds, namely whenever either of the Z-spider or X-spider phases are equal to π, with the other phases being equal to zero"
 - Kind: theorem-like
 - Topic: ZX calculus
-- Concepts: BialgebraRule, StrongComplementarity
+- Concepts: none
+- Other concepts: BialgebraRule, StrongComplementarity
 - Readings:
   1. Equation 89: sqrt(2) (Z(a) (x) Z(a)) (I (x) SWAP (x) I) (X(b) (x) X(b)) = X(b) Z(a), the same phases on both sides, for (a, b) = (pi, 0) and (0, pi) : provable ; for b = pi write X(1->2, pi) = X(1->2, 0) NOT, push the NOTs through the green merges (NOT copies through green), and use the phase-0 law; I checked the phase-0 law's scalar sqrt(2) on the inputs 00 and 01.
 - Mathlib: Matrix.kronecker (searched)
@@ -13239,7 +13816,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "a Hadamard NOT gate (i.e. an X-spider with an input arity of 1, an output arity of 1 and a phase of π) is a function map of the Hadamard-transformed basis (i.e. it maps Hadamard-transformed basis states to Hadamard-transformed basis states), and therefore it copies through"
 - Kind: implication
 - Topic: ZX calculus
-- Concepts: PiCopyRule, ClassicalMap, ComonoidHomomorphism
+- Concepts: none
+- Other concepts: PiCopyRule, ClassicalMap, ComonoidHomomorphism
 - Readings:
   1. X(pi) is a function map (a comonoid homomorphism) of the Hadamard basis : refutable ; X(pi) = |+><+| - |-><-| is the Pauli X, which fixes |+> and sends |-> to -|->: diagonal with a sign in that basis, so it does not commute with the red copy map ((X (x) X) applied to the red copy of |-> gives |-->, the red copy of X|-> gives -|-->).
   2. X(pi) is a function map of the computational basis (it swaps |0> and |1>), hence commutes with every green spider (X^{(x)m} Z(n,m,a) = e^{ia} Z(n,m,-a) X^{(x)n}, exact for a = 0) : provable ; finite matrix identity.
@@ -13252,7 +13830,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the rotation of the latter gate flips, and therefore the phase of the latter spider is negated"
 - Kind: theorem-like
 - Topic: ZX calculus
-- Concepts: PhaseFlipRule
+- Concepts: none
+- Other concepts: PhaseFlipRule
 - Readings:
   1. Z(a) X(pi) = X(pi) Z(-a) and X(a) Z(pi) = Z(pi) X(-a) as 1 to 1 maps, up to a nonzero scalar : provable ; Z(a) X = |0><1| + e^{ia}|1><0| and X Z(-a) = e^{-ia}(|0><1| + e^{ia}|1><0|), so they agree up to the global phase e^{-ia}.
   2. The same as exact equalities : refutable for a not in {0, pi} ; the global phase e^{-ia} is missing.
@@ -13265,7 +13844,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "a Hadamard gate maps from the computational basis to the Hadamard-transformed basis, and back again, and therefore the color of the spider is inverted"
 - Kind: theorem-like
 - Topic: ZX calculus
-- Concepts: ColorChangeRule, Hadamard
+- Concepts: none
+- Other concepts: ColorChangeRule, Hadamard
 - Readings:
   1. H^{(x)m} Z(n,m,a) H^{(x)n} = X(n,m,a), exactly : provable ; H|0> = |+>, H|1> = |->, H symmetric and self-inverse.
 - Mathlib: not searched
@@ -13276,7 +13856,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "and therefore two black diamonds can combine to yield a single loop of wire (representing an overall multiplicative scalar factor of D)"
 - Kind: theorem-like
 - Topic: ZX calculus
-- Concepts: BlackDiamond, ScalarRule
+- Concepts: BlackDiamond
+- Other concepts: ScalarRule
 - Readings:
   1. sqrt(D) sqrt(D) = D = trace of the identity on C^D, the value of a closed loop : provable ; arithmetic.
 - Mathlib: Real.mul_self_sqrt (not searched)
@@ -13287,7 +13868,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "each instance of a Z- or X-spider fusion rule is computed using a schema function of 5 arguments"
 - Kind: definition
 - Topic: ZX calculus
-- Concepts: FusionRule, RuleSchema
+- Concepts: none
+- Other concepts: FusionRule, RuleSchema
 - Readings:
   1. The fusion schema is indexed by (n1, m1, n2, m2, k), the two spiders' arities and k >= 1 connecting wires : definitional ; every instance is sound, exactly, for any k >= 1 (the contracted indices are forced equal). The phases are not among the 5 arguments, so they are pattern variables of the rule.
 - Mathlib: not searched
@@ -13299,7 +13881,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "for a spider of input arity n and output arity m, there will in general be (n + 1) × (m + 1) possible ways for it to 'fission' into two different spiders"
 - Kind: property of a system
 - Topic: ZX calculus
-- Concepts: FusionRule, RuleSchema
+- Concepts: none
+- Other concepts: FusionRule, RuleSchema
 - Readings:
   1. Counting only how many of the n inputs and m outputs go to the first spider, for a fixed number of connecting wires and a fixed phase split : provable ; (n+1)(m+1) choices, a direct count.
   2. Counting which legs go to the first spider, as a multiway system over diagrams with named wires sees them : refutable ; there are 2^n 2^m splits per number of connecting wires and per phase split; n = 2, m = 0 gives 4, not 3. The number of connecting wires (any k >= 1) and the phase split (a continuum) make the true count infinite.
@@ -13311,7 +13894,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "a single path in a multiway evolution graph here represents a proof of equivalence between two ZX-diagrams"
 - Kind: implication
 - Topic: ZX calculus
-- Concepts: MultiwaySystem, ZXDiagram, Soundness
+- Concepts: MultiwaySystem, ZXDiagram
+- Other concepts: Soundness
 - Readings:
   1. If D ->* D' in the ZX multiway system then D and D' denote maps equal up to a nonzero scalar : provable ; induction on the path, using soundness of each rule and of rewriting in context. It fails as soon as equation 103 is added to the rules.
 - Mathlib: Relation.ReflTransGen.head_induction_on (not searched)
@@ -13322,7 +13906,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In this particular case, the completion (i.e. the minimal set of additional rewriting rules that must be added to the multiway system in order to guarantee causal invariance) corresponds to the set"
 - Kind: property of a system
 - Topic: ZX calculus
-- Concepts: Completion, KnuthBendixCompletion, CausalInvariance, ZXSemantics, Soundness, MultiwaySystem
+- Concepts: Completion, KnuthBendixCompletion, CausalInvariance, ZXSemantics, MultiwaySystem
+- Other concepts: Soundness
 - Readings:
   1. The rules L -> R and R -> L of equation 103 (L a red phase-0 state copied by a green phase-0 copy map, R its color swap; see the headline section) are sound : refutable ; L denotes sqrt(2)|00> and R denotes sqrt(2)|++> = (sqrt(2)/2)(1,1,1,1), which are not proportional. Witness: the two 4-vectors themselves; composing with two red pi effects gives 0 against a nonzero scalar.
   2. (103) is a Knuth-Bendix completion of the ZX rules : refutable ; completion preserves the equational theory, so all its equations are sound when the input rules are; (103) is not.
@@ -13336,7 +13921,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "and one now has a complete specification of the multiway operator rules and higher-order rule schemas for the ZX-calculus"
 - Kind: theorem-like
 - Topic: ZX calculus
-- Concepts: ZXRuleSet, Completeness
+- Concepts: none
+- Other concepts: ZXRuleSet, Completeness
 - Readings:
   1. The listed rules (S1, S2, B1, B2 with its pi variants, K1, K2, C, D1, D2, plus associativity and commutativity of the product) are all of the rules the system uses : definitional.
   2. They form a complete axiomatization, for stabilizer or Clifford+T diagrams : refutable (from the literature, not in the source) ; the completeness theorems the paper cites (Backens 2014; Jeandel, Perdrix, Vilmart 2018; Hadzihasanovic, Ng, Wang 2018) are for axiomatizations with rules absent here, such as the Euler decomposition of H, which Duncan and Perdrix (2009) showed underivable from these rules.
@@ -13349,7 +13935,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "These rules are derived from the fact that any Z-spider with arity 1 can be 'copied through' an X-spider, and vice versa"
 - Kind: theorem-like
 - Topic: ZX calculus
-- Concepts: CopyRule, BlackDiamond
+- Concepts: BlackDiamond
+- Other concepts: CopyRule
 - Readings:
   1. Equations 269 and 270 (PDF pages 66 and 67), exactly with B = sqrt(2) : provable ; (269): green state into red copy, times a diamond, is sqrt(2) sqrt(2) |++> = 2|++>, and two green states give (sqrt(2)|+>)(sqrt(2)|+>) = 2|++>. (270): red state into green copy, times a diamond, is 2|00>, and two red states give 2|00>.
 - Mathlib: not searched
@@ -13361,7 +13948,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "These rules are derived from the fact that any 2-cycle of Z-spiders and X-spiders must simplify, as a consequence of the computational and Hadamard-transformed bases being strongly complementary"
 - Kind: theorem-like
 - Topic: ZX calculus
-- Concepts: BialgebraRule, StrongComplementarity
+- Concepts: none
+- Other concepts: BialgebraRule, StrongComplementarity
 - Readings:
   1. Equations 271 and 272, exactly with B = sqrt(2) : provable ; on input 00 the four-spider side is (1/2)|00> and the two-spider side (1/sqrt(2))|00>, and likewise on 01, so the diamond makes them equal.
 - Mathlib: not searched
@@ -13373,7 +13961,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Thus, we confirm immediately that the computational and Hadamard-transformed orthonormal bases, when interpreted as observable structures, are indeed strongly complementary, as required"
 - Kind: theorem-like
 - Topic: ZX calculus
-- Concepts: ObservableStructure, DaggerSpecialCommutativeFrobeniusAlgebra, StrongComplementarity
+- Concepts: none
+- Other concepts: ObservableStructure, DaggerSpecialCommutativeFrobeniusAlgebra, StrongComplementarity
 - Readings:
   1. The green and red phase-0 spiders form dagger special commutative Frobenius algebras on C^2 that are complementary, coherent and strongly complementary (equations 281 to 286) : provable ; I checked each: (281) special, exact; (282) complementarity, exact with the loop factor 2; (283) and (284) 2|00> and 2|++> on both sides; (285) sqrt(2) on both sides; (286) the bialgebra law with the scalar sqrt(2).
 - Mathlib: CategoryTheory.ComonObj and CategoryTheory.MonObj (Lean Finder, found in Mathlib.CategoryTheory.Monoidal.Comon_ and Mon_); no Frobenius object found
@@ -13385,7 +13974,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For the sake of axiomatic completeness, note that we must also add an additional set of B2 rules (beyond the purely phaseless rules presented above), to deal with the case in which the phase of one of the Z- or X-spiders is equal to π, with the other being zero"
 - Kind: theorem-like
 - Topic: ZX calculus
-- Concepts: BialgebraRule
+- Concepts: none
+- Other concepts: BialgebraRule
 - Readings:
   1. The pi variants (equations 290 to 293) are sound : provable ; as BialgebraWithPiPhases.
   2. They must be added (are not derivable from the phaseless rules plus K1 and fusion) : refutable as far as I can see ; unfuse each pi spider into a phase-0 spider and a pi spider (S1), push the pi spiders through with K1, and apply the phase-0 bialgebra, which is the computation I used to check them.
@@ -13397,7 +13987,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "will induce a negated phase whenever it is commuted through a Z-rotation gate"
 - Kind: theorem-like
 - Topic: ZX calculus
-- Concepts: PhaseFlipRule
+- Concepts: none
+- Other concepts: PhaseFlipRule
 - Readings:
   1. Equations 296 and 297 with -a on the right : provable up to the global phase e^{-ia}, as PhaseFlipK2.
   2. Equations 296 and 297 as printed, a on both sides : refutable ; X(a) Z(pi) and Z(pi) X(a) are proportional only for a in {0, pi}.
@@ -13410,7 +14001,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "These rules are derived from the fact that a Hadamard gate inverts the color of an arbitrary Z- or X-spider"
 - Kind: theorem-like
 - Topic: ZX calculus
-- Concepts: ColorChangeRule, Hadamard
+- Concepts: none
+- Other concepts: ColorChangeRule, Hadamard
 - Readings:
   1. Equations 298 and 299, exactly : provable ; as ColorChangeRule.
 - Mathlib: not searched
@@ -13422,7 +14014,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The D1 rules are derived from the fact that Z- and X-spiders cancel to yield a single black diamond"
 - Kind: theorem-like
 - Topic: ZX calculus
-- Concepts: ScalarRule, BlackDiamond
+- Concepts: BlackDiamond
+- Other concepts: ScalarRule
 - Readings:
   1. Equations 300 to 302 exactly: a green state into a red effect is sqrt(2) (= B), a red state into a green effect is sqrt(2), and B (x) B = 2 = a loop : provable ; arithmetic.
 - Mathlib: not searched
@@ -13433,7 +14026,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "a Hadamard NOT gate, as represented by an X-spider with a phase of π and with input and output arities both equal to 1, will always copy through a Z-spider"
 - Kind: theorem-like
 - Topic: ZX calculus
-- Concepts: PiCopyRule
+- Concepts: none
+- Other concepts: PiCopyRule
 - Readings:
   1. Equations 294 and 295 exactly: Z(pi) on the four outputs of a phase-0 red spider equals Z(pi) on its input, and X(pi) likewise through a phase-0 green spider : provable ; Z permutes |+> and |->, X permutes |0> and |1>.
 - Mathlib: not searched
@@ -13445,7 +14039,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "here, a graph state[69] is any diagram in which every spider is a Z-spider with zero phase (modulo Hadamard edges), every Z-spider is connected directly to an output"
 - Kind: definition
 - Topic: ZX calculus
-- Concepts: GraphState, GSLCForm, NormalForm
+- Concepts: GSLCForm, NormalForm
+- Other concepts: GraphState
 - Readings:
   1. GS-LC diagrams: a graph state (phase-0 green spiders, Hadamard edges, no self-loops or parallel edges, one open leg each) followed by single-qubit Clifford gates : definitional ; well formed. The paper calls it a "pseudo-normal form": it is not unique (local complementation changes the graph and the local Cliffords together).
   2. Every stabilizer ZX diagram equals a GS-LC diagram in an extended complete calculus : provable ; Backens (2014), research-scale.
@@ -13457,7 +14052,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In both cases, we find that the causal optimization method offers approximately quadratic speedup of the algorithm with respect to time complexity, as well as approximately quadratic reduction in the generated proof complexity"
 - Kind: property of a system
 - Topic: ZX calculus
-- Concepts: AutomatedTheoremProving, CircuitSimplification
+- Concepts: none
+- Other concepts: AutomatedTheoremProving, CircuitSimplification
 - Readings:
   1. An empirical measurement on random circuits up to 3000 gates : open ; not a mathematical statement. No termination, confluence or normal-form theorem about the simplification procedure is stated in any of the three papers.
 - Mathlib: none
@@ -13469,7 +14065,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Finally, we apply the Z-spider identity rule (S2) in order to eliminate the phaseless Z-spider obtained from the interaction between Alice's measurement in the Bell basis and Bob's corrections which are classically-correlated with Alice's measurement outcomes, yielding the correctness theorem"
 - Kind: derivation step
 - Topic: ZX calculus
-- Concepts: QuantumTeleportation, ZXDiagram, Soundness
+- Concepts: ZXDiagram
+- Other concepts: QuantumTeleportation, Soundness
 - Readings:
   1. Equation 314: for a, b in {0, pi}, the diagram of the protocol with Bob's corrections equals a wire, up to a nonzero scalar : provable ; four 2 by 2 matrix checks (the green copy capped by Z(a) is Z(a), the red copy capped through H by Z(b) is X(b), and X(b)X(b) = Z(a)Z(a) = I for a, b in {0, pi}).
   2. Each lemma (315) to (320) is one sound rule application : provable ; I checked them; the passage from X(b ⊕ b) in (318) to X(0) in (319), and from Z(a ⊕ a) in (320) to Z(0) in (321), silently uses a, b in {0, pi}.
@@ -13482,7 +14079,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the derived inference rule B0 (otherwise known as the Hopf law), which is deduced by a combination of the B1 (copy), B2 (bialgebra simplification), D2 (diamond) and S (fusion/identity) rules"
 - Kind: derivation step
 - Topic: ZX calculus
-- Concepts: HopfLaw, BialgebraRule, CopyRule
+- Concepts: none
+- Other concepts: HopfLaw, BialgebraRule, CopyRule
 - Readings:
   1. The Hopf law (a green copy and a red merge joined by two parallel wires equal a green effect then a red state, with a scalar) is sound : provable ; it is the complementarity equation 282 of ZX II, which I checked (exact with the loop factor).
   2. It is derivable from B1, B2, D2 and the spider rules : provable ; standard (Duncan and Dunne, 2016, from bialgebra and Frobenius structure).
@@ -13494,7 +14092,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The statement that the CNOT gate is unitary can therefore be represented as a diagrammatic equality between this four-spider diagram and a pair of identity morphisms"
 - Kind: theorem-like
 - Topic: ZX calculus
-- Concepts: CNOT, Unitarity, HopfLaw
+- Concepts: none
+- Other concepts: CNOT, Unitarity, HopfLaw
 - Readings:
   1. CNOT ∘ CNOT = I (x) I : provable ; a 4 by 4 matrix identity, and in ZX: fuse the two greens and the two reds (S1), apply the Hopf law to the double edge, remove the phaseless two-leg spiders (S2), with a scalar.
   2. CNOT is unitary : provable ; CNOT ∘ CNOT = I shows CNOT is an involution, and unitarity needs in addition CNOT† = CNOT, immediate by flipping the phase-0 diagram but not stated in the paper.
@@ -13510,7 +14109,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The first multiway system, corresponding to the string substitution system {1 → 0, 10 → 10}, represents an incomplete inference system, since there exist certain strings, such as 111, for which the multiway system neither generates the string nor its negation 000"
 - Kind: property of a system
 - Topic: metamathematics
-- Concepts: StringRewritingSystem, MultiwaySystem, Completeness, Consistency
+- Concepts: MultiwaySystem
+- Other concepts: StringRewritingSystem, Completeness, Consistency
 - Readings:
   1. With the rules the text names, {1 -> 0, 10 -> 10}, from 1: the reachable strings are 1 and 0, so neither 111 nor 000 : provable ; decide.
   2. With the rules of Figure 47 and of the preceding paragraph (PDF page 45), {1 -> 01, 0 -> 10}, from 1: neither 111 nor 000 is reachable : provable ; each rule rewrites a character into two characters one of which is the original, so characters persist and the last character stays 1 (no 000); the only first step is 1 -> 01, so every string after the start contains a 0 (no 111).
@@ -13523,7 +14123,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The second multiway system, corresponding to the string substitution system {1 → 01, 0 → 10, 01 → 00}, represents an inconsistent inference system, since there exist certain strings such as 010, for which the multiway system generates both the string and its negation 101"
 - Kind: property of a system
 - Topic: metamathematics
-- Concepts: StringRewritingSystem, Consistency
+- Concepts: none
+- Other concepts: StringRewritingSystem, Consistency
 - Readings:
   1. From 1, both 010 and 101 are reachable : provable ; 1 -> 01 -> 101 (0 -> 10), and 1 -> 01 -> 00 (01 -> 00) -> 010 (0 -> 10 on the second character). decide.
 - Mathlib: Relation.ReflTransGen (known)
@@ -13534,7 +14135,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the third multiway system, corresponding to the string substitution system {1 → 01, 0 → 10, 1 → 11}, represents an inference system that is both complete and consistent, since for every possible string, the multiway system either generates it or its negation, but never both"
 - Kind: property of a system
 - Topic: metamathematics
-- Concepts: StringRewritingSystem, Completeness, Consistency, Invariant
+- Concepts: none
+- Other concepts: StringRewritingSystem, Completeness, Consistency, Invariant
 - Readings:
   1. From 1, the reachable strings are exactly the nonempty binary strings ending in 1; hence for every nonempty string exactly one of it and its complement is reachable : provable ; the last character is invariant (all three rules keep it), and any string ending in 1 is built from 1 by 1 -> 11 to get the right number of ones and 1 -> 01 repeated at a 1 to insert each run of zeros before it.
 - Mathlib: Relation.ReflTransGen (known)
@@ -13546,7 +14148,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "with the property that any Hilbert-style natural deduction argument for the formula ϕ using the axioms A can be translated into a natural deduction argument of the same length for the quantifier-free formula ϕ∗ using the axioms A∗ and the inference rules above"
 - Kind: theorem-like
 - Topic: metamathematics
-- Concepts: SkolemNormalForm, Equalizer, FirstOrderLogic
+- Concepts: none
+- Other concepts: SkolemNormalForm, Equalizer, FirstOrderLogic
 - Readings:
   1. Paraphrase of equation 57: A proves phi iff A* proves phi* in the quantifier-free calculus, with proofs of the same length : provable if Mycielski's theorem is as cited ; "Hilbert-style natural deduction" mixes two proof systems, so "same length" needs one fixed calculus.
 - Mathlib: FirstOrder.Language.BoundedFormula (known); no proof system
@@ -13557,7 +14160,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the algebra U satisfies this equation if and only if it is derivable from the original set of equations  by means of the inference rules above. This theorem is essentially a variant of Birkhoff's completeness theorem[33] for multisorted algebras"
 - Kind: theorem-like
 - Topic: metamathematics
-- Concepts: MultisortedAlgebra, EquationalLogic, Birkhoff
+- Concepts: none
+- Other concepts: MultisortedAlgebra, EquationalLogic, Birkhoff
 - Readings:
   1. For every set of equations E there is an algebra (the free algebra on countably many variables per sort, modulo E) satisfying exactly the equations derivable from E : provable ; standard, with the caveat that empty sorts need care in many-sorted logic (the definition requires nonempty sorts, which repairs it).
 - Mathlib: not found (not searched by name)
@@ -13568,7 +14172,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "is necessarily weakly sound, in order to conclude that our family of morphisms Θ̂n must indeed be both weakly and strongly sound, as well as weakly complete, as required"
 - Kind: theorem-like
 - Topic: metamathematics
-- Concepts: HigherOrderLogic, MultisortedLogic, HenkinModel, TranslationSoundness
+- Concepts: none
+- Other concepts: HigherOrderLogic, MultisortedLogic, HenkinModel, TranslationSoundness
 - Readings:
   1. Kerber's translation of n-th order logic into many-sorted first-order logic preserves satisfiability in general (Henkin) models both ways, and maps standard models to models : provable ; Kerber (1991). Strong completeness is rightly not claimed (it fails, by incompleteness of standard higher-order semantics).
 - Mathlib: none
@@ -13579,7 +14184,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Curry[dash]Howard states that a program that produces an output of a given data type can be interpreted as a proof that the corresponding type is inhabited, and vice versa"
 - Kind: equivalence
 - Topic: metamathematics
-- Concepts: CurryHowardCorrespondence, PropositionsAsTypes
+- Concepts: none
+- Other concepts: CurryHowardCorrespondence, PropositionsAsTypes
 - Readings:
   1. For a typed, normalizing calculus (simply typed lambda calculus, or Lean's own type theory): a closed term of type T is exactly a proof of the proposition T : definitional ; this is how Lean's kernel already works, so there is nothing to prove; a statement would only restate the typing judgment.
   2. For an untyped or Turing-complete language such as the Wolfram Language, every program is a proof of some proposition and the resulting logic is meaningful : refutable ; a nonterminating program inhabits every type (fix f = f), so the logic it would induce proves everything; the correspondence requires termination or a type discipline that the bulletin does not impose.
@@ -13592,7 +14198,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "If Peano arithmetic is consistent, then there will exist propositions that are independent of the Peano axioms"
 - Kind: theorem-like
 - Topic: metamathematics
-- Concepts: IncompletenessTheorem, PeanoArithmetic, Independence
+- Concepts: none
+- Other concepts: IncompletenessTheorem, PeanoArithmetic, Independence
 - Readings:
   1. Goedel-Rosser: if PA is consistent, some sentence is neither provable nor refutable in PA : hole ; a theorem, formalized in other systems (Paulson in Isabelle/HOL), but Mathlib has first-order model theory and no proof calculus for PA or arithmetization.
 - Mathlib: FirstOrder.Language, FirstOrder.Language.Theory (from memory); no provability predicate.
@@ -13604,7 +14211,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Cohen proved, using his technique of set-theoretic forcing, that there must exist models of ZFC in which the continuum hypothesis is semantically false (i.e. ZFC + CH is inconsistent)"
 - Kind: theorem-like
 - Topic: metamathematics
-- Concepts: ContinuumHypothesis, Forcing, RelativeConsistency
+- Concepts: none
+- Other concepts: ContinuumHypothesis, Forcing, RelativeConsistency
 - Readings:
   1. If ZFC is consistent, so is ZFC + not CH : hole ; Cohen's theorem, formalized in Lean 3 (the Flypitch project) but not in Mathlib.
   2. The parenthetical, "ZFC + CH is inconsistent" : refutable ; it contradicts Goedel's relative consistency of ZFC + CH, which the same paragraph states ("ZFC + CH is consistent if and only if ZFC is consistent"); the intended statement is that ZFC + not CH is consistent.
@@ -13616,7 +14224,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "incompleteness is ultimately just a statement of gauge dependence in mathematics"
 - Kind: equivalence
 - Topic: metamathematics
-- Concepts: IncompletenessTheorem, Foliation, LinearExtension
+- Concepts: Foliation, LinearExtension
+- Other concepts: IncompletenessTheorem
 - Readings:
   1. Reduced to the bulletin's model (propositions are reachability statements in a multiway system, models are linear extensions), see ProofTheoryIsPartialOrderModelsAreGauges : provable there, but that model has no negation, so it cannot express incompleteness.
   2. Goedel incompleteness of PA is a statement about gauge dependence in a physical sense : hole ; no formal notion of gauge on theories is given.
@@ -13628,7 +14237,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "proof theory defines a partial order on the space of all possible mathematical propositions, and choices of models are coordinatizations of the space of mathematical proofs that are analogous to the choices of gauge that allow one to construct total orders that are consistent with this partial order"
 - Kind: theorem-like
 - Topic: metamathematics
-- Concepts: Reachability, PartialOrder, LinearExtension, Foliation, Antichain
+- Concepts: LinearExtension, Foliation
+- Other concepts: Reachability, PartialOrder, Antichain
 - Readings:
   1. Derivability (reachability in the multiway system) is a partial order : refutable in general ; it is a preorder; the bulletin's own relation rules AB <-> BA give AB <= BA <= AB with AB different from BA. It is a partial order for length-increasing systems such as A -> AB.
   2. For a partial order P, a pair is comparable iff it is ordered the same way in every linear extension, and an incomparable pair is ordered each way by some linear extension (so "gauge-invariant truth" equals provability) : provable ; Szpilrajn's extension theorem applied to P with the extra pair added; the order is the intersection of its linear extensions (Dushnik-Miller). Low for finite posets, medium in general.
@@ -13642,7 +14252,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "a proposition such as “AABB” → “ABBA” is not syntactically provable, since the two expressions form an anti-chain, so their relative order is not specified by the partial order of the multiway system, and this therefore corresponds to an undecidable proposition"
 - Kind: property of a system
 - Topic: metamathematics
-- Concepts: Antichain, Reachability, StringRewritingSystem, Decidability
+- Concepts: none
+- Other concepts: Antichain, Reachability, StringRewritingSystem, Decidability
 - Readings:
   1. Under A -> AB, AABB and ABBA are incomparable (neither reaches the other), and both are reachable from AA : provable ; computed: AABB ->* ABBA false, ABBA ->* AABB false, both reachable from AA in two steps. Since the rule is length increasing, a search over strings of length at most 4 decides it: decide.
   2. The proposition is "undecidable" (independent) : refutable ; reachability in a length-increasing string system is decidable and this instance is decided (false); the system has no negation, so independence in the logical sense is not expressible.
@@ -13656,7 +14267,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the presence of a vanishing Ricci curvature (i.e. a space in which geodesics neither converge nor diverge) thus corresponds to the case in which all proofs consist of entirely linear sequences of substitution rule applications with no resultant bifurcation, and thus no need for critical pair lemmas"
 - Kind: equivalence
 - Topic: metamathematics
-- Concepts: RicciCurvature, ProofSpace, CriticalPair, OllivierRicciCurvature
+- Concepts: CriticalPair, OllivierRicciCurvature
+- Other concepts: RicciCurvature, ProofSpace
 - Readings:
   1. Ricci curvature of "proof space" vanishes iff proofs need no critical pair lemmas : hole ; no metric or curvature on proof space is defined; the bulletin's evidence is the proof graphs FindEquationalProof returns, which depend on the prover's strategy, not on the theory.
   2. With Ollivier-Ricci curvature on the multiway graph as the curvature, linear (path) proof graphs have zero curvature on interior edges : provable but a chosen reading ; it is not stated in the source.
@@ -13669,7 +14281,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Thus, we can conclude that non-constructive proofs correspond to the analog of lightlike paths in the associated proof space."
 - Kind: equivalence
 - Topic: metamathematics
-- Concepts: ProofCone, LightlikePath, ConstructiveProof
+- Concepts: ProofCone
+- Other concepts: LightlikePath, ConstructiveProof
 - Readings:
   1. Under A -> AB from AA there are exactly 70 paths from AA to ABBBBABBBB, and the two "lightlike" ones are those that insert all four B's at one A before the other : provable ; the paths are the interleavings of four insertions at each A, C(8, 4) = 70 (computed); decide.
   2. Those two paths are non-constructive proofs : refutable ; every path in a string multiway graph is a finite explicit derivation; the extreme paths differ from the others only in the order of independent (commuting) events, and constructivity is a property of the logic used, not of the order of steps.
@@ -13682,7 +14295,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the famous Gödel speedup theorem asserts that, in formal axiomatic systems that are at least as rich as Peano arithmetic, there will exist propositions whose shortest proofs are of arbitrary length, but that such proofs can always be made shorter (i.e. “sped up”) by working in a stronger axiomatic system"
 - Kind: theorem-like
 - Topic: metamathematics
-- Concepts: SpeedupTheorem, ProofLength
+- Concepts: none
+- Other concepts: SpeedupTheorem, ProofLength
 - Readings:
   1. Goedel's speed-up theorem (PA against PA + Con(PA), or order n against order n + 1): for every computable bound there are theorems whose shortest proofs shrink by more than that bound in the stronger system : hole ; needs a proof calculus with proof length, absent from Mathlib.
   2. "Always": every long proof can be shortened in a stronger system : refutable as stated ; the theorem gives infinitely many such sentences, not all of them.
@@ -13695,7 +14309,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "If we interpret the axioms as forming an orthonormal basis for the proof space, then these mutually independent terms become precisely the linearly independent vectors in that space (in other words, proof-theoretic independence becomes linear independence)."
 - Kind: equivalence
 - Topic: metamathematics
-- Concepts: Antichain, LinearIndependence, ProofSpace
+- Concepts: none
+- Other concepts: Antichain, LinearIndependence, ProofSpace
 - Readings:
   1. There is an inner product space on proof space with the axioms orthonormal in which antichains are exactly the linearly independent sets : definitional, ill-formed ; no vector space or map is given; incomparability is a symmetric, non-transitive binary relation, and with a single axiom (A -> AB) there is one basis vector while the states graph has arbitrarily large antichains.
 - Mathlib: LinearIndependent, Orthonormal (from memory).
@@ -13706,7 +14321,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The p-adic distance dp(x, y) between x and y, for some prime p, is p exponentiated by the reciprocal of the greatest power of p that divides the absolute value of the difference between x and y:"
 - Kind: definition
 - Topic: metamathematics
-- Concepts: PadicDistance, Ultrametric
+- Concepts: none
+- Other concepts: PadicDistance, Ultrametric
 - Readings:
   1. The formula image jb060322imgdpxa.png, paraphrased: d_p(x, y) = |x - y|_p = p^(-floor(log_p |x - y|)) : refutable as a definition of the p-adic distance ; the p-adic norm is p^(-v_p(x - y)) with v_p the exponent of p in x - y. For p = 2, x - y = 3 the formula gives 1/2, the 2-adic norm is 1. The formula is not even a metric: for p = 2, d(0, 1) = 1 > d(0, 50) + d(50, 1) = 1/32 + 1/32.
   2. The prose ("p exponentiated by the reciprocal of the greatest power") : refutable ; it gives p^(1/p^k), also not the p-adic norm.
@@ -13719,7 +14335,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "And p-adic space itself is totally disconnected."
 - Kind: theorem-like
 - Topic: metamathematics
-- Concepts: PadicNumbers
+- Concepts: none
+- Other concepts: PadicNumbers
 - Readings:
   1. ℚ_p is totally disconnected : provable ; already in Mathlib: `Padic.instIsUltrametricDist` with `instTotallySeparatedSpaceOfIsUltrametricDist` (found with Lean Finder, Mathlib snapshot v4.28.0), and total separation implies total disconnectedness.
 - Mathlib: `Padic.instIsUltrametricDist`, `instTotallySeparatedSpaceOfIsUltrametricDist`, `TotallyDisconnectedSpace`
@@ -13730,7 +14347,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "One important finding that Stephen made in A New Kind of Science is that, when one lists all possible theorems that can be proved from the axioms of Boolean algebra, it so happens that those that are “named” and are subject to human study are precisely those theorems that “cannot be derived from preceding theorems.”"
 - Kind: property of a system
 - Topic: metamathematics
-- Concepts: EntailmentGraph, RulialPrime, EquationalLogic
+- Concepts: none
+- Other concepts: EntailmentGraph, RulialPrime, EquationalLogic
 - Readings:
   1. In the bulletin's ordered list of 60 Boolean algebra theorems, exactly the 15 listed ones are not derivable equationally from the theorems before them : open ; derivability is semi-decidable, and the code (jb060322img88_copy.txt) runs FindEquationalProof with TimeConstraint -> 3, so a "not derivable" verdict may be a timeout; non-derivability needs a model of the earlier theorems that falsifies the later one, a finite search for each.
 - Mathlib: not searched
@@ -13742,7 +14360,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The result of repeatedly applying a law of inference in all possible ways is to build up a multiway graph [...] of[dash]essentially[dash]what statements imply what other ones, or in other words, what can be proved from what."
 - Kind: equivalence
 - Topic: metamathematics
-- Concepts: MultiwaySystem, EntailmentCone, Theorem, AxiomSystem
+- Concepts: MultiwaySystem, EntailmentCone, Theorem
+- Other concepts: AxiomSystem
 - Readings:
   1. For inference rules with one premise (rewriting of statements), q is provable from p iff q is reachable from p in the multiway graph : provable, essentially definitional ; derivability is the ReflTransGen of the one-step relation.
   2. For laws of inference with two or more premises (the essay names modus ponens and "two mathematical statements" as input), the multiway graph is a hypergraph (or token-event graph) and "provable" is membership in the least set containing the axioms and closed under the rules : definitional ; the single-premise graph of reading 1 is then not enough, and the essay's metamathematics essay accordingly uses accumulative token-event systems.
@@ -13754,7 +14373,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "And where there's a "singularity in metamathematical space" there'll be a whole collection of proof paths that just end[dash]effectively corresponding to a decidable area of mathematics."
 - Kind: implication
 - Topic: metamathematics
-- Concepts: Termination, NormalForm, Decidability, MultiwaySystem
+- Concepts: Termination, NormalForm, MultiwaySystem
+- Other concepts: Decidability
 - Readings:
   1. If the multiway system of a computable, finitely branching rule set terminates from a statement s (every path from s ends), then which statements are reachable from s is decidable : provable ; by Koenig's lemma the reachable set is finite and can be enumerated, low to medium difficulty.
   2. Converse (decidable regions are terminating) : refutable ; the one-rule system A -> A has an infinite path from A while reachability from A is trivially decidable.
@@ -13767,7 +14387,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But whatever the detailed setup, the basic picture is that an axiomatic mathematical system has an associated multiway graph, in which paths correspond to proofs."
 - Kind: equivalence
 - Topic: metamathematics
-- Concepts: AxiomSystem, MultiwayGraph, Theorem, EquationalLogic
+- Concepts: MultiwayGraph, Theorem
+- Other concepts: AxiomSystem, EquationalLogic
 - Readings:
   1. Equational axioms E applied as two-way rewrite rules to terms: s = t is derivable in equational logic from E iff there is a path from s to t in the multiway graph of single replacements : provable ; Birkhoff's completeness of equational logic for the syntactic part (derivability equals the equivalence closure of one-step replacement), medium difficulty.
   2. Axiom systems with inference rules of two or more premises (the essay's own alternative setup in the same section, with rules taking two states to one) : refutable as "paths" ; proofs are then trees or token-event graphs (hyperpaths), not paths of a multiway graph of single statements.
@@ -13779,7 +14400,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But now from this graph we can read off the "theorem""
 - Kind: property of a system
 - Topic: metamathematics
-- Concepts: AxiomSystem, Theorem, MultiwayGraph
+- Concepts: Theorem, MultiwayGraph
+- Other concepts: AxiomSystem
 - Readings:
   1. Paraphrase of figures 16 to 18: in every commutative semigroup, y·(x·(y·x)) = (x·y)·(x·y) : provable ; in Lean, for a CommSemigroup, by ac_rfl (or simp only with mul_comm, mul_assoc, mul_left_comm).
   2. The multiway graph from y·(x·(y·x)) under commutativity and two-way associativity at any subterm has 30 states and the shortest path to (x·y)·(x·y) has 3 steps : provable ; checked here by a Python breadth-first search (30 terms reachable, 26 within 3 steps, the drawn depth). The essay also mentions "the 13-step path" (verified) as a longer valid proof; not checked.
@@ -13791,7 +14413,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Given the rules for the multiway system, there is in general no way to guarantee that the path (if it exists) corresponding to the proof of some particular result will be of bounded length, leading to the possibility of undecidability."
 - Kind: implication
 - Topic: metamathematics
-- Concepts: Decidability, MultiwaySystem, ProofLength
+- Concepts: MultiwaySystem
+- Other concepts: Decidability, ProofLength
 - Readings:
   1. For a computable, finitely branching rewriting system, reachability is decidable iff some computable function bounds the length of a shortest path from s to t, for every reachable pair, in terms of the sizes of s and t : provable ; one direction searches up to the bound, the other computes the bound by deciding and then searching. Medium difficulty on Mathlib's Computable.
   2. There are finite string rewriting systems with undecidable reachability (Post 1947, Markov 1947: the word problem for semigroups) : provable ; high difficulty, a reduction from the halting problem (Mathlib has ComputablePred.halting_problem but not the word problem).
@@ -13805,11 +14428,12 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For example, we know (as I discovered in 2000) that ((b · c) · a) · (b · ((b · a) · b)) = a is the minimal axiom system for Boolean algebra [...], because FindEquationalProof [...] finds a path that proves it."
 - Kind: theorem-like
 - Topic: metamathematics
-- Concepts: AxiomSystem, EquationalLogic, BooleanAlgebra, ShefferStroke
+- Concepts: none
+- Other concepts: AxiomSystem, EquationalLogic, BooleanAlgebra, ShefferStroke
 - Readings:
   1. Sufficiency: in any magma satisfying ((b·c)·a)·(b·((b·a)·b)) = a, the operation · is a Sheffer stroke (Nand) of a Boolean algebra, i.e. it satisfies a known basis such as Sheffer's three axioms : provable ; a long equational proof exists (machine-found); formalizable by replaying a Waldmeister or Prover9 proof, as the Equational Theories Project did for magma laws in Lean (outside Mathlib). Medium difficulty.
   2. Minimality: no single equation with fewer occurrences of · axiomatizes Boolean algebra in terms of Nand : provable in principle ; a finite exhaustion over smaller equations with a finite countermodel (or a proof of non-equivalence) for each, high difficulty; the measure of size is not stated in the essay.
-  3. The essay's justification ("because FindEquationalProof finds a path that proves it") : establishes reading 1 only ; a proof of the axiom's sufficiency says nothing about minimality.
+  3. The essay's justification ("because FindEquationalProof finds a path that proves it") : refutable, establishes reading 1 only ; a proof of the axiom's sufficiency says nothing about minimality.
 - Mathlib: BooleanAlgebra (the target structure); no Sheffer-stroke axiomatization searched.
 - Difficulty: medium (reading 1); high (reading 2)
 - Notes: the essay does not say in this passage that · is Nand; the metamathematics essay does (catalogued there).
@@ -13830,7 +14454,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Essentially it gives us a map of equivalences between expressions[dash]with any pair of expressions that are connected being equivalent."
 - Kind: equivalence
 - Topic: metamathematics
-- Concepts: MultiwayGraph, ProofPath, Theorem, AxiomSystem
+- Concepts: MultiwayGraph, ProofPath, Theorem
+- Other concepts: AxiomSystem
 - Readings:
   1. Soundness: if s and t are connected in the multiway graph of the two-way rules E, then s = t holds in every model of E : provable ; induction on the path, each step being an instance of an axiom placed in a context.
   2. Completeness (Birkhoff 1935): if s = t holds in every model of E then s and t are connected by a finite path of ↔E steps, the variables of s and t treated as constants : provable ; the standard completeness theorem of equational logic via the term model modulo ↔E*. Not in Mathlib.
@@ -13856,7 +14481,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we'll find out what expressions are equivalent to [...] in any commutative semigroup[dash]or, in other words, we'll get a collection of theorems that are "true for any commutative semigroup""
 - Kind: equivalence
 - Topic: metamathematics
-- Concepts: MultiwayGraph, Theorem, AxiomSystem
+- Concepts: MultiwayGraph, Theorem
+- Other concepts: AxiomSystem
 - Readings:
   1. Under x∘y ↔ y∘x and x∘(y∘z) ↔ (x∘y)∘z (FIG 24, 25), two ground expressions are connected iff they have the same multiset of leaves : provable ; the components are the elements of the free commutative semigroup (nonempty finite multisets). Enumeration: from (a∘b)∘(c∘d) the component has 120 = 4! × Catalan(3) expressions.
   2. Connected iff the equation holds in every commutative semigroup : provable ; the multiset model separates the components (Birkhoff for this theory).
@@ -13869,7 +14495,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "our semigroup ultimately has just two distinct elements[dash]each of which can be represented by any of the different ("equivalent") words in each "droplet". (In this particular case the droplets just contain respectively all words with an odd or even number of b's.)"
 - Kind: property of a system
 - Topic: metamathematics
-- Concepts: MultiwayGraph, AxiomSystem
+- Concepts: MultiwayGraph
+- Other concepts: AxiomSystem
 - Readings:
   1. Paraphrase (FIG 28 to 37): commutativity, associativity, a = b∘b and b = a∘b. The commutative semigroup so presented has exactly two elements, isomorphic to Z/2 with a the identity, and a word equals b iff its number of b's is odd : provable ; the parity of the number of b's is invariant under every rule (a ↔ bb changes it by 2, b ↔ ab by 0), which separates the two classes, and every word equals b or bb (absorb a's with b = ab, replace a by bb, and b³ = b(bb) = ba = b).
   2. The multiway graph from a "keeps growing forever" : provable ; the class of a contains b^(2k) for every k.
@@ -13882,7 +14509,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "And what we find is that now four "droplets" emerge, corresponding to the four elements of [...] and the pattern of connections between them in the limit yields exactly the Cayley graph for"
 - Kind: property of a system
 - Topic: metamathematics
-- Concepts: MultiwayGraph, AxiomSystem, CayleyGraph
+- Concepts: MultiwayGraph, CayleyGraph
+- Other concepts: AxiomSystem
 - Readings:
   1. Paraphrase (FIG 38, page images): the group is D2 (the Klein four-group), axioms x∘(y∘z) = (x∘y)∘z, x∘y = y∘x, x = a∘x, a = b∘b, a = c∘c. The commutative monoid with identity a presented by b, c with b² = c² = a is Z/2 × Z/2, so the nine words of length 2 over {a, b, c} fall into exactly four components (a, b, c, b∘c) : provable.
   2. The graph of multiplication by b and by c between the four classes is the Cayley graph of Z/2 × Z/2 with generators b, c (FIG 40: FiniteGroupData DihedralGroup 2 CayleyGraph) : provable.
@@ -14064,7 +14692,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The Wolfram 2,3 Turing machine is the simplest computation universal Turing machine."
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: TuringMachine, ComputationUniversality
+- Concepts: TuringMachine
+- Other concepts: ComputationUniversality
 - Readings:
   1. The 2-state 3-color machine is universal : provable in principle ; it rests on Alex Smith's 2007 proof, which uses a non-standard notion of universality (infinite, non-periodic initial tapes); formalizing it is a large project.
   2. No Turing machine with fewer states times colors is universal : open ; the minimality is not a theorem the sources prove (machines with 2 states and 2 colors are believed non-universal; a complete classification of smaller machines is not cited).
@@ -14076,7 +14705,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "their behavior can exhibit great complexity, including randomness in rule 30 and computation universality in rule 110"
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: CellularAutomaton, ComputationUniversality
+- Concepts: none
+- Other concepts: CellularAutomaton, ComputationUniversality
 - Readings:
   1. Rule 110 is computation universal : provable in principle ; Cook's theorem (2004), with periodic background tapes; a formalization is a large project.
   2. Rule 30 produces randomness : open ; no precise statement (the randomness of its center column is an open problem with standing prizes).
@@ -14089,7 +14719,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Also: section 5.5: "the general problem of determining whether a branch pair will resolve is known to be formally undecidable"
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: Reachability, Undecidability, Joinability
+- Concepts: none
+- Other concepts: Reachability, Undecidability, Joinability
 - Readings:
   1. Reachability for finite string rewriting systems is undecidable (the word problem of semi-Thue systems, Post and Markov 1947) : provable ; by reduction from the halting problem.
   2. No computable bound on derivation length exists : provable ; it would decide reachability.
@@ -14102,10 +14733,11 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For 5≤n≤10874, one finds 2^(n)<BellB[n]<2^(n log n), and for larger n, 2^(n)<BellB[n]<n^(n)."
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: BellNumber
+- Concepts: none
+- Other concepts: BellNumber
 - Readings:
   1. With log the natural logarithm: 2^n < B(n) for n >= 5 (and false at n = 4: B(4) = 15); B(n) < 2^(n ln n) exactly for 5 <= n <= 10874, failing from 10875; B(n) < n^n for n >= 2 : provable ; checked: exactly (big integers) for n <= 400; by Dobinski's series in floating point at the boundary, ln(2^(n ln n)) - ln B(n) = +0.0434 at n = 10874 and -0.1268 at n = 10875, so the stated cut-off is exactly right. The upper bound n^n is elementary (B(n) <= n! <= n^n).
-  2. With log base 2: 2^(n log2 n) = n^n and the two clauses coincide : not the intended reading.
+  2. With log base 2: 2^(n log2 n) = n^n and the two clauses coincide : provable, but not the intended reading.
 - Mathlib: not searched (whether Mathlib has Nat.bell is to be checked)
 - Difficulty: low for 2^n < B(n) and B(n) < n^n; medium for the sharp 10874 threshold (needs certified bounds on B(n) near n = 10874, a large but finite computation)
 
@@ -14114,7 +14746,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "As an example, consider the simplest universal Turing machine [1:p709][94][95] [96], which has the 2-state 3-color rule"
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: TuringMachine, Universality
+- Concepts: TuringMachine
+- Other concepts: Universality
 - Readings:
   1. Wolfram's 2-state 3-color machine is universal in Smith's sense (initial tapes infinite but non-periodic, computably generated) : hole ; a published but long proof; formalizing it is research-level, and the universality notion must be fixed first.
   2. Universal in the standard sense (finite input on a blank tape) : open as far as I know.
@@ -14127,7 +14760,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The rule we have set up allows only one thread of history, so the multiway system is trivial"
 - Kind: property of a system
 - Topic: computation and irreducibility
-- Concepts: MultiwaySystem, TuringMachine, Encoding
+- Concepts: MultiwaySystem, TuringMachine
+- Other concepts: Encoding
 - Readings:
   1. In every state reachable from an encoded tape, the encoded rule has at most one match (up to automorphism), so the multiway graph is a path : provable ; needs the page's rule (images, not transcribed here) and an invariant on reachable states.
 - Mathlib: not searched
@@ -14138,7 +14772,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "And an important piece of evidence for this is that our models are capable of universal computation."
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: Universality, TuringMachine, Encoding
+- Concepts: TuringMachine
+- Other concepts: Universality, Encoding
 - Readings:
   1. There is a fixed finite set of hypergraph rules and a computable encoding of inputs such that the evolution (unique, since the encoding is deterministic) halts with an encoded output exactly when a universal partial recursive function does : provable ; compile Mathlib's TM model into rules as in 7.1; months of work, the main cost being states up to isomorphism.
   2. Via the (2,3) machine or rule 110 (the text's route) : hole ; inherits the research-level universality proofs and their weak universality notions (SimplestUniversalTuringMachine, Rule110Universal).
@@ -14150,7 +14785,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we can use the same construction to emulate the rule 110 cellular automaton, which is known to be computation universal"
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: CellularAutomaton, Universality
+- Concepts: none
+- Other concepts: CellularAutomaton, Universality
 - Readings:
   1. The rule 30 encoding of 7.1 with the eight case transformations changed emulates rule 110 : provable ; same construction.
   2. Rule 110 is universal (Cook), with periodic infinite backgrounds : hole ; long proof via cyclic tag systems; research-level to formalize.
@@ -14162,10 +14798,11 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Will a particular rule ever terminate when running from a particular initial state? Will the hypergraphs it generates ever become disconnected? Will some branch pair generated in a multiway system ever resolve? These are all questions that are in general undecidable in our models."
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: Termination, Connectedness, BranchPair, Undecidability
+- Concepts: Termination, Connectedness, BranchPair
+- Other concepts: Undecidability
 - Readings:
   1. Each of the three sets {(rule, initial state) : the evolution terminates}, {... : some reached state is disconnected}, {(rule, state, branch pair) : the pair is joinable} is not computable : provable ; reduce the halting problem through the universal encoding (ModelsAreUniversal reading 1), adding a halting gadget that deletes a bridge for the second and creating two states that join only on halting for the third. Termination of graph rewriting is also known to be undecidable in the uniform sense (Plump).
-  2. Also stated in 2.8 (verified, section 2.8: "It can be arbitrarily difficult to predict if or when a particular rule will") and 3.14 (verified, section 3.14: "proving that a given rule in a given case can never generate disconnected components can be arbitrarily difficult") : same content.
+  2. Also stated in 2.8 (verified, section 2.8: "It can be arbitrarily difficult to predict if or when a particular rule will") and 3.14 (verified, section 3.14: "proving that a given rule in a given case can never generate disconnected components can be arbitrarily difficult") : provable, same content as reading 1.
 - Mathlib: ComputablePred, ComputablePred.halting_problem (not re-searched)
 - Difficulty: high
 
@@ -14174,7 +14811,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "If we want to know what will happen in one of our models after a certain number of steps, then in the worst case we can just run the model for that many steps and see what it does."
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: MultiwaySystem, Computability
+- Concepts: MultiwaySystem
+- Other concepts: Computability
 - Readings:
   1. The set of states reachable in exactly t events (up to isomorphism) is a computable function of the rule, the initial state and t : provable ; finitely many matches per state.
 - Mathlib: Computable, Primrec (not searched)
@@ -14185,7 +14823,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "so also the multiway evolution of our models can reproduce any non-deterministic Turing machine."
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: MultiwaySystem, NonDeterministicTuringMachine, Bisimulation
+- Concepts: MultiwaySystem, NonDeterministicTuringMachine
+- Other concepts: Bisimulation
 - Readings:
   1. For every non-deterministic TM there is a rule set whose multiway graph from enc(c) is isomorphic to the machine's configuration graph from c : provable ; same construction as 7.1, one rule per transition.
 - Mathlib: not searched
@@ -14208,7 +14847,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "by explicit computation one can determine for example that rule 110 supports the following types of localized structures"
 - Kind: property of a system
 - Topic: computation and irreducibility
-- Concepts: CellularAutomaton, LocalizedStructure
+- Concepts: none
+- Other concepts: CellularAutomaton, LocalizedStructure
 - Readings:
   1. For each listed structure w, the rule 110 cellular automaton started from the periodic ether background with w inserted returns to a translate of itself after a period p : provable ; a finite computation per structure (ether of spatial period 14, temporal period 7); the structures are those of ResourceData "Persistent Structures in Rule 110" (click-to-copy file elementary-particles_io_4), not fetched here.
 - Mathlib: cellular automata: not searched (none expected)
@@ -14219,7 +14859,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "A one-tape “non-deterministic Turing machine” consists of the same 7-tuple as a classical Turing machine, but with the partial transition function now replaced with a partial transition relation"
 - Kind: definition
 - Topic: computation and irreducibility
-- Concepts: TuringMachine, NondeterministicTuringMachine
+- Concepts: TuringMachine
+- Other concepts: NondeterministicTuringMachine
 - Readings:
   1. Definition 26 (the 7-tuple with partial transition function on (Q minus F) x Gamma) : definitional ; standard (Hopcroft and Ullman).
   2. Definition 27 as printed: the relation is a subset of ((Q minus F) x F) x (Q x Gamma x {L, S, R}) (equation 60) : definitional with a typo ; the first factor should be (Q minus F) x Gamma.
@@ -14232,9 +14873,10 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "A three-tape “quantum Turing machine” (one tape for input, one for intermediate results, and one for output [dash] necessarily distinct in order to preserve unitarity of evolution) also consists of the same 7-tuple as a classical Turing machine"
 - Kind: definition
 - Topic: computation and irreducibility
-- Concepts: QuantumTuringMachine
+- Concepts: none
+- Other concepts: QuantumTuringMachine
 - Readings:
-  1. As stated, with the "transition monoid" of equation 61, a map from Sigma x Q tensor Gamma to Sigma x Q tensor Gamma x {L, R} : ill-formed ; a map is not a monoid, and the claim that three tapes are "necessarily distinct in order to preserve unitarity" is not a known requirement (Bernstein and Vazirani's quantum Turing machine has one tape).
+  1. As stated, with the "transition monoid" of equation 61, a map from Sigma x Q tensor Gamma to Sigma x Q tensor Gamma x {L, R} : definitional, ill-formed ; a map is not a monoid, and the claim that three tapes are "necessarily distinct in order to preserve unitarity" is not a known requirement (Bernstein and Vazirani's quantum Turing machine has one tape).
 - Mathlib: none.
 - Difficulty: research
 - Notes: none.
@@ -14244,7 +14886,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "This statement can be proved rigorously by applying the algebraic form of the Knuth-Bendix completion procedure to the finitely-presented transition monoid of a quantum Turing machine, thereby reducing it to the partial transition function of a classical Turing machine"
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: ComplexityClassP, ComplexityClassBQP, Completion
+- Concepts: Completion
+- Other concepts: ComplexityClassP, ComplexityClassBQP
 - Readings:
   1. "we predict in this appropriately coarse-grained case that P = BQP" (verified, PDF page 26), read with the standard classes : open ; P = BQP is a major open problem (P is contained in BQP; equality would put factoring in P), and the sketch constructs no reduction.
   2. Restricted to rules "close" to causal invariance, as the paper hedges : hole ; "close" is not defined.
@@ -14257,7 +14900,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The distance function defined by E (x, y) therefore satisfies all of the necessary axioms of a metric on the space of states, up to the following additive term in the metric inequalities"
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: InformationDistance, KolmogorovComplexity
+- Concepts: InformationDistance
+- Other concepts: KolmogorovComplexity
 - Readings:
   1. ID(x, y) = E(x, y) + O(log max(K(x|y), K(y|x))) with E = max(K(x|y), K(y|x)), and E is a metric up to additive logarithmic terms (equations 83-85, paraphrase) : provable ; Bennett, Gacs, Li, Vitanyi and Zurek 1998, high, since prefix complexity must be built first.
 - Mathlib: Nat.Partrec.Code, Computable; no Kolmogorov complexity.
@@ -14280,7 +14924,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In fact, these systems are formal models of computation, equivalent to Turing machines."
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: StringRewritingSystem, TuringMachine, Computability
+- Concepts: TuringMachine
+- Other concepts: StringRewritingSystem, Computability
 - Readings:
   1. String (semi-Thue) rewriting systems and Turing machines simulate each other : provable ; Classical (Post, Markov); a large but routine formalization.
 - Mathlib: Turing.TM0, Turing.TM1, Turing.TM2, ComputablePred.halting_problem; no semi-Thue systems
@@ -14291,7 +14936,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "it is straightforward to prove by diagonalization that any Turing-complete computation must be irreducible"
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: ComputationalIrreducibility, TuringCompleteness, Diagonalization
+- Concepts: ComputationalIrreducibility
+- Other concepts: TuringCompleteness, Diagonalization
 - Readings:
   1. Under Definition 1 (fixed input, step counts), every computation of a Turing-complete machine is irreducible : refutable ; A universal machine U run on the code of a machine that writes 0 and halts takes several steps to simulate it, while a machine that writes 0 directly takes one step; so U's computation is reducible.
   2. Some computations are irreducible in an asymptotic sense : open ; No diagonalization is given; the linear speedup theorem shows step counts are only meaningful up to constants.
@@ -14315,7 +14961,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "since any k-tape [...] Turing machine M operating in time f (n) may be simulated by a 1-tape Turing machine"
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: TuringMachine, MultitapeTuringMachine, TimeComplexity
+- Concepts: TuringMachine
+- Other concepts: MultitapeTuringMachine, TimeComplexity
 - Readings:
   1. A k-tape machine running in time f(n) is simulated by a 1-tape machine in time O(f(n)²) : provable ; Classical (Hartmanis and Stearns).
 - Mathlib: Turing.TM2to1 (simulation without a time bound); no time-bounded simulation
@@ -14326,7 +14973,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "it follows that the resulting quiver must take the form of either a path graph, a cycle graph or a union of path and cycle graphs."
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: TuringMachine, TransitionQuiver, FunctionalGraph
+- Concepts: TuringMachine
+- Other concepts: TransitionQuiver, FunctionalGraph
 - Readings:
   1. The configuration quiver of a deterministic Turing machine is a disjoint union of paths and cycles : refutable ; Out-degree is at most one but in-degree is not, so components are functional graphs (lassos and in-trees). Witness: δ(q_s,0) = (q0,0,R), δ(q0,0) = (q1,0,R), δ(q1,0) = (q0,0,L) on a blank tape gives a path into a 2-cycle, a lasso; and the eraser δ(q,0) = δ(q,1) = (q,0,R) sends two configurations to one.
   2. Restricted to configurations reachable from one start, the quiver is a path or a lasso : provable ; Iterating a partial function from a point.
@@ -14338,7 +14986,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we are consequently able to conclude that, in some precise sense, computational irreducibility is functoriality, and, moreover, that computational reducibility corresponds precisely to a deformation of the map Z 0 away from being a pure functor."
 - Kind: equivalence
 - Topic: computation and irreducibility
-- Concepts: ComputationalIrreducibility, Functor, IntervalCategory, ThinCategory
+- Concepts: ComputationalIrreducibility, IntervalCategory, ThinCategory
+- Other concepts: Functor
 - Readings:
   1. A computation is irreducible if and only if Z′ : T → B is a functor : refutable ; B is thin, so any object map that is monotone along arrows extends uniquely to a functor; Z′ sends a configuration to its step number, which increases along every transition for every machine. So Z′ is a functor for every Turing machine, reducible or not; witness: a machine that idles ten steps before writing its output is reducible under Definition 1 and its Z′ is a functor.
   2. Irreducibility is additivity of step counts under composition : definitional ; Step counts of paths are additive by definition, and irreducibility compares against other machines, which no condition on a functor out of T can see.
@@ -14351,7 +15000,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "we employ the formal definition of a cobordism category as an ordered triple [...] where B has all finite coproducts and is equipped with an initial object ∅, ∂ : B → B is an additive endofunctor that preserves all coproducts"
 - Kind: definition
 - Topic: computation and irreducibility
-- Concepts: CobordismCategory, BoundaryFunctor, Coproduct
+- Concepts: CobordismCategory
+- Other concepts: BoundaryFunctor, Coproduct
 - Readings:
   1. A triple (B, ∂, i) with finite coproducts, an initial object and a coproduct-preserving endofunctor ∂ with ∂∂ = ∅ : definitional ; Nothing forces ∂ to be nontrivial: the constant functor at the initial object satisfies every clause in any category with finite coproducts.
 - Mathlib: HasFiniteCoproducts, HasInitial, PreservesFiniteCoproducts
@@ -14362,7 +15012,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the complexity of applying any transition between two distinct states is always strictly positive, and the complexities always obey the triangle inequality (i.e. non-strict subadditivity) under composition"
 - Kind: property of a system
 - Topic: computation and irreducibility
-- Concepts: ComplexityMeasure, TriangleInequality
+- Concepts: none
+- Other concepts: ComplexityMeasure, TriangleInequality
 - Readings:
   1. Complexity is strictly positive on non-identity transitions and subadditive under composition : definitional ; As axioms this is a normed (Lawvere-metric-like) functor into ([0, ∞], ≥, +); for step counts it holds with equality (provable).
 - Mathlib: Quiver.Path.length
@@ -14373,7 +15024,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Thus, B is really a cobordism category"
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: CobordismCategory, IntervalCategory, InitialObject
+- Concepts: CobordismCategory, IntervalCategory
+- Other concepts: InitialObject
 - Readings:
   1. B satisfies the paper's definition of a cobordism category : provable ; Trivially: (ℕ, ≤) has finite coproducts (max) and an initial object 0, and ∂ := the functor constant at 0 is additive, preserves coproducts and satisfies ∂∂ = ∅.
   2. B is a cobordism category in the topological sense (manifolds and bordisms) : refutable ; B is thin, while in the 1-dimensional bordism category the circle is an endomorphism of the empty manifold distinct from the identity.
@@ -14385,7 +15037,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the category T is still in functorial correspondence with the new version of category B if and only if it was in functorial correspondence with the old category B."
 - Kind: equivalence
 - Topic: computation and irreducibility
-- Concepts: IntervalCategory, Functor, OrderEmbedding
+- Concepts: IntervalCategory
+- Other concepts: Functor, OrderEmbedding
 - Readings:
   1. Replacing ℕ intervals by ℝ intervals neither creates nor destroys functoriality : provable ; The inclusion ℕ → ℝ is an order embedding, hence fully faithful between the thin categories, so a monotone map into ℕ stays monotone into ℝ and conversely.
   2. The ℝ version is still a cobordism category in the paper's sense : refutable ; (ℝ, ≤) has no least element, hence no initial object, which the definition requires.
@@ -14397,7 +15050,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the cobordism relation ∼ is hence an equivalence relation in which all isomorphic objects/manifolds are cobordant"
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: CobordismCategory, CobordismRelation, EquivalenceRelation
+- Concepts: CobordismCategory
+- Other concepts: CobordismRelation, EquivalenceRelation
 - Readings:
   1. M1 ∼ M2 when M1 ⊕ ∂V1 ≅ M2 ⊕ ∂V2 for some V1, V2 (equation (30)) is an equivalence relation containing isomorphism : provable ; Reflexivity and symmetry are immediate; transitivity adds ∂V3 and ∂V2 to the two isomorphisms and uses that ∂ preserves binary coproducts, together with associativity and commutativity of coproducts.
 - Mathlib: HasBinaryCoproducts, PreservesFiniteCoproducts, coprod.associator, coprod.braiding (not searched)
@@ -14408,7 +15062,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "subject to the additional hypothesis that all parallel compositions of singleway computations are multicomputationally irreducible (and therefore all computational complexities behave purely additively under tensor products), the map Z 0 : T → B forms a symmetric monoidal functor"
 - Kind: equivalence
 - Topic: computation and irreducibility
-- Concepts: MulticomputationalIrreducibility, SymmetricMonoidalFunctor, LaxMonoidalFunctor
+- Concepts: MulticomputationalIrreducibility, LaxMonoidalFunctor
+- Other concepts: SymmetricMonoidalFunctor
 - Readings:
   1. Under additivity under tensor products, Z′ is a symmetric monoidal functor : provable ; Trivially: into a thin category every coherence diagram commutes, so a monoidal structure on Z′ is only the existence of the structure maps, that is inequalities between step numbers; the hypothesis restates the conclusion.
 - Mathlib: CategoryTheory.Functor.LaxMonoidal, CategoryTheory.Functor.Monoidal, Monotone.functor
@@ -14431,7 +15086,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For example, to determine whether a certain system has a certain global causal structure valid for all time may in effect require determining the infinite-time behavior of an irreducible computation, which cannot in general be done by a finite computation, and so must be considered formally undecidable."
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: Undecidability, EventHorizon, DeadEnd, WolframModelRule
+- Concepts: EventHorizon, DeadEnd
+- Other concepts: Undecidability, WolframModelRule
 - Readings:
   1. There is no algorithm that, given a rule, an initial state and an event of its standard-order evolution, decides whether the event is a dead end in the infinite evolution (or whether an event horizon ever forms) : open (expected provable) ; by a reduction from the halting problem through a rule that simulates a Turing machine and consumes a marked token exactly when the machine halts. Dead-endness is co-r.e. (a successor, if any, is found by running), so the reduction is the whole content.
   2. Every such global property is undecidable : refutable ; some are trivially decidable (for instance "the causal graph is infinite" for rules whose left-hand side is a single edge that the right-hand side reproduces).
@@ -14444,7 +15100,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In the limit of arbitrarily many steps, will any spacelike-singularity events survive? It doesn’t look likely, but it is hard to tell for sure. And this is exactly one of those cases where the general problem is likely to be undecidable: there is no finite computation which can guarantee to give the result."
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: DeadEnd, SpacelikeSingularity, Undecidability
+- Concepts: DeadEnd, SpacelikeSingularity
+- Other concepts: Undecidability
 - Readings:
   1. For the rule {{1,2},{1,3}} -> {{2,4},{4,3},{3,1}} from Automatic, no event of the standard-order evolution is a dead end in the infinite causal graph : open ; a single instance is a fixed proposition, true or false; "undecidable" applies only to the general problem (reading 1 of GlobalCausalStructureUndecidable). The page's plot (sw0520img52_copy.txt) shows candidates surviving only a few steps, which is evidence, not proof.
 - Mathlib: not searched
@@ -14456,7 +15113,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "There are (2 s k)^(sk) possible s-state k-color Turing machines, or 4096 s = 2, k = 2 machines."
 - Kind: property of a system
 - Topic: computation and irreducibility
-- Concepts: TuringMachineRule
+- Concepts: none
+- Other concepts: TuringMachineRule
 - Readings:
   1. The number of functions Fin s x Fin k -> Fin s x Fin k x Fin 2 is (2sk)^(sk); for s = k = 2 it is 8^4 = 4096 : provable ; a cardinality computation. The same formula gives the bulletin's later count 2,985,984 = 12^6 for s = 2, k = 3 (see UniversalTwoThreeMachine).
 - Mathlib: `Fintype.card_fun`, `Fintype.card_prod`, `Fintype.card_fin`
@@ -14468,7 +15126,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But if we were to generalize this appropriately, P = NP would imply that the “red region” must in some limit in effect “reach anywhere in the graph”."
 - Kind: implication
 - Topic: computation and irreducibility
-- Concepts: RulialMultiwayGraph, ComplexityClass
+- Concepts: RulialMultiwayGraph
+- Other concepts: ComplexityClass
 - Readings:
   1. As stated : hole ; "in some limit", the "red region" (configurations reached by deterministic machines) and "reach anywhere" have no definitions; a statement needs an asymptotic limit of rulial graphs over growing inputs, which the source does not define, and Mathlib has no classes P and NP.
 - Mathlib: `Turing.TM2ComputableInPolyTime` (polynomial-time computability, Mathlib.Computability.TMComputable; not searched further)
@@ -14479,7 +15138,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "in a non-deterministic network it’s always possible to sort n numbers in at most n [dash] 1 steps"
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: SortingNetwork
+- Concepts: none
+- Other concepts: SortingNetwork
 - Readings:
   1. For every list of n numbers there are at most n - 1 compare-exchange operations, chosen depending on the input, whose application sorts it : provable ; for i = 1..n - 1 compare position i with the position of the i-th smallest element, and the comparator moves it into place.
   2. One fixed (input-independent) network of n - 1 comparators sorts every input : refutable for n >= 3 ; a sorting network needs at least ceiling(log2 n!) comparators (3 for n = 3). This is the deterministic notion the bulletin contrasts with.
@@ -14491,7 +15151,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But explicit searches have revealed that the actual optimal networks for successive n are"
 - Kind: property of a system
 - Topic: computation and irreducibility
-- Concepts: SortingNetwork
+- Concepts: none
+- Other concepts: SortingNetwork
 - Readings:
   1. The click-to-copy code sw0609img295_copy.txt gives the sizes 1, 3, 5, 9, 12, 16, 19, 25, 29, 35, 39, 45, 51, 56, 60 for n = 2..16, read as the minimal number of comparators of an n-channel sorting network : open for the larger n ; decidable in principle (by the 0-1 principle a network sorts iff it sorts the 2^n 0-1 inputs) but the search is enormous. To my knowledge, not checked against a source here, minimality has been proved by computer search only for the smaller n of the list, and the values for the largest n are best known upper bounds.
   2. Each value is attained by an explicit network : provable per n by `decide` over 2^n 0-1 inputs once the network is given ; the networks are only in the pictures (OptimalSort is not defined in the bulletin).
@@ -14503,7 +15164,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "at any given step, the most that can happen is that each of the 4096 s = 2, k = 2 Turing machines leads to a new configuration[dash]or, in other words, the maximum number of configurations reached increases by 4096."
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: TuringMachineRule
+- Concepts: none
+- Other concepts: TuringMachineRule
 - Readings:
   1. The number of configurations visited within t steps by the 4096 machines increases by at most 4096 per step, so it is at most 1 + 4096 t : provable ; each machine contributes one configuration per step.
 - Mathlib: `Finset.card_biUnion_le`, `Finset.card_image_le`
@@ -14515,7 +15177,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In other words, among all 4096 Turing machines, about 100 “novel configurations” are reached at each successive step."
 - Kind: property of a system
 - Topic: computation and irreducibility
-- Concepts: TuringMachineRule
+- Concepts: none
+- Other concepts: TuringMachineRule
 - Readings:
   1. The bulletin's sequence of configurations visited within u steps (click-to-copy sw0608img312_copy.txt: 9, 36, 68, 94, 144, 248, ..., 19134 at u = 200) : provable for any fixed horizon ; reproduced exactly for u = 1..60 (rulialtm_det.out); over steps 2..200 the bulletin's increments range from 26 to 122, from 77 to 122 after step 21, mean 96.1. A precise form of "about 100" (say, every increment after step 21 lies in [77, 122] up to step 200) is decidable: 4096 machines x 200 steps, 19134 configurations.
   2. The increments stay near 100 for all t : open ; it depends on how many machines keep reaching new configurations forever.
@@ -14527,7 +15190,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "It’s slightly easier to see what’s going on if we include only even-numbered rules (which leave a blank state blank)"
 - Kind: property of a system
 - Topic: computation and irreducibility
-- Concepts: ElementaryCellularAutomaton
+- Concepts: none
+- Other concepts: ElementaryCellularAutomaton
 - Readings:
   1. An elementary rule maps the all-white configuration to itself iff its number is even (bit 0 of the number is the image of the neighbourhood 000) : provable ; `decide` over 256 rules.
 - Mathlib: `Nat.testBit`, `Nat.bodd`
@@ -14538,7 +15202,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The result mostly alternates with period 4 between 72 and 84, though with dips at steps of the form 2^(m)."
 - Kind: property of a system
 - Topic: computation and irreducibility
-- Concepts: ElementaryCellularAutomaton
+- Concepts: none
+- Other concepts: ElementaryCellularAutomaton
 - Readings:
   1. For the 256 elementary rules from a single black cell (cyclic width 401, 200 steps, as in the code), the number of new configurations at step u is, from step 8 on, 72, 82, 76, 84 for u = 0, 1, 2, 3 mod 4, except at steps 13 to 15, 29 to 31, 61 to 63 and 125 to 127 (81, 72, 76 in place of 82, 76, 84) and at the boundary step 200 : provable ; computed (rulialtm_ca.py, rulialtm_ca.out). So the period-4 pattern holds, with values 72, 82, 76, 84, and the dips sit at the three steps before each 2^m (m = 4..7; also steps 6 and 7 before 8). Decidable: 256 rules x 200 steps.
   2. The pattern persists for all steps on an infinite tape : open ; it needs the eventual behaviour of all 256 rules, including that the rows of the irreducible ones (rule 30) never coincide with another rule's row.
@@ -14551,7 +15216,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "An important fact about deterministic Turing machines is that there are universal ones. Among the 4096 s = 2, k = 2 rules there aren’t any."
 - Kind: property of a system
 - Topic: computation and irreducibility
-- Concepts: ComputationUniversality, TuringMachineRule
+- Concepts: none
+- Other concepts: ComputationUniversality, TuringMachineRule
 - Readings:
   1. No 2-state 2-color machine (no halting state, moves +-1) is universal : hole ; there is no formal definition of universality for single non-halting machines with arbitrary encodings, in the source or in Mathlib. With a fixed, halting-based definition it becomes a finite case analysis over 4096 machines, each needing a decision procedure for its behaviour.
 - Mathlib: `Nat.Partrec.Code`, `ComputablePred.halting_problem`, `Turing.TM2Computable`; no universality notion for machines found (not searched)
@@ -14562,7 +15228,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But as soon one goes to s = 2, k = 3 rules (of which there are 2,985,984) it’s known (thanks to my results in A New Kind of Science, and Alex Smith’s 2007 proof) that there is a universal machine."
 - Kind: property of a system
 - Topic: computation and irreducibility
-- Concepts: ComputationUniversality
+- Concepts: none
+- Other concepts: ComputationUniversality
 - Readings:
   1. There are 2,985,984 = 12^6 machines with s = 2, k = 3 : provable ; TuringMachineCountFormula.
   2. Machine 596440 (2 states, 3 colors; click-to-copy sw0608img353_copy.txt) is universal : hole ; needs a formal notion of universality suited to the proof's encoding (as I understand it, not checked here, the proof uses an infinite initial tape prepared by a simpler system), and the proof is long.
@@ -14574,7 +15241,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "And it’s my guess that even this will be sufficient to get universality in the system."
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: ComputationUniversality, NonDeterministicTuringMachine
+- Concepts: NonDeterministicTuringMachine
+- Other concepts: ComputationUniversality
 - Readings:
   1. Some non-deterministic 2-state 2-color machine, three of whose four cases have one outcome and one has two, is universal in the sense that the wanted output occurs on some path : open ; stated as a guess, and a hole until universality of a non-deterministic machine is defined.
 - Mathlib: not searched
@@ -14585,7 +15253,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But the probability across all possible inputs that a universal Turing machine will halt is exactly Greg Chaitin’s Ω. In other words, the density of rulial black holes in rulial space is governed by Ω."
 - Kind: equivalence
 - Topic: computation and irreducibility
-- Concepts: ChaitinOmega, RulialBlackHole
+- Concepts: RulialBlackHole
+- Other concepts: ChaitinOmega
 - Readings:
   1. The halting probability of a universal machine is Omega : definitional only for prefix-free machines with the measure 2^-|p| on programs ; for other machines "probability across all possible inputs" is undefined, and Omega depends on the chosen machine.
   2. The density of rulial black holes equals (or is governed by) Omega : hole ; density and rulial black hole are undefined.
@@ -14597,7 +15266,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "it’s noncomputable, in the sense that it can’t be computed to arbitrary accuracy in any finite time by a Turing machine"
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: ChaitinOmega
+- Concepts: none
+- Other concepts: ChaitinOmega
 - Readings:
   1. Omega is not a computable real : provable ; classical (n bits of Omega decide halting of all programs of length at most n), but Mathlib lacks prefix-free universal machines and Omega.
 - Mathlib: `ComputablePred.halting_problem`, `Computable`; Omega not found
@@ -14608,7 +15278,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the set of partial functions that can be computed by a universal Turing machine is exactly the set of partial functions that is instantiated by the laws of physics"
 - Kind: equivalence
 - Topic: computation and irreducibility
-- Concepts: ChurchTuringThesis, PartialRecursiveFunction
+- Concepts: none
+- Other concepts: ChurchTuringThesis, PartialRecursiveFunction
 - Readings:
   1. The partial recursive functions equal the partial functions "instantiated by the laws of physics" : hole ; the left side is formal (partial recursive functions), the right side has no mathematical definition; a hole needs a formal model of physical processes, which neither Mathlib nor the bulletin supplies.
   2. The following sentence's "one-to-one correspondence" between motions of a universal Turing machine and motions of any physical system : hole ; read as a bijection of sets it is a cardinality statement with no computational content; read as simulation it is reading 1.
@@ -14632,7 +15303,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In particular, multicomputation can be defined with reference to such machines: a computation with multiple evaluation fronts is multicomputationally irreducible if its corresponding 2-machine computation is undecidable."
 - Kind: definition
 - Topic: computation and irreducibility
-- Concepts: MulticomputationalIrreducibility, TwoMachine, Joinability, Undecidability
+- Concepts: MulticomputationalIrreducibility
+- Other concepts: TwoMachine, Joinability, Undecidability
 - Readings:
   1. As stated, with "2-machine" undefined (the bulletin calls 2-machines idealizations no technology implements) : definitional, ill-formed.
   2. A multiway system is multicomputationally irreducible when the joinability predicate on pairs of its reachable states (do the two branches ever converge) is not computable : definitional ; precise, using `ComputablePred`; a single yes/no question is always decidable, so the definition must be about the predicate on all pairs. Irreducible systems then exist (string rewriting systems with undecidable joinability, by the classical undecidable word problems), which Mathlib does not have.
@@ -14656,7 +15328,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "For instance, a maximally confluent multicomputation consists of highly interdeformable paths; such a multicomputation is also easily predictable and thus multicomputationally reducible."
 - Kind: implication
 - Topic: computation and irreducibility
-- Concepts: Confluence, MulticomputationalIrreducibility, Joinability
+- Concepts: Confluence, MulticomputationalIrreducibility
+- Other concepts: Joinability
 - Readings:
   1. A confluent system is reducible in reading 2 of MulticomputationalIrreducibilityByTwoMachines : provable ; on reachable states joinability is constantly true, hence computable.
 - Mathlib: `ComputablePred`, `Relation.Join`
@@ -14667,7 +15340,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Another elementary example of reducible multicomputations is the class of fully ramified multicomputations that do not exhibit any confluence (and are thus entirely refractory to 2-machines); we can safely anticipate that confluence will never occur."
 - Kind: implication
 - Topic: computation and irreducibility
-- Concepts: MulticomputationalIrreducibility, Joinability
+- Concepts: MulticomputationalIrreducibility
+- Other concepts: Joinability
 - Readings:
   1. If the multiway graph is a tree, joinability of same-generation pairs is equality, hence decidable : provable.
   2. If the multiway graph is a tree, joinability of arbitrary pairs is decidable : refutable in general ; in a tree two states join iff one is an ancestor of the other, and ancestry can be undecidable (a tree-shaped system can encode a Turing machine run as one branch); true when reachability is decidable, for instance for value-increasing numeric rules.
@@ -14690,7 +15364,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the observer will almost inevitably perceive the system to follow laws that are simple enough to be captured by mathematical equations. And in the case of physics these laws basically correspond in different situations to general relativity and to quantum mechanics."
 - Kind: implication
 - Topic: computation and irreducibility
-- Concepts: Observer, ComputationallyBoundedObserver, ReferenceFrame, MultiwaySystem
+- Concepts: Observer, ReferenceFrame, MultiwaySystem
+- Other concepts: ComputationallyBoundedObserver
 - Readings:
   1. For every multicomputational system and every computationally bounded observer that sequentializes time, the observed coarse-grained dynamics satisfies equations of general relativity and quantum mechanics : hole ; "computationally bounded observer", "perceive" and the limit in which equations hold have no definition in the essay; no formal notion exists in Mathlib or elsewhere.
   2. Restricted to the essay's physics models, the same statement : hole ; the Einstein-equation and path-integral derivations need continuum limits of graph sequences, Lorentzian manifolds and the path integral, all absent from Mathlib.
@@ -14703,7 +15378,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "it was quickly discovered that as far as the set of possible strings generated or recognized was concerned, there was always an equivalent deterministic finite automaton."
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: NondeterministicFiniteAutomaton, DeterministicFiniteAutomaton, MultiwaySystem
+- Concepts: MultiwaySystem
+- Other concepts: NondeterministicFiniteAutomaton, DeterministicFiniteAutomaton
 - Readings:
   1. For every NFA there is a DFA accepting the same language (the subset construction, Rabin and Scott 1959) : provable ; in Mathlib.
 - Mathlib: NFA.toDFA, NFA.toDFA_correct (Mathlib.Computability.NFA), found with lean_leanfinder.
@@ -14715,7 +15391,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Or, put another way, we can always emulate the application of the rule for one system by just a finite number of rule applications for the other system."
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: Emulation, ComputationUniversality, Simulation
+- Concepts: none
+- Other concepts: Emulation, ComputationUniversality, Simulation
 - Readings:
   1. Non-uniform: for universal models M1 and M2, each step of M1 is simulated by finitely many steps of M2 : provable ; part of the definition of a step-by-step simulation.
   2. Uniform: a constant bound on the number of M2 steps per M1 step : refutable for some pairs ; two-tape Turing machines recognize palindromes in linear time, one-tape machines need quadratic time (Hennie 1965), so a one-tape machine cannot simulate a two-tape one with bounded overhead per step. High difficulty to formalize (crossing sequences).
@@ -14728,7 +15405,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The P vs. NP problem basically asks roughly whether the deterministic computations (shown here in red) will eventually "fill the ruliad", or whether the general nondeterministic computations that are part of the ruliad will always "reach further"."
 - Kind: equivalence
 - Topic: computation and irreducibility
-- Concepts: Ruliad, DeterministicComputation, NondeterministicComputation, ComplexityClass
+- Concepts: Ruliad
+- Other concepts: DeterministicComputation, NondeterministicComputation, ComplexityClass
 - Readings:
   1. Without resource bounds: every language accepted by a nondeterministic Turing machine is accepted by a deterministic one : provable ; breadth-first simulation, so deterministic computations "fill" whatever nondeterministic ones reach. Medium difficulty.
   2. With polynomial bounds: P = NP : open ; the Clay problem. The essay's picture drops the time bound, which is the whole content of the problem, so the "fill the ruliad" phrasing matches reading 1, not P vs NP.
@@ -14740,7 +15418,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "And whenever there's a possibility for an infinite path in the ruliad, this is a sign of undecidability: that there may be no finite way to determine whether a computation can reach a particular result."
 - Kind: implication
 - Topic: computation and irreducibility
-- Concepts: Termination, Decidability, NormalForm, Singularity
+- Concepts: Termination, NormalForm
+- Other concepts: Decidability, Singularity
 - Readings:
   1. Infinite paths imply undecidable reachability : refutable ; the one-rule system A -> A has an infinite path from A and trivially decidable reachability.
   2. Converse direction, the essay's "black hole" claim (same paragraph: "it corresponds to something decidable: every computation one does will get to a result in finite time", verified): for a computable, finitely branching system that terminates from s, reachability from s is decidable : provable ; Koenig's lemma makes the reachable set finite.
@@ -14752,7 +15431,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "What's the density of halting Turing machines (+initial conditions) in rulial space?" And this is essentially given by Chaitin's Ω."
 - Kind: equivalence
 - Topic: computation and irreducibility
-- Concepts: ChaitinOmega, HaltingProblem, Ruliad
+- Concepts: Ruliad
+- Other concepts: ChaitinOmega, HaltingProblem
 - Readings:
   1. Omega, the halting probability of a prefix-free universal machine, is not computable (the essay: "the undecidability of the halting problem makes Ω noncomputable", verified) : provable ; the first n bits of Omega decide halting of all programs of length at most n. Medium to high difficulty (needs a prefix-free universal machine and the Kraft inequality).
   2. The asymptotic density of halting (machine, input) pairs in a natural enumeration of Turing machines equals Omega : refutable as an identification ; Omega depends on a prefix-free universal machine and its coding, while densities depend on the enumeration and machine model (for some models the halting problem is decidable on a set of asymptotic density one: Hamkins and Miasnikov 2006).
@@ -14764,7 +15444,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "As a matter of formal necessity there is, in a sense, a permanent event horizon that prevents anything from any hyperruliad from affecting anything in the ordinary ruliad."
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: Hyperruliad, Oracle, HaltingProblem, TuringJump
+- Concepts: none
+- Other concepts: Hyperruliad, Oracle, HaltingProblem, TuringJump
 - Readings:
   1. No computable process decides the halting set (the oracle a hypercomputation would supply) : provable ; in Mathlib as ComputablePred.halting_problem.
   2. The "infinite hierarchy of successively larger and more powerful hyperruliads" (same section, verified) as the hierarchy of Turing jumps, each strictly above the last : provable ; relativized halting problem, medium difficulty (relativized computability not checked in Mathlib).
@@ -14777,7 +15458,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Note that this kind of pure multiplication is presumably not computation universal, so the limiting object here will not be a coordinatization of the actual full ruliad."
 - Kind: property of a system
 - Topic: computation and irreducibility
-- Concepts: Multiplicad, ComputationUniversality, Reachability
+- Concepts: Multiplicad
+- Other concepts: ComputationUniversality, Reachability
 - Readings:
   1. Reachability in the multiplicad is decidable: n is reachable from m iff m divides n and n/m is s-smooth (any quotient at least 2 when all multipliers are allowed), so the system cannot simulate a universal machine through reachability : provable ; low difficulty, which removes the essay's "presumably".
   2. The essay's next remark that "inserting addition as well as multiplication" may give universality (same section, verified) : open as stated ; with all rules n -> n + a and n -> a·n reachability is again trivial (everything larger is reachable), so universality needs restricted, guarded rules such as Conway's FRACTRAN.
@@ -14789,7 +15471,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "But in general the expressions can grow to any size[dash]with the result that there is no general upper bound on the length of path necessary to prove even a statement about equivalence between small expressions."
 - Kind: theorem-like
 - Topic: computation and irreducibility
-- Concepts: MultiwayGraph, ProofPath, AxiomSystem, WordProblem
+- Concepts: MultiwayGraph, ProofPath
+- Other concepts: AxiomSystem, WordProblem
 - Readings:
   1. There is a finite equational theory E for which no computable f bounds the shortest proof path of every provable s = t with size at most n by f(n) : provable ; such a bound would decide the word problem by bounded search, and finitely presented semigroups (associativity plus finitely many ground equations, a finite equational theory) with undecidable word problem exist (Markov 1947, Post 1947).
   2. For the particular axiom x∘y = (y∘x)∘y used in the section, proof lengths of statements with small sides are unbounded : open ; the essay gives no argument, only a chart of shortest proofs of (a∘b)∘a = expr up to 6 steps (FIG 16), and the decidability of this theory's word problem is not established in the text.
@@ -14807,7 +15490,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "This system is mathematically equivalent to a labeled state transition system, (A, Λ, →), with Λ being the set of indices (labels), and this system is itself simply a bijective function from A to the powerset of A indexed by Λ"
 - Kind: equivalence
 - Topic: category theory and homotopy
-- Concepts: LabelledTransitionSystem, Coalgebra
+- Concepts: none
+- Other concepts: LabelledTransitionSystem, Coalgebra
 - Readings:
   1. Labelled transition systems on A correspond bijectively to functions A -> P(Λ × A), i.e. coalgebras of the functor P(Λ × -) : provable ; a definitional equivalence.
   2. The function p ↦ {(α, q) : p →α q} is bijective : refutable ; two states with the same outgoing transitions (for instance two states with none) have the same image.
@@ -14819,7 +15503,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "which may be thought of as being a weakened form of the distributivity condition, known as “modularity”. A “modular lattice” is then a lattice in which every pair of elements satisfies the modularity condition"
 - Kind: definition
 - Topic: category theory and homotopy
-- Concepts: Lattice, ModularLattice
+- Concepts: ModularLattice
+- Other concepts: Lattice
 - Readings:
   1. A lattice is modular when a <= b implies a v (x ^ b) = (a v x) ^ b for all x (equation 105, paraphrase) : definitional ; standard.
   2. Distributive lattices are modular, and the dual of a modular lattice is modular : provable ; standard.
@@ -14832,7 +15517,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "It is known that a lattice is modular if and only if the “diamond isomorphism theorem” (the latticetheoretic equivalent of the second isomorphism theorem) holds for each pair of elements"
 - Kind: equivalence
 - Topic: category theory and homotopy
-- Concepts: ModularLattice, DiamondIsomorphism
+- Concepts: ModularLattice
+- Other concepts: DiamondIsomorphism
 - Readings:
   1. A lattice is modular iff for all a, b the maps x -> x v a on [a ^ b, b] and y -> y ^ b on [a, a v b] are inverse order isomorphisms : provable ; the forward direction is in Mathlib, the converse is short (apply the identity at x = b ^ (a v c) for c <= b).
   2. psi(phi(x)) = (x v a) ^ b >= x on [a ^ b, b], "with equality if and only if the pair (a, b) is modular" (equation 109; verified: "will always satisfy the inequality" and "with equality if and only if the pair (a, b) is modular; by the property that the dual of a modular lattice is always modular, the reverse composition", PDF page 41) : provable with "modular pair" in Maeda's sense ; note that equation 105 defined modularity of a pair only when a <= b, a different notion.
@@ -14845,7 +15531,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "any lattice satisfying the properties of modularity, completeness, continuity, complementarity and irreducibility may be interpreted as a continuous geometry, and therefore as a lattice-theoretic model of complex projective space."
 - Kind: implication
 - Topic: category theory and homotopy
-- Concepts: ContinuousGeometry, ModularLattice, ComplementedLattice, ProjectiveGeometry
+- Concepts: ContinuousGeometry, ModularLattice
+- Other concepts: ComplementedLattice, ProjectiveGeometry
 - Readings:
   1. A complete, continuous, complemented, modular, irreducible lattice is a continuous geometry : definitional ; von Neumann's definition.
   2. Every such lattice models complex projective space : refutable ; FanoLattice is finite (so complete and continuous), complemented, modular and irreducible, but it is the projective geometry over GF(2), not over C. Von Neumann's type II continuous geometries are not projective geometries at all (their dimension function takes a continuum of values).
@@ -14897,7 +15584,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "This demonstrates that the rulial multiway system defined by applying all possible rules of the ZX-calculus to a given ZX-diagram does indeed form a subcategory of the category of directed cospans of selective adhesive rules"
 - Kind: theorem-like
 - Topic: category theory and homotopy
-- Concepts: RulialMultiwaySystem, DirectedCospan, SelectiveAdhesiveFunctor, MonoidalProduct
+- Concepts: RulialMultiwaySystem
+- Other concepts: DirectedCospan, SelectiveAdhesiveFunctor, MonoidalProduct
 - Readings:
   1. There is a faithful functor from the free category on the ZX rulial multiway graph into DCsp(SARule), injective on objects : open ; the argument defines neither SARule ("tentatively denoted") nor any functor, and only shows that DCsp of a category with coproducts carries a monoidal product.
 - Mathlib: CategoryTheory.Paths, CategoryTheory.MonoidalCategory (not searched); no cospan category of open graphs
@@ -14908,7 +15596,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "forms a symmetric monoidal category (strictly speaking, a 2-category) in the following, rather natural, way"
 - Kind: theorem-like
 - Topic: category theory and homotopy
-- Concepts: DirectedCospan, OpenGraph, SymmetricMonoidalCategory
+- Concepts: SymmetricMonoidalCategory
+- Other concepts: DirectedCospan, OpenGraph
 - Readings:
   1. DCsp(OGraph_T), cospans of open graphs up to isomorphism of the apex, composed by pushout, with coproduct as tensor, is a symmetric monoidal category : provable ; Dixon and Kissinger (2013). Without the quotient it is a bicategory, not a 2-category.
 - Mathlib: CategoryTheory.Limits.pushout, CategoryTheory.MonoidalCategory (not searched)
@@ -14919,9 +15608,10 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "A 'cospan' is any diagram that consists of two maps with a common domain"
 - Kind: definition
 - Topic: category theory and homotopy
-- Concepts: Cospan, Span
+- Concepts: Cospan
+- Other concepts: Span
 - Readings:
-  1. As worded : ill-formed ; two maps with a common domain is a span (the paper's own Definition 12). The display B -> A <- C beneath it is correct: a common codomain.
+  1. As worded : definitional, ill-formed ; two maps with a common domain is a span (the paper's own Definition 12). The display B -> A <- C beneath it is correct: a common codomain.
 - Mathlib: CategoryTheory.Limits.cospan (not searched)
 - Difficulty: low
 
@@ -14930,7 +15620,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In other words, the categories of branchial graphs, multiway evolution graphs and rulial evolution graphs are therefore indeed symmetric monoidal categories of exactly the kind studied in the context of categorical quantum mechanics"
 - Kind: theorem-like
 - Topic: category theory and homotopy
-- Concepts: MuGraph, BrGraph, SymmetricMonoidalCategory, DaggerCategory
+- Concepts: SymmetricMonoidalCategory, DaggerCategory
+- Other concepts: MuGraph, BrGraph
 - Readings:
   1. Objects rule sets, tensor disjoint union : provable but trivial ; any category with finite coproducts is symmetric monoidal.
   2. Objects multiway (or branchial) graphs, with a tensor of graphs such that the multiway graph of R1 ⊔ R2 is the tensor of those of R1 and R2 : refutable ; the union's multiway graph contains states reached by alternating the rules (BAAB for {A -> AB, A -> BA} from AA, the paper's own example), which neither component graph has (their states never start, respectively never end, with B), so the union's graph is not a function of the two graphs alone.
@@ -14944,7 +15635,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "both the category of multiway evolution graphs MuGraph and the category of branchial graphs BrGraph inherit the structure of a dagger symmetric monoidal category (with the dagger structure being given by inversion of multiway evolution edges, and the monoidal structure being given by the disjoint union of multiway evolution rules)"
 - Kind: theorem-like
 - Topic: category theory and homotopy
-- Concepts: MuGraph, BrGraph, DaggerCategory, SymmetricMonoidalCategory
+- Concepts: DaggerCategory, SymmetricMonoidalCategory
+- Other concepts: MuGraph, BrGraph
 - Readings:
   1. As in MultiwayCategoriesSymmetricMonoidal : open or refutable, by the same witnesses ; and ZX I, cited as the source, explicitly left the dagger as a conjecture.
 - Mathlib: not searched
@@ -14956,7 +15648,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "it follows that the partial monoidal products of the sequential compositions of morphisms h ◦ f and k ◦ g, for arbitrary f , g, h, k in hom (CC), must always exist"
 - Kind: theorem-like
 - Topic: category theory and homotopy
-- Concepts: CausalCategory, PartialMonoidalCategory
+- Concepts: CausalCategory
+- Other concepts: PartialMonoidalCategory
 - Readings:
   1. For all composable f, h and g, k, the product (h ∘ f) ⊗ (k ∘ g) exists : refutable ; in a causal category the product A ⊗ B exists only when no morphism signals between A and B. Witness: objects I and A, with I terminal, A two-element (elements a0, a1), and A -> A only the identity and the two constant maps; A ⊗ A is undefined since id_A is not constant, so (id ∘ id) ⊗ (id ∘ id) on A, A does not exist.
   2. Whenever f ⊗ g and h ⊗ k exist, (h ⊗ k) ∘ (f ⊗ g) = (h ∘ f) ⊗ (k ∘ g) : provable ; bifunctoriality on the domain of definition, which is a full subcategory containing the relevant pairs.
@@ -14968,7 +15661,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "A 'hypergraph category' is a symmetric monoidal category (C, ⊗, I) in which every object A in ob (C) is equipped with a special commutative Frobenius algebra structure"
 - Kind: definition
 - Topic: category theory and homotopy
-- Concepts: HypergraphCategory, FrobeniusAlgebra
+- Concepts: HypergraphCategory
+- Other concepts: FrobeniusAlgebra
 - Readings:
   1. Fong's definition, with the Frobenius structure on A ⊗ B induced from those on A and B : definitional ; well formed.
 - Mathlib: CategoryTheory.MonObj, CategoryTheory.ComonObj (Lean Finder); no Frobenius object found
@@ -14979,7 +15673,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Such a rewriting system naturally gives rise to a symmetric monoidal category MuGraph[24], representing the compositional structure of a multiway evolution graph"
 - Kind: theorem-like
 - Topic: category theory and homotopy
-- Concepts: MuGraph, ConcurrencyTheorem, ParallelismTheorem, DoublePushoutRewriting
+- Concepts: DoublePushoutRewriting
+- Other concepts: MuGraph, ConcurrencyTheorem, ParallelismTheorem
 - Readings:
   1. Objects hypergraphs, morphisms derivations up to a suitable equivalence, composition concatenation, tensor disjoint union of graphs and of derivations : provable ; standard in algebraic graph transformation, but not the construction given.
   2. Tensor defined by the parallelism theorem on two sequentially independent derivations from a common G ("can be composed by means of the parallelism theorem[15] to obtain the parallel production p1 + p2", verified, PDF page 3) : refutable as a monoidal product ; it is defined only for independent pairs with a common source, so it is a partial operation on morphisms, not a bifunctor C × C -> C. The abstract nevertheless calls it a total monoidal bifunctor.
@@ -14991,9 +15686,10 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "These causal relationships between productions thus form 2-cells within the category MuGraph, yielding a weak 2-category[7] that we shall henceforth call MuCauGraph"
 - Kind: definition
 - Topic: category theory and homotopy
-- Concepts: Bicategory, CausalGraph, MuCauGraph
+- Concepts: CausalGraph
+- Other concepts: Bicategory, MuCauGraph
 - Readings:
-  1. A 2-cell for each causal dependence between consecutive steps p1: G -> H and p2: H -> G' : ill-formed ; a 2-cell relates two parallel 1-cells (same source and target), and p1, p2 are not parallel. The standard 2-cells between derivations are shift equivalences p1;p2 => p2;p1, which exist for independent steps, the opposite of dependence.
+  1. A 2-cell for each causal dependence between consecutive steps p1: G -> H and p2: H -> G' : definitional, ill-formed ; a 2-cell relates two parallel 1-cells (same source and target), and p1, p2 are not parallel. The standard 2-cells between derivations are shift equivalences p1;p2 => p2;p1, which exist for independent steps, the opposite of dependence.
 - Mathlib: CategoryTheory.Bicategory (known)
 - Difficulty: low (to show ill-typedness); high (any repaired construction)
 - Notes: the definition of CauGraph as a causal category ends "then CauGraph indeed forms a causal category, as required" (verified, PDF page 5): its hypotheses are the definition of a causal category, so the statement is a tautology.
@@ -15003,7 +15699,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "the system (A, Λ, →) is now simply a bijective function from A to a subset of the power set of A indexed by Λ"
 - Kind: equivalence
 - Topic: category theory and homotopy
-- Concepts: LabeledTransitionSystem, FCoalgebra, PowerSet
+- Concepts: FCoalgebra
+- Other concepts: LabeledTransitionSystem, PowerSet
 - Readings:
   1. The successor map A → P(Λ × A), a ↦ its labelled successors, is bijective onto a subset : refutable ; It need not be injective: in System A (A → B, A → C from A) the states B and C are both terminal, so both map to the empty set.
   2. Labelled relations on A correspond bijectively to functions A → P(Λ × A), that is to coalgebras of P(Λ × −) : provable ; Currying; this is the correct statement and the reason the F-coalgebra framing works.
@@ -15015,7 +15712,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "This package of rules constructively realizes a monoid type, and hence, is also referred to as a type constructor for monoids."
 - Kind: property of a system
 - Topic: category theory and homotopy
-- Concepts: Monoid, FreeMagma, TypeConstructor
+- Concepts: none
+- Other concepts: Monoid, FreeMagma, TypeConstructor
 - Readings:
   1. The package of rules (10) to (12) (an identity and a binary product, no associativity rule) generates a monoid : refutable ; Without an associativity rule the generated syntax is the free unital magma, where x(xx) and (xx)x are distinct terms.
 - Mathlib: FreeMagma, FreeMonoid
@@ -15026,7 +15724,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "with type constructors corresponding to a free product, a generator, an identity and an inverse (along with rules for associativity) one can generate the syntax of a free group."
 - Kind: property of a system
 - Topic: category theory and homotopy
-- Concepts: FreeGroup, TypeConstructor
+- Concepts: none
+- Other concepts: FreeGroup, TypeConstructor
 - Readings:
   1. Product, generator, identity and inverse constructors with associativity rules alone generate the free group : refutable ; Without the unit and inverse-cancellation laws x x⁻¹ = e, x and x x⁻¹ x stay distinct; the generated structure is not a group.
   2. With unit and cancellation rules added, the normal forms are reduced words : provable ; This is Mathlib's construction, which is itself a confluent rewriting system.
@@ -15039,7 +15738,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Diagrammatically, this is simply a directed graph with transitive closure and self-loops."
 - Kind: equivalence
 - Topic: category theory and homotopy
-- Concepts: Category, ThinCategory, Preorder, ReflexiveTransitiveClosure
+- Concepts: Category, ThinCategory
+- Other concepts: Preorder, ReflexiveTransitiveClosure
 - Readings:
   1. A category is a directed graph closed under reflexivity and transitivity : refutable ; A category can have several parallel morphisms and a nontrivial composition: the one-object category of ℤ/2 has two endomorphisms, which no reflexive transitive relation can record.
   2. Thin categories are exactly preorders, that is reflexive transitive relations : provable ; This is the reading under which the paper's constructions go through.
@@ -15051,7 +15751,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "A small category is by definition a finite collection of objects (which can be represented as nodes)"
 - Kind: definition
 - Topic: category theory and homotopy
-- Concepts: SmallCategory, FiniteCategory
+- Concepts: none
+- Other concepts: SmallCategory, FiniteCategory
 - Readings:
   1. A small category has finitely many objects : refutable ; Small means the objects and morphisms form sets; the discrete category on ℕ is small and infinite.
 - Mathlib: CategoryTheory.SmallCategory, CategoryTheory.FinCategory
@@ -15062,7 +15763,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The additional Wolfram model rule ensuring isomorphisms is as follows"
 - Kind: property of a system
 - Topic: category theory and homotopy
-- Concepts: Groupoid, InverseMorphism, UpdateRule
+- Concepts: Groupoid, UpdateRule
+- Other concepts: InverseMorphism
 - Readings:
   1. Adding rule (40), {{a,b}} → {{b,a}}, makes every morphism an isomorphism : refutable ; The rule replaces an edge by its reverse rather than adding the reverse, so the result is a flipped graph, not a symmetric one.
   2. A relation closed under reflexivity, transitivity and reversal is an equivalence relation, a thin groupoid : provable ; EqvGen; but its nerve is homotopy-discrete, so all higher homotopy is trivial.
@@ -15074,7 +15776,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Types equipped with this structure are formally identified as ∞-groupoids."
 - Kind: theorem-like
 - Topic: category theory and homotopy
-- Concepts: InfinityGroupoid, IdentityType, HomotopyTypeTheory
+- Concepts: InfinityGroupoid
+- Other concepts: IdentityType, HomotopyTypeTheory
 - Readings:
   1. Each type of intensional Martin-Löf type theory, with its iterated identity types, forms a weak ω-groupoid : provable ; Known results (Lumsdaine; van den Berg and Garner) outside Lean.
   2. The same inside Lean : hole ; Eq is proof-irrelevant, so the internal tower is trivial; the statement can only be formalized about an embedded syntax of type theory.
@@ -15086,7 +15789,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Every path in this multiway evolution graph corresponds to a proof (in HoTT, paths are proofs of equality between terms)."
 - Kind: equivalence
 - Topic: category theory and homotopy
-- Concepts: HomotopyTypeTheory, IdentityType, Path
+- Concepts: none
+- Other concepts: HomotopyTypeTheory, IdentityType, Path
 - Readings:
   1. Directed paths a →* b are proofs of a = b in an intensional type theory : definitional ; An analogy: a directed path witnesses ReflTransGen, which is symmetric only after inverses are added, and several distinct proofs require a proof-relevant equality.
   2. The same inside Lean : hole ; Lean's Eq is a Prop with definitional proof irrelevance (UIP holds), so distinct proofs of equality cannot be modelled by Eq; one must use Type-valued paths (Quiver.Path) or hom-sets of a free groupoid. Homotopy type theory is not internal to Lean.
@@ -15098,7 +15802,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In the context of homotopy type theory, types equipped with order-n homotopies are referred to as homotopy n-types. Hence, multiway systems equipped with such structures realize homotopy n-types"
 - Kind: equivalence
 - Topic: category theory and homotopy
-- Concepts: HomotopyNType, HigherHomotopy
+- Concepts: HomotopyNType
+- Other concepts: HigherHomotopy
 - Readings:
   1. A homotopy n-type is a type equipped with homotopies up to order n : refutable ; In homotopy type theory and in topology an n-type is a type whose homotopy above level n is trivial (its iterated identity types above n are contractible); having homotopies up to order n is neither necessary nor sufficient. The circle has a nontrivial 1-cell and is a 1-type; the 2-sphere has nontrivial homotopy in every degree above 1 and is no n-type.
   2. The authors' own name for multiway systems with homotopy rules up to order n : definitional ; A naming stance with no claim about truncation.
@@ -15122,7 +15827,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The limiting rulial multiverse, wherein all limiting rulial multiway systems are equipped with invertible homotopy rules, yields an (∞, 1)-category ∞Grpd of ∞-groupoids."
 - Kind: theorem-like
 - Topic: category theory and homotopy
-- Concepts: RulialMultiverse, InfinityGroupoid, InfinityOneCategory
+- Concepts: RulialMultiverse, InfinityGroupoid
+- Other concepts: InfinityOneCategory
 - Readings:
   1. The limiting rulial multiverse is the (∞,1)-category ∞Grpd : open ; Informal: morphisms between multiway systems are never defined, and the identification would need every ∞-groupoid to arise from some rewriting system.
   2. The (∞,1)-category of Kan complexes exists : provable ; Standard in the literature (the simplicially enriched category of Kan complexes, or its homotopy coherent nerve); not available in Mathlib (hole).
@@ -15135,7 +15841,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "it follows that ∞Grpd is equivalent to the ∞-category CSSCat(∞,0) of complete Segal space objects comprising the ∞-category Cat(∞,0)"
 - Kind: equivalence
 - Topic: category theory and homotopy
-- Concepts: InfinityGroupoid, CompleteSegalSpace, InfinityNCategory
+- Concepts: InfinityGroupoid, CompleteSegalSpace
+- Other concepts: InfinityNCategory
 - Readings:
   1. ∞Grpd is equivalent to CSS(Cat(∞,0)) : refutable ; By the paper's own Remark 4.5 (quoted in Notes), Cat(∞,n) is defined as CSS(Cat(∞,n−1)); with n = 1, CSS(Cat(∞,0)) is Cat(∞,1), the ∞-category of (∞,1)-categories, which is not equivalent to ∞Grpd (the walking arrow is an (∞,1)-category that is not a groupoid, and the inclusion of ∞-groupoids is not essentially surjective).
   2. ∞Grpd is Cat(∞,0), equivalently the essentially constant complete Segal spaces : provable ; Standard in the literature, an index shift of the stated claim.
@@ -15148,7 +15855,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "If Grothendieck’s hypothesis is true, it then provides rigorous justification for the claim that the limiting rulial multiway system is itself a topological space, and may be endowed with a non-trivial topology."
 - Kind: implication
 - Topic: category theory and homotopy
-- Concepts: HomotopyHypothesis, InfinityGroupoid, TopologicalSpace
+- Concepts: HomotopyHypothesis, InfinityGroupoid
+- Other concepts: TopologicalSpace
 - Readings:
   1. If the homotopy hypothesis holds, the limiting rulial multiway system is a topological space with a nontrivial topology : hole ; Three readings of the homotopy hypothesis apply. Kan complex model: if infinity-groupoids are defined as Kan complexes, the hypothesis is Quillen's theorem that geometric realization and the singular complex form a Quillen equivalence between simplicial sets (Kan-Quillen model structure) and topological spaces, so the identification is a definitional stance plus a theorem. Grothendieck-Maltsiniotis globular weak infinity-groupoids: an open conjecture. Strict infinity-groupoids (the model the paper says it uses, see Notes): false, strict groupoids (equivalently crossed complexes) do not model all homotopy types; Simpson showed strict 3-groupoids cannot realize the 3-type of the 2-sphere. Even granted, the hypothesis yields a homotopy type, a space only up to weak homotopy equivalence, not a particular topology; and in the thin reading of the paper's constructions that homotopy type is discrete.
 - Mathlib: SSet, SSet.KanComplex (an abbrev for HomotopicalAlgebra.IsFibrant in the Kan-Quillen structure), SSet.Quasicategory (with an instance KanComplex to Quasicategory), CategoryTheory.nerve with its quasicategory instance, SSet.FundamentalGroupoid, SSet.π₀, TopCat.toSSet, SSet.toTop, sSetTopAdj; no Quillen equivalence between SSet and TopCat, no proof that the nerve of a groupoid is Kan, no homotopy n-types or truncation, no globular or strict infinity-groupoids (searched the local Mathlib v4.35.0 checkout, nothing found)
@@ -15160,7 +15868,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Therefore, implementation of homotopies or completion procedures in multiway systems correspond precisely to propositional extensionality in type theory."
 - Kind: equivalence
 - Topic: category theory and homotopy
-- Concepts: Completion, PropositionalExtensionality, Quotient, Univalence
+- Concepts: Completion, PropositionalExtensionality
+- Other concepts: Quotient, Univalence
 - Readings:
   1. Completion procedures are propositional extensionality : definitional ; An analogy with no mathematical content as stated: propext identifies logically equivalent propositions, whereas a completion identifies states, a quotient. The nearest Lean counterpart is Quot.sound, not propext.
   2. Univalence backs the identification of states and paths (Notes) : refutable ; Inside Lean univalence is inconsistent: Eq on Type satisfies UIP, while univalence would give two distinct proofs of Bool = Bool from its two automorphisms.
@@ -15185,7 +15894,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Via Grothendieck’s homotopy hypothesis, this ∞-groupoid thus inherits the structure of a formal homotopy space."
 - Kind: implication
 - Topic: category theory and homotopy
-- Concepts: HomotopyHypothesis, InfinityGroupoid, HomotopyType
+- Concepts: HomotopyHypothesis, InfinityGroupoid
+- Other concepts: HomotopyType
 - Readings:
   1. Through the homotopy hypothesis the ∞-groupoid inherits the structure of a homotopy space : hole ; Three readings of the homotopy hypothesis apply. Kan complex model: if infinity-groupoids are defined as Kan complexes, the hypothesis is Quillen's theorem that geometric realization and the singular complex form a Quillen equivalence between simplicial sets (Kan-Quillen model structure) and topological spaces, so the identification is a definitional stance plus a theorem. Grothendieck-Maltsiniotis globular weak infinity-groupoids: an open conjecture. Strict infinity-groupoids (the model the paper says it uses, see Notes): false, strict groupoids (equivalently crossed complexes) do not model all homotopy types; Simpson showed strict 3-groupoids cannot realize the 3-type of the 2-sphere.
 - Mathlib: SSet, SSet.KanComplex (an abbrev for HomotopicalAlgebra.IsFibrant in the Kan-Quillen structure), SSet.Quasicategory (with an instance KanComplex to Quasicategory), CategoryTheory.nerve with its quasicategory instance, SSet.FundamentalGroupoid, SSet.π₀, TopCat.toSSet, SSet.toTop, sSetTopAdj; no Quillen equivalence between SSet and TopCat, no proof that the nerve of a groupoid is Kan, no homotopy n-types or truncation, no globular or strict infinity-groupoids (searched the local Mathlib v4.35.0 checkout, nothing found)
@@ -15196,7 +15906,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Note that a double category is an internal category in Cat."
 - Kind: definition
 - Topic: category theory and homotopy
-- Concepts: DoubleCategory, InternalCategory
+- Concepts: DoubleCategory
+- Other concepts: InternalCategory
 - Readings:
   1. A double category is a category internal to Cat : definitional ; The standard definition (Ehresmann).
 - Mathlib: searched the local Mathlib v4.35.0 checkout, nothing found (no internal categories)
@@ -15207,7 +15918,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The multiway rewriting system shown in Figure 5 is an order-2 homotopy rewriting system with 2-morphisms between paths, thus yielding a double category."
 - Kind: theorem-like
 - Topic: category theory and homotopy
-- Concepts: DoubleCategory, CommutativeSquare, FreeCategory, ThinCategory
+- Concepts: DoubleCategory, FreeCategory, ThinCategory
+- Other concepts: CommutativeSquare
 - Readings:
   1. Thin reading: objects are states, horizontal and vertical arrows are rewrite paths, squares are commuting squares in the preorder : provable ; True and vacuous: any category C gives the double category of commutative squares, and in a thin category every square commutes, so homotopy rules add nothing.
   2. Free reading: arrows are elements of the free category on the multiway quiver : definitional ; There a square commutes only if both composites are the same path, so two distinct paths are never related; the homotopy squares must be added as generators, giving a free double category on a double graph. Mathlib has no double categories (hole).
@@ -15220,7 +15932,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Transitive closure along directed paths ensures associativity and self-loops on nodes (trivially obtained via identity rewrite rules) ensure identity laws of a category."
 - Kind: property of a system
 - Topic: category theory and homotopy
-- Concepts: IdentityMorphism, FreeCategory, ThinCategory
+- Concepts: FreeCategory, ThinCategory
+- Other concepts: IdentityMorphism
 - Readings:
   1. Free reading: self-loops from identity rules X → X are the identities : refutable ; A loop arrow is not the identity of the free category on a quiver: the free category on one loop is (ℕ, +), where the loop is 1 and the identity is 0. Identities of Paths are the empty paths, present without any rule.
   2. Thin reading: loops collapse onto identities : provable ; Every endomorphism of a thin category is the identity.
@@ -15232,7 +15945,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "So long as additional rewrite rules between cells, up to order n − 1, are admissible, then the multiway system shown in Figure 5 can be enhanced to yield an n-homotopy rewriting system with n-morphisms between paths, thus yielding an n-fold category."
 - Kind: theorem-like
 - Topic: category theory and homotopy
-- Concepts: NFoldCategory, HigherHomotopy, AdmissibleRule
+- Concepts: NFoldCategory
+- Other concepts: HigherHomotopy, AdmissibleRule
 - Readings:
   1. If rewrite rules between cells up to order n − 1 are admissible, the system is an n-fold category : open ; 'Admissible' is not defined, so the hypothesis is not checkable; the conclusion carries the free-versus-thin issue of HomotopyRewritingSystemIsDoubleCategory, and n-fold categories are absent from Mathlib (hole).
 - Mathlib: searched the local Mathlib v4.35.0 checkout, nothing found
@@ -15244,7 +15958,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "A 2-homotopy multiway system extends to a double groupoid upon admitting invertible rules to those used in the multiway construction (including the homotopy rules)."
 - Kind: theorem-like
 - Topic: category theory and homotopy
-- Concepts: DoubleGroupoid, FreeGroupoid, InverseMorphism
+- Concepts: FreeGroupoid
+- Other concepts: DoubleGroupoid, InverseMorphism
 - Readings:
   1. Adding inverse rules makes every 1-cell invertible in the free category : refutable ; An inverse rule only adds a reverse arrow; the composite of an arrow and its reverse is a path of length 2, not the empty path. The proof's statement that 'their composition is the identity map' (Notes) is an assertion, not a consequence.
   2. Quotienting by f f⁻¹ = id gives the free groupoid : provable ; Quiver.FreeGroupoid with its universal property.
@@ -15258,7 +15973,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "where the objects of Mi (for 0 < i < n − 2) are i-dimensional hypercubes in Rn whose normal vectors are oriented along the z-axis in Rn"
 - Kind: definition
 - Topic: category theory and homotopy
-- Concepts: NFoldCategory, Hypercube
+- Concepts: NFoldCategory
+- Other concepts: Hypercube
 - Readings:
   1. Objects of M_i are i-dimensional hypercubes in ℝⁿ with normal vectors along the z-axis : refutable ; For i < n − 1 an i-dimensional cube in ℝⁿ has a normal space of dimension n − i ≥ 2, so 'its normal vector' is not defined; witness i = 1, n = 3: a segment has a plane of normal directions.
 - Mathlib: none
@@ -15280,7 +15996,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The n → ∞ limit of a multiway rewriting system with invertible homotopy rules, corresponding to higher morphisms (so long as they are admissible), is an ∞-groupoid."
 - Kind: theorem-like
 - Topic: category theory and homotopy
-- Concepts: InfinityGroupoid, NFoldGroupoid, Limit
+- Concepts: InfinityGroupoid, NFoldGroupoid
+- Other concepts: Limit
 - Readings:
   1. The n → ∞ limit of the tower of n-fold groupoids is an ∞-groupoid : open ; No category, diagram or comparison maps for the limit are given; a limit of strict n-fold groupoids is a strict ∞-fold structure, not a weak ∞-groupoid, and the proof is one sentence (Notes).
   2. Thin reading : provable ; Every stage is an equivalence relation, so the limit is a discrete homotopy type: true and trivial.
@@ -15293,7 +16010,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "The process of obtaining the full category T representing the Turing machine T may consequently be [...] thought of graph-theoretically as taking a reflexive transitive closure of the underlying transition quiver."
 - Kind: equivalence
 - Topic: category theory and homotopy
-- Concepts: FreeCategory, ReflexiveTransitiveClosure, ThinCategory
+- Concepts: FreeCategory, ThinCategory
+- Other concepts: ReflexiveTransitiveClosure
 - Readings:
   1. The free category on the transition quiver is its reflexive transitive closure : refutable ; The free category has a set of paths as each hom-set; the closure is a relation. One vertex with one loop gives hom-set ℕ in the free category and a single arrow in the closure.
   2. The thin quotient of the free category is the preorder of ReflTransGen : provable ; Exactly the reachability preorder.
@@ -15305,7 +16023,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "holds by virtue of the fact that the (partial) transition function may be augmented by a neutral (“no shift”) operation id"
 - Kind: property of a system
 - Topic: category theory and homotopy
-- Concepts: IdentityMorphism, FreeCategory, TuringMachine
+- Concepts: FreeCategory, TuringMachine
+- Other concepts: IdentityMorphism
 - Readings:
   1. Identities come from a 'no shift' transition added to δ : refutable ; Such a transition is a loop arrow, which in the free category is not the identity (see IdentityRewriteRulesGiveIdentities); adding it also changes the machine.
   2. Identities are the empty paths of the free category : provable ; No transition is needed.
@@ -15329,7 +16048,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "however, this coherence condition is unnecessary for the case of symmetric monoidal categories, since it can be derived from a combination of the first associator coherence law and the involutive/self-inverse property"
 - Kind: theorem-like
 - Topic: category theory and homotopy
-- Concepts: SymmetricMonoidalCategory, BraidedMonoidalCategory, HexagonIdentity
+- Concepts: SymmetricMonoidalCategory
+- Other concepts: BraidedMonoidalCategory, HexagonIdentity
 - Readings:
   1. For a braiding with σ_{Y,X} ∘ σ_{X,Y} = id, the second hexagon follows from the first : provable ; Standard: conjugate the first hexagon by the inverse braiding.
 - Mathlib: BraidedCategory (with hexagon_forward and hexagon_reverse as fields), SymmetricCategory; a lemma deriving one hexagon from the other not searched
@@ -15341,7 +16061,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "obvious dagger structures exist for the cases of both Turing machine evolution and hypergraph rewriting considered previously (since for any given Turing machine rule, it is always possible to find a Turing machine rule of the same signature that reverses its evolution"
 - Kind: theorem-like
 - Topic: category theory and homotopy
-- Concepts: DaggerCategory, ReversibleComputation, TuringMachine
+- Concepts: DaggerCategory, TuringMachine
+- Other concepts: ReversibleComputation
 - Readings:
   1. Every Turing machine rule has a rule of the same signature reversing its evolution : refutable ; The eraser δ(q,0) = δ(q,1) = (q,0,R) maps two configurations to one, so no machine reverses it.
   2. The category T of a multiway system carries a dagger : refutable ; A dagger needs a morphism Y → X for each X → Y; in A → AB from AA, Hom(AA, AAB) is nonempty and Hom(AAB, AA) is empty since length increases.
@@ -15355,7 +16076,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "since the axiom of choice here implies that the dual space is always of strictly larger dimension than the original space"
 - Kind: theorem-like
 - Topic: category theory and homotopy
-- Concepts: DualSpace, Dimension, ErdosKaplansky
+- Concepts: none
+- Other concepts: DualSpace, Dimension, ErdosKaplansky
 - Readings:
   1. The dual of every space has strictly larger dimension : refutable ; For finite-dimensional V, dim V* = dim V; witness V = K.
   2. For infinite-dimensional V, dim V* > dim V (Erdős-Kaplansky) : provable ; The surrounding sentence on PDF page 48 is about the infinite-dimensional spaces of Vect, so this is the intended reading; it is in Mathlib.
@@ -15367,7 +16089,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "(as indeed is the case for the category of finite-dimensional vector spaces and their linear isomorphisms)"
 - Kind: property of a system
 - Topic: category theory and homotopy
-- Concepts: DaggerCompactCategory, CompactClosedCategory, Groupoid
+- Concepts: CompactClosedCategory, Groupoid
+- Other concepts: DaggerCompactCategory
 - Readings:
   1. The groupoid of finite-dimensional spaces and linear isomorphisms is dagger compact : refutable ; The unit η : I → X* ⊗ X would be an isomorphism in a groupoid, forcing (dim X)² = 1. Witness K²: K²* ⊗ K² has dimension 4, not 1.
   2. FdVect with all linear maps is compact closed : provable ; The usual duals.
@@ -15379,7 +16102,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "SO(3) comes naturally equipped with a spatial structure corresponding to the following differentiable manifold (and, hence, is indeed a Lie group)"
 - Kind: property of a system
 - Topic: category theory and homotopy
-- Concepts: LieGroup, SpecialOrthogonalGroup
+- Concepts: none
+- Other concepts: LieGroup, SpecialOrthogonalGroup
 - Readings:
   1. SO(3) is a Lie group : provable ; standard; a smooth structure on the special orthogonal group as an embedded submanifold of 3x3 matrices.
   2. The manifold the bulletin shows is the manifold of SO(3) : refutable ; the code that follows is SphericalPlot3D[1, ...], a 2-sphere, while SO(3) is 3-dimensional and diffeomorphic to real projective 3-space, with fundamental group Z/2, whereas the 2-sphere is simply connected.
@@ -15392,7 +16116,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Since an (invertible) homotopy is ultimately just a mapping from points on one path to corresponding points on the other path (and back again), this is easy to represent discretely as follows"
 - Kind: definition
 - Topic: category theory and homotopy
-- Concepts: Homotopy, MultiwayPath, Completion
+- Concepts: Homotopy, Completion
+- Other concepts: MultiwayPath
 - Readings:
   1. A discrete homotopy between two paths of equal length with the same endpoints is the set of rules p1[i] <-> p2[i] : definitional, ill-formed ; a homotopy of paths is a continuous family of paths with fixed endpoints (or, discretely, a 2-cell filling between the paths in a 2-complex), not a pointwise map between the two paths; the bulletin's construction (Thread[path1 -> path2]) needs equal lengths and, once added as rules, identifies states and changes the reachability of the system.
   2. Squier-style reading: completion adds 2-cells (relations between rewriting paths) to a presentation, giving a coherent presentation : definitional ; this is the rigorous version of the idea (Squier 1987; Guiraud and Malbos), and is formalizable as 2-polygraphs, not present in Mathlib.
@@ -15404,7 +16129,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "it is therefore appropriate to think of the multiway rules (like “A” → “AB”) as being analogous to type constructors in mathematical logic (i.e. rules for building new types), so as to allow the multiway systems themselves to be interpreted as inductive types"
 - Kind: definition
 - Topic: category theory and homotopy
-- Concepts: InductiveType, HigherInductiveType, MultiwaySystem
+- Concepts: MultiwaySystem
+- Other concepts: InductiveType, HigherInductiveType
 - Readings:
   1. The reachability relation of a multiway system is an inductive family whose constructors are reflexivity and one step per rule application : definitional ; this is literally Relation.ReflTransGen of the one-step relation.
   2. A completed multiway system is a higher inductive type, and there is an infinite hierarchy of higher multiway systems because there is one of higher inductive types : hole ; Lean 4 has no higher inductive types (Quot gives only set-level quotients) and the inference from one hierarchy to the other is not an argument; needs a HoTT or cubical setting outside Mathlib.
@@ -15416,7 +16142,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "Thus, this directed graph has a bona fide interpretation as a small category"
 - Kind: theorem-like
 - Topic: category theory and homotopy
-- Concepts: Category, Preorder, ThinCategory
+- Concepts: Category, ThinCategory
+- Other concepts: Preorder
 - Readings:
   1. The reflexive transitive closure of a finite digraph's edge relation is a preorder, hence a thin small category : provable ; immediate.
   2. Taking the transitive closure is what "forces every directed edge (i.e. every morphism) to be associative" : definitional, misstated ; transitivity supplies composites; associativity holds automatically in a thin category because parallel morphisms are equal.
@@ -15440,7 +16167,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "a group can essentially be thought of as being a special case of a groupoid that contains just a single object, and where the single invertible morphism corresponds to the (unary) group inverse operation"
 - Kind: equivalence
 - Topic: category theory and homotopy
-- Concepts: Groupoid, Group, SingleObjectCategory
+- Concepts: Groupoid
+- Other concepts: Group, SingleObjectCategory
 - Readings:
   1. Groups are the one-object groupoids : provable ; standard.
   2. Such a groupoid has a single invertible morphism, corresponding to the inverse operation : refutable ; its morphisms are the group elements (Z/2 gives two morphisms), and inversion is the groupoid's inverse on every morphism.
@@ -15452,7 +16180,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "for any function from set A to set B there can exist (at least locally) an inverse function from set B to set A, the category of sets is trivially localizable"
 - Kind: implication
 - Topic: category theory and homotopy
-- Concepts: Localization, CategoryOfSets
+- Concepts: Localization
+- Other concepts: CategoryOfSets
 - Readings:
   1. The category of sets can be localized at any class of morphisms : provable ; true of every category (Gabriel-Zisman localization), so it does not single out sets or topoi.
   2. The stated reason, every function has an inverse "at least locally" : refutable ; the empty function into a one-point set has no right inverse, and {0, 1} -> {*} has no left inverse.
@@ -15464,7 +16193,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "so long as one includes a “subobject classifier” [...] and assuming that finite limits exist [...] the resulting multiway system that one obtains is precisely an elementary topos"
 - Kind: implication
 - Topic: category theory and homotopy
-- Concepts: ElementaryTopos, SubobjectClassifier, MultiwaySystem
+- Concepts: MultiwaySystem
+- Other concepts: ElementaryTopos, SubobjectClassifier
 - Readings:
   1. A category with finite limits and a subobject classifier is an elementary topos : refutable ; an elementary topos also needs power objects (equivalently cartesian closure). Witness: countable sets, which have finite limits and the classifier 2 but no exponential 2^N (its global points would be uncountably many).
   2. The reachability preorder of a multiway system, as a thin category, is a topos : refutable unless the system is trivial ; in a thin category true = false as maps 1 -> Omega, so 0 is isomorphic to 1, and in a topos that forces every object to be initial. The states graph of A -> AB from AA is a partial order with more than one element, so it is not a topos.
@@ -15478,7 +16208,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "such an elementary topos comes naturally equipped (thanks to various results in cohesive geometry) with a functor (that is, a map between categories) to the topos of sets, as well as a pair of adjoint functors (where adjunction refers here to a kind of “weak” equivalence relation between functors) admitting the discrete and indiscrete topologies, respectively"
 - Kind: theorem-like
 - Topic: category theory and homotopy
-- Concepts: ElementaryTopos, Adjunction, CohesiveTopos
+- Concepts: none
+- Other concepts: ElementaryTopos, Adjunction, CohesiveTopos
 - Readings:
   1. Every (locally small) elementary topos has a global sections functor Hom(1, -) to sets : provable ; immediate.
   2. That functor always has a left adjoint (discrete) and a right adjoint (codiscrete) : refutable ; finite sets form an elementary topos whose global sections functor is the inclusion into sets, and a left adjoint L would give Hom(L N, 2) finite but Hom(N, 2) uncountable. Cohesion is an extra hypothesis, not a consequence.
@@ -15516,7 +16247,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "it claims that two types can be considered identical if and only if they are equivalent (in the sense that they are connected by paths in the associated homotopy space)"
 - Kind: definition
 - Topic: category theory and homotopy
-- Concepts: UnivalenceAxiom, TypeEquivalence, IdentityType
+- Concepts: UnivalenceAxiom
+- Other concepts: TypeEquivalence, IdentityType
 - Readings:
   1. Voevodsky's univalence: the canonical map from (A = B) to (A equivalent to B) is an equivalence : hole ; cannot be added to Lean: Lean's equality is proof-irrelevant (uniqueness of identity proofs), so Bool = Bool has at most one proof while Bool has two self-equivalences, and the axiom would be inconsistent. Needs a separate model (simplicial sets, cubical sets).
   2. The parenthetical, "equivalent" meaning "connected by paths" : definitional, ill-formed ; paths in the universe are the identifications themselves, so read that way the axiom is circular; equivalence of types means a map with an inverse up to homotopy.
@@ -15528,7 +16260,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "in the more general case of an arbitrary fibration, the only condition is that each pair of fibers be “homotopy-equivalent”"
 - Kind: definition
 - Topic: category theory and homotopy
-- Concepts: Fibration, HomotopyLiftingProperty, HomotopyEquivalence
+- Concepts: Fibration, HomotopyLiftingProperty
+- Other concepts: HomotopyEquivalence
 - Readings:
   1. A map whose fibers are pairwise homotopy equivalent is a fibration : refutable ; fibrations are defined by the homotopy lifting property, and equivalence of fibers (over a path-connected base) is a consequence, not a sufficient condition. Witness: X = [0,1] x {0} union {1} x [0,1], projected to the first coordinate; every fiber is contractible, but the path t |-> 1 - t/2 in the base has no lift starting at (1, 1).
 - Mathlib: Path, ContinuousMap.Homotopy, ContractibleSpace (from memory); Hurewicz fibrations not searched.
@@ -15539,7 +16272,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "A “symmetric monoidal category” is hence a monoidal category in which the tensor product bifunctor is “as symmetric as possible”, in the sense that the tensor product of A and B is naturally isomorphic to the tensor product of B and A."
 - Kind: definition
 - Topic: category theory and homotopy
-- Concepts: SymmetricMonoidalCategory, BraidedMonoidalCategory
+- Concepts: SymmetricMonoidalCategory
+- Other concepts: BraidedMonoidalCategory
 - Readings:
   1. A monoidal category with a natural isomorphism A tensor B to B tensor A (and the hexagon axioms) is symmetric : refutable as a definition ; that is a braided monoidal category; symmetric also requires the braiding to square to the identity. Witness: Z/3-graded vector spaces with the braiding given by the bicharacter b(g, h) = w^(gh), w a primitive cube root of unity, where b(1,1)^2 is not 1.
 - Mathlib: CategoryTheory.MonoidalCategory, CategoryTheory.BraidedCategory, CategoryTheory.SymmetricCategory (from memory).
@@ -15550,7 +16284,8 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Quote: "In a category theory interpretation [...], transformations between states in the original multiway graph are like ordinary morphisms (1-morphisms). But when we're making transformations between "proof paths", this is like 2-morphisms."
 - Kind: definition
 - Topic: category theory and homotopy
-- Concepts: MultiwayGraph, PathCategory, TwoCell, InfinityCategory
+- Concepts: MultiwayGraph
+- Other concepts: PathCategory, TwoCell, InfinityCategory
 - Readings:
   1. States are objects and paths of the multiway graph are morphisms of its free (path) category; rewrites between paths are 2-cells, making a 2-category; iterating gives an infinity-category (the same section: "eventually ending with an ∞-category", verified) : definitional ; well formed with the path category and a (2-)polygraph; the infinity-category needs a model, e.g. a quasicategory.
 - Mathlib: CategoryTheory.Paths, Quiver.Path, CategoryTheory.Bicategory, SSet.Quasicategory (found with lean_leanfinder).
@@ -15565,7 +16300,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Readings:
   1. "Go both ways": the set of all rules is closed under inversion, so the rulial multiway graph is symmetric : provable ; trivial. A symmetric graph's path category is still not a groupoid (an edge followed by its reverse is not an identity) until 2-cells identify them.
   2. The limit of adding all higher cells (all rules, all completions at every level) to a connected rulial multiway graph is the free infinity-groupoid with every pair of parallel cells connected, which is contractible: equivalent to the point (in the Kan-complex model, the nerve of the indiscrete groupoid on the states) : provable ; medium difficulty, and it makes the ruliad, so read, carry no information beyond its set of states.
-  3. "The ∞-groupoid" as a particular object : ill-formed ; infinity-groupoid is a kind of object, not one object, and the essay's next sentence, "the ruliad actually seems to be the ∞-category of ∞-groupoids, or what's called the (∞,1)-category" (verified), misnames the infinity-category of spaces, which is one (∞,1)-category among many and is not obtained as a limit of multiway systems in any stated sense: open at best.
+  3. "The ∞-groupoid" as a particular object : definitional, ill-formed ; infinity-groupoid is a kind of object, not one object, and the essay's next sentence, "the ruliad actually seems to be the ∞-category of ∞-groupoids, or what's called the (∞,1)-category" (verified), misnames the infinity-category of spaces, which is one (∞,1)-category among many and is not obtained as a limit of multiway systems in any stated sense: open at best.
 - Mathlib: Quiver.FreeGroupoid, SSet.KanComplex, SSet.Quasicategory (found with lean_leanfinder); CategoryTheory.nerve.
 - Difficulty: medium
 - Notes: Arsiwalla and Gorard (arXiv 2111.03460) give the technical version; the papers reader catalogues it.
@@ -15585,7 +16320,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 
 ## Concepts
 
-278 concepts, merged by name across the readers' files; each quoted definition is verified against the source it names.
+278 concepts, merged by name across the readers' files; each quoted definition is verified against the source it names. A claim's Concepts field names only concepts with an entry here; the other notions it uses, which have none, are in its Other concepts field.
 
 ### AbstractRewritingSystem
 - Definition in GorardQM, PDF page 5, Definition 1: "An “abstract rewriting system” is a set, denoted A (in which each element of A is known as an “object” or an “element”), equipped with a binary relation, denoted →, known as the “rewrite relation”."
@@ -15722,6 +16457,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 ### BranchPairCausalInvariance
 - Definition in WolframTI, section 5.5 Testing for Causal Invariance: "whether all branch pairs that can be generated will eventually resolve"
 - Formal notion: local confluence on the states reachable from s₀: `∀ a, ReflTransGen r s₀ a → ∀ b c, r a b → r a c → Join (ReflTransGen r) b c`.
+- Function: BranchPairCausalInvariantQ
 
 ### Canonicalization
 - Definition in WolframMetamathematics2022, section 6 | The Issue of Generated Variables: "handle the issue of generated variables by uniquifying their names, and canonicalizing every time we have a complete expression"
@@ -15781,6 +16517,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Definition in WolframAnnouncement2020, section The Graph of Causal Relationships: "Or, said another way, what events must have happened in order to create the input that's needed for some other event?"
 - Formal notion: for a run, the directed graph on its events with an edge e -> f when f consumes a token e produced (formal/ `causalGraph`); acyclic, neither transitively closed nor reduced. The 6.1 wording (shared elements) defines a different, larger relation; see CausalDependenceSharedElements.
 - Formal notion: the direct dependency relation on the event indices Fin n of a run (formal/ causalGraph); its `Relation.ReflTransGen` closure is a `PartialOrder`, its `CovBy` relation the Hasse diagram.
+- Function: StringRewritingCausalGraph
 
 ### CausalInvariance
 - Definition in WPPGlossary, entry Causal Invariance: "A property of multiway graphs whereby all possible paths yield the isomorphic causal graphs."
@@ -15888,10 +16625,10 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Definition in Gorard2011.12174, PDF pages 21 and 22: "An object a ∈ A (for an abstract rewriting system A) is “confluent” if and only if [...] An abstract rewriting system A is (globally) “confluent” (or is said to exhibit the “Church-Rosser property”) if and only if every object a ∈ A is confluent."
 - Definition in Gorard2102.09363, PDF page 90: "for the purposes of this article we shall consider only Wolfram model system that are (globally) confluent[97][98], meaning that, if → denotes the binary rewrite relation and A denotes the set of multiway states" (verified), with eqs. 327 and 328: any two reducts of a common state have a common reduct under the reflexive-transitive closure
 - Definition in GorardNamuduriArsiwalla2010.02752, PDF page 9: "An abstract rewriting system A is (globally) 'confluent' (or exhibits the 'Church-Rosser property') if and only if every object a ∈ A is confluent"
-- Definition in: not stated in the sources
 - Definition in WolframMetamathematics2022, section 14 | Relations to Automated Theorem Proving: "the accumulative systems we're using automatically have the property of confluence which says that every branch is accompanied by a subsequent merge."
 - Formal notion: `∀ a b c, ReflTransGen r a b → ReflTransGen r a c → Join (ReflTransGen r) b c` (formal/ `Confluent`); Piskunov's version adds final states and isomorphism.
 - Formal notion: confluent r in formal/; Relation.Join (Relation.ReflTransGen r) on any two reducts.
+- Function: ConfluentQ
 
 ### Connectedness
 - Definition in WolframTI, section 3.14: "Note that we are ignoring order in determining connectivity, so that, for example, the relation {1,2} is considered connected not only to {2,3} but also to {1,3}." (FOUND section 3.14 Rules Involving Disconnected Pieces)
@@ -15923,6 +16660,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Definition in WolframMetamathematics2022, section 14 | Relations to Automated Theorem Proving: "In automated theorem proving these bisubstitution events are typically called "critical pair lemmas""
 - Formal notion: for string rules l₁ -> r₁, l₂ -> r₂, the pairs obtained from a proper overlap (a suffix of l₁ equal to a prefix of l₂) or an inclusion (l₂ an infix of l₁); finitely many; formal/ `CriticalPairs.lean`. Not the same set as the branch pairs (see BranchPairsAreCriticalPairs).
 - Formal notion: for strings, overlaps of left-hand sides with their two reducts (formal/CriticalPairs.lean); for terms, needs terms, positions and most general unifiers (absent from Mathlib).
+- Function: StringRewritingCriticalPairs
 
 ### CriticalPairLemma
 - Definition in GeometricalFormalismBulletin, nearest heading "Multiway Systems as Models for Homotopy Type Theory": "each of the dark orange triangles is a critical pair lemma, which is an indication of a place where the multiway system bifurcates, and in which an additional lemma is required in order to prevent it from doing so"
@@ -16112,7 +16850,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Formal notion: CategoryTheory.Paths; not the reflexive transitive closure (see FreeCategoryIsReflexiveTransitiveClosure).
 
 ### FreeGroupoid
-- Definition in: not stated in the sources
+- Definition: not stated in the sources
 - Formal notion: Not defined in the sources; Quiver.FreeGroupoid with Quiver.FreeGroupoid.lift is what 'adding invertible rules' should produce.
 
 ### FubiniStudyMetric
@@ -16171,6 +16909,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Definition in Gorard2004.14810, PDF page 9: "are all, eventually, isomorphic as directed, acyclic graphs"
 - Definition in PiskunovConfluence2020, section Introduction: "the causal graphs for singleway evolutions with any possible event ordering functions are isomorphic"
 - Formal notion: for every two complete runs from s₀ there is a graph isomorphism between their causal graphs (formal/ `GraphCausalInvariant`); for non-terminating systems, the working reading is isomorphism of the causal graphs of fair infinite runs.
+- Function: GraphCausalInvariantQ
 
 ### GraphDistance
 - Definition in WPPGlossary, entry Graph Distance: "The minimum number of edges that must be traversed to get from one node in a graph to another."
@@ -16326,6 +17065,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Definition in GorardQM, PDF page 6, Definition 5: "An abstract rewriting system A is said to be “locally confluent” if objects which diverge after a single rewrite application must converge"
 - Formal notion: `∀ a b c, r a b → r a c → Join (ReflTransGen r) b c`.
 - Formal notion: locallyConfluent r in formal/, and its restriction to the states reachable from an initial condition.
+- Function: LocallyConfluentQ
 
 ### Localization
 - Definition in GeometricalFormalismBulletin, nearest heading "Groupoids, Topoi and Grothendieck's Hypothesis": "the localization of a category introduces some inverse morphisms where they did not previously exist, hence converting some collection of morphisms into isomorphisms"
@@ -16393,6 +17133,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Definition in WolframMetamathematics2022, glossary: "A graph that represents an evolution process in which there are multiple outcomes from a given state at each step."
 - Formal notion: the restriction of the one-step relation to states reachable from the initial one (`Relation.ReflTransGen r s₀`); the "evolution graph" keeps one edge per event, the "states graph" one edge per pair of states.
 - Formal notion: the rewrite relation restricted to {b | ReflTransGen r s b}; for hypergraphs, on the quotient of states by isomorphism. Not acyclic in general.
+- Function: StringRewritingStateGraph
 
 ### MultiwayInvariance
 - Definition in GorardQM, PDF page 30, Definition 38: "A multiway system is “multiway invariant” if the ordering of timelike-separated measurement events in the multiway graph is preserved under parameterized changes of observer (i.e. under distinct choices of branchlike hypersurface foliation), even though the ordering of branchlike-separated measurement events is not."
@@ -16449,6 +17190,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Definition in GorardNamuduriArsiwalla2103.15820, PDF page 50: "An object a ∈ A is a 'normal form' if and only if"
 - Formal notion: `∀ b, ¬ r a b`.
 - Formal notion: forall b, not r a b.
+- Function: StringRewritingNormalForms
 
 ### NormalizedStateWeight
 - Definition in DoubleSlitBulletin, nearest heading "The Big Result: Diffraction and Interference Patterns from Simple Multiway Systems": "these normalized state weights correspond neatly to the magnitudes (squared) of the quantum amplitudes for the associated eigenstates"
@@ -16767,13 +17509,14 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Definition in WolframTI, section 3.15: "Instead they can reach a fixed point where the rule no longer applies." (FOUND section 3.15 Termination)
 - Formal notion: the rewriting notion, no infinite run from s₀: `Acc (flip r)` on reachable states (`WellFounded (flip r)` for total termination). The glossary sentence defines reaching a normal form, which is weaker (see GlossaryTerminationIsNoRuleApplies).
 - Formal notion: a normal form (no match); termination from s = well-foundedness of the converse step relation restricted to states reachable from s (Acc, WellFounded).
+- Function: TerminatingQ
 
 ### Theorem
 - Definition in WolframMetamathematics2022, section 3 | The Metamodeling of Axiomatic Mathematics: "starting from the "axiom" we were able to prove a certain equivalence theorem between two expressions"
 - Formal notion: a statement s = t with s, t connected in the multiway graph of the axioms (equivalently, by Birkhoff, true in every model), or a statement in the accumulative closure of the axioms.
 
 ### ThinCategory
-- Definition in: not stated in the sources
+- Definition: not stated in the sources
 - Formal notion: Not defined in the sources, but most of their constructions only hold in it: a category with at most one morphism between two objects; Quiver.IsThin, and CategoryTheory.Preorder.smallCategory for preorders.
 
 ### TimelikeSingularity
@@ -16793,6 +17536,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 ### TotalCausalInvariance
 - Definition in WolframTI, section 5.2 The Phenomenon of Causal Invariance: "When a system is causal invariant for all possible initial conditions, we will say that it is totally causally invariant."
 - Formal notion: local confluence of the whole relation `r` (branch-pair reading) or graph causal invariance from every s₀ (graph reading).
+- Function: TotalBranchPairCausalInvariantQ
 
 ### TransitiveReduction
 - Definition in Gorard2011.12174, PDF page 15 (Figure 12 caption, the paper's only gloss): "the transitive reduction (i.e. the Hasse diagram) of the causal partial order graph"
@@ -16852,6 +17596,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Definition in WolframAnnouncement2020, section Time: "So each "step" that we showed before actually consists of several individual "updating events""
 - Formal notion: a triple (rule, match, state) with the match an injective-on-tokens embedding of the left-hand side; in a run, events are indexed by their position, and each consumes and produces identified tokens (positions in strings, relation identifiers in hypergraphs).
 - Formal notion: in a token-event system, an event is a pair of finite sets (or multisets) of token identities, consumed and produced, enabled when its inputs are present; the formal/ string instance is a rule applied at a position.
+- Function: StringRewritingEvents
 
 ### VertexTransitiveGraph
 - Definition in WolframTI, section 4.17: "we could consider graphs (and hypergraphs) whose vertices all have the same graph neighborhood (vertex transitive graphs)" (FOUND section 4.17 Manifolds and Model Spaces)
@@ -16890,284 +17635,374 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 
 ## Sources
 
-32 sources: the WPP sources the claims cite, and the comparison sources some readers fetched to check a standard formula, each marked as such. Bibliographic data are as read from the source itself or its arXiv record, as each entry says.
+32 sources: the WPP sources the claims cite, and the comparison sources some readers fetched to check a standard formula, each marked as such. Bibliographic data are as read from the source itself or its arXiv record, as each entry says. Each entry gives the source's Role (primary, a source of the Wolfram Physics Project; comparison; auxiliary), its Authors, Title, Year, Venue, arXiv identifier (with the version read) and URLs, then its Provenance: where each of these was read.
 
 ### WolframTI
-- Author: Stephen Wolfram (arXiv record of 2004.08210, citation_author "Wolfram, Stephen").
-- Title: "A Class of Models with the Potential to Represent Fundamental Physics" (arXiv record and the web version's title).
-- Year and venue: 2020; arXiv journal reference "Complex Systems, 29(2), 2020 pp. 107-536" (arXiv abstract page, journal-ref field).
-- arXiv identifier and version: 2004.08210; v1 15 Apr 2020, v2 5 Oct 2020 (arXiv abstract page and API record); the PDF read is v2 (448 PDF pages).
-- URLs: web version https://www.wolframphysics.org/technical-introduction/ (sections cited by number and heading, each at its own URL listed in the catalog entries); arXiv https://arxiv.org/abs/2004.08210. Quotes were taken from the web version and their arXiv v2 PDF page is given where the same words occur there.
+- Role: primary
+- Authors: Stephen Wolfram
+- Title: A Class of Models with the Potential to Represent Fundamental Physics
+- Year: 2020
+- Venue: Complex Systems 29(2), 2020, pp. 107-536
+- arXiv: 2004.08210v2
+- URLs: https://www.wolframphysics.org/technical-introduction/, https://arxiv.org/abs/2004.08210
+- Provenance: Author: Stephen Wolfram (arXiv record of 2004.08210, citation_author "Wolfram, Stephen"). Title: "A Class of Models with the Potential to Represent Fundamental Physics" (arXiv record and the web version's title). Year and venue: 2020; arXiv journal reference "Complex Systems, 29(2), 2020 pp. 107-536" (arXiv abstract page, journal-ref field). arXiv identifier and version: 2004.08210; v1 15 Apr 2020, v2 5 Oct 2020 (arXiv abstract page and API record); the PDF read is v2 (448 PDF pages). URLs: web version https://www.wolframphysics.org/technical-introduction/ (sections cited by number and heading, each at its own URL listed in the catalog entries); arXiv https://arxiv.org/abs/2004.08210. Quotes were taken from the web version and their arXiv v2 PDF page is given where the same words occur there.
 
 ### WPPGlossary
-- Author: not stated on the page (the Wolfram Physics Project site); the page's subtitle reads "Intended particularly for people watching livestreamed working sessions".
-- Title: Glossary.
-- Year: not stated on the page; Piskunov's bulletin quotes its Causal Invariance and Confluence entries "as of October 30, 2020", with the same wording as the page fetched on 2026-12-15.
-- URL: https://www.wolframphysics.org/glossary/
+- Role: primary
+- Authors: not stated
+- Title: Glossary
+- Year: not stated
+- Venue: Wolfram Physics Project website
+- arXiv: none
+- URLs: https://www.wolframphysics.org/glossary/
+- Provenance: Author: not stated on the page (the Wolfram Physics Project site); the page's subtitle reads "Intended particularly for people watching livestreamed working sessions". Title: Glossary. Year: not stated on the page; Piskunov's bulletin quotes its Causal Invariance and Confluence entries "as of October 30, 2020", with the same wording as the page fetched on 2026-12-15. URL: https://www.wolframphysics.org/glossary/
 
 ### PiskunovConfluence2020
-- Author: Max Piskunov (Wolfram Research), from the bulletin's byline.
-- Title: "Confluence and Causal Invariance".
-- Date: November 16, 2020 (byline). The page also says "Adapted from SetReplace 18cae81" and "PRELIMINARY VERSION".
-- Venue: Wolfram Physics Project Bulletins.
-- URL: https://bulletins.wolframphysics.org/2020/11/confluence-and-causal-invariance/ ; the host no longer resolves, and the text was read from https://web.archive.org/web/2024id_/https://bulletins.wolframphysics.org/2020/11/confluence-and-causal-invariance/ . Rule code from the click-to-copy files on content.wolfram.com (mp1105img1_copy.txt, mp1105img6_copy.txt).
+- Role: primary
+- Authors: Max Piskunov
+- Title: Confluence and Causal Invariance
+- Year: 2020
+- Venue: Wolfram Physics Project Bulletins
+- arXiv: none
+- URLs: https://bulletins.wolframphysics.org/2020/11/confluence-and-causal-invariance/, https://web.archive.org/web/2024id_/https://bulletins.wolframphysics.org/2020/11/confluence-and-causal-invariance/
+- Provenance: Author: Max Piskunov (Wolfram Research), from the bulletin's byline. Title: "Confluence and Causal Invariance". Date: November 16, 2020 (byline). The page also says "Adapted from SetReplace 18cae81" and "PRELIMINARY VERSION". Venue: Wolfram Physics Project Bulletins. URL: https://bulletins.wolframphysics.org/2020/11/confluence-and-causal-invariance/ ; the host no longer resolves, and the text was read from https://web.archive.org/web/2024id_/https://bulletins.wolframphysics.org/2020/11/confluence-and-causal-invariance/ . Rule code from the click-to-copy files on content.wolfram.com (mp1105img1_copy.txt, mp1105img6_copy.txt).
 
 ### WFRCausalInvariantQ
-- Contributor: Jonathan Gorard ("Contributed by: Jonathan Gorard" on the page).
-- Title: CausalInvariantQ, Wolfram Function Repository.
-- Version: "1.0.0, 10 April 2020" (Version History on the page); source metadata lists Gorard's relativistic and quantum mechanical papers (2020).
-- URL: https://resources.wolframcloud.com/FunctionRepository/resources/CausalInvariantQ/
+- Role: primary
+- Authors: Jonathan Gorard
+- Title: CausalInvariantQ
+- Year: 2020
+- Venue: Wolfram Function Repository
+- arXiv: none
+- URLs: https://resources.wolframcloud.com/FunctionRepository/resources/CausalInvariantQ/
+- Provenance: Contributor: Jonathan Gorard ("Contributed by: Jonathan Gorard" on the page). Title: CausalInvariantQ, Wolfram Function Repository. Version: "1.0.0, 10 April 2020" (Version History on the page); source metadata lists Gorard's relativistic and quantum mechanical papers (2020). URL: https://resources.wolframcloud.com/FunctionRepository/resources/CausalInvariantQ/
 
 ### Gorard2004.14810
-- Author: Jonathan Gorard (arXiv record).
-- Title: "Some Relativistic and Gravitational Properties of the Wolfram Model" (arXiv record).
-- Year and venue: 2020; arXiv journal reference "Complex Systems, 29 (2), 2020: 599 - 654"; arXiv comments "59 pages, 19 figures, submitted to Journal of Complex Systems".
-- arXiv identifier and version: 2004.14810; v1 28 Apr 2020, v2 18 Oct 2021. The PDF read is v2 (59 pages); v1 was also fetched, and the quotes cited from pages 1 to 22 occur on the same pages in v1 except where noted. Printed page numbers equal PDF page numbers.
-- URL: https://arxiv.org/abs/2004.14810
+- Role: primary
+- Authors: Jonathan Gorard
+- Title: Some Relativistic and Gravitational Properties of the Wolfram Model
+- Year: 2020
+- Venue: Complex Systems 29(2), 2020, pp. 599-654
+- arXiv: 2004.14810v2
+- URLs: https://arxiv.org/abs/2004.14810
+- Provenance: Author: Jonathan Gorard (arXiv record). Title: "Some Relativistic and Gravitational Properties of the Wolfram Model" (arXiv record). Year and venue: 2020; arXiv journal reference "Complex Systems, 29 (2), 2020: 599 - 654"; arXiv comments "59 pages, 19 figures, submitted to Journal of Complex Systems". arXiv identifier and version: 2004.14810; v1 28 Apr 2020, v2 18 Oct 2021. The PDF read is v2 (59 pages); v1 was also fetched, and the quotes cited from pages 1 to 22 occur on the same pages in v1 except where noted. Printed page numbers equal PDF page numbers. URL: https://arxiv.org/abs/2004.14810
 
 ### Plump1993ViaRTALooP
-- Not a WPP source; cited for the hypergraph critical pair question. RTALooP (The RTA list of open problems), problem 75, https://www.cs.tau.ac.il/~nachum/rtaloop/problems/75.html , fetched, states that confluence of general (hyper-)graph rewriting in the double-pushout approach is undecidable even for terminating systems, citing D. Plump, Hypergraph rewriting: critical pairs and undecidability of confluence, in Term Graph Rewriting: Theory and Practice, Wiley, 1993. The book chapter itself was not fetched.
+- Role: comparison
+- Authors: D. Plump
+- Title: Hypergraph rewriting: critical pairs and undecidability of confluence
+- Year: 1993
+- Venue: Term Graph Rewriting: Theory and Practice, Wiley, 1993
+- arXiv: none
+- URLs: https://www.cs.tau.ac.il/~nachum/rtaloop/problems/75.html
+- Provenance: Not a WPP source; cited for the hypergraph critical pair question. RTALooP (The RTA list of open problems), problem 75, https://www.cs.tau.ac.il/~nachum/rtaloop/problems/75.html , fetched, states that confluence of general (hyper-)graph rewriting in the double-pushout approach is undecidable even for terminating systems, citing D. Plump, Hypergraph rewriting: critical pairs and undecidability of confluence, in Term Graph Rewriting: Theory and Practice, Wiley, 1993. The book chapter itself was not fetched.
 
-### WFR-EnumerateSubstitutionSystemRules (auxiliary, for RuleSpace22)
-- Authors: Stephen Wolfram and Jan Mangaldan ("Contributed by", read from the page).
-- Year: 2020 (version history on the page: "1.0.0 [dash] 18 February 2020").
-- Title: EnumerateSubstitutionSystemRules, Wolfram Function Repository.
-- Venue: Wolfram Function Repository. arXiv: not applicable.
-- URL: https://resources.wolframcloud.com/FunctionRepository/resources/EnumerateSubstitutionSystemRules/ (fetched for this task; saved at dl/essr/page.html). The output of ResourceFunction["EnumerateSubstitutionSystemRules"][{2 -> 2}, 2] was read from the example output image https://www.wolframcloud.com/obj/resourcesystem/images/893/893f2bc3-c6cc-416b-8ac4-bbedbd1da733/673b0bc2b3c0d4bb.png (saved at dl/essr/out1.png).
+### WFREnumerateSubstitutionSystemRules
+- Role: auxiliary
+- Authors: Stephen Wolfram, Jan Mangaldan
+- Title: EnumerateSubstitutionSystemRules
+- Year: 2020
+- Venue: Wolfram Function Repository
+- arXiv: none
+- URLs: https://resources.wolframcloud.com/FunctionRepository/resources/EnumerateSubstitutionSystemRules/
+- Provenance: Authors: Stephen Wolfram and Jan Mangaldan ("Contributed by", read from the page). Year: 2020 (version history on the page: "1.0.0 [dash] 18 February 2020"). Title: EnumerateSubstitutionSystemRules, Wolfram Function Repository. Venue: Wolfram Function Repository. arXiv: not applicable. URL: https://resources.wolframcloud.com/FunctionRepository/resources/EnumerateSubstitutionSystemRules/ (fetched for this task; saved at dl/essr/page.html). The output of ResourceFunction["EnumerateSubstitutionSystemRules"][{2 -> 2}, 2] was read from the example output image https://www.wolframcloud.com/obj/resourcesystem/images/893/893f2bc3-c6cc-416b-8ac4-bbedbd1da733/673b0bc2b3c0d4bb.png (saved at dl/essr/out1.png).
 
-### Ollivier2009 (comparison source, fetched)
-- Authors: Yann Ollivier (first page of the arXiv PDF).
-- Title: Ricci curvature of Markov chains on metric spaces (first page; the extracted text drops the letter c in this font).
-- Year and version: arXiv header "arXiv:math/0701886v4 [math.PR] 30 Jul 2007" (first page). Venue: not stated in the arXiv PDF; Gorard's reference [42] gives Journal of Functional Analysis 256 (3): 810-864 (2009).
-- URL fetched: https://arxiv.org/pdf/math/0701886 (saved as scratchpad/gorard-rel/dl-ollivier2009/0701886.pdf). Used: Definition 1 (p. 4), Definition 2 and Definition 3 (pp. 4 to 5), Proposition 6 and Example 7 (pp. 6 to 7), proof of Example 7 (section 8, p. 56). Quotes from it were not used because the extracted text drops a letter; locations only.
+### Ollivier2009
+- Role: comparison
+- Authors: Yann Ollivier
+- Title: Ricci curvature of Markov chains on metric spaces
+- Year: 2009
+- Venue: Journal of Functional Analysis 256(3): 810-864, 2009
+- arXiv: math/0701886v4
+- URLs: https://arxiv.org/pdf/math/0701886
+- Provenance: Authors: Yann Ollivier (first page of the arXiv PDF). Title: Ricci curvature of Markov chains on metric spaces (first page; the extracted text drops the letter c in this font). Year and version: arXiv header "arXiv:math/0701886v4 [math.PR] 30 Jul 2007" (first page). Venue: not stated in the arXiv PDF; Gorard's reference [42] gives Journal of Functional Analysis 256 (3): 810-864 (2009). URL fetched: https://arxiv.org/pdf/math/0701886 (saved as scratchpad/gorard-rel/dl-ollivier2009/0701886.pdf). Used: Definition 1 (p. 4), Definition 2 and Definition 3 (pp. 4 to 5), Proposition 6 and Example 7 (pp. 6 to 7), proof of Example 7 (section 8, p. 56). Quotes from it were not used because the extracted text drops a letter; locations only.
 
-### OllivierVisual (comparison source, fetched)
-- Authors: Yann Ollivier (first page).
-- Title: A visual introduction to Riemannian curvatures and some discrete generalizations (first page).
-- Year, venue: not stated in the fetched PDF (it carries a 2010 Mathematics Subject Classification line); Gorard's reference [43] gives Analysis and Geometry of Metric Measure Spaces, Lecture Notes of the 50th Séminaire de Mathématiques Supérieures (SMS), Montréal, 56: 197-219 (2011).
-- URL fetched: http://www.yann-ollivier.org/rech/publs/visualcurvature.pdf (scratchpad/gorard-rel/dl-ollivier-visual/). Used: Definition 1.2 and Corollary 1.3, PDF page 4 (printed 4).
+### OllivierVisual
+- Role: comparison
+- Authors: Yann Ollivier
+- Title: A visual introduction to Riemannian curvatures and some discrete generalizations
+- Year: 2011
+- Venue: Analysis and Geometry of Metric Measure Spaces, Lecture Notes of the 50th Séminaire de Mathématiques Supérieures (SMS), Montréal, 56: 197-219, 2011
+- arXiv: none
+- URLs: http://www.yann-ollivier.org/rech/publs/visualcurvature.pdf
+- Provenance: Authors: Yann Ollivier (first page). Title: A visual introduction to Riemannian curvatures and some discrete generalizations (first page). Year, venue: not stated in the fetched PDF (it carries a 2010 Mathematics Subject Classification line); Gorard's reference [43] gives Analysis and Geometry of Metric Measure Spaces, Lecture Notes of the 50th Séminaire de Mathématiques Supérieures (SMS), Montréal, 56: 197-219 (2011). URL fetched: http://www.yann-ollivier.org/rech/publs/visualcurvature.pdf (scratchpad/gorard-rel/dl-ollivier-visual/). Used: Definition 1.2 and Corollary 1.3, PDF page 4 (printed 4).
 
-### EidiJost1907.04727 (comparison source, fetched)
-- Authors: Marzieh Eidi, Jürgen Jost (title page).
-- Title: Ollivier Ricci Curvature of Directed Hypergraphs (title page), dated July 11, 2019.
-- arXiv: header "arXiv:1907.04727v1 [cs.DM] 10 Jul 2019"; the PDF served at the versionless URL is v1. Venue: not stated in the source.
-- URL fetched: https://arxiv.org/pdf/1907.04727 (scratchpad/gorard-rel/dl-eidijost/). Used: Definition 2.1 (p. 3), Definition 2.2 (p. 4), Definition 3.2 (pp. 4 to 5), Remark 3.6 (p. 7). Printed page numbers equal PDF page numbers.
+### EidiJost1907.04727
+- Role: comparison
+- Authors: Marzieh Eidi, Jürgen Jost
+- Title: Ollivier Ricci Curvature of Directed Hypergraphs
+- Year: 2019
+- Venue: not stated
+- arXiv: 1907.04727v1
+- URLs: https://arxiv.org/pdf/1907.04727
+- Provenance: Authors: Marzieh Eidi, Jürgen Jost (title page). Title: Ollivier Ricci Curvature of Directed Hypergraphs (title page), dated July 11, 2019. arXiv: header "arXiv:1907.04727v1 [cs.DM] 10 Jul 2019"; the PDF served at the versionless URL is v1. Venue: not stated in the source. URL fetched: https://arxiv.org/pdf/1907.04727 (scratchpad/gorard-rel/dl-eidijost/). Used: Definition 2.1 (p. 3), Definition 2.2 (p. 4), Definition 3.2 (pp. 4 to 5), Remark 3.6 (p. 7). Printed page numbers equal PDF page numbers.
 
-### GibbonsSolodukhin2007 (comparison source, arXiv API record only)
-- Authors: G. W. Gibbons, S. N. Solodukhin; title: The Geometry of Small Causal Diamonds; journal reference Phys.Lett.B649:317-324,2007; first version 2007-03-09; all read from the arXiv API record.
-- URL fetched: https://export.arxiv.org/api/query?id_list=hep-th/0703098 (scratchpad/gorard-rel/dl-arxivapi/gs.xml). Only the abstract was read.
+### GibbonsSolodukhin2007
+- Role: comparison
+- Authors: G. W. Gibbons, S. N. Solodukhin
+- Title: The Geometry of Small Causal Diamonds
+- Year: 2007
+- Venue: Physics Letters B 649: 317-324, 2007
+- arXiv: hep-th/0703098
+- URLs: https://export.arxiv.org/api/query?id_list=hep-th/0703098
+- Provenance: Authors: G. W. Gibbons, S. N. Solodukhin; title: The Geometry of Small Causal Diamonds; journal reference Phys.Lett.B649:317-324,2007; first version 2007-03-09; all read from the arXiv API record. URL fetched: https://export.arxiv.org/api/query?id_list=hep-th/0703098 (scratchpad/gorard-rel/dl-arxivapi/gs.xml). Only the abstract was read.
 
 ### GorardQM
-- Author: Jonathan Gorard, affiliations University of Cambridge and Wolfram Research, Inc. (read from the title page, PDF page 1 of the preprint).
-- Title: "Some Quantum Mechanical Properties of the Wolfram Model" (preprint title page).
-- Date of the preprint: April 21, 2020 (preprint title page; pdfinfo CreationDate Tue Apr 21 02:55:38 2020 MSK). The preprint has 66 PDF pages; printed page numbers agree with PDF page numbers throughout. The technical documents page (src/html/techdocs.html, https://www.wolframphysics.org/technical-documents/) lists it as "(65 pages)".
-- Preprint URL: https://www.wolframcloud.com/obj/wolframphysics/Documents/some-quantum-mechanical-properties-of-the-wolfram-model.pdf (linked from the technical documents page).
-- Venue: Complex Systems 29(2), 2020, pp. 537-598, DOI 10.25088/ComplexSystems.29.2.537. Read from the journal's abstract page https://www.complex-systems.com/abstracts/v29_i02_a02/ (fetched with curl, saved at biblio/v29_i02_a02.html in the scratchpad), whose citation line is: J. Gorard, "Some Quantum Mechanical Properties of the Wolfram Model," Complex Systems, 29 (2), 2020 pp. 537-598. The published PDF linked there, https://content.wolfram.com/sites/13/2020/07/29-2-2.pdf (62 pages, fetched to biblio/pubpdf/29-2-2.pdf), carries the DOI at the foot of its first page and "Complex Systems, 29 © 2020" in its footers. Crossref (https://api.crossref.org/works/10.25088/ComplexSystems.29.2.537) gives volume 29, issue 2, pages 537-598, published 2020-06-25. In the same issue: Wolfram's Technical Introduction pp. 107-536 (arXiv 2004.08210, journal-ref in its arXiv record) and Gorard's relativistic paper pp. 599-654 (arXiv 2004.14810, journal-ref "Complex Systems, 29 (2), 2020: 599 - 654").
-- Page mapping for the key quote: the "necessary and sufficient" sentence is on preprint PDF page 12 (printed 12) and on journal page 548 (published PDF page 12). Equation 46 is on preprint page 22 and journal page 557.
-- arXiv identifier: none found; not stated in the source. Evidence: (1) the arXiv API author query au:Gorard (https://export.arxiv.org/api/query?search_query=au:Gorard&max_results=100) returns 23 records, none with this title (the 2020 Gorard records are 2004.14810, 2010.02752 and 2011.12174); (2) the API title query ti:"Wolfram Model" returns 11 records, none with this title; (3) the lead's full-text query for the exact title returned 0 (src/s.xml); (4) the Crossref record has an empty relation field (no preprint link); (5) Semantic Scholar (https://api.semanticscholar.org/graph/v1/paper/DOI:10.25088/ComplexSystems.29.2.537) lists external identifiers DBLP journals/compsys/Gorard20, MAG 3043539664, DOI and CorpusId 215764911, and no ArXiv identifier; (6) neither the preprint nor the published PDF mentions an arXiv number of its own (every "arxiv" occurrence is in a reference to another paper); (7) a web search for the title with "Complex Systems 29" returned the journal page and the relativistic paper's arXiv record, no arXiv record for this paper. Conclusion: the paper appears never to have been posted to arXiv; cite it by its Complex Systems DOI and the wolframcloud preprint.
-- URLs fetched in this task: https://www.complex-systems.com/ ; https://www.complex-systems.com/abstracts/v29_i02_a01/ ; https://www.complex-systems.com/abstracts/v29_i02_a02/ ; https://www.complex-systems.com/abstracts/v29_i02_a03/ ; https://content.wolfram.com/sites/13/2020/07/29-2-2.pdf ; http://export.arxiv.org/api/query?search_query=au:Gorard_J&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending ; https://export.arxiv.org/api/query?search_query=au:Gorard&start=0&max_results=100 ; https://export.arxiv.org/api/query?search_query=ti:%22Wolfram%20Model%22&start=0&max_results=100 ; https://api.crossref.org/works/10.25088/ComplexSystems.29.2.537 ; https://api.semanticscholar.org/graph/v1/paper/DOI:10.25088/ComplexSystems.29.2.537 ; one web search.
+- Role: primary
+- Authors: Jonathan Gorard
+- Title: Some Quantum Mechanical Properties of the Wolfram Model
+- Year: 2020
+- Venue: Complex Systems 29(2), 2020, pp. 537-598
+- arXiv: none
+- URLs: https://www.wolframcloud.com/obj/wolframphysics/Documents/some-quantum-mechanical-properties-of-the-wolfram-model.pdf, https://www.complex-systems.com/abstracts/v29_i02_a02/
+- Provenance: Author: Jonathan Gorard, affiliations University of Cambridge and Wolfram Research, Inc. (read from the title page, PDF page 1 of the preprint). Title: "Some Quantum Mechanical Properties of the Wolfram Model" (preprint title page). Date of the preprint: April 21, 2020 (preprint title page; pdfinfo CreationDate Tue Apr 21 02:55:38 2020 MSK). The preprint has 66 PDF pages; printed page numbers agree with PDF page numbers throughout. The technical documents page (src/html/techdocs.html, https://www.wolframphysics.org/technical-documents/) lists it as "(65 pages)". Preprint URL: https://www.wolframcloud.com/obj/wolframphysics/Documents/some-quantum-mechanical-properties-of-the-wolfram-model.pdf (linked from the technical documents page). Venue: Complex Systems 29(2), 2020, pp. 537-598, DOI 10.25088/ComplexSystems.29.2.537. Read from the journal's abstract page https://www.complex-systems.com/abstracts/v29_i02_a02/ (fetched with curl, saved at biblio/v29_i02_a02.html in the scratchpad), whose citation line is: J. Gorard, "Some Quantum Mechanical Properties of the Wolfram Model," Complex Systems, 29 (2), 2020 pp. 537-598. The published PDF linked there, https://content.wolfram.com/sites/13/2020/07/29-2-2.pdf (62 pages, fetched to biblio/pubpdf/29-2-2.pdf), carries the DOI at the foot of its first page and "Complex Systems, 29 © 2020" in its footers. Crossref (https://api.crossref.org/works/10.25088/ComplexSystems.29.2.537) gives volume 29, issue 2, pages 537-598, published 2020-06-25. In the same issue: Wolfram's Technical Introduction pp. 107-536 (arXiv 2004.08210, journal-ref in its arXiv record) and Gorard's relativistic paper pp. 599-654 (arXiv 2004.14810, journal-ref "Complex Systems, 29 (2), 2020: 599 - 654"). Page mapping for the key quote: the "necessary and sufficient" sentence is on preprint PDF page 12 (printed 12) and on journal page 548 (published PDF page 12). Equation 46 is on preprint page 22 and journal page 557. arXiv identifier: none found; not stated in the source. Evidence: (1) the arXiv API author query au:Gorard (https://export.arxiv.org/api/query?search_query=au:Gorard&max_results=100) returns 23 records, none with this title (the 2020 Gorard records are 2004.14810, 2010.02752 and 2011.12174); (2) the API title query ti:"Wolfram Model" returns 11 records, none with this title; (3) the lead's full-text query for the exact title returned 0 (src/s.xml); (4) the Crossref record has an empty relation field (no preprint link); (5) Semantic Scholar (https://api.semanticscholar.org/graph/v1/paper/DOI:10.25088/ComplexSystems.29.2.537) lists external identifiers DBLP journals/compsys/Gorard20, MAG 3043539664, DOI and CorpusId 215764911, and no ArXiv identifier; (6) neither the preprint nor the published PDF mentions an arXiv number of its own (every "arxiv" occurrence is in a reference to another paper); (7) a web search for the title with "Complex Systems 29" returned the journal page and the relativistic paper's arXiv record, no arXiv record for this paper. Conclusion: the paper appears never to have been posted to arXiv; cite it by its Complex Systems DOI and the wolframcloud preprint. URLs fetched in this task: https://www.complex-systems.com/ ; https://www.complex-systems.com/abstracts/v29_i02_a01/ ; https://www.complex-systems.com/abstracts/v29_i02_a02/ ; https://www.complex-systems.com/abstracts/v29_i02_a03/ ; https://content.wolfram.com/sites/13/2020/07/29-2-2.pdf ; http://export.arxiv.org/api/query?search_query=au:Gorard_J&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending ; https://export.arxiv.org/api/query?search_query=au:Gorard&start=0&max_results=100 ; https://export.arxiv.org/api/query?search_query=ti:%22Wolfram%20Model%22&start=0&max_results=100 ; https://api.crossref.org/works/10.25088/ComplexSystems.29.2.537 ; https://api.semanticscholar.org/graph/v1/paper/DOI:10.25088/ComplexSystems.29.2.537 ; one web search.
 
 ### Gorard2011.12174
-- Authors: Jonathan Gorard (title block, PDF page 1: "Algorithmic Causal Sets and the Wolfram Model Jonathan Gorard", verified FOUND PDF pages 1). Contact given only as an email footnote, "jg865@cam.ac.uk" (verified, PDF page 1); no institutional affiliation is printed.
-- Year: 2021 for this version; the arXiv header line on PDF page 1 reads "arXiv:2011.12174v2 [gr-qc] 18 Oct 2021" (verified), and the title page is dated October 19, 2021. The arXiv API record in src/api_2011.12174.xml (already in the scratchpad, not fetched by me) gives first submission 2020-11-23 and update 2021-10-18.
-- Title: Algorithmic Causal Sets and the Wolfram Model (PDF page 1).
-- Venue: not stated in the source (an arXiv preprint, category gr-qc, per the header line).
-- arXiv identifier and version: 2011.12174v2 (header line, PDF page 1).
-- URL: https://arxiv.org/abs/2011.12174
+- Role: primary
+- Authors: Jonathan Gorard
+- Title: Algorithmic Causal Sets and the Wolfram Model
+- Year: 2021
+- Venue: not stated
+- arXiv: 2011.12174v2
+- URLs: https://arxiv.org/abs/2011.12174
+- Provenance: Authors: Jonathan Gorard (title block, PDF page 1: "Algorithmic Causal Sets and the Wolfram Model Jonathan Gorard", verified FOUND PDF pages 1). Contact given only as an email footnote, "jg865@cam.ac.uk" (verified, PDF page 1); no institutional affiliation is printed. Year: 2021 for this version; the arXiv header line on PDF page 1 reads "arXiv:2011.12174v2 [gr-qc] 18 Oct 2021" (verified), and the title page is dated October 19, 2021. The arXiv API record in src/api_2011.12174.xml (already in the scratchpad, not fetched by me) gives first submission 2020-11-23 and update 2021-10-18. Title: Algorithmic Causal Sets and the Wolfram Model (PDF page 1). Venue: not stated in the source (an arXiv preprint, category gr-qc, per the header line). arXiv identifier and version: 2011.12174v2 (header line, PDF page 1). URL: https://arxiv.org/abs/2011.12174
 
-### Surya1903.11544 (comparison only)
-- Authors: Sumati Surya (PDF page 1).
-- Year: 2019; header line "arXiv:1903.11544v2 [gr-qc] 28 Aug 2019" (verified, FOUND PDF pages 1).
-- Title: The causal set approach to quantum gravity (PDF page 1).
-- Venue: PDF page 1 reads "Living Reviews in Relativity manuscript No. (will be inserted by the editor)"; the volume is not stated in the source.
-- arXiv identifier and version: 1903.11544v2.
-- URL: https://arxiv.org/abs/1903.11544 (fetched as https://arxiv.org/pdf/1903.11544 into /private/tmp/claude-501/s/367007135650/scratchpad/fetched_cs/).
+### Surya1903.11544
+- Role: comparison
+- Authors: Sumati Surya
+- Title: The causal set approach to quantum gravity
+- Year: 2019
+- Venue: Living Reviews in Relativity
+- arXiv: 1903.11544v2
+- URLs: https://arxiv.org/abs/1903.11544
+- Provenance: Authors: Sumati Surya (PDF page 1). Year: 2019; header line "arXiv:1903.11544v2 [gr-qc] 28 Aug 2019" (verified, FOUND PDF pages 1). Title: The causal set approach to quantum gravity (PDF page 1). Venue: PDF page 1 reads "Living Reviews in Relativity manuscript No. (will be inserted by the editor)"; the volume is not stated in the source. arXiv identifier and version: 1903.11544v2. URL: https://arxiv.org/abs/1903.11544 (fetched as https://arxiv.org/pdf/1903.11544 into /private/tmp/claude-501/s/367007135650/scratchpad/fetched_cs/).
 
 ### Gorard2102.09363
-- Authors: Jonathan Gorard (title page, PDF page 1). Affiliation: not stated on the title page beyond an email address.
-- Year: 2021. The arXiv stamp on PDF page 1 reads "arXiv:2102.09363v2 [gr-qc] 18 Oct 2021"; the title page date is "October 19, 2021" (both verified).
-- Title: "Hypergraph Discretization of the Cauchy Problem in General Relativity via Wolfram Model Evolution" (title page, verified).
-- Venue: not stated in the source.
-- arXiv identifier and version: 2102.09363v2 (arXiv stamp on PDF page 1).
-- URL: https://arxiv.org/abs/2102.09363, formed from the identifier. The source text has no URL of its own; the task names it as listed at https://www.wolframphysics.org/technical-documents/.
+- Role: primary
+- Authors: Jonathan Gorard
+- Title: Hypergraph Discretization of the Cauchy Problem in General Relativity via Wolfram Model Evolution
+- Year: 2021
+- Venue: not stated
+- arXiv: 2102.09363v2
+- URLs: https://arxiv.org/abs/2102.09363
+- Provenance: Authors: Jonathan Gorard (title page, PDF page 1). Affiliation: not stated on the title page beyond an email address. Year: 2021. The arXiv stamp on PDF page 1 reads "arXiv:2102.09363v2 [gr-qc] 18 Oct 2021"; the title page date is "October 19, 2021" (both verified). Title: "Hypergraph Discretization of the Cauchy Problem in General Relativity via Wolfram Model Evolution" (title page, verified). Venue: not stated in the source. arXiv identifier and version: 2102.09363v2 (arXiv stamp on PDF page 1). URL: https://arxiv.org/abs/2102.09363, formed from the identifier. The source text has no URL of its own; the task names it as listed at https://www.wolframphysics.org/technical-documents/.
 
 ### Gorard2303.07282
-- Authors: Jonathan Gorard (title page, PDF page 1). Affiliations given there: "Cardiff University, Cardiff, UK" and "University of Cambridge, Cambridge, UK" (verified).
-- Year: 2023. The arXiv stamp on PDF page 1 reads "arXiv:2303.07282v1 [gr-qc] 10 Mar 2023"; the title page date is "March 14, 2023" (both verified).
-- Title: "Non-Vacuum Solutions, Gravitational Collapse and Discrete Singularity Theorems in Wolfram Model Systems" (title page; the text extraction splits it around the arXiv stamp; verified as "Non-Vacuum Solutions, Gravitational Collapse and Discrete [...] Singularity Theorems in Wolfram Model Systems").
-- Venue: not stated in the source.
-- arXiv identifier and version: 2303.07282v1 (arXiv stamp on PDF page 1).
-- URL: https://arxiv.org/abs/2303.07282, formed from the identifier, as above.
-
-No URLs were fetched for this task; every quote is from the local text files.
+- Role: primary
+- Authors: Jonathan Gorard
+- Title: Non-Vacuum Solutions, Gravitational Collapse and Discrete Singularity Theorems in Wolfram Model Systems
+- Year: 2023
+- Venue: not stated
+- arXiv: 2303.07282v1
+- URLs: https://arxiv.org/abs/2303.07282
+- Provenance: Authors: Jonathan Gorard (title page, PDF page 1). Affiliations given there: "Cardiff University, Cardiff, UK" and "University of Cambridge, Cambridge, UK" (verified). Year: 2023. The arXiv stamp on PDF page 1 reads "arXiv:2303.07282v1 [gr-qc] 10 Mar 2023"; the title page date is "March 14, 2023" (both verified). Title: "Non-Vacuum Solutions, Gravitational Collapse and Discrete Singularity Theorems in Wolfram Model Systems" (title page; the text extraction splits it around the arXiv stamp; verified as "Non-Vacuum Solutions, Gravitational Collapse and Discrete [...] Singularity Theorems in Wolfram Model Systems"). Venue: not stated in the source. arXiv identifier and version: 2303.07282v1 (arXiv stamp on PDF page 1). URL: https://arxiv.org/abs/2303.07282, formed from the identifier, as above. No URLs were fetched for this task; every quote is from the local text files.
 
 ### GorardNamuduriArsiwalla2010.02752
-- Authors: Jonathan Gorard, Manojna Namuduri, Xerxes D. Arsiwalla (title page, PDF page 1; affiliations University of Cambridge, Wolfram Research, Pompeu Fabra University).
-- Year and date: the title page is dated October 7, 2020; the arXiv stamp reads "arXiv:2010.02752v1 [cs.LO] 5 Oct 2020" (PDF page 1).
-- Title: "ZX-Calculus and Extended Hypergraph Rewriting Systems I: A Multiway Approach to Categorical Quantum Information Theory" (PDF page 1).
-- Venue: not stated in the source.
-- arXiv identifier and version: 2010.02752v1, read from the arXiv stamp on PDF page 1.
-- URL: https://arxiv.org/abs/2010.02752, as given for this paper in reference [24] of 2105.04057 (PDF page 13 of that paper).
+- Role: primary
+- Authors: Jonathan Gorard, Manojna Namuduri, Xerxes D. Arsiwalla
+- Title: ZX-Calculus and Extended Hypergraph Rewriting Systems I: A Multiway Approach to Categorical Quantum Information Theory
+- Year: 2020
+- Venue: not stated
+- arXiv: 2010.02752v1
+- URLs: https://arxiv.org/abs/2010.02752
+- Provenance: Authors: Jonathan Gorard, Manojna Namuduri, Xerxes D. Arsiwalla (title page, PDF page 1; affiliations University of Cambridge, Wolfram Research, Pompeu Fabra University). Year and date: the title page is dated October 7, 2020; the arXiv stamp reads "arXiv:2010.02752v1 [cs.LO] 5 Oct 2020" (PDF page 1). Title: "ZX-Calculus and Extended Hypergraph Rewriting Systems I: A Multiway Approach to Categorical Quantum Information Theory" (PDF page 1). Venue: not stated in the source. arXiv identifier and version: 2010.02752v1, read from the arXiv stamp on PDF page 1. URL: https://arxiv.org/abs/2010.02752, as given for this paper in reference [24] of 2105.04057 (PDF page 13 of that paper).
 
 ### GorardNamuduriArsiwalla2103.15820
-- Authors: Jonathan Gorard, Manojna Namuduri, Xerxes D. Arsiwalla (title page, PDF page 1).
-- Year and date: the title page is dated March 31, 2021; the arXiv stamp reads "arXiv:2103.15820v1 [cs.LO] 29 Mar 2021" (PDF page 1).
-- Title: "ZX-Calculus and Extended Wolfram Model Systems II: Fast Diagrammatic Reasoning with an Application to Quantum Circuit Simplification" (PDF page 1).
-- Venue: not stated in the source.
-- arXiv identifier and version: 2103.15820v1 (PDF page 1).
-- URL: https://arxiv.org/abs/2103.15820, as given for this paper in reference [25] of 2105.04057 (PDF page 13 of that paper).
+- Role: primary
+- Authors: Jonathan Gorard, Manojna Namuduri, Xerxes D. Arsiwalla
+- Title: ZX-Calculus and Extended Wolfram Model Systems II: Fast Diagrammatic Reasoning with an Application to Quantum Circuit Simplification
+- Year: 2021
+- Venue: not stated
+- arXiv: 2103.15820v1
+- URLs: https://arxiv.org/abs/2103.15820
+- Provenance: Authors: Jonathan Gorard, Manojna Namuduri, Xerxes D. Arsiwalla (title page, PDF page 1). Year and date: the title page is dated March 31, 2021; the arXiv stamp reads "arXiv:2103.15820v1 [cs.LO] 29 Mar 2021" (PDF page 1). Title: "ZX-Calculus and Extended Wolfram Model Systems II: Fast Diagrammatic Reasoning with an Application to Quantum Circuit Simplification" (PDF page 1). Venue: not stated in the source. arXiv identifier and version: 2103.15820v1 (PDF page 1). URL: https://arxiv.org/abs/2103.15820, as given for this paper in reference [25] of 2105.04057 (PDF page 13 of that paper).
 
 ### GorardNamuduriArsiwalla2105.04057
-- Authors: Jonathan Gorard, Manojna Namuduri, Xerxes D. Arsiwalla (PDF page 1).
-- Year: 2021, from the arXiv stamp "arXiv:2105.04057v1 [cs.LO] 10 May 2021" (PDF page 1); no other date on the title page.
-- Title: "Fast Automated Reasoning over String Diagrams using Multiway Causal Structure" (PDF page 1).
-- Venue: "Submitted to: Applied Category Theory 2021 (ACT 2021)" (PDF page 1); publication not stated in the source.
-- arXiv identifier and version: 2105.04057v1 (PDF page 1).
-- URL: https://arxiv.org/abs/2105.04057, constructed from the arXiv identifier (not stated in the source).
+- Role: primary
+- Authors: Jonathan Gorard, Manojna Namuduri, Xerxes D. Arsiwalla
+- Title: Fast Automated Reasoning over String Diagrams using Multiway Causal Structure
+- Year: 2021
+- Venue: submitted to Applied Category Theory 2021 (ACT 2021)
+- arXiv: 2105.04057v1
+- URLs: https://arxiv.org/abs/2105.04057
+- Provenance: Authors: Jonathan Gorard, Manojna Namuduri, Xerxes D. Arsiwalla (PDF page 1). Year: 2021, from the arXiv stamp "arXiv:2105.04057v1 [cs.LO] 10 May 2021" (PDF page 1); no other date on the title page. Title: "Fast Automated Reasoning over String Diagrams using Multiway Causal Structure" (PDF page 1). Venue: "Submitted to: Applied Category Theory 2021 (ACT 2021)" (PDF page 1); publication not stated in the source. arXiv identifier and version: 2105.04057v1 (PDF page 1). URL: https://arxiv.org/abs/2105.04057, constructed from the arXiv identifier (not stated in the source).
 
 ### ArsiwallaGorard2111.03460
-- Authors: Xerxes D. Arsiwalla (Pompeu Fabra University, Barcelona; Wolfram Research) and Jonathan Gorard (University of Cambridge; Wolfram Research), from the title block on PDF page 1.
-- Year: 2021, from the arXiv stamp on PDF page 1.
-- Title: Pregeometric Spaces from Wolfram Model Rewriting Systems as Homotopy Types (PDF page 1).
-- Venue: not stated in the source.
-- arXiv: 2111.03460v2 [math.CT], stamp dated 21 Nov 2021 on PDF page 1 (verifier: FOUND PDF pages 1).
-- URL: https://arxiv.org/abs/2111.03460 (constructed from the identifier; not fetched in this task).
+- Role: primary
+- Authors: Xerxes D. Arsiwalla, Jonathan Gorard
+- Title: Pregeometric Spaces from Wolfram Model Rewriting Systems as Homotopy Types
+- Year: 2021
+- Venue: not stated
+- arXiv: 2111.03460v2
+- URLs: https://arxiv.org/abs/2111.03460
+- Provenance: Authors: Xerxes D. Arsiwalla (Pompeu Fabra University, Barcelona; Wolfram Research) and Jonathan Gorard (University of Cambridge; Wolfram Research), from the title block on PDF page 1. Year: 2021, from the arXiv stamp on PDF page 1. Title: Pregeometric Spaces from Wolfram Model Rewriting Systems as Homotopy Types (PDF page 1). Venue: not stated in the source. arXiv: 2111.03460v2 [math.CT], stamp dated 21 Nov 2021 on PDF page 1 (verifier: FOUND PDF pages 1). URL: https://arxiv.org/abs/2111.03460 (constructed from the identifier; not fetched in this task).
 
 ### ArsiwallaGorardElshatlawy2105.10822
-- Authors: Xerxes D. Arsiwalla (Pompeu Fabra University, Barcelona; Wolfram Research), Jonathan Gorard (University of Cambridge; Wolfram Research) and Hatem Elshatlawy (RWTH Aachen University; Wolfram Research), from the title block on PDF page 1.
-- Year: 2021, from the arXiv stamp on PDF page 1.
-- Title: Homotopies in Multiway (Non-Deterministic) Rewriting Systems as n-Fold Categories (PDF page 1).
-- Venue: not stated in the source.
-- arXiv: 2105.10822v2 [math.CT], stamp dated 25 Nov 2021 on PDF page 1 (verifier: FOUND PDF pages 1).
-- URL: https://arxiv.org/abs/2105.10822 (constructed from the identifier; not fetched in this task).
+- Role: primary
+- Authors: Xerxes D. Arsiwalla, Jonathan Gorard, Hatem Elshatlawy
+- Title: Homotopies in Multiway (Non-Deterministic) Rewriting Systems as n-Fold Categories
+- Year: 2021
+- Venue: not stated
+- arXiv: 2105.10822v2
+- URLs: https://arxiv.org/abs/2105.10822
+- Provenance: Authors: Xerxes D. Arsiwalla (Pompeu Fabra University, Barcelona; Wolfram Research), Jonathan Gorard (University of Cambridge; Wolfram Research) and Hatem Elshatlawy (RWTH Aachen University; Wolfram Research), from the title block on PDF page 1. Year: 2021, from the arXiv stamp on PDF page 1. Title: Homotopies in Multiway (Non-Deterministic) Rewriting Systems as n-Fold Categories (PDF page 1). Venue: not stated in the source. arXiv: 2105.10822v2 [math.CT], stamp dated 25 Nov 2021 on PDF page 1 (verifier: FOUND PDF pages 1). URL: https://arxiv.org/abs/2105.10822 (constructed from the identifier; not fetched in this task).
 
 ### Gorard2301.04690
-- Authors: Jonathan Gorard (Cardiff University; University of Cambridge), from the title block on PDF page 1.
-- Year: 2023 per the title-page date January 13, 2023 (verifier: FOUND PDF pages 1); the arXiv stamp on the same page reads 13 Oct 2022, inconsistent with an identifier beginning 2301 (January 2023).
-- Title: A Functorial Perspective on (Multi)computational Irreducibility (PDF page 1).
-- Venue: not stated in the source.
-- arXiv: 2301.04690v1 [cs.CC] (verifier: FOUND PDF pages 1).
-- URL: https://arxiv.org/abs/2301.04690 (constructed from the identifier; not fetched in this task).
+- Role: primary
+- Authors: Jonathan Gorard
+- Title: A Functorial Perspective on (Multi)computational Irreducibility
+- Year: 2023
+- Venue: not stated
+- arXiv: 2301.04690v1
+- URLs: https://arxiv.org/abs/2301.04690
+- Provenance: Authors: Jonathan Gorard (Cardiff University; University of Cambridge), from the title block on PDF page 1. Year: 2023 per the title-page date January 13, 2023 (verifier: FOUND PDF pages 1); the arXiv stamp on the same page reads 13 Oct 2022, inconsistent with an identifier beginning 2301 (January 2023). Title: A Functorial Perspective on (Multi)computational Irreducibility (PDF page 1). Venue: not stated in the source. arXiv: 2301.04690v1 [cs.CC] (verifier: FOUND PDF pages 1). URL: https://arxiv.org/abs/2301.04690 (constructed from the identifier; not fetched in this task).
 
 ### EventHorizonsBulletin
-- Authors: Stephen Wolfram, read from the byline of the page (line 17 of the text file, under the repeated title).
-- Year: 2020; date May 20, 2020, read from the byline (line 18).
-- Title: "Event Horizons, Singularities and Other Exotic Spacetime Phenomena", read from the page title and heading.
-- Venue: Wolfram Physics Project Bulletins, read from the page header ("Wolfram Physics Project Bulletins"); category "Posted in: Physics" at the end of the page.
-- arXiv identifier and version: not stated in the source (a web bulletin).
-- URL: https://bulletins.wolframphysics.org/2020/05/event-horizons-singularities-and-other-exotic-spacetime-phenomena/ , read from the bulletin index (index-all-by-date.html in the HTML folder); the page read was the archive copy https://web.archive.org/web/2024id_/https://bulletins.wolframphysics.org/2020/05/event-horizons-singularities-and-other-exotic-spacetime-phenomena/ . The code of the figures was fetched on 2026-12-15 from the 83 data-src files on content.wolfram.com (https://content.wolfram.com/sites/32/... sw0520img*_copy.txt), listed in /private/tmp/claude-501/s/367007135650/scratchpad/bulcode/urls.txt.
+- Role: primary
+- Authors: Stephen Wolfram
+- Title: Event Horizons, Singularities and Other Exotic Spacetime Phenomena
+- Year: 2020
+- Venue: Wolfram Physics Project Bulletins
+- arXiv: none
+- URLs: https://bulletins.wolframphysics.org/2020/05/event-horizons-singularities-and-other-exotic-spacetime-phenomena/, https://web.archive.org/web/2024id_/https://bulletins.wolframphysics.org/2020/05/event-horizons-singularities-and-other-exotic-spacetime-phenomena/
+- Provenance: Authors: Stephen Wolfram, read from the byline of the page (line 17 of the text file, under the repeated title). Year: 2020; date May 20, 2020, read from the byline (line 18). Title: "Event Horizons, Singularities and Other Exotic Spacetime Phenomena", read from the page title and heading. Venue: Wolfram Physics Project Bulletins, read from the page header ("Wolfram Physics Project Bulletins"); category "Posted in: Physics" at the end of the page. arXiv identifier and version: not stated in the source (a web bulletin). URL: https://bulletins.wolframphysics.org/2020/05/event-horizons-singularities-and-other-exotic-spacetime-phenomena/ , read from the bulletin index (index-all-by-date.html in the HTML folder); the page read was the archive copy https://web.archive.org/web/2024id_/https://bulletins.wolframphysics.org/2020/05/event-horizons-singularities-and-other-exotic-spacetime-phenomena/ . The code of the figures was fetched on 2026-12-15 from the 83 data-src files on content.wolfram.com (https://content.wolfram.com/sites/32/... sw0520img*_copy.txt), listed in /private/tmp/claude-501/s/367007135650/scratchpad/bulcode/urls.txt.
 
 ### RulialTuringMachinesBulletin
-- Authors: Stephen Wolfram (byline under the title, line 21 of the text file src/txt/bul/exploring-rulial-space-the-case-of-turing-machines.txt).
-- Year and date: June 9, 2020 (byline, line 22 of the text file).
-- Title: "Exploring Rulial Space: The Case of Turing Machines" (page title, lines 19 and 20 of the text file).
-- Venue: Wolfram Physics Project Bulletins (page header, line 1 of the text file).
-- arXiv identifier and version: not stated in the bulletin's text. The page carries a "View on arXiv" link to https://arxiv.org/abs/2101.10907 (read in the HTML src/html/bul/exploring-rulial-space-the-case-of-turing-machines.html). The abstract page, fetched in this task, gives the title "Exploring Rulial Space: The Case of Turing Machines", author "Wolfram, Stephen", citation date 2021/01/22, version v1.
-- URL: original https://bulletins.wolframphysics.org/2020/06/exploring-rulial-space-the-case-of-turing-machines/ (read in the bulletin index src/html/bul/index-all-by-date.html); archive URL read: https://web.archive.org/web/2024id_/https://bulletins.wolframphysics.org/2020/06/exploring-rulial-space-the-case-of-turing-machines/
-- Fetched in this task: the 155 click-to-copy code files of the page from content.wolfram.com (list in /private/tmp/claude-501/s/367007135650/scratchpad/bulcode/urls.txt), 25 formula images (list in /private/tmp/claude-501/s/367007135650/scratchpad/bulcheck/rulialtm_img/urls.txt), and https://arxiv.org/abs/2101.10907.
+- Role: primary
+- Authors: Stephen Wolfram
+- Title: Exploring Rulial Space: The Case of Turing Machines
+- Year: 2020
+- Venue: Wolfram Physics Project Bulletins
+- arXiv: 2101.10907v1
+- URLs: https://bulletins.wolframphysics.org/2020/06/exploring-rulial-space-the-case-of-turing-machines/, https://web.archive.org/web/2024id_/https://bulletins.wolframphysics.org/2020/06/exploring-rulial-space-the-case-of-turing-machines/, https://arxiv.org/abs/2101.10907
+- Provenance: Authors: Stephen Wolfram (byline under the title, line 21 of the text file src/txt/bul/exploring-rulial-space-the-case-of-turing-machines.txt). Year and date: June 9, 2020 (byline, line 22 of the text file). Title: "Exploring Rulial Space: The Case of Turing Machines" (page title, lines 19 and 20 of the text file). Venue: Wolfram Physics Project Bulletins (page header, line 1 of the text file). arXiv identifier and version: not stated in the bulletin's text. The page carries a "View on arXiv" link to https://arxiv.org/abs/2101.10907 (read in the HTML src/html/bul/exploring-rulial-space-the-case-of-turing-machines.html). The abstract page, fetched in this task, gives the title "Exploring Rulial Space: The Case of Turing Machines", author "Wolfram, Stephen", citation date 2021/01/22, version v1. URL: original https://bulletins.wolframphysics.org/2020/06/exploring-rulial-space-the-case-of-turing-machines/ (read in the bulletin index src/html/bul/index-all-by-date.html); archive URL read: https://web.archive.org/web/2024id_/https://bulletins.wolframphysics.org/2020/06/exploring-rulial-space-the-case-of-turing-machines/ Fetched in this task: the 155 click-to-copy code files of the page from content.wolfram.com (list in /private/tmp/claude-501/s/367007135650/scratchpad/bulcode/urls.txt), 25 formula images (list in /private/tmp/claude-501/s/367007135650/scratchpad/bulcheck/rulialtm_img/urls.txt), and https://arxiv.org/abs/2101.10907.
 
 ### GeometricalFormalismBulletin
-- Authors: Jonathan Gorard (University of Cambridge/Wolfram Research), read from the byline, line 4 of the page text. The opening paragraph says the work was done "in collaboration with Xerxes Arsiwalla and Stephen Wolfram".
-- Year: 2020; date August 5, 2020, read from the byline, line 5 of the page text.
-- Title: "A Candidate Geometrical Formalism for the Foundations of Mathematics and Physics", with the subtitle "Formal Correspondences between Homotopy Type Theory and the Wolfram Model" (an h3 under the title), read from the page's h1 and h3.
-- Venue: Wolfram Physics Project Bulletins, marked "PRELIMINARY VERSION" on the page; categories "Posted in: Mathematics, Physics" at the end of the post.
-- arXiv identifier and version: not stated in the source. The bulletin says "a more formal article [...] is currently in preparation".
-- URL: https://bulletins.wolframphysics.org/2020/08/a-candidate-geometrical-formalism-for-the-foundations-of-mathematics-and-physics/ (from the page's own links); read from the archive https://web.archive.org/web/2024id_/https://bulletins.wolframphysics.org/2020/08/a-candidate-geometrical-formalism-for-the-foundations-of-mathematics-and-physics/ . Code images read from their click-to-copy files under https://content.wolfram.com/sites/32/2023/03/ (jg0804img1_copy.txt to jg0804img122_copy.txt), fetched with curl.
+- Role: primary
+- Authors: Jonathan Gorard
+- Title: A Candidate Geometrical Formalism for the Foundations of Mathematics and Physics
+- Year: 2020
+- Venue: Wolfram Physics Project Bulletins
+- arXiv: none
+- URLs: https://bulletins.wolframphysics.org/2020/08/a-candidate-geometrical-formalism-for-the-foundations-of-mathematics-and-physics/, https://web.archive.org/web/2024id_/https://bulletins.wolframphysics.org/2020/08/a-candidate-geometrical-formalism-for-the-foundations-of-mathematics-and-physics/
+- Provenance: Authors: Jonathan Gorard (University of Cambridge/Wolfram Research), read from the byline, line 4 of the page text. The opening paragraph says the work was done "in collaboration with Xerxes Arsiwalla and Stephen Wolfram". Year: 2020; date August 5, 2020, read from the byline, line 5 of the page text. Title: "A Candidate Geometrical Formalism for the Foundations of Mathematics and Physics", with the subtitle "Formal Correspondences between Homotopy Type Theory and the Wolfram Model" (an h3 under the title), read from the page's h1 and h3. Venue: Wolfram Physics Project Bulletins, marked "PRELIMINARY VERSION" on the page; categories "Posted in: Mathematics, Physics" at the end of the post. arXiv identifier and version: not stated in the source. The bulletin says "a more formal article [...] is currently in preparation". URL: https://bulletins.wolframphysics.org/2020/08/a-candidate-geometrical-formalism-for-the-foundations-of-mathematics-and-physics/ (from the page's own links); read from the archive https://web.archive.org/web/2024id_/https://bulletins.wolframphysics.org/2020/08/a-candidate-geometrical-formalism-for-the-foundations-of-mathematics-and-physics/ . Code images read from their click-to-copy files under https://content.wolfram.com/sites/32/2023/03/ (jg0804img1_copy.txt to jg0804img122_copy.txt), fetched with curl.
 
 ### DoubleSlitBulletin
-- Authors: Jonathan Gorard (University of Cambridge/Wolfram Research), read from the byline, line 4 of the page text. The opening paragraph thanks Stephen Wolfram and Hatem Elshatlawy; the oscillator scheme is credited to "Patrick Geraghty’s Summer School project".
-- Year: 2020; date August 10, 2020, read from the byline, line 5 of the page text.
-- Title: "A Short Note on the Double-Slit Experiment and Other Quantum Interference Effects in the Wolfram Model", read from the page's h1.
-- Venue: Wolfram Physics Project Bulletins, marked "PRELIMINARY VERSION" on the page; "Posted in: Physics" at the end of the post. Nine reader comments follow the post (August 10 to September 23, 2020).
-- arXiv identifier and version: not stated in the source. The bulletin refers to the author's earlier quantum mechanics paper without an identifier and says a supplementary mathematical note "is currently under preparation".
-- URL: https://bulletins.wolframphysics.org/2020/08/a-short-note-on-the-double-slit-experiment-and-other-quantum-interference-effects-in-the-wolfram-model/ (from the page's own links); read from the archive https://web.archive.org/web/2024id_/https://bulletins.wolframphysics.org/2020/08/a-short-note-on-the-double-slit-experiment-and-other-quantum-interference-effects-in-the-wolfram-model/ . Code images read from their click-to-copy files under https://content.wolfram.com/sites/32/2023/03/ (jg0806img2_copy.txt to jg0806img91_copy.txt), fetched with curl.
+- Role: primary
+- Authors: Jonathan Gorard
+- Title: A Short Note on the Double-Slit Experiment and Other Quantum Interference Effects in the Wolfram Model
+- Year: 2020
+- Venue: Wolfram Physics Project Bulletins
+- arXiv: none
+- URLs: https://bulletins.wolframphysics.org/2020/08/a-short-note-on-the-double-slit-experiment-and-other-quantum-interference-effects-in-the-wolfram-model/, https://web.archive.org/web/2024id_/https://bulletins.wolframphysics.org/2020/08/a-short-note-on-the-double-slit-experiment-and-other-quantum-interference-effects-in-the-wolfram-model/
+- Provenance: Authors: Jonathan Gorard (University of Cambridge/Wolfram Research), read from the byline, line 4 of the page text. The opening paragraph thanks Stephen Wolfram and Hatem Elshatlawy; the oscillator scheme is credited to "Patrick Geraghty’s Summer School project". Year: 2020; date August 10, 2020, read from the byline, line 5 of the page text. Title: "A Short Note on the Double-Slit Experiment and Other Quantum Interference Effects in the Wolfram Model", read from the page's h1. Venue: Wolfram Physics Project Bulletins, marked "PRELIMINARY VERSION" on the page; "Posted in: Physics" at the end of the post. Nine reader comments follow the post (August 10 to September 23, 2020). arXiv identifier and version: not stated in the source. The bulletin refers to the author's earlier quantum mechanics paper without an identifier and says a supplementary mathematical note "is currently under preparation". URL: https://bulletins.wolframphysics.org/2020/08/a-short-note-on-the-double-slit-experiment-and-other-quantum-interference-effects-in-the-wolfram-model/ (from the page's own links); read from the archive https://web.archive.org/web/2024id_/https://bulletins.wolframphysics.org/2020/08/a-short-note-on-the-double-slit-experiment-and-other-quantum-interference-effects-in-the-wolfram-model/ . Code images read from their click-to-copy files under https://content.wolfram.com/sites/32/2023/03/ (jg0806img2_copy.txt to jg0806img91_copy.txt), fetched with curl.
 
 ### LocalMultiwayBulletin
-- Authors: Max Piskunov (Wolfram Research), read from the byline (line 4 of the text file, under "PRELIMINARY VERSION" and the title).
-- Year: 2020; date October 30, 2020, read from the byline (line 5).
-- Title: "Local Multiway Systems: A New Approach to Wolfram Model Evolution", read from the page heading (line 3).
-- Venue: Wolfram Physics Project Bulletins, marked "PRELIMINARY VERSION", read from the page header; the page notes "Adapted from SetReplace 024c4cc"; category "Posted in: Physics".
-- arXiv identifier and version: not stated in the source.
-- URL: https://bulletins.wolframphysics.org/2020/10/local-multiway-systems-a-new-approach-to-wolfram-model-evolution/ , read from the bulletin index (index-all-by-date.html); the page read was the archive copy https://web.archive.org/web/2024id_/https://bulletins.wolframphysics.org/2020/10/local-multiway-systems-a-new-approach-to-wolfram-model-evolution/ . The 21 click-to-copy code files (mp1015img*_copy.txt on content.wolfram.com) were fetched on 2026-12-15 and are listed in /private/tmp/claude-501/s/367007135650/scratchpad/bulcode/urls.txt.
+- Role: primary
+- Authors: Max Piskunov
+- Title: Local Multiway Systems: A New Approach to Wolfram Model Evolution
+- Year: 2020
+- Venue: Wolfram Physics Project Bulletins
+- arXiv: none
+- URLs: https://bulletins.wolframphysics.org/2020/10/local-multiway-systems-a-new-approach-to-wolfram-model-evolution/, https://web.archive.org/web/2024id_/https://bulletins.wolframphysics.org/2020/10/local-multiway-systems-a-new-approach-to-wolfram-model-evolution/
+- Provenance: Authors: Max Piskunov (Wolfram Research), read from the byline (line 4 of the text file, under "PRELIMINARY VERSION" and the title). Year: 2020; date October 30, 2020, read from the byline (line 5). Title: "Local Multiway Systems: A New Approach to Wolfram Model Evolution", read from the page heading (line 3). Venue: Wolfram Physics Project Bulletins, marked "PRELIMINARY VERSION", read from the page header; the page notes "Adapted from SetReplace 024c4cc"; category "Posted in: Physics". arXiv identifier and version: not stated in the source. URL: https://bulletins.wolframphysics.org/2020/10/local-multiway-systems-a-new-approach-to-wolfram-model-evolution/ , read from the bulletin index (index-all-by-date.html); the page read was the archive copy https://web.archive.org/web/2024id_/https://bulletins.wolframphysics.org/2020/10/local-multiway-systems-a-new-approach-to-wolfram-model-evolution/ . The 21 click-to-copy code files (mp1015img*_copy.txt on content.wolfram.com) were fetched on 2026-12-15 and are listed in /private/tmp/claude-501/s/367007135650/scratchpad/bulcode/urls.txt.
 
 ### MulticomputationalIrreducibilityBulletin
-- Authors: James Boyd (Wolfram Institute), read from the byline (line 16 of the text file).
-- Year: 2022; date June 6, 2022, read from the byline (line 17).
-- Title: "Multicomputational Irreducibility", read from the page heading.
-- Venue: Wolfram Physics Project Bulletins, read from the page header; "Posted in: Computational Science, Mathematics, New Kind of Science, Ruliology".
-- arXiv identifier and version: not stated in the source.
-- URL: https://bulletins.wolframphysics.org/2022/06/multicomputational-irreducibility/ , read from links in the page's HTML; the page read was the archive copy https://web.archive.org/web/2024id_/https://bulletins.wolframphysics.org/2022/06/multicomputational-irreducibility/ . Fetched on 2026-12-15: the 41 click-to-copy code files (jb06*_copy.txt on content.wolfram.com, listed in /private/tmp/claude-501/s/367007135650/scratchpad/bulcode/urls.txt) and 20 formula images (https://content.wolfram.com/sites/32/2022/06/⟨name⟩.png, names in /private/tmp/claude-501/s/367007135650/scratchpad/bulimg/).
+- Role: primary
+- Authors: James Boyd
+- Title: Multicomputational Irreducibility
+- Year: 2022
+- Venue: Wolfram Physics Project Bulletins
+- arXiv: none
+- URLs: https://bulletins.wolframphysics.org/2022/06/multicomputational-irreducibility/, https://web.archive.org/web/2024id_/https://bulletins.wolframphysics.org/2022/06/multicomputational-irreducibility/
+- Provenance: Authors: James Boyd (Wolfram Institute), read from the byline (line 16 of the text file). Year: 2022; date June 6, 2022, read from the byline (line 17). Title: "Multicomputational Irreducibility", read from the page heading. Venue: Wolfram Physics Project Bulletins, read from the page header; "Posted in: Computational Science, Mathematics, New Kind of Science, Ruliology". arXiv identifier and version: not stated in the source. URL: https://bulletins.wolframphysics.org/2022/06/multicomputational-irreducibility/ , read from links in the page's HTML; the page read was the archive copy https://web.archive.org/web/2024id_/https://bulletins.wolframphysics.org/2022/06/multicomputational-irreducibility/ . Fetched on 2026-12-15: the 41 click-to-copy code files (jb06*_copy.txt on content.wolfram.com, listed in /private/tmp/claude-501/s/367007135650/scratchpad/bulcode/urls.txt) and 20 formula images (https://content.wolfram.com/sites/32/2022/06/⟨name⟩.png, names in /private/tmp/claude-501/s/367007135650/scratchpad/bulimg/).
 
 ### WolframMulticomputation2021
-- Author: Stephen Wolfram (the page's structured data, "author" name "Stephen Wolfram").
-- Year and date: 2021, September 9, 2021 (the post's date line, time datetime="2021-09-09").
-- Title: "Multicomputation: A Fourth Paradigm for Theoretical Science" (the post's h1 heading).
-- Venue: Stephen Wolfram Writings, writings.stephenwolfram.com (the page title, which ends "Stephen Wolfram Writings").
-- DOI: 10.31855/3602be5a-146 (the DOI line at the end of the post).
-- arXiv identifier: not applicable (a web essay).
-- URL: https://writings.stephenwolfram.com/2021/09/multicomputation-a-fourth-paradigm-for-theoretical-science/ (the page's canonical link).
+- Role: primary
+- Authors: Stephen Wolfram
+- Title: Multicomputation: A Fourth Paradigm for Theoretical Science
+- Year: 2021
+- Venue: Stephen Wolfram Writings
+- arXiv: none
+- URLs: https://writings.stephenwolfram.com/2021/09/multicomputation-a-fourth-paradigm-for-theoretical-science/
+- Provenance: Author: Stephen Wolfram (the page's structured data, "author" name "Stephen Wolfram"). Year and date: 2021, September 9, 2021 (the post's date line, time datetime="2021-09-09"). Title: "Multicomputation: A Fourth Paradigm for Theoretical Science" (the post's h1 heading). Venue: Stephen Wolfram Writings, writings.stephenwolfram.com (the page title, which ends "Stephen Wolfram Writings"). DOI: 10.31855/3602be5a-146 (the DOI line at the end of the post). arXiv identifier: not applicable (a web essay). URL: https://writings.stephenwolfram.com/2021/09/multicomputation-a-fourth-paradigm-for-theoretical-science/ (the page's canonical link).
 
 ### WolframRuliad2021
-- Author: Stephen Wolfram (the page's structured data, "author" name "Stephen Wolfram").
-- Year and date: 2021, November 10, 2021 (the post's date line, time datetime="2021-11-10").
-- Title: "The Concept of the Ruliad" (the post's h1 heading).
-- Venue: Stephen Wolfram Writings, writings.stephenwolfram.com (the page title).
-- DOI: 10.31855/37deaf79-72d (the DOI line at the end of the post).
-- arXiv identifier: not applicable.
-- URL: https://writings.stephenwolfram.com/2021/11/the-concept-of-the-ruliad/ (the page's canonical link).
+- Role: primary
+- Authors: Stephen Wolfram
+- Title: The Concept of the Ruliad
+- Year: 2021
+- Venue: Stephen Wolfram Writings
+- arXiv: none
+- URLs: https://writings.stephenwolfram.com/2021/11/the-concept-of-the-ruliad/
+- Provenance: Author: Stephen Wolfram (the page's structured data, "author" name "Stephen Wolfram"). Year and date: 2021, November 10, 2021 (the post's date line, time datetime="2021-11-10"). Title: "The Concept of the Ruliad" (the post's h1 heading). Venue: Stephen Wolfram Writings, writings.stephenwolfram.com (the page title). DOI: 10.31855/37deaf79-72d (the DOI line at the end of the post). arXiv identifier: not applicable. URL: https://writings.stephenwolfram.com/2021/11/the-concept-of-the-ruliad/ (the page's canonical link).
 
 ### WolframMetamathematics2022
-- Author: Stephen Wolfram (the page's structured data, and its "Cite this as: Stephen Wolfram (2022), ..." line).
-- Year and date: 2022, March 7, 2022 (the post's date line, time datetime="2022-03-07").
-- Title: "The Physicalization of Metamathematics and Its Implications for the Foundations of Mathematics" (the post's h1 heading).
-- Venue: Stephen Wolfram Writings (the "Cite this as" line).
-- DOI: 10.31855/61cc8163-f47 (the DOI line at the end of the post).
-- arXiv identifier: not applicable.
-- URL: https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/ (the page's canonical link).
+- Role: primary
+- Authors: Stephen Wolfram
+- Title: The Physicalization of Metamathematics and Its Implications for the Foundations of Mathematics
+- Year: 2022
+- Venue: Stephen Wolfram Writings
+- arXiv: none
+- URLs: https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/
+- Provenance: Author: Stephen Wolfram (the page's structured data, and its "Cite this as: Stephen Wolfram (2022), ..." line). Year and date: 2022, March 7, 2022 (the post's date line, time datetime="2022-03-07"). Title: "The Physicalization of Metamathematics and Its Implications for the Foundations of Mathematics" (the post's h1 heading). Venue: Stephen Wolfram Writings (the "Cite this as" line). DOI: 10.31855/61cc8163-f47 (the DOI line at the end of the post). arXiv identifier: not applicable. URL: https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/ (the page's canonical link).
 
 ### WolframAnnouncement2020
-- Author: Stephen Wolfram (the page's structured data, "author" name "Stephen Wolfram").
-- Year and date: 2020, April 14, 2020 (the post's date line, time datetime="2020-04-14").
-- Title: "Finally We May Have a Path to the Fundamental Theory of Physics... and It's Beautiful" (the post's h1 heading, with a line break before "and").
-- Venue: Stephen Wolfram Writings (the page title).
-- DOI: 10.31855/2d555d78-4b3 (the DOI line at the end of the post).
-- arXiv identifier: not applicable.
-- URL: https://writings.stephenwolfram.com/2020/04/finally-we-may-have-a-path-to-the-fundamental-theory-of-physics-and-its-beautiful/ (the page's canonical link).
+- Role: primary
+- Authors: Stephen Wolfram
+- Title: Finally We May Have a Path to the Fundamental Theory of Physics... and It's Beautiful
+- Year: 2020
+- Venue: Stephen Wolfram Writings
+- arXiv: none
+- URLs: https://writings.stephenwolfram.com/2020/04/finally-we-may-have-a-path-to-the-fundamental-theory-of-physics-and-its-beautiful/
+- Provenance: Author: Stephen Wolfram (the page's structured data, "author" name "Stephen Wolfram"). Year and date: 2020, April 14, 2020 (the post's date line, time datetime="2020-04-14"). Title: "Finally We May Have a Path to the Fundamental Theory of Physics... and It's Beautiful" (the post's h1 heading, with a line break before "and"). Venue: Stephen Wolfram Writings (the page title). DOI: 10.31855/2d555d78-4b3 (the DOI line at the end of the post). arXiv identifier: not applicable. URL: https://writings.stephenwolfram.com/2020/04/finally-we-may-have-a-path-to-the-fundamental-theory-of-physics-and-its-beautiful/ (the page's canonical link).
 
 ## Witness systems
 
-String rewriting systems unless marked, written as rules and an initial state; "->" is a rule.
+One row per system. The Kind is StringRewriting, HypergraphRewriting, AbstractRewriting,
+CausalGraph, Graph, Lattice or QuantumSystem; a string rewriting system is written as its rules,
+"->" a rule and (empty) the empty string, then "from" its initial state, when it has one.
 Systems A, A', B, B' and Four are those of docs/notes/CausalInvariance.md and are already in
 `formal/` (Refutations.lean). The others are defined here or in the entry that first uses them.
 
-| Name | Rules, initial state | What it witnesses |
-| --- | --- | --- |
-| A | A -> B, A -> C, from A | graph causal invariant, branch pair (B, C) never resolves: graph CI does not give confluence |
-| A' | AA -> B, from AAA | terminating, graph causal invariant, normal forms BA and AB |
-| B | A -> X, B -> Y, AB -> XY, from AB | confluent, complete runs of one and two events: confluence does not give graph CI |
-| B' | AA -> A, from AAAA | totally branch-pair causal invariant and confluent, causal graphs a chain and a V |
-| Four | B -> A, B -> C, C -> B, C -> X, from B | totally locally confluent, not confluent (normal forms A and X) |
-| Xor | TT -> F, TF -> T, FT -> T, FF -> F, from TTTT | associative, so totally branch-pair CI; left-to-right run is a chain, pairs-first run a V: not graph CI |
-| UnaryTwoRules | AAA -> A, AAAA -> A, from AAAA | one-letter rules need not be causal invariant: normal forms AA and A |
-| Triangle (TransitiveEdge) | X -> AB, A -> C, CB -> D, from X (also A -> BC, B -> D, DC -> E, from A) | causal graph has e0 -> e1, e1 -> e2 and e0 -> e2: neither transitively closed nor reduced |
-| DeletionAdjacency | C -> (empty), AB -> D, from ACB | no causal edge between the two events, yet only one order is a run |
-| EmptyInsertion | A -> BC, (empty) -> D | events with no input: isolated in the causal graph, so an initial event does not connect it |
-| SharedElement (hypergraph) | {{x,y}} -> {{y,z}}, from {{1,2},{1,3}} | the element-sharing dependency of TI 6.1 differs from the token dependency of TI 5.7 |
-| ACompletion | A -> B, A -> C, B -> C, from A | completion makes A confluent and destroys graph CI (runs of one and two events) |
-| SymCompletion | A -> B, A -> C, B -> D, C -> E, plus B -> C and C -> B, from A | symmetric completion: every branch pair converges, not confluent |
-| LeftmostRun | A -> BB, B -> A, from A, always rewriting the first letter | an unfair infinite run whose causal graph is a chain |
-| Sort | BA -> AB, from BBBAA | five complete runs (the standard Young tableaux of a 3 by 2 rectangle), isomorphic causal graphs |
-| AABRule | AA -> AAB, from AABAA and from AAA | causal invariance depends on the initial condition |
-| CompletionTI520 | AA -> AAB, AA -> B, AB -> AAAB, BA -> AB | not totally CI: critical pair (AAB, B) never joins |
-| RuleSpace22 | AA -> AA, AA -> AB, AA -> BB, AB -> AA, AB -> AB, AB -> BA, on length-4 strings | locally confluent, not confluent (BBAB reaches BBBA and BBBB): TI 8.22's own System Four |
-| PiskunovConfluent (hypergraph) | {{1},{1,2}} -> {{1,2},{2}}, from {{1},{1,2},{2,3},{1,3}} | confluent, not graph CI |
-| PiskunovCI (hypergraph) | {{1,2},{2,1}} -> {{1}}, from {{1,2},{2,1},{1}} | graph CI, two non-isomorphic final states |
-| Merge, Siblings, NoJoin, Shortcut, Flip | see the entries of GorardQuantum | ancestry distance not a metric, branchial disconnection, no least common successor, non-covering edges, cycles |
-| L7, FanoLattice | finite lattices, see GorardQuantum | strong diamond (upper semimodular) but not modular; a continuous geometry that is not complex projective space |
-| TwoLevel | a two-level quantum system with energies -E and +E | the Margolus-Levitin derivation needs more than a non-negative average energy |
-| Chain3 (causal graph) | e0 -> e1 -> e2 | "no edge within a slice" is not "spacelike separated" |
-| NodeCount (hypergraph) | {{x,y},{y,z}} -> {{x,x},{u,u}} | one rule, node count 6, 5, 6: growth is monotone in edges, not in nodes |
-| SystemSwap, SystemGrow, SystemStagger, GraphC4, GraphP4 | see the entries of GorardCauchy | cyclic multiway graphs, chains, generational steps |
+| Name | Kind | Rules, initial state | What it witnesses |
+| --- | --- | --- | --- |
+| A | StringRewriting | A -> B, A -> C, from A | graph causal invariant, branch pair (B, C) never resolves: graph CI does not give confluence |
+| A' | StringRewriting | AA -> B, from AAA | terminating, graph causal invariant, normal forms BA and AB |
+| B | StringRewriting | A -> X, B -> Y, AB -> XY, from AB | confluent, complete runs of one and two events: confluence does not give graph CI |
+| B' | StringRewriting | AA -> A, from AAAA | totally branch-pair causal invariant and confluent, causal graphs a chain and a V |
+| Four | StringRewriting | B -> A, B -> C, C -> B, C -> X, from B | totally locally confluent, not confluent (normal forms A and X) |
+| Xor | StringRewriting | TT -> F, TF -> T, FT -> T, FF -> F, from TTTT | associative, so totally branch-pair CI; left-to-right run is a chain, pairs-first run a V: not graph CI |
+| UnaryTwoRules | StringRewriting | AAA -> A, AAAA -> A, from AAAA | one-letter rules need not be causal invariant: normal forms AA and A |
+| Triangle | StringRewriting | X -> AB, A -> C, CB -> D, from X | causal graph has e0 -> e1, e1 -> e2 and e0 -> e2: neither transitively closed nor reduced; also called TransitiveEdge, and the same, up to the names of the letters, as A -> BC, B -> D, DC -> E, from A |
+| DeletionAdjacency | StringRewriting | C -> (empty), AB -> D, from ACB | no causal edge between the two events, yet only one order is a run |
+| EmptyInsertion | StringRewriting | A -> BC, (empty) -> D | events with no input: isolated in the causal graph, so an initial event does not connect it |
+| SharedElement | HypergraphRewriting | {{x,y}} -> {{y,z}}, from {{1,2},{1,3}} | the element-sharing dependency of TI 6.1 differs from the token dependency of TI 5.7 |
+| ACompletion | StringRewriting | A -> B, A -> C, B -> C, from A | completion makes A confluent and destroys graph CI (runs of one and two events) |
+| SymCompletion | StringRewriting | A -> B, A -> C, B -> D, C -> E, B -> C, C -> B, from A | symmetric completion, the rules B -> C and C -> B added to the first four: every branch pair converges, not confluent |
+| LeftmostRun | StringRewriting | A -> BB, B -> A, from A | an unfair infinite run whose causal graph is a chain: the run that always rewrites the first letter |
+| Sort | StringRewriting | BA -> AB, from BBBAA | five complete runs (the standard Young tableaux of a 3 by 2 rectangle), isomorphic causal graphs |
+| AABRuleFromAABAA | StringRewriting | AA -> AAB, from AABAA | causal invariance depends on the initial condition: from AABAA the rule is causal invariant (TI 5.2) |
+| AABRuleFromAAA | StringRewriting | AA -> AAB, from AAA | causal invariance depends on the initial condition: from AAA the rule is not causal invariant (TI 5.2) |
+| CompletionTI520 | StringRewriting | AA -> AAB, AA -> B, AB -> AAAB, BA -> AB | not totally CI: critical pair (AAB, B) never joins |
+| RuleSpace22 | StringRewriting | AA -> AA, AA -> AB, AA -> BB, AB -> AA, AB -> AB, AB -> BA, from BBAB | locally confluent on every length-4 string, not confluent (BBAB reaches BBBA and BBBB): TI 8.22's own System Four |
+| PiskunovConfluent | HypergraphRewriting | {{1},{1,2}} -> {{1,2},{2}}, from {{1},{1,2},{2,3},{1,3}} | confluent, not graph CI |
+| PiskunovCI | HypergraphRewriting | {{1,2},{2,1}} -> {{1}}, from {{1,2},{2,1},{1}} | graph CI, two non-isomorphic final states |
+| Merge | AbstractRewriting | see the entries of GorardQuantum | ancestry distance not a metric |
+| Siblings | AbstractRewriting | see the entries of GorardQuantum | branchial disconnection |
+| NoJoin | AbstractRewriting | see the entries of GorardQuantum | no least common successor |
+| Shortcut | AbstractRewriting | see the entries of GorardQuantum | non-covering edges |
+| Flip | StringRewriting | A -> B, B -> A, from A | cycles: confluent, and A has no normal form (an entry of GorardQuantum) |
+| L7 | Lattice | a finite lattice, see GorardQuantum | strong diamond (upper semimodular) but not modular |
+| FanoLattice | Lattice | a finite lattice, see GorardQuantum | a continuous geometry that is not complex projective space |
+| TwoLevel | QuantumSystem | a two-level quantum system with energies -E and +E | the Margolus-Levitin derivation needs more than a non-negative average energy |
+| Chain3 | CausalGraph | e0 -> e1 -> e2 | "no edge within a slice" is not "spacelike separated" |
+| NodeCount | HypergraphRewriting | {{x,y},{y,z}} -> {{x,x},{u,u}} | one rule, node count 6, 5, 6: growth is monotone in edges, not in nodes |
+| SystemSwap | HypergraphRewriting | {{1,2}} -> {{2,1}}, from {{1,2}} | cyclic multiway graphs (see the entries of GorardCauchy) |
+| SystemGrow | CausalGraph | an infinite chain of events, each consuming the A the previous one made (see the entries of GorardCauchy) | chains: future complete, past incomplete |
+| SystemStagger | CausalGraph | e1 -> e3, with e2 isolated (see the entries of GorardCauchy) | generational steps: a level set that is not a Cauchy surface |
+| GraphC4 | Graph | the cycle on four vertices (see the entries of GorardCauchy) | no Euclidean coordinates reproduce its distances |
+| GraphP4 | Graph | the path on four vertices (see the entries of GorardCauchy) | the perpendicular-length form is not symmetric |
 
 ## Discrepancies found in docs/notes/CausalInvariance.md
 
@@ -17550,3 +18385,29 @@ checking when they are written.
     example {α β : Type*} [Preorder α] [Preorder β] (f : α → β) (hf : Monotone f) : α ⥤ β :=
       hf.functor
     ```
+
+## 2026-12-16: the format the entity stores read
+
+The entity stores of the paclet (docs/notes/Formalization.md, "Formal layer and entity stores")
+are generated from this file and from the `Settles:` lines of the Lean doc comments by
+tools/dev/claims_data.py, which reads it strictly and refuses, naming the line, anything outside
+this format. Making the catalog parse changed it as follows; no quotation and no claim changed.
+
+- Every reading's assessment begins with its verdict, the first word after " : " being provable,
+  refutable, definitional, open or hole. 79 readings did not; each got the verdict its text
+  gives, and where the summary table listed the reading, the table's, except two the text
+  refutes: OneRelationRulesCount reading 1 and TuringMachineGroupRelations reading 2, now
+  refutable in the table and in the counts above.
+- A claim's Concepts names only concepts with an entry under "Concepts"; the 577 other notions
+  the claims named are in a new field, Other concepts, and a claim that uses none of the 278 has
+  "Concepts: none".
+- Confluence lost a stray "Definition in: not stated in the sources", which its eight quoted
+  definitions contradict; FreeGroupoid and ThinCategory, which have no definition in the
+  sources, say so in a Definition field. Eleven concepts that a paclet function computes name it
+  in a Function field.
+- Each source has the fields Role, Authors, Title, Year, Venue, arXiv, URLs and Provenance, the
+  last holding its original text; WFR-EnumerateSubstitutionSystemRules is
+  WFREnumerateSubstitutionSystemRules.
+- The witness systems table has a Kind column and one row per system: the rows that grouped
+  several systems are split, AABRule into AABRuleFromAABAA and AABRuleFromAAA, and a string
+  system's rules and initial state are in the form the generator reads.
