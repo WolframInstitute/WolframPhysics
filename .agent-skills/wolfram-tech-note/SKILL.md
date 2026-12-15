@@ -79,11 +79,9 @@ Markdown maps to cells: `##` becomes a Section, `###` a Subsection, paragraphs T
 fenced `wl` cells Input/Output with `<!-- => ... -->` recording the expected output.
 Do not repeat the title as a `# ` heading in the body; `Title:` is the heading.
 
-Tutorials thread state end to end. This repo's build (`scripts/build_docs.wls`,
-PacletPage's `BuildPacletDocumentation`) evaluates a tutorial in one context, so, unlike
-ref pages, which
-reset their example kernel at every `---` and heading once the protection snapshot
-arms, a binding made early in a tutorial is visible to every later cell, and
+Tutorials thread state end to end. The converter evaluates a page whose `Template` is
+`TechNote` in one context, so, unlike ref pages, which clear every binding at every `---`
+and heading, a binding made early in a tutorial is visible to every later cell, and
 `scripts/run_doc_examples.wls` checks tutorials the same way. Use that: define the
 running rule and initial state once, near the top, and reuse them. A page must still
 read well (a reader may dip into a section cold), so name bindings mnemonically

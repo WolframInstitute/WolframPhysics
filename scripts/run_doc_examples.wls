@@ -4,8 +4,8 @@
    BUILT page evaluates them, so a cell that would echo unevaluated under red
    messages for a reader fails here. Ported from PureMath's
    scripts/run_doc_examples.wls by way of HypergraphRewritingEngine's; the walk,
-   the reset semantics, the hint rule and the failure rules are theirs, the
-   paclet is this repo's.
+   the hint rule and the failure rules are theirs, the reset semantics follow the
+   current converter (below), the paclet is this repo's.
 
    Usage:
      wolframscript -f scripts/run_doc_examples.wls              (all doc files)
@@ -41,35 +41,33 @@
 
    MarkdownToNotebook evaluates a page's executable cells in ONE kernel session,
    in document order, inside a private per-page context, and it RESETS that
-   state as it goes (option "EvaluateSeparator"). The reset is not the naive
-   "everything dies at every heading":
+   state as it goes (option "EvaluateSeparator", default Automatic). The rule is
+   the one of MarkdownToNotebook 486a861 (2026-09-02):
 
      * A reset BOUNDARY is a thematic break (a line of three or more identical
        "-", "_" or "*") or ANY ATX heading, at any level. A boundary inside a
        fenced block is code, not a boundary.
-     * Boundaries do nothing until the page's PROTECTION SNAPSHOT is armed.
-       It arms at the first heading whose text is one of the canonical
-       example-section names ($canonicalHeadings below, matched case-insensitively
-       on the whole heading text) AND that follows at least one already-evaluated
-       cell. At that instant every symbol the page has defined so far is
-       protected for the rest of the page.
-     * From then on every boundary ClearAll-s every page symbol that is not in
-       the snapshot. Definitions that live OUTSIDE the page context (a paclet
-       symbol's UpValues, $Assumptions, Off[...], SetOptions) are never cleared.
+     * Every boundary ClearAll-s every symbol the page has bound in its context
+       and the sub-contexts below it, except the bindings of a SETUP SECTION: a
+       heading reading "Definition", "Content" or "Initialization" (whole text,
+       any case). Those are snapshotted when the setup section ends, at the
+       first later heading of its own level or higher, and survive the rest of
+       the page; boundaries inside the setup section clear nothing, so setup
+       code under several "###" subheadings keeps its bindings.
+     * A page with no setup section protects nothing: its first boundary already
+       clears everything it has bound. Definitions that live OUTSIDE the page
+       context (a paclet symbol's UpValues, $Assumptions, Off[...], SetOptions)
+       are never cleared.
 
-   On a house-style symbol page (Usage / Details & Options / Basic Examples /
-   Scope / ...) the first cell is under "Basic Examples", the "## Basic Examples"
-   heading itself precedes it and so does not arm anything, and the next
-   canonical heading - usually "## Scope" - arms the snapshot. That is why only
-   Basic-Examples bindings survive: they are everything defined before the arming
-   heading. A page whose sections after the first cell are all NON-canonical
-   ("Details & Options", a "### subsection", "Properties & Relations" spelled
-   with an ampersand) never arms the snapshot and threads state throughout.
+   A symbol or guide page has no setup section, so two cells share state only
+   when no heading and no "---" lies between them; nothing carries across a
+   boundary, Basic Examples included.
 
-   Tutorials are built in one context (PacletPage evaluates a TechNote page whole),
-   which disables boundaries entirely, so a tutorial legitimately threads state
-   from its first cell to its last. This runner applies None to docs/en/Tutorials
-   for the same reason.
+   A page whose frontmatter Template is TechNote, Overview or ComputationalEssay
+   is one narrative, which the converter evaluates in one context (Automatic acts
+   as None), so it threads state from its first cell to its last. This runner
+   applies None to those pages, wherever they live, and to every page under
+   docs/en/Tutorials.
 
    A cell FAILS when it issues a message, aborts, or - the reset-specific case -
    when it reads a page symbol whose definition a boundary threw away, either
@@ -118,11 +116,13 @@ $cellTimeout = 600;
 (* boundaries, parsed the way the converter parses a page.            *)
 (* ---------------------------------------------------------------- *)
 
-RunDocExamples`canonicalHeadings = {
-	"basic examples", "scope", "scope and additional elements",
-	"generalizations and extensions", "options", "applications",
-	"visualizations", "analysis", "properties and relations",
-	"possible issues", "neat examples", "requirements"};
+(* the headings of a setup section, whose bindings survive the page's later
+   boundaries, and the templates evaluated as one context; both as the
+   converter names them ($setupSections, $narrativeTemplates) *)
+RunDocExamples`setupSections = {"definition", "content", "initialization"};
+RunDocExamples`narrativeTemplates = {"TechNote", "Overview", "ComputationalEssay"};
+RunDocExamples`setupHeadingQ[item_List] :=
+	item[[1]] === "Heading" && MemberQ[RunDocExamples`setupSections, ToLowerCase[item[[2]]]]
 
 RunDocExamples`fenceQ[line_String] := StringMatchQ[StringTrim[line], "```" ~~ ___]
 RunDocExamples`fenceLen[line_String] :=
@@ -130,6 +130,8 @@ RunDocExamples`fenceLen[line_String] :=
 RunDocExamples`headingQ[line_String] := StringMatchQ[line, "#" .. ~~ " " ~~ ___]
 RunDocExamples`headingText[line_String] :=
 	StringTrim[StringReplace[StringTrim[line], StartOfString ~~ "#" .. ~~ " " -> ""]]
+RunDocExamples`headingLevel[line_String] :=
+	StringLength[First[StringCases[StringTrim[line], StartOfString ~~ h : "#" .. :> h], ""]]
 (* a thematic break: three or more of the SAME character, from - _ * *)
 RunDocExamples`separatorQ[line_String] := Module[{RunDocExamples`chars = Characters[StringTrim[line]]},
 	Length[RunDocExamples`chars] >= 3 &&
@@ -188,7 +190,7 @@ RunDocExamples`stripComments[lines_List] := Module[
 	RunDocExamples`out
 ]
 
-(* {"Code", source} | {"Code", source, hint} | {"Heading", text} | {"Separator"}
+(* {"Code", source} | {"Code", source, hint} | {"Heading", text, level} | {"Separator"}
    in document order. Only EXECUTABLE cells become "Code": the converter's
    orderedCode keeps a fenced block only when its language is wl/wolfram/
    mathematica, its "eval" option is not False and it is not a literal-boxes
@@ -239,7 +241,8 @@ RunDocExamples`parseItems[src_String] := Module[
 							StringTrim[StringDrop[StringTrim[RunDocExamples`line], 3]]]]],
 			RunDocExamples`headingQ[RunDocExamples`line],
 				AppendTo[RunDocExamples`items,
-					{"Heading", RunDocExamples`headingText[RunDocExamples`line]}],
+					{"Heading", RunDocExamples`headingText[RunDocExamples`line],
+						RunDocExamples`headingLevel[RunDocExamples`line]}],
 			StringMatchQ[StringTrim[RunDocExamples`line], "![" ~~ ___ ~~ "](" ~~ ___ ~~ ")"], Null,
 			RunDocExamples`separatorQ[RunDocExamples`line],
 				AppendTo[RunDocExamples`items, {"Separator"}],
@@ -355,6 +358,10 @@ RunDocExamples`definedQ[RunDocExamples`s_Symbol] :=
 RunDocExamples`definedNameQ[name_String] :=
 	TrueQ[ToExpression[name, InputForm, RunDocExamples`definedQ]]
 
+(* every symbol in the page context and the sub-contexts below it, the set a
+   boundary clears (the converter's docContextSymbols) *)
+RunDocExamples`pageSymbols[ctx_String] := Join[Quiet[Names[ctx <> "*"]], Quiet[Names[ctx <> "**`*"]]]
+
 (* A cleared binding shows up in a cell in two ways: the cell's output still
    mentions the symbol (the reader's unevaluated echo), or the cell reads it and
    quietly computes something else. Both are the page being wrong, so both fail -
@@ -401,8 +408,8 @@ RunDocExamples`recordMessage[RunDocExamples`evt_] := Replace[RunDocExamples`evt,
 runFile[file_] := Block[{
 		RunDocExamples`src, RunDocExamples`items, RunDocExamples`mode, RunDocExamples`ctx,
 		RunDocExamples`failures = {}, RunDocExamples`nCells = 0,
-		RunDocExamples`protected = None,
-		RunDocExamples`primed = False, RunDocExamples`lost = {}, RunDocExamples`lastBoundary = "",
+		RunDocExamples`protected = None, RunDocExamples`setupLevel = None,
+		RunDocExamples`lost = {}, RunDocExamples`lastBoundary = "",
 		RunDocExamples`toRemove, RunDocExamples`held, RunDocExamples`outs, RunDocExamples`res,
 		RunDocExamples`hadMessage, RunDocExamples`stale, RunDocExamples`msgNames,
 		RunDocExamples`expected, RunDocExamples`unexpected, RunDocExamples`missing,
@@ -419,23 +426,35 @@ runFile[file_] := Block[{
 				"Needs[\"" <> RunDocExamples`pacletContext <> "\"]"}}}]]];
 	RunDocExamples`src = Import[file, "Text"];
 	RunDocExamples`items = RunDocExamples`parseItems[RunDocExamples`src];
-	(* PacletPage builds a tutorial (a TechNote page) with
-	   "EvaluateSeparator" -> None, so a tutorial threads state end to end *)
-	RunDocExamples`mode = If[MemberQ[FileNameSplit[file], "Tutorials"], None, Automatic];
+	(* a narrative page (Template TechNote, Overview or ComputationalEssay) is one
+	   context for the converter, and so is every page under Tutorials here *)
+	RunDocExamples`mode = If[
+		MemberQ[FileNameSplit[file], "Tutorials"] ||
+			MemberQ[RunDocExamples`narrativeTemplates,
+				RunDocExamples`frontmatterValue[RunDocExamples`src, "Template"]],
+		None, Automatic];
+	(* no setup section means an empty baseline from the start: the first boundary
+	   already clears whatever the page bound *)
+	RunDocExamples`protected = If[AnyTrue[RunDocExamples`items, RunDocExamples`setupHeadingQ], None, {}];
 	RunDocExamples`ctx = "WPDoc`P" <> IntegerString[Hash[file], 36] <> "`";
 	Block[{$Context = RunDocExamples`ctx,
 			$ContextPath = RunDocExamples`contextPath[RunDocExamples`src]},
 		Do[
 			Which[
 				RunDocExamples`item[[1]] === "Heading" || RunDocExamples`item[[1]] === "Separator",
-					(* the snapshot arms BEFORE the boundary it sits on resets anything *)
+					(* the setup section ends at the first later heading of its own level or
+					   higher, and its bindings are snapshotted BEFORE that boundary clears
+					   anything; a setup heading records its level *)
 					If[ RunDocExamples`item[[1]] === "Heading" && RunDocExamples`protected === None &&
-							RunDocExamples`primed &&
-							MemberQ[RunDocExamples`canonicalHeadings, ToLowerCase[RunDocExamples`item[[2]]]],
-						RunDocExamples`protected = Names[RunDocExamples`ctx <> "*"]];
+							IntegerQ[RunDocExamples`setupLevel] &&
+							! RunDocExamples`setupHeadingQ[RunDocExamples`item] &&
+							RunDocExamples`item[[3]] <= RunDocExamples`setupLevel,
+						RunDocExamples`protected = RunDocExamples`pageSymbols[RunDocExamples`ctx]];
+					If[ RunDocExamples`setupHeadingQ[RunDocExamples`item],
+						RunDocExamples`setupLevel = RunDocExamples`item[[3]]];
 					If[ RunDocExamples`mode =!= None && RunDocExamples`protected =!= None,
 						RunDocExamples`toRemove = Complement[
-							Names[RunDocExamples`ctx <> "*"], RunDocExamples`protected];
+							RunDocExamples`pageSymbols[RunDocExamples`ctx], RunDocExamples`protected];
 						RunDocExamples`lastBoundary = If[RunDocExamples`item[[1]] === "Heading",
 							"the \"" <> RunDocExamples`item[[2]] <> "\" heading", "a --- separator"];
 						(* remember only the ones that carried a DEFINITION: a bare symbolic
@@ -452,7 +471,6 @@ runFile[file_] := Block[{
 					],
 				RunDocExamples`item[[1]] === "Code",
 					RunDocExamples`nCells++;
-					RunDocExamples`primed = True;
 					RunDocExamples`outs = {};
 					RunDocExamples`hadMessage = False;
 					RunDocExamples`msgNames = {};

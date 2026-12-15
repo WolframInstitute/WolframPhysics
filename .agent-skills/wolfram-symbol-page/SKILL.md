@@ -445,35 +445,28 @@ opens from the group bracket.
 Every `wl` cell is one expression with one output. No `;`-separated compound cells
 (`rules = ...; MySymbol[rules, ...]`), no multi-line statement sequences, and no
 `{f[a], g[b]}` bundles that pack unrelated results into one list. A binding the page
-needs becomes its own captioned cell whose output shows the object: under
-`## Basic Examples` when later sections share it, otherwise directly before the cell
-that uses it in the same example group (no `---` between them).
+needs becomes its own captioned cell whose output shows the object, directly before
+the cell that uses it in the same example group (no `---` between them).
 
 Example cells live only as long as the built page keeps them. The cells evaluate in one
 kernel in document order, but the built page resets state as it goes: a `---` and any
-heading are reset boundaries, and once the page's protection snapshot arms (at the
-first canonical example-section heading, `Scope`, `Options`, `Applications`,
-`Properties and Relations`, `Possible Issues`, `Neat Examples`, ..., that follows an
-evaluated cell), every boundary clears every binding made after it. Three rules
-follow:
+heading, at any level, are reset boundaries, and every boundary clears every binding the
+page has made. A symbol page has no setup section (`## Definition`, `## Content`,
+`## Initialization`), the only bindings that survive, so (MarkdownToNotebook 486a861):
 
-- Shared setup belongs under `## Basic Examples`, which is everything before that
-  first canonical heading and is kept for the whole page. Define the sample rule and
-  initial state there, as captioned cells whose output shows them, and every later
-  section can use them.
-- Every cell in a later section stands on its own. A definition and its use are safe
-  together only while no `---` and no heading separates them, so put them in one cell
-  group. Never fold the definition into the use as a `;`-hidden compound: a cell is one
-  expression with one output, and a `;`-hidden binding is an object the reader never
-  sees.
-- Spell the standard section headings canonically (`Properties and Relations`, not
-  `Properties & Relations`), since the canonical spelling is what the converter
-  recognizes as an example section.
+- Nothing carries across a boundary, Basic Examples included. A definition and its use
+  are safe together only while no `---` and no heading separates them, so put them in
+  one cell group. Never fold the definition into the use as a `;`-hidden compound: a
+  cell is one expression with one output, and a `;`-hidden binding is an object the
+  reader never sees.
+- A later section that needs the same object makes it again, as its own captioned
+  cell, or writes the value into the cell that uses it.
 
 A cell that reads a binding a boundary threw away usually shows no error at all: it
-echoes its own input back as its output, which is how the effect ships unnoticed.
-`scripts/run_doc_examples.wls` evaluates every page under these exact semantics and
-fails such a cell. The full rule and the probe evidence are in
+echoes its own input back as its output. The converter reports such a section as
+`MarkdownToNotebook::section` and the build fails the page;
+`scripts/run_doc_examples.wls` evaluates every page under the same semantics and
+fails the cell. The full rule is in
 [doc-example-state.md](../../docs/notes/doc-example-state.md).
 
 Show the symbol's own return value raw, one evaluation per display. The page's symbol

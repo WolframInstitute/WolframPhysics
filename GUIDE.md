@@ -1945,46 +1945,31 @@ name it, since the reader never sees it.
 ### Example cells live only as long as the built page keeps them
 
 A page's `wl` cells evaluate in one kernel in document order, but the built
-page resets that state as it goes: a `---` thematic break and any heading are
-reset boundaries, and once the page's protection snapshot arms, every boundary
-clears every binding made after it. The snapshot arms at the first heading
-whose whole text is one of the twelve canonical example-section names, matched
-case-insensitively, that follows an already-evaluated cell: `Basic Examples`,
-`Scope`, `Scope and Additional Elements`, `Generalizations and Extensions`,
-`Options`, `Applications`, `Visualizations`, `Analysis`,
-`Properties and Relations`, `Possible Issues`, `Neat Examples` and
-`Requirements` (the list `scripts/run_doc_examples.wls` and
-[docs/notes/doc-example-state.md](docs/notes/doc-example-state.md) carry). On
-a house-style symbol page that comes to three authoring rules:
+page resets that state as it goes: a `---` thematic break and any heading, at
+any level, are reset boundaries, and every boundary clears every binding the
+page has made. The only bindings that survive are those of a setup section
+(`## Definition`, `## Content` or `## Initialization`), which a symbol page does
+not have (MarkdownToNotebook 486a861). On a symbol page that comes to two
+authoring rules:
 
-- Shared setup belongs under `## Basic Examples`, which is everything before
-  that first canonical heading and is kept for the whole page. Define the
-  sample rule, the initial hypergraph and the evolution there, and every later
-  section can use them.
-- Every cell in a later section stands on its own. A definition and its use
-  are safe together only while no `---` and no heading separates them, so put
-  them in one cell group: the definition as its own captioned cell whose
-  output shows the object, then the cell that uses it, with no `---` between.
-- Spell the example section headings canonically, `Properties and Relations`
-  and not `Properties & Relations`. Both spellings reach the same section, since
-  the converter's section key normalizes `" & "` to `" and "`, but the snapshot
-  matcher does not: it compares the lowercased heading text against the
-  canonical list as it stands, in the converter and in
-  `scripts/run_doc_examples.wls` alike, so an ampersand heading arms nothing,
-  no boundary ever clears anything, and the page threads state end to end while
-  its author writes to the rule above. The rule is about the example sections;
-  `Details & Options` keeps its ampersand.
+- Nothing carries across a boundary, Basic Examples included. Two cells share
+  state only when no `---` and no heading lies between them, so a definition
+  and its use go in one cell group: the definition as its own captioned cell
+  whose output shows the object, then the cell that uses it, with no `---`
+  between.
+- A later section that needs the same object makes it again, as its own
+  captioned cell, or writes the value into the cell that uses it.
 
 A cell that reads a binding a boundary threw away usually shows no error at
 all: it echoes its own input back as its output (`Divisors[modulus]` where the
-reader should see `{1, 2, 3, 4, 6, 12}`), which is how the effect shipped
-unnoticed. `scripts/run_doc_examples.wls` evaluates every page under these
-exact semantics and fails such a cell; locally run it as
-`wolframscript -file scripts/run_doc_examples.wls <page.md>`.
-Tutorials are the exception the build makes deliberately: they convert with
-`"EvaluateSeparator" -> None` and thread state from first cell to last, and
-the runner checks them the same way. The full rule, the converter internals
-behind it and the probe evidence are in
+reader should see `{1, 2, 3, 4, 6, 12}`). The converter reports such a section
+as `MarkdownToNotebook::section`, the build fails the page, and
+`scripts/run_doc_examples.wls` evaluates every page under the same semantics
+and fails the cell; locally run it as
+`wolframscript -file scripts/run_doc_examples.wls <page.md>`. A page whose
+`Template` is `TechNote`, `Overview` or `ComputationalEssay` is the exception:
+it is one narrative, evaluated in one context, and threads state from first
+cell to last; the runner checks it the same way. The full rule is in
 [docs/notes/doc-example-state.md](docs/notes/doc-example-state.md).
 
 ### Math
