@@ -2,10 +2,8 @@
 
 Ported from PureMath's `docs/notes/` (the measurements and the page names in it
 are PureMath's). The rule holds here unchanged: the converter is the same
-`MarkdownToNotebook`, the checkout in `tools/MarkdownToNotebook` that
-`scripts/build_notebooks.wls` loads with `Get` (the deployed resource function
-is used only when the checkout is missing, and no cloud login is needed either
-way). The probe pages and the probe script that produced the evidence below
+`MarkdownToNotebook`, the release PacletPage pins, which `scripts/build_docs.wls`
+builds with (no cloud login is needed). The probe pages and the probe script that produced the evidence below
 are not carried in this repository; they were re-pointed at each paclet that
 ported the note and can be rebuilt from the descriptions given here.
 
@@ -109,11 +107,10 @@ vocabulary each template's house style uses, plus the option this repository pas
   headings, none of which is canonical, so a guide never arms the snapshot. The
   Guide template also drops code cells entirely - a guide's examples are not
   rendered at all, and no guide in `docs/en` has any.
-- TechNote (tutorial) pages are built with `"EvaluateSeparator" -> None`
-  (see the `TutorialQ` page flag and the per-page conversion options in
-  `scripts/build_notebooks.wls`), which
-  disables boundaries outright, so a tutorial legitimately threads state from
-  its first cell to its last.
+- TechNote (tutorial) pages are built in one evaluation context (PacletPage's
+  `BuildPacletDocumentation`, whose `"EvaluateSeparator"` default gives a
+  tutorial or an Overview page one context), which disables boundaries outright,
+  so a tutorial legitimately threads state from its first cell to its last.
 
 ## What the gate does with it
 

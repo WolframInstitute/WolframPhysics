@@ -11,9 +11,9 @@ is the [wolfram-symbol-page](../wolfram-symbol-page/SKILL.md) skill); it organiz
 area's vocabulary into titled sections, each highlighting the relevant functions with
 one-line descriptions, under a short abstract. The sources live under
 `docs/en/Guides/` and build to `WolframPhysics/Documentation/English/Guides/<Name>.nb`
-with `scripts/build_notebooks.wls` (wrapper: `./build_docs.sh`). The markdown is the
+with `scripts/build_docs.wls` (wrapper: `./build_docs.sh`). The markdown is the
 source of truth; a built notebook is a build artifact, ignored by git and rebuilt by
-every publish (CONTRIBUTING.md, "Building the documentation"). Never hand-edit one.
+every release (CONTRIBUTING.md, "Building the documentation"). Never hand-edit one.
 
 The page is content-first. It is organized by the subject (hypergraph rewriting,
 Wolfram models, multiway systems, causal and branchial structure, rulial space,
@@ -109,7 +109,7 @@ round out the topic with a bare index of lesser-used functions at the end.
   does not exist) live in this skill, below.
 - [wolfram-symbol-page/SKILL.md](../wolfram-symbol-page/SKILL.md) and the *Conventions
   across all doc pages* in
-  [tools/MarkdownToNotebook/docs/doc-pages.md](../../tools/MarkdownToNotebook/docs/doc-pages.md):
+  [MarkdownToNotebook docs/doc-pages.md](https://github.com/WolframInstitute/MarkdownToNotebook/blob/main/docs/doc-pages.md):
   these cover the rules shared by Symbol and Guide pages (the `[Symbol]()` empty-parens
   link form, author-only `<!-- => ... -->` hints, the no-`Needs[]` rule, `...` becoming
   `…` in prose). Read the Guide section there. Note especially: the leading inline-code
@@ -657,27 +657,20 @@ Work the topic as a content-organization problem, not a transcription job.
    a paclet published only as a cloud resource fails). On a rename, also use `rg` to
    prove no stale old Name, URI, or path remains.
 
-9. Convert and inspect only the changed page when rendered evidence is needed. Load
-   the converter the way `scripts/build_notebooks.wls` does (`Get` of
-   `tools/MarkdownToNotebook/MarkdownToNotebook.wl` after `PacletDirectoryLoad` of
-   `WolframPhysics/`, from a scratch `.wls` run from the repository root) and convert
-   the single source to a scratch path:
-   `MarkdownToNotebook["docs/en/Guides/WolframPhysics.md", "<scratch>/WolframPhysics.nb"]`.
-   A guide has no evaluated cells, so this is cheap; do it whenever the chip rendering,
-   a link bullet, the tail ellipsis or the Tech Notes section is in doubt. Do not run
-   the full build for a routine single-page edit. Commit the markdown only: the
-   notebook under `WolframPhysics/Documentation/English/Guides/` is not in git, and
-   `./build_docs.sh` writes it again before anything is published.
+9. Convert and inspect only the changed page when rendered evidence is needed:
+   `./build_docs.sh only=<Name>` converts that page alone into
+   `WolframPhysics/Documentation/English/Guides/<Name>.nb`. A guide has no evaluated
+   cells, so this is cheap; do it whenever the chip rendering, a link bullet, the tail
+   ellipsis or the Tech Notes section is in doubt. Commit the markdown only: the
+   notebook is not in git, and every release builds it again.
 
-The guides also drive the documentation site: `scripts/build_site.wls` reads its
-navigation from the markdown, walking the body links from the root depth first, so the
-sidebar nests exactly as the pages link one another, with the areas under the root and
-the leaves under their area. A page reachable from two parents is shown under the
-first, and a page nothing links is shown at the end of the top level. The
-`RelatedTutorials` follow in the order named, and the symbols the guides chip in the
-order introduced. The order you settle here is the sidebar's order, and
-`DRYRUN=1 wolframscript -file scripts/build_site.wls local` prints it, nesting and all,
-without building anything.
+The guides also drive the documentation site: the site PacletPage publishes reads its
+guide tree from the root guide and the guides linked from its headings, and from
+theirs in turn, so the sidebar nests exactly as the pages link one another, with the
+areas under the root and the leaves under their area, in the order the headings name
+them. The order you settle here is the sidebar's order. PacletPage's
+`PacletPageCatalog` gives the tree it read (`"RootGuide"`, `"Pages"`, and the linked
+pages it could not find under `"Unpublished"`).
 
 ## Writing the abstract
 

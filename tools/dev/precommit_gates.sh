@@ -5,9 +5,8 @@
 # web link the sources carry serves a page) and the house-style lint over every markdown file
 # (scripts/lint_docs.wls).
 # Notebook freshness is not a gate here: the built notebooks are not tracked in git, so no commit
-# can carry a stale one. That guarantee lives on the build side, where the notebooks are read:
-# scripts/docbuild.wls and scripts/build_paclet.wls refuse a tree whose notebooks are missing or
-# older than the markdown (wpRequireBuiltDocs in scripts/deploy_common.wls).
+# can carry a stale one. That guarantee lives on the release side: scripts/release.wls builds the
+# documentation first, and PacletPage refuses an archive that lacks a page.
 # The Wolfram test suite and the doc-example runner are not here: they take a kernel and
 # minutes, and CI runs them in the Wolfram container. Ported from HypergraphRewritingEngine's
 # tools/dev/precommit_gates.sh; the gates it runs are this repository's.

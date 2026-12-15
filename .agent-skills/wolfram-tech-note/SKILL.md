@@ -1,6 +1,6 @@
 ---
 name: wolfram-tech-note
-description: "Author a tutorial / tech note for the WolframInstitute/WolframPhysics paclet (a free-flowing prose-and-code documentation page under docs/en/Tutorials/, built to a tutorial/ page) as a literate-markdown document built with MarkdownToNotebook from the tools/MarkdownToNotebook submodule. Use this whenever the user wants to write, extend, or rework a tutorial, tech note, walkthrough, or narrative documentation page for this repo (prose interleaved with runnable examples) rather than hand-editing the DocumentationTools tutorial authoring notebook. Carries this repo's authoring rules, example budget, verification gates, and the anti-patterns review has edited out of generated prose."
+description: "Author a tutorial / tech note for the WolframInstitute/WolframPhysics paclet (a free-flowing prose-and-code documentation page under docs/en/Tutorials/, built to a tutorial/ page) as a literate-markdown document built with MarkdownToNotebook through PacletPage. Use this whenever the user wants to write, extend, or rework a tutorial, tech note, walkthrough, or narrative documentation page for this repo (prose interleaved with runnable examples) rather than hand-editing the DocumentationTools tutorial authoring notebook. Carries this repo's authoring rules, example budget, verification gates, and the anti-patterns review has edited out of generated prose."
 ---
 
 # Authoring a tutorial / tech note in markdown
@@ -11,16 +11,16 @@ from a literate-markdown document with the `TechNote` template. Unlike a symbol 
 guide page, a tech note has no fixed sections: it is free-flowing prose and code.
 
 Before authoring, read the converter's own conventions, in the
-`tools/MarkdownToNotebook` submodule, whose pointer follows the commit deployed as the
-public resource function and which the build loads:
-[tools/MarkdownToNotebook/docs/doc-pages.md](../../tools/MarkdownToNotebook/docs/doc-pages.md)
+[MarkdownToNotebook](https://github.com/WolframInstitute/MarkdownToNotebook) repository
+(the build converts with the release of it that PacletPage pins):
+[MarkdownToNotebook docs/doc-pages.md](https://github.com/WolframInstitute/MarkdownToNotebook/blob/main/docs/doc-pages.md)
 (the *Conventions across all doc pages* section covers the rules shared by Symbol,
 Guide, and TechNote pages: the `[Symbol]()` / backticks split, italics for argument
 names, the `<!-- => ... -->` hints are author-only, the build-and-inspect loop, the
 no-`Needs[…]` rule, headless rasterization, bare Associations render badly),
-[tools/MarkdownToNotebook/docs/examples.md](../../tools/MarkdownToNotebook/docs/examples.md)
+[MarkdownToNotebook docs/examples.md](https://github.com/WolframInstitute/MarkdownToNotebook/blob/main/docs/examples.md)
 (one demonstration per cell) and
-[tools/MarkdownToNotebook/docs/formatting.md](../../tools/MarkdownToNotebook/docs/formatting.md)
+[MarkdownToNotebook docs/formatting.md](https://github.com/WolframInstitute/MarkdownToNotebook/blob/main/docs/formatting.md)
 (the `#|` directives, tables, links). Then [GUIDE.md](../../GUIDE.md), whose
 *Documentation* section is the contract every rule below applies.
 
@@ -43,19 +43,19 @@ the set against the guide's sections.
 The source is `docs/en/Tutorials/<Name>.md`; tutorials are a flat directory. The built
 notebook lands in `WolframPhysics/Documentation/English/Tutorials/<Name>.nb`, and it is
 a build artifact, ignored by git: it ships in the paclet, `./build_docs.sh` regenerates
-it with every cell evaluated against the current checkout, and every publish rebuilds
+it with every cell evaluated against the current checkout, and every release rebuilds
 it, so only the markdown is ever committed (CONTRIBUTING.md, "Building the
 documentation"). Never hand-edit it.
 
-`Name` must equal the file basename and the tail of `URI`; `scripts/build_notebooks.wls`
-writes `<Name>.nb` and fails loudly when they disagree, so a page never lands under a
-title-shaped filename. `Title` is the displayed heading, spelled as words.
+`Name` must equal the file basename and the tail of `URI`; the build writes `<Name>.nb`,
+named by the URI's tail, and `tools/dev/doc_guide_graph_check.py` fails when they
+disagree, so a page never lands under a title-shaped filename. `Title` is the displayed heading, spelled as words.
 
 A tutorial is linked from both sides: its own `RelatedGuides` / `RelatedTutorials`
 frontmatter, and the `RelatedTutorials` frontmatter of the guide and each sibling
 tutorial that should point back. Adding a page without the backlinks strands it. The
-documentation site (`scripts/build_site.wls`) lists tutorials in the order the root
-guide's `RelatedTutorials` names them, so that order is the sidebar's order.
+documentation site PacletPage publishes lists the tutorials in its left rail beside the
+guides.
 
 ## Frontmatter
 
@@ -79,8 +79,9 @@ Markdown maps to cells: `##` becomes a Section, `###` a Subsection, paragraphs T
 fenced `wl` cells Input/Output with `<!-- => ... -->` recording the expected output.
 Do not repeat the title as a `# ` heading in the body; `Title:` is the heading.
 
-Tutorials thread state end to end. This repo's build (`scripts/build_notebooks.wls`)
-converts tutorials with `"EvaluateSeparator" -> None`, so, unlike ref pages, which
+Tutorials thread state end to end. This repo's build (`scripts/build_docs.wls`,
+PacletPage's `BuildPacletDocumentation`) evaluates a tutorial in one context, so, unlike
+ref pages, which
 reset their example kernel at every `---` and heading once the protection snapshot
 arms, a binding made early in a tutorial is visible to every later cell, and
 `scripts/run_doc_examples.wls` checks tutorials the same way. Use that: define the
@@ -117,10 +118,9 @@ learns from the objects on screen, so
 - prose must match the pictures; after a rendering change, re-read the sentences
   around every graphic.
 
-Cells are cheap, and the multiway system is not. The notebook build evaluates every
-cell with no time budget, and the example runner aborts a cell after 600 seconds and
-reports it; either way a slow page slows every build and every gate, and the CI pod
-bills by the hour while it waits. The
+Cells are cheap, and the multiway system is not. The notebook build gives a whole page
+1800 seconds, and the example runner aborts a cell after 600 seconds and reports it;
+either way a slow page slows every build and every gate, CI's included. The
 functions are fast on small inputs; what grows is the multiway system itself and the
 `Graph` built from it: a one-edge rule from one edge reaches over a hundred states
 within five steps when every branch is kept, and thousands soon after. So:
@@ -272,13 +272,11 @@ silently-broken shipped pages.
 4. `wolframscript -file scripts/lint_docs.wls`: clean, whole tree.
 5. `python3 tools/dev/doc_symbols_check.py`: every `ref/`, `guide/` and `tutorial/`
    link the page carries resolves.
-6. Build the page through the converter the way `scripts/build_notebooks.wls` does:
-   `./build_docs.sh only=<Name>` for the notebook the paclet will ship, or `Get` the
-   checkout's `tools/MarkdownToNotebook/MarkdownToNotebook.wl` after the
-   `PacletDirectoryLoad` and convert the single page to a scratch path, and inspect the
-   built cells whenever anything about rendering is in doubt. Commit the markdown
-   alone; the notebook is rebuilt before every publish, and `scripts/docbuild.wls`
-   fails the build on one that is missing or older than its markdown.
+6. Build the page: `./build_docs.sh only=<Name>` writes the notebook the paclet will
+   ship, reusing the cached results of unchanged examples, and a section that reads a
+   name only an earlier section gave a value fails it. Inspect the built cells whenever
+   anything about rendering is in doubt. Commit the markdown alone; every release
+   builds the notebook again, and PacletPage refuses an archive that lacks a page.
 
 ## The companion pattern
 

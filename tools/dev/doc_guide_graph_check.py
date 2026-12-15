@@ -3,12 +3,11 @@
 
 WHY THIS EXISTS. The guides are no longer one page: they are a tree of 35, and the tree itself
 is data. A parent names its children with a linked "### " heading whose target is
-paclet:WolframInstitute/WolframPhysics/guide/<Name>, and scripts/build_site.wls walks those
-headings from the root to build the documentation sidebar. Nothing else records the shape. So a
+paclet:WolframInstitute/WolframPhysics/guide/<Name>, and PacletPage's catalog walks those
+headings from the root to build the site's left rail. Nothing else records the shape. So a
 dropped heading, a one-sided RelatedGuides, or a Name that has drifted from its filename all
-ship green today: build_site.wls exits non-zero only on a basename collision and a duplicate nav
-id, and prints an unreachable guide as a log line before continuing with exit 0. Losing a whole
-branch of the documentation should fail a gate, not scroll past in a build log.
+build and publish green: an unreachable guide simply drops out of the rail. Losing a whole
+branch of the documentation should fail a gate, not pass unnoticed.
 
 THE INVARIANTS, each a hard failure:
 

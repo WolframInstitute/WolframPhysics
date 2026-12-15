@@ -18,18 +18,20 @@ documentation that links back to the source material.
 
 ## Install
 
-A development build is published as a public resource in the Wolfram Cloud:
-[WolframInstitute/WolframPhysics](https://www.wolframcloud.com/obj/nikm/DeployedResources/Paclet/WolframInstitute/WolframPhysics).
+A development build is published as a public resource in the Wolfram Institute's
+Wolfram Cloud account:
+[WolframInstitute/WolframPhysics](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/WolframPhysics).
 
 ```wolfram
-PacletInstall[ResourceObject["https://www.wolframcloud.com/obj/nikm/DeployedResources/Paclet/WolframInstitute/WolframPhysics"], ForceVersionInstall -> True]
+PacletInstall[ResourceObject["https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/WolframPhysics"], ForceVersionInstall -> True]
 Needs["WolframInstitute`WolframPhysics`"]
 ```
 
 The documentation is read through the site at
-[https://www.wolframcloud.com/obj/nikm/WolframPhysics](https://www.wolframcloud.com/obj/nikm/WolframPhysics),
-a single-page browser over the deployed resource's pages, and it opens in the
-Documentation Center after `Needs`.
+[https://www.wolframcloud.com/obj/wolframinstitute/WolframPhysics](https://www.wolframcloud.com/obj/wolframinstitute/WolframPhysics),
+a single-page browser over the deployed resource's pages with a feedback form on
+every page, published with [PacletPage](https://github.com/WolframInstitute/PacletPage);
+the pages also open in the Documentation Center after `Needs`.
 
 ## Goals
 
@@ -50,7 +52,7 @@ Documentation Center after `Needs`.
   `WolframPhysics/Tests/`, and, once they are built, the documentation
   notebooks under `WolframPhysics/Documentation/English/`. Those notebooks are
   build artifacts and are not in git: `./build_docs.sh` writes them from the
-  markdown, and every publish rebuilds them, so a fresh clone has none until
+  markdown, and every release rebuilds them, so a fresh clone has none until
   you run the build (see [CONTRIBUTING.md](CONTRIBUTING.md), "Building the
   documentation").
 - `docs/en/`: the documentation sources, the source of truth (Markdown built
@@ -70,6 +72,9 @@ Documentation Center after `Needs`.
   topic, `docs/notes/<Topic>.md`, once a topic is implemented.
 - [GUIDE.md](GUIDE.md): the Wolfram Language style guide for the project and
   the documentation rules.
+- `scripts/`: the build and the release, `build_docs.wls` and `release.wls`,
+  both PacletPage's functions with this paclet's settings (`pacletpage.wl`),
+  and the lint, the example runner and the test runner.
 - [CONTRIBUTING.md](CONTRIBUTING.md): architecture, how to add a topic, how
   to run the tests, and how to build, check and publish the documentation.
 - [AGENTS.md](AGENTS.md): guidance for AI agents and automated contributors,

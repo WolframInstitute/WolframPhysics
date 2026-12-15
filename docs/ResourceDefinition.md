@@ -25,7 +25,7 @@ The current release ships no code of its own. Its documentation is a tree of gui
 
 - The tree covers hypergraph rewriting, multicomputation, discrete geometry, discrete spacetime, computational systems, metamathematics, categorical structures, graphs and networks, and visualization. A built-in such as [Graph]() keeps its (WL) marker wherever it appears. An entry in a thematic subsection carries its provenance tag: a Function Repository function such as [WolframModel](https://resources.wolframcloud.com/FunctionRepository/resources/WolframModel/) is marked (WFR), and a paclet function such as [HGEvolve](https://www.wolframcloud.com/obj/nikm/DeployedResources/Paclet/WolframInstitute/HypergraphRewriteEngine/Documentation/ref/HGEvolve.html) carries the name of its paclet. An entry under a per-source heading (WolframInstitute/Infrageometry, Wolfram Function Repository, …) carries no tag, because the heading names the source.
 - No symbol is exported yet. Loading the paclet defines only `$WolframInstituteWolframPhysicsVersion`, an association giving the paclet's version, its Wolfram Language version and its author.
-- Install it with <code>[PacletInstall]()[[ResourceObject]()["https://www.wolframcloud.com/obj/nikm/DeployedResources/Paclet/WolframInstitute/WolframPhysics"]]</code>, then load it with `` Needs["WolframInstitute`WolframPhysics`"] ``.
+- Install it with <code>[PacletInstall]()[[ResourceObject]()["https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/WolframInstitute/WolframPhysics"]]</code>, then load it with `` Needs["WolframInstitute`WolframPhysics`"] ``.
 
 ## Author Notes
 

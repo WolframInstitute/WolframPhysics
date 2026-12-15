@@ -1,6 +1,6 @@
 ---
 name: wolfram-symbol-page
-description: "Author a Wolfram Language symbol reference page (a function/symbol documentation page, like the built-in ref/ pages) for an exported symbol of the WolframInstitute/WolframPhysics paclet, as a literate-markdown document under docs/en/ReferencePages/Symbols/ built with MarkdownToNotebook from the tools/MarkdownToNotebook submodule. Keep the symbol's guide membership synchronized with the page. Use this whenever the user wants to write, extend, or repair reference documentation for a paclet symbol (the Usage, Details & Options, Examples, Scope, Options, and Possible Issues of a ref/ page) rather than hand-editing the DocumentationTools authoring notebook."
+description: "Author a Wolfram Language symbol reference page (a function/symbol documentation page, like the built-in ref/ pages) for an exported symbol of the WolframInstitute/WolframPhysics paclet, as a literate-markdown document under docs/en/ReferencePages/Symbols/ built with MarkdownToNotebook through PacletPage. Keep the symbol's guide membership synchronized with the page. Use this whenever the user wants to write, extend, or repair reference documentation for a paclet symbol (the Usage, Details & Options, Examples, Scope, Options, and Possible Issues of a ref/ page) rather than hand-editing the DocumentationTools authoring notebook."
 ---
 
 # Authoring a symbol reference page in markdown
@@ -11,18 +11,18 @@ description: "Author a Wolfram Language symbol reference page (a function/symbol
 literate-markdown document with the `Symbol` template.
 
 Before authoring, read the converter's own conventions, in the
-`tools/MarkdownToNotebook` submodule, whose pointer follows the commit deployed as the
-public resource function and which the build loads:
+[MarkdownToNotebook](https://github.com/WolframInstitute/MarkdownToNotebook) repository
+(the build converts with the release of it that PacletPage pins):
 
-- [tools/MarkdownToNotebook/docs/doc-pages.md](../../tools/MarkdownToNotebook/docs/doc-pages.md):
+- [MarkdownToNotebook docs/doc-pages.md](https://github.com/WolframInstitute/MarkdownToNotebook/blob/main/docs/doc-pages.md):
   the *Conventions across all doc pages* section covers the rules shared by Symbol,
   Guide, and TechNote pages (the `[Symbol]()` / backticks split, italics for argument
   names, `EvaluateSeparator` for state-threading, the `<!-- => ... -->` hints are
   author-only, the build-and-inspect loop, the no-`Needs[…]` rule, headless
   rasterization, bare Associations render badly, ...).
-- [tools/MarkdownToNotebook/docs/examples.md](../../tools/MarkdownToNotebook/docs/examples.md):
+- [MarkdownToNotebook docs/examples.md](https://github.com/WolframInstitute/MarkdownToNotebook/blob/main/docs/examples.md):
   the one-demonstration-per-cell rule, captions, `---` delimiters.
-- [tools/MarkdownToNotebook/docs/formatting.md](../../tools/MarkdownToNotebook/docs/formatting.md):
+- [MarkdownToNotebook docs/formatting.md](https://github.com/WolframInstitute/MarkdownToNotebook/blob/main/docs/formatting.md):
   inline formatting, the `#|` cell directives, tables, links.
 
 There is no exemplar page in this repository yet: the paclet exports no functions
@@ -52,7 +52,7 @@ category guides exist, a page may sit under
 the build writes the notebook flat by basename either way, to
 `WolframPhysics/Documentation/English/ReferencePages/Symbols/<Name>.nb`. The built
 notebooks are artifacts, ignored by git: `./build_docs.sh` regenerates them with every
-example evaluated against the current checkout, and every publish rebuilds them, so
+example evaluated against the current checkout, and every release rebuilds them, so
 the markdown is the only thing a change commits (CONTRIBUTING.md, "Building the
 documentation"). Never hand-edit a built notebook; edit the markdown and rebuild.
 
@@ -85,8 +85,9 @@ RelatedGuides: [WolframPhysics]
 ```
 
 `Name` must equal the file basename and the tail of `URI` (CamelCase, no spaces).
-`scripts/build_notebooks.wls` writes `<Name>.nb` and fails loudly when `Name` and the
-basename disagree, so a page never lands under a title-shaped filename. `SeeAlso` and
+The build writes `<Name>.nb`, named by the URI's tail, and
+`tools/dev/doc_guide_graph_check.py` fails when `Name`, the basename and the URI tail
+disagree, so a page never lands under a title-shaped filename. `SeeAlso` and
 `RelatedGuides` are context-aware links: a System symbol links to its system ref page,
 a paclet symbol to the paclet's ref page (the converter resolves this). Related paclet
 symbols cross-link one another through `SeeAlso`, and every page lists the guide that
@@ -144,7 +145,7 @@ entry the new symbol supersedes.
   `## Neat Examples`. The example-authoring rule (one demonstration per cell,
   one-sentence `:`-terminated caption, `---` between siblings, `### Heading` becomes
   an `ExampleSubsection`) is documented once in
-  [examples.md](../../tools/MarkdownToNotebook/docs/examples.md); follow it everywhere
+  [examples.md](https://github.com/WolframInstitute/MarkdownToNotebook/blob/main/docs/examples.md); follow it everywhere
   example cells appear.
   - Give more than one example. A single example almost never covers what a symbol
     can do: several argument forms, options, properties of what it returns. Under
@@ -273,10 +274,10 @@ the notebook as an editorial annotation, out of the visible Notes/Examples flow,
 is not stripped the way a `<!-- => ... -->` output hint is. The leading `YY.MM.DD:`
 date is part of the annotation text, and `scripts/lint_docs.wls` checks that it is a
 date in that order. MTN's
-[formatting.md](../../tools/MarkdownToNotebook/docs/formatting.md) documents the
+[formatting.md](https://github.com/WolframInstitute/MarkdownToNotebook/blob/main/docs/formatting.md) documents the
 directive. The `#|` cell directives this skill uses are `file`, `eval`, `boxes`,
 `style`, `tags`, `annotation`, `collapse`, `screenshot`, `tear`, `flag` and `init`;
-the converter source (`tools/MarkdownToNotebook/MarkdownToNotebook.wl`, the
+the converter source (`MarkdownToNotebook.wl` in its repository, the
 `Lookup[block["Options"], ...]` reads) is the authority on the set it accepts.
 
 The test for which tier: would a working user need this to use the symbol correctly?
@@ -492,36 +493,30 @@ gets at least one display cell whose output IS its unreduced return value (GUIDE
 
 ## Build
 
-Build the whole doc set with the repo build script. It loads `MarkdownToNotebook` from
-the `tools/MarkdownToNotebook` checkout (the deployed resource only where the checkout
-is missing), loads `WolframPhysics/` so the examples run against this build, and
-discovers every `docs/en/**/*.md`, so a new page needs no wiring:
+Build the whole doc set with the repo build script, PacletPage's
+`BuildPacletDocumentation` with this paclet's settings (`scripts/pacletpage.wl`). It
+loads `WolframPhysics/` so the examples run against this build, and discovers every
+`docs/en/**/*.md` whose frontmatter names a template, so a new page needs no wiring:
 
 ```
-wolframscript -file scripts/build_notebooks.wls            # evaluate every example
-wolframscript -file scripts/build_notebooks.wls structure   # input-only cells into docs/en/.generated, no evaluation
-./build_docs.sh [structure] [only=<regex>]                  # the wrapper: finds wolframscript, inits the submodule, runs the build
+./build_docs.sh                       # build what changed, every changed example evaluated
+./build_docs.sh only=MySymbol         # only the pages whose base name matches the regex
+./build_docs.sh --no-cache            # convert and evaluate every page again
 ```
 
-The build is incremental (a manifest, `.doc_manifest.wl` beside the notebooks, keyed
-on the markdown, the converter, the script and the build mode), converts tutorials
-with `"EvaluateSeparator" -> None` and everything else with the default, and fails
-loudly on a `Name`/basename mismatch. The paclet's Kernel is not part of the key: a
-page whose examples evaluate paclet code is not rebuilt when that code changes, so
-after a Kernel change delete the manifest or the page's notebook to force it. The
-built notebook is the page the paclet ships, and it is never committed: it is rebuilt
-from the markdown before every publish, and `scripts/docbuild.wls` fails the build on
-a notebook that is missing or older than its markdown.
+The build is incremental: PacletPage keeps each page's notebook and example results in
+a cache under `build/cache`, keyed on the markdown, the converter and the definitions
+of the paclet the page's examples reach, so a change to a Kernel definition evaluates
+again exactly the examples that reach it. Tutorials run in one evaluation context and
+every other page resets at headings and `---`; a section that reads a name only an
+earlier section gave a value fails the build. The built notebook is the page the
+paclet ships, and it is never committed: every release builds it again from the
+markdown, and PacletPage refuses an archive that lacks a page.
 
-To iterate on ONE page without a full rebuild, load the converter the way the build
-script does (`Get[FileNameJoin[{Directory[], "tools", "MarkdownToNotebook", "MarkdownToNotebook.wl"}]]`
-after the `PacletDirectoryLoad` and `Needs`, from a scratch `.wls` run from the
-repository root) and convert the single page to a scratch path, e.g.
-`MarkdownToNotebook["docs/en/ReferencePages/Symbols/MySymbol.md", "<scratch>/MySymbol.nb"]`.
-The build script is the single place that resolves where `MarkdownToNotebook` comes
-from: the submodule checkout, never a patched copy. Nothing else runs after it: the
-built notebook is the page the paclet ships, and no `DocumentationBuild` pass is
-involved until `scripts/docbuild.wls` prepares a deploy (AGENTS.md, "Toolchain the
+To iterate on one page, `./build_docs.sh only=<Name>` converts just that page and
+reuses the cache for its unchanged examples; open the notebook it writes under
+`WolframPhysics/Documentation/English/` to inspect it. The converter is the one the
+pinned PacletPage release carries, never a patched copy (AGENTS.md, "Toolchain the
 skills assume").
 
 ## Check

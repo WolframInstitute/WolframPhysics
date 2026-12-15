@@ -66,7 +66,7 @@
    ("Details & Options", a "### subsection", "Properties & Relations" spelled
    with an ampersand) never arms the snapshot and threads state throughout.
 
-   Tutorials are built with "EvaluateSeparator" -> None (see build_notebooks.wls),
+   Tutorials are built in one context (PacletPage evaluates a TechNote page whole),
    which disables boundaries entirely, so a tutorial legitimately threads state
    from its first cell to its last. This runner applies None to docs/en/Tutorials
    for the same reason.
@@ -419,7 +419,7 @@ runFile[file_] := Block[{
 				"Needs[\"" <> RunDocExamples`pacletContext <> "\"]"}}}]]];
 	RunDocExamples`src = Import[file, "Text"];
 	RunDocExamples`items = RunDocExamples`parseItems[RunDocExamples`src];
-	(* build_notebooks.wls converts docs/en/Tutorials with
+	(* PacletPage builds a tutorial (a TechNote page) with
 	   "EvaluateSeparator" -> None, so a tutorial threads state end to end *)
 	RunDocExamples`mode = If[MemberQ[FileNameSplit[file], "Tutorials"], None, Automatic];
 	RunDocExamples`ctx = "WPDoc`P" <> IntegerString[Hash[file], 36] <> "`";

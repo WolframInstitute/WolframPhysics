@@ -41,7 +41,7 @@ documentation rules.
 
 Documentation is authored as literate markdown and built into notebooks. The
 markdown is the source of truth; the notebooks are build artifacts, ignored by
-git, written by `./build_docs.sh` and rebuilt by every publish (see
+git, written by `./build_docs.sh` and rebuilt by every release (see
 [CONTRIBUTING.md](CONTRIBUTING.md), "Building the documentation"). Every agent
 uses exactly these names:
 
@@ -69,15 +69,17 @@ spaces; the root guide is `Name: WolframPhysics`, `Title: Wolfram Physics`);
 `` Context: WolframInstitute`WolframPhysics` ``;
 `Paclet: WolframInstitute/WolframPhysics`;
 `URI: WolframInstitute/WolframPhysics/{guide|ref|tutorial}/<Name>`. The build
-writes `<Name>.nb` and fails loudly when `Name` and the basename disagree. The
-page conventions of the converter itself are in
-`tools/MarkdownToNotebook/docs/doc-pages.md` and in `examples.md` beside it.
+writes `<Name>.nb`, named by the URI's tail, and the guide-graph gate
+(`tools/dev/doc_guide_graph_check.py`) fails when `Name` and the basename
+disagree. The page conventions of the converter itself are in `docs/doc-pages.md`
+and `docs/examples.md` of
+[MarkdownToNotebook](https://github.com/WolframInstitute/MarkdownToNotebook).
 
 The guides are a hierarchy, and the hierarchy lives in the pages, not in the
 directories: a
 `### [<Title>](paclet:WolframInstitute/WolframPhysics/guide/<Name>)` heading in
 a page's body is the parent-to-child edge, and it is what the documentation
-build and `scripts/build_site.wls` read to nest the sidebar. The root and an
+build and the site PacletPage publishes read to nest the sidebar. The root and an
 area hub carry those linked headings, each followed by three to six
 representative bullets; a leaf carries none, because on a leaf the same heading
 is not a cross-reference but a new edge that silently reparents an area (a
@@ -94,19 +96,20 @@ page needs them, with a description written for that page's angle.
 Cross-listing is allowed, not a duplication to fix.
 
 The scripts that drive this (all under `scripts/`, each with a header comment
-that states its usage, its knobs and its exit status):
+that states its usage, its knobs and its exit status). The build and the
+release are [PacletPage](https://github.com/WolframInstitute/PacletPage)'s
+`BuildPacletDocumentation` and `PublishPacletPage`; the scripts here only say
+how this paclet uses them:
 
 | Script | Does |
 | --- | --- |
-| `build_notebooks.wls` | `docs/en/**/*.md` and `docs/ResourceDefinition.md` to the built notebooks, evaluating examples against the paclet in `WolframPhysics/`; tutorials thread state (`"EvaluateSeparator" -> None`); incremental via a manifest; `structure` mode writes input-only cells to `docs/en/.generated/` (gitignored), never to the shipping tree. `./build_docs.sh` at the root wraps it. |
+| `pacletpage.wl` | what the two below share: PacletPage fetched at the tag `PACLETPAGE_REF` names (or the checkout `PACLETPAGE_DIR` names) into `build/tools`, the source `docs/en`, the definition `docs/ResourceDefinition.md`, the page cache `build/cache`, the publishing account (`wolframinstitute@wolframinstitute.org`, `WP_ACCOUNT` overrides it) and the site's options |
+| `build_docs.wls` | `docs/en/**/*.md` and `docs/ResourceDefinition.md` to the built notebooks, evaluating examples against the paclet in `WolframPhysics/`; tutorials thread state; unchanged pages come from the cache; `--no-cache`, `--prune`, `only=<regex>`; `WP_PARALLEL` gives parallel kernels. `./build_docs.sh` at the root wraps it. |
+| `release.wls` | the whole release in one kernel connected as the Wolfram Institute's account: the documentation built again, the paclet archive built into `WolframPhysics/build/` and checked to hold every page and to load alone, the paclet resource deployed, the documentation site published around it with its feedback form, and the site checked as an anonymous reader; `--dry-run` builds and checks without deploying, under any login; `--republish` replaces a release of the same version |
 | `lint_docs.wls` | the documentation lint over `docs/en`, `docs/notes`, `docs/research`, `.agent-skills`, `docs/ResourceDefinition.md` and the top-level `*.md` files |
 | `run_doc_examples.wls` | evaluates every page's examples under the built page's state-reset semantics (tutorials thread state), loading this paclet |
-| `docbuild.wls` | DocumentationBuild of the built notebooks into the publishable copy at `build/WolframPhysics` |
-| `publish.wls` | the public cloud deploy of that copy as a Paclet resource; `WP_PUBLISH_DRY_RUN=1` rehearses it |
-| `build_site.wls` | the single-page documentation browser, `local` (offline, served by `docs_local.sh`) or `site` (deployed) |
 | `run_tests.wls` | the `.wlt` test runner |
-| `build_paclet.wls`, `install_local.wls` | the installable `.paclet` archive of `WolframPhysics/` into `dist/`, and a local install of it; both pack the tree as it stands and refuse it when a documentation notebook is missing or older than its markdown, so run `./build_docs.sh` first |
-| `build_all.wls`, `prime_ci.sh`, `sync_ci_secrets.sh` | the CI pipeline: one command for build, publish and site (`WP_BUILD_ONLY=1` stops after docbuild); the Prime pod that runs it; the secrets it needs |
+| `sync_ci_secrets.sh` | validates the CI credentials (the mathpass, the entitlement, the cloud login) and pushes them to the repository's Actions secrets |
 
 ## Guide entries for functions that live elsewhere
 
@@ -180,17 +183,15 @@ running them needs:
 - `wolframscript` 15 with the repo checked out. Everything evaluates from a
   file (see the recipe below); the lint, the example runner, the notebook build
   and the tests are all `wolframscript -file scripts/<name>.wls`.
-- MarkdownToNotebook, from the `tools/MarkdownToNotebook` submodule, whose
-  pointer follows the commit deployed as the public resource function at
-  `https://www.wolframcloud.com/obj/nikm/DeployedResources/Function/MarkdownToNotebook`:
-  the two are the same code, so a build needs no cloud access and the deployed
-  resource is fetched only where the checkout is missing (`./build_docs.sh`
-  initialises the submodule). The converter is never patched here; a converter
-  bug is fixed upstream and the pointer bumped.
-- `DocumentationBuild`, which ships with the Wolfram Language: `scripts/docbuild.wls`
-  builds the `ref/`, `guide/` and `tutorial/` pages from the authoring notebooks
-  before a publish, and `scripts/build_site.wls local` renders them to HTML.
-  Both need a Front End; neither needs the cloud.
+- [PacletPage](https://github.com/WolframInstitute/PacletPage), which
+  `scripts/pacletpage.wl` fetches from GitHub at a pinned tag (`PACLETPAGE_REF`)
+  into `build/tools`, so a build uses that release whatever is installed on the
+  machine. It builds the notebooks, packs and checks the archive, deploys the
+  resource and publishes the site, with no front end. Each release of
+  PacletPage carries the MarkdownToNotebook converter it was tested with (its
+  `Assets/Converter.wxf`), and that pinned converter is the one the build uses,
+  so a build needs no cloud access. Neither PacletPage nor the converter is
+  patched here; a bug is fixed upstream and the tag bumped.
 - A way to evaluate and search Wolfram Language while authoring. The guide,
   ingest and implement skills discover and verify functions as they work, and
   the Wolfram MCP server provides this: `WolframLanguageEvaluator` (evaluate
@@ -199,12 +200,13 @@ running them needs:
   Function Repository). A cloud evaluator is a partial fallback, but it has no
   access to the repo on disk, so it cannot run the local tests or the local
   builds. Confirm every claim about a built-in by evaluation.
-- A Wolfram Cloud connection only for publishing (`scripts/publish.wls`,
-  `scripts/build_site.wls site`), and those scripts print the account and the
-  target before writing. Nothing else needs a cloud login: the notebook build
-  reaches the network only to install `Wolfram/Parser` and, when the submodule
-  checkout is missing, to fetch the deployed converter, and
-  `scripts/sync_ci_secrets.sh` logs in only to validate the CI credentials.
+- A Wolfram Cloud connection only for publishing (`scripts/release.wls`),
+  as the Wolfram Institute's account: PacletPage refuses to publish from a
+  kernel connected as any other, and the script prints the account before it
+  builds anything. Nothing else needs a cloud login: the notebook build reaches
+  the network only to fetch PacletPage and to install `Wolfram/Parser`, a dry
+  run of the release deploys nothing, and `scripts/sync_ci_secrets.sh` logs in
+  only to validate the CI credentials.
 
 ### How to evaluate Wolfram Language here
 
@@ -305,12 +307,11 @@ the commands:
 Before committing a documentation change, verify locally:
 `wolframscript -file scripts/lint_docs.wls`, then
 `wolframscript -file scripts/run_doc_examples.wls [page.md]`, then
-`./build_docs.sh structure` to see the page's cell layout without evaluating
-anything (it writes to `docs/en/.generated/`, never to the shipping tree), then
-the full `./build_docs.sh` to see the page the paclet will ship. Commit the
-markdown and the research note, and nothing else
-(`git add docs/en docs/research`): the notebooks the build just wrote are
-artifacts, ignored by git, and rebuilt by the next publish.
+`./build_docs.sh` (or `./build_docs.sh only=<regex>` for the pages you changed)
+to see the page the paclet will ship. Commit the markdown and the research
+note, and nothing else (`git add docs/en docs/research`): the notebooks the
+build just wrote are artifacts, ignored by git, and rebuilt by the next
+release.
 `tools/dev/doc_symbols_check.py` refuses a page for a symbol the paclet does not
 export and a dead `ref/` link; `tools/dev/doc_links_check.py` refuses a web link
 that does not serve a page (a Wolfram resource address that redirects to a

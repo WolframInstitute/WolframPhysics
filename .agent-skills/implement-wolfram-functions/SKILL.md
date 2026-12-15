@@ -213,16 +213,16 @@ rule; place new files by it:
   prefer your updated paclet over an installed or cached copy left at the old version;
   keep the tree free of stale duplicate copies of the paclet, since
   `PacletDirectoryLoad` discovers them all and `Needs` can still load an older one.
-- `scripts/docbuild.wls` fills the Kernel extension's `"Symbols"` list in the built
-  copy from the `PackageExported` lines under `Kernel/`, so an exported symbol gets its
-  click-to-copy `PacletSymbol` wrapping on the resource pages with no edit to the
-  tracked `PacletInfo.wl`.
-- A kernel change does not rebuild the documentation by itself. The notebook build's
-  incremental key leaves the Kernel out, so a page whose examples evaluate the code
-  you changed keeps its old outputs until you delete
-  `WolframPhysics/Documentation/English/.doc_manifest.wl` (or the page's notebook) and
-  run `./build_docs.sh`; `wolframscript -file scripts/run_doc_examples.wls` shows
-  which recorded hints the change broke.
+- The release fills the Kernel extension's `"Symbols"` list in the archive it builds
+  (PacletPage's `DeployPacletResource`, `"Symbols" -> Automatic`), when
+  `PacletInfo.wl` declares none, so an exported symbol gets its click-to-copy
+  `PacletSymbol` wrapping on the resource pages with no edit to the tracked
+  `PacletInfo.wl`.
+- A kernel change rebuilds the documentation it affects. The notebook build keys each
+  page's cached example results on the paclet definitions those examples reach, so
+  `./build_docs.sh` evaluates again exactly the examples that reach the code you
+  changed; `wolframscript -file scripts/run_doc_examples.wls` shows which recorded
+  hints the change broke.
 
 ## Feature-file skeleton
 

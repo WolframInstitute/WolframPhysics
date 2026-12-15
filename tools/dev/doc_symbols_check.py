@@ -3,10 +3,9 @@
 
 WHY THIS EXISTS. The Kernel sources under WolframPhysics/Kernel declare the paclet's public
 surface with PackageExported[...]. The documentation is authored as markdown under docs/en and
-built into notebooks under WolframPhysics/Documentation/English by scripts/build_notebooks.wls
+built into notebooks under WolframPhysics/Documentation/English by scripts/build_docs.wls
 (build artifacts, not in git). A source page is written once and outlives the symbol it
-documents: the build keeps converting it and the stale sweep keeps it, because a source still
-maps to it, so a reference page for a symbol the paclet no longer exports ships inside the
+documents: the build keeps converting it, because a source still maps to it, so a reference page for a symbol the paclet no longer exports ships inside the
 archive, describing a call a user cannot make. Ported from
 HypergraphRewritingEngine's tools/dev/doc_symbols_check.py; the export declaration it reads is
 this repository's.

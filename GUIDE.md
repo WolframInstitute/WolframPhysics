@@ -1514,9 +1514,9 @@ the split is for human organization, and a file's category folder has no
 effect on any symbol's context. (`PackageInitialize` only reaches into its
 own directory and into directories up to 3 levels deep for code files to
 process.) The documentation notebooks are build output of
-`scripts/build_notebooks.wls`: the markdown under `docs/en/` is the source of
+`scripts/build_docs.wls`: the markdown under `docs/en/` is the source of
 truth, a notebook is never edited by hand, and no notebook is in git. They are
-written by `./build_docs.sh` and rebuilt by every publish
+written by `./build_docs.sh` and rebuilt by every release
 ([CONTRIBUTING.md](CONTRIBUTING.md), "Building the documentation"), so the tree
 above shows the layout a build produces, not what a clone carries.
 
@@ -1529,7 +1529,7 @@ The manifest, abridged: the `"Description"`, `"Creator"`, `"License"`,
 PacletObject[<|
   "Name" -> "WolframInstitute/WolframPhysics",
   "PublisherID" -> "WolframInstitute",
-  "Version" -> "0.0.1",
+  "Version" -> "0.1.0",
   "WolframVersion" -> "15.0+",
   "PrimaryContext" -> "WolframInstitute`WolframPhysics`",
   "Extensions" -> {
@@ -1549,8 +1549,8 @@ PacletManager only turns `"Symbols"` into autoload triggers under the
 `Automatic` branch. So a bare `"Symbols"` list with default (manual) loading
 has no effect; either add `"Loading" -> Automatic` or just `Needs` the
 paclet. This paclet uses manual loading and the tracked file carries no
-`"Symbols"` list; `scripts/docbuild.wls` fills one into the publishable copy
-from the `PackageExported` lines, because the resource pages' click-to-copy
+`"Symbols"` list; the release fills one into the archive it builds (PacletPage's
+`DeployPacletResource`, `"Symbols" -> Automatic`), because the resource pages' click-to-copy
 wraps documented code in `PacletSymbol` for exactly the symbols declared
 there. Bump `"Version"` with every change a user can see. This is not just
 bookkeeping: the PacletManager keys on version, so a bump lets a fresh load
@@ -1622,8 +1622,8 @@ MultiwaySystemGraph[rules_, init_, n_Integer?NonNegative] := Enclose[...]
 
 Put `PackageExported`/`PackageScoped` declarations and usage messages near
 the top of the file, then the definitions. The `PackageExported` lines are
-also the export list as a document: `scripts/docbuild.wls` reads them to fill
-the publishable copy's `"Symbols"`, and `tools/dev/doc_symbols_check.py`
+also the export list as a document: the release reads the exports to fill the
+archive's `"Symbols"`, and `tools/dev/doc_symbols_check.py`
 reads them to decide which symbols may have a reference page. So a new public
 symbol needs its `PackageExported` line and its usage message, its reference
 page and its entry on the guide.
@@ -1710,11 +1710,10 @@ wolframscript -file scripts/run_tests.wls WolframPhysics/Tests/GeneralParameters
 ## Documentation
 
 Documentation is authored as literate markdown under `docs/en/`: a `.md` page
-with YAML frontmatter and `## ` sections, which `scripts/build_notebooks.wls`
-converts through MarkdownToNotebook from the `tools/MarkdownToNotebook`
-submodule (the same code as the resource function deployed at nikm's cloud,
-which is fetched only where the checkout is missing; nothing is hand-edited in
-the DocumentationTools palette) into the `.nb` the paclet ships under
+with YAML frontmatter and `## ` sections, which `scripts/build_docs.wls`
+(PacletPage's `BuildPacletDocumentation`) converts through the MarkdownToNotebook
+release PacletPage pins (nothing is hand-edited in the DocumentationTools
+palette) into the `.nb` the paclet ships under
 `WolframPhysics/Documentation/English/`. The converter chooses every cell style
 from the markdown structure and evaluates the `wl` cells against the paclet in
 `WolframPhysics/`. The three page types each have a skill under
@@ -1892,8 +1891,8 @@ rule that splits one edge into two doubles and more the number of states at
 every step. A cell runs in about a second (a few seconds at most for one
 deliberately larger picture) and a page in under half a minute. Only the
 example runner sets a per-cell limit, 600 seconds, after which it aborts that
-cell and reports it; `build_notebooks.wls` has none, so a runaway cell stalls
-the build rather than failing it. That means a rule with one or two left-hand
+cell and reports it; the documentation build gives a whole page 1800 seconds,
+so a runaway cell stalls the build for half an hour before failing it. That means a rule with one or two left-hand
 edges, one to three initial edges and 2 to 5 steps; a count property beyond
 that; a structure or shape variant of a graph when the point is shape; and
 `ImageSize` on every graph so a cell is at least as wide as it is tall, since
@@ -1991,11 +1990,10 @@ behind it and the probe evidence are in
 ### Math
 
 Math in doc prose is `$...$`, parsed by `LaTeXMathParse` of the
-`Wolfram/Parser` paclet; `scripts/build_notebooks.wls` installs it from the
-Paclet Repository before converting and prints which version it found, because
-without it the converter silently falls back to `ImportString[..., "TeX"]` and
-the math renders wrong (a build machine cut off from the paclet server
-degrades this way; the CI pod smoke test checks the install). This paclet's
+`Wolfram/Parser` paclet; PacletPage's build installs the version it pins before
+converting and, by default, stops when it cannot, because without it the
+converter silently falls back to `ImportString[..., "TeX"]` and the math
+renders wrong. This paclet's
 pages need little math (a dimension estimate, a growth rate, a
 causal-invariance condition), and two rules cover what they need.
 
@@ -2093,10 +2091,12 @@ the deployed converter) and look at the built result.
   entry for a function that lives elsewhere is a markdown link with its
   provenance tag, never a bare chip.
 - The pages that ship were built from the markdown as it stands. Nothing in the
-  tree can say otherwise, because no notebook is in git; `scripts/docbuild.wls`
-  fails a publish whose notebooks are missing or older than their markdown.
+  tree can say otherwise, because no notebook is in git; every release builds
+  the notebooks again from the markdown, and PacletPage refuses an archive that
+  lacks a page.
 - Every entry on the guide still resolves: the Function Repository, paclet,
   site and Community links a survey page carries go stale as those resources
-  move, and nothing here checks them.
+  move; `tools/dev/doc_links_check.py` fetches every one and fails on a link
+  that does not serve a page.
 - The usage messages in the kernel files and the Usage sections of the
   reference pages describe the same argument forms.

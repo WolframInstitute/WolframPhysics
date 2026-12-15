@@ -2,10 +2,10 @@
 
 Ported from PureMath's `docs/notes/`; the rendering rules hold here, the
 converter being the same. In this repository the converter is the
-MarkdownToNotebook checkout in `tools/MarkdownToNotebook`, loaded with `Get` by
-`scripts/build_notebooks.wls` (the deployed resource function is used only when
-the checkout is missing, and no cloud login is needed either way), and the probe
-snippet below is written that way.
+MarkdownToNotebook release that PacletPage pins, which `scripts/build_docs.wls`
+builds with (no cloud login is needed), and the probe snippet below loads a
+checkout of [MarkdownToNotebook](https://github.com/WolframInstitute/MarkdownToNotebook)
+by path.
 
 Status: findings, 2026-07-17. Author: BJ (with Claude Code).
 Scope: argument names in `## Usage` `<code>` signatures and variable names in
@@ -84,7 +84,7 @@ structure of each `Usage`/`Notes` cell (same method as
 [doc-math-rendering.md](doc-math-rendering.md)):
 
 ```wl
-Get["tools/MarkdownToNotebook/MarkdownToNotebook.wl"];
+Get["/path/to/MarkdownToNotebook/MarkdownToNotebook.wl"];
 MarkdownToNotebook["Probe.md", "Probe.nb"];
 Cases[Import["Probe.nb", "Notebook"], Cell[BoxData[b_], "InlineFormula", ___] :> b, Infinity]
 ```

@@ -2,10 +2,10 @@
 
 Ported from PureMath's `docs/notes/`; the rendering rules hold here, the
 converter being the same. In this repository the converter is the
-MarkdownToNotebook checkout in `tools/MarkdownToNotebook`, loaded with `Get` by
-`scripts/build_notebooks.wls` (the deployed resource function is used only when
-the checkout is missing, and no cloud login is needed either way), and the probe
-snippet below is written that way.
+MarkdownToNotebook release that PacletPage pins, which `scripts/build_docs.wls`
+builds with (no cloud login is needed), and the probe snippet below loads a
+checkout of [MarkdownToNotebook](https://github.com/WolframInstitute/MarkdownToNotebook)
+by path.
 
 Status: findings 2026-07-16 (JSS with Claude Code); superseded 2026-08-11 -
 the failures below were re-probed and traced to a missing dependency, not to
@@ -62,9 +62,9 @@ With `Wolfram/Parser` (0.2.3 verified) installed:
 
 Operational rule: any machine that builds docs must have `Wolfram/Parser`
 installed - the converter's fallback is silent, so a missing paclet shows up
-only as quietly degraded math. `scripts/build_notebooks.wls` installs it from
-the Paclet Repository when it can and says what happened; verify the CI pod on
-its next docs build. (A `PacletInstall["Wolfram/Parser"]` from the public
+only as quietly degraded math. PacletPage's build installs the
+`Wolfram/Parser` it pins and, by default (`"ParserFallback" -> False`), stops
+rather than build a page without it. (A `PacletInstall["Wolfram/Parser"]` from the public
 repository offered 1.0.0 but failed to install on the PureMath build machine on
 2026-08-11 - unresolved whether that listing is the same paclet; the local 0.2.3
 is known good.)
@@ -153,7 +153,7 @@ for.
 Reproduced by writing a `Symbol`-template probe page and building it:
 
 ```wl
-Get["tools/MarkdownToNotebook/MarkdownToNotebook.wl"];
+Get["/path/to/MarkdownToNotebook/MarkdownToNotebook.wl"];
 MarkdownToNotebook["Probe.md", "Probe.nb"];
 Cases[Import["Probe.nb", "Notebook"], Cell[c_, ___] :> c, Infinity]
 ```
