@@ -1529,7 +1529,7 @@ The manifest, abridged: the `"Description"`, `"Creator"`, `"License"`,
 PacletObject[<|
   "Name" -> "WolframInstitute/WolframPhysics",
   "PublisherID" -> "WolframInstitute",
-  "Version" -> "0.1.0",
+  "Version" -> "0.2.0",
   "WolframVersion" -> "15.0+",
   "PrimaryContext" -> "WolframInstitute`WolframPhysics`",
   "Extensions" -> {
