@@ -1,0 +1,134 @@
+# Formalization of the Wolfram Physics Project
+
+Status, 2026-12-15: the program is starting. Milestone 1 of
+[CausalInvariance.md](CausalInvariance.md) is proved in `formal/` and the first import into
+TypeTheory is being trialled; nothing below the Lean layer exists yet.
+
+## Goal
+
+The paclet holds the Wolfram Physics Project's notions as formal definitions, its published
+claims as formal statements, each proved, refuted, or left as a hole that cites its source,
+and Wolfram Language functions that compute exactly what the definitions say. A reader can ask
+what a claim says, under which reading it holds, which theorem settles it and which small
+system witnesses it, and compute that system's properties directly.
+
+The notions come from the papers, the Technical Introduction, the glossary and the bulletins,
+never from an implementation. MultiwaySystem, CausalInvariantQ and the other functions the
+guides index are described by what they compute and are not the specification of anything
+here.
+
+## Five layers
+
+1. Lean library, `formal/`, on Mathlib v4.36.0: the definitions and the proofs. Built on
+   wl-build12 slot 0.
+2. TypeTheory environment: the library imported at build time with LeanLink's
+   LeanToTypeTheory, checked once, and saved as `WolframPhysics/FormalProofs/WolframPhysicsProofs.tte`.
+   `WolframPhysicsEnvironment[]` reads it. At load the paclet checks the file's SHA-256 and
+   TypeTheory's soundness epoch (1), never TypeTheory's kernel hash, and returns a `Failure`
+   when TypeTheory is absent.
+3. Wolfram Language functions, `WolframPhysics/Kernel/<Category>/<Topic>.wl`: the computable
+   counterparts of the definitions. Each function's usage and reference page name the Lean
+   definition it computes, and its tests check it against the theorems (the systems the
+   theorems settle must come out as the theorems say).
+4. Entity stores, registered at load: the curated catalog as data a reader queries with the
+   built-in entity functions.
+5. Documentation: a guide area, tutorials and a reference page for every exported symbol.
+
+## Wolfram Language interface
+
+A string rewriting system is a list of string rules, `{"AA" -> "A"}`, and a state is a string.
+An event is `{rule, position}`: the index of the rule in the list and the position where its
+left-hand side starts, both counted from 1. A run is a list of events applied in turn. These
+are the Lean definitions of `formal/WolframPhysicsProofs/StringRewriting.lean` with indices
+from 1 instead of 0.
+
+| Symbol | Computes | Lean |
+| --- | --- | --- |
+| `StringRewritingEvents[rules, s]` | the events that apply to `s`, by rule then position | `enabled` |
+| `StringRewritingSuccessors[rules, s]` | the distinct strings one event makes of `s` | `successors`, `Step` |
+| `StringRewritingRun[rules, s, events]` | the states of the run and, for each event, the events whose output it consumed (0 for the initial string); a `Failure` naming the first event that does not apply | `runFrom`, `applyTagged` |
+| `StringRewritingCausalGraph[rules, s, events]` | the direct dependency graph on the events `1..n`; `"InitialEvent" -> True` adds an event 0 that produced the initial string | `causalGraph` |
+| `StringRewritingCompleteRuns[rules, s]` | every complete run from `s` | `IsCompleteRun` |
+| `StringRewritingStateGraph[rules, s]`, `[rules, s, n]` | the states reachable from `s` (within `n` steps) with an edge for each event, labeled by it | `Step` |
+| `StringRewritingNormalForms[rules, s]` | the normal forms reachable from `s` | `NormalForm` |
+| `TerminatingQ[rules, s]`, `TerminatingQ[g, v]` | no infinite run from `s` | `TerminatingFrom` |
+| `LocallyConfluentQ[rules, s]`, `[g, v]`, `[g]` | every branch pair of a state reachable from `s` joins | `LocallyConfluentFrom`, `LocallyConfluent` |
+| `ConfluentQ[rules, s]`, `[g, v]`, `[g]` | any two states reachable from a reachable state join | `ConfluentFrom`, `Confluent` |
+| `GraphCausalInvariantQ[rules, s]` | every complete run from `s` has an isomorphic causal graph | `GraphCausalInvariant` |
+| `BranchPairCausalInvariantQ[rules, s]` | local confluence on the states reachable from `s` | `BranchPairCausalInvariant` |
+| `TotalBranchPairCausalInvariantQ[rules]` | local confluence on every string, decided through the critical pairs | `TotalBranchPairCausalInvariant`, the critical pair lemma |
+| `StringRewritingCriticalPairs[rules]` | the overlaps of left-hand sides with their two reducts | critical pairs |
+| `StringRewritingUnresolvedBranchPairs[rules, s]` | the branch pairs that never join, the witnesses of a `False` | |
+
+The transitive closure of a causal graph, the causal order, is the built-in
+`TransitiveClosureGraph`, and two causal graphs are compared with `IsomorphicGraphQ`; the
+documentation teaches those rather than wrapping them.
+
+The predicates follow GUIDE.md, "A predicate answers True or False": each decides exactly, on
+the reachable states, and stays unevaluated with a message when it cannot. A string system is
+finitely branching, so by Konig's lemma it terminates from `s` exactly when the states
+reachable from `s` are finite and hold no cycle. The predicates explore up to a state limit
+(an option); past it they stay unevaluated, because confluence and termination are undecidable
+in general. `GraphCausalInvariantQ` requires termination, since the definition compares complete
+runs only and says nothing about infinite ones: on a system that does not terminate it stays
+unevaluated and says so.
+
+The graph forms take any finite `Graph` as a rewriting relation, its edges the steps, so the
+abstract notions apply to any multiway graph, not only to strings.
+
+Hypergraph rewriting follows the same pattern once the Lean definitions exist.
+
+## Formal layer and entity stores
+
+- `WolframPhysicsEnvironment[]`: the TypeTheory environment of the shipped `.tte`.
+- Entity types, registered at load:
+  - `"WolframPhysicsClaim"`: a published claim. Its statement is quoted exactly, with its source, page or section and URL, its topic and the concepts it uses. Each reading has a verdict (proved, refuted, hole or open), the Lean theorems and TypeTheory constants that settle it, and its witness systems.
+  - `"WolframPhysicsConcept"`: a notion. It has its definitions in the sources, quoted, the Lean definition, the Mathlib notions it is built on, and the function that computes it.
+  - `"WolframPhysicsSystem"`: a witness system. It has its rules, its initial condition, its proved properties with their theorems, and the claims it decides.
+  - `"WolframPhysicsSource"`: a paper, book, page or bulletin, with its authors, year, venue, arXiv identifier and URL.
+- The data lives in Wolfram Language files the kernel reads at load. A test checks that every
+  Lean name the data cites exists in the environment and that every witness system's computed
+  properties agree with its proved ones.
+
+The catalog is curated in `docs/research/wpp-formal-claims.md` first: every formalizable claim
+of the sources, quoted with its location, with its candidate readings and an assessment. The
+entity store is built from it.
+
+## Lean roadmap
+
+In order, each module reviewed by the Physics and TypeTheory sessions before it ships:
+
+1. `CriticalPairs.lean`: the critical pair lemma for string rewriting (Technical
+   Introduction 6.4) and a computable check of every critical pair, so that total causal
+   invariance of a finite system is decided by `decide`.
+2. `Hypergraphs.lean`, `HypergraphRewriting.lean`: hypergraphs as multisets of hyperedges,
+   rules with pattern variables and fresh vertices, matches, events, runs and causal graphs,
+   states up to isomorphism; string systems embedded as path hypergraphs, so the refutations
+   carry over to Wolfram models.
+3. `Multiway.lean`: the multiway graph, the multiway evolution graph and branchial graphs as
+   the Technical Introduction defines them.
+4. The claims the catalog finds next: the ZX unsoundness (Gorard, ZX I eq. 103), causal set
+   dimension estimators (Myrheim-Meyer, Benincasa-Dowker), graph growth dimension, branchial
+   geometry with a Fubini-Study hole, Lorentz covariance with a hole. MathematicalPhysics'
+   Relativity, QuantumInformation and ExperimentalPhysics are reused where they fit.
+
+## Documentation
+
+- A guide area, `docs/en/Guides/FormalFoundations/`. Its hub carries leaves for rewriting
+  and confluence, causal invariance, causal sets and the claims catalog. The root guide
+  gets its heading, and the multiway system and causal graph guides cross-list the new
+  functions as this paclet's own chips.
+- Tutorials:
+  - "Causal Invariance and Confluence": the two readings, the separating systems and the
+    theorems, computed live;
+  - "Formal Claims of the Wolfram Physics Project": the entity store and the environment;
+  - "Critical Pairs", once the lemma is proved.
+- A reference page for every exported symbol, its examples the ones the tests check.
+- The first release with code is 0.2.0.
+
+## Working rules
+
+- No Wolfram kernel, test, documentation build or prover runs on the Mac. Wolfram Language
+  tests and documentation builds run on wl-build34 slot 0 in the W15 container, and Lean on
+  wl-build12 slot 0.
+- Each finished piece is committed as it lands, and pushed only on request.
