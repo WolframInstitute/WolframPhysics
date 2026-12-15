@@ -33,3 +33,15 @@ are allowed. Run with `lake env lean CheckAxioms.lean`. -/
 #print axioms WolframPhysics.StringSystem.reflTransGen_causalGraph_antisymm
 #print axioms WolframPhysics.StringSystem.causalOrder
 #print axioms WolframPhysics.StringSystem.causalOrder_le_iff_reflTransGen_covBy
+#print axioms WolframPhysics.StringSystem.mem_criticalPairs
+#print axioms WolframPhysics.StringSystem.reflTransGen_context
+#print axioms WolframPhysics.StringSystem.join_context
+#print axioms WolframPhysics.StringSystem.disjoint_steps_join
+#print axioms WolframPhysics.StringSystem.totalBranchPairCausalInvariant_iff_criticalPairsJoinable
+#print axioms WolframPhysics.StringSystem.totalBranchPairCausalInvariant_of_check
+#print axioms WolframPhysics.totalBranchPair_iff_criticalPairs_join
+#print axioms WolframPhysics.systemB'_criticalPairs
+#print axioms WolframPhysics.systemB'_totalBranchPairCausalInvariant_of_criticalPairs
+#print axioms WolframPhysics.systemFour_criticalPairs
+#print axioms WolframPhysics.systemFour_totalBranchPairCausalInvariant
+#print axioms WolframPhysics.not_totalBranchPair_imp_confluent

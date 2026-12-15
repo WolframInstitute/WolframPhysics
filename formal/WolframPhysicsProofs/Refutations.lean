@@ -1,4 +1,4 @@
-import WolframPhysicsProofs.StringRewriting
+import WolframPhysicsProofs.CriticalPairs
 
 /-!
 # The claims about causal invariance and confluence, proved or refuted
@@ -11,7 +11,7 @@ systems decide it, every fact about them proved by `decide`:
 * System A': the single rule `AA → B`, from `AAA`.
 * System B': the single rule `AA → A`, from `AAAA`, and from every string.
 * System Four: rules `B → A`, `B → C`, `C → B` and `C → X`, from `B`: local confluence without
-  termination, as strings.
+  termination, as strings, and from every string.
 
 A and B are the smallest witnesses; A' and B' answer the objection that A and B rely on two rules
 or on a redundant composite rule, and the general refutations are stated through them.
@@ -23,6 +23,10 @@ order against a V. This refutes the Technical Introduction 6.5 under the branch-
 `causalOrder_depends_on_updatingOrder_of_total` strengthens it: B' terminates, is confluent and
 resolves every branch pair from every string, so the claim fails even under total causal
 invariance.
+
+The Technical Introduction 6.4 row, "total causal invariance can be tested on a finite set of core
+branch pairs", is true for string systems: `totalBranchPair_iff_criticalPairs_join`, the critical pair
+lemma of `CriticalPairs.lean`. The total causal invariance of B' and of System Four is decided by it.
 -/
 
 namespace WolframPhysics
@@ -233,6 +237,17 @@ theorem systemB'_totalBranchPairCausalInvariant : systemB'.TotalBranchPairCausal
   · obtain ⟨d, h1, h2⟩ := systemB'_join_of_overlap u₂ v₂ v₁ c h
     exact ⟨d, h2, h1⟩
 
+/-- The critical pairs of B': its rule overlaps itself once, `AA` in `AAA`, and both sides give
+`AA`. -/
+theorem systemB'_criticalPairs :
+    systemB'.criticalPairs = [([.A, .A], [.A, .A])] := by decide +kernel
+
+/-- B' resolves every branch pair from every string, a second time, by the critical pair lemma: its
+only critical pair has two equal sides, so it joins with no step. -/
+theorem systemB'_totalBranchPairCausalInvariant_of_criticalPairs :
+    systemB'.TotalBranchPairCausalInvariant :=
+  systemB'.totalBranchPairCausalInvariant_of_check 0 (by decide +kernel)
+
 /-- B' is confluent from every string, by Newman's lemma. -/
 theorem systemB'_confluent : Confluent systemB'.Step :=
   newman systemB'_terminating systemB'_totalBranchPairCausalInvariant
@@ -276,6 +291,18 @@ through `B → C → X`. -/
 theorem systemFour_branchPairCausalInvariant : systemFour.BranchPairCausalInvariant [.B] :=
   systemFour.locallyConfluentFrom_of_check (L := [[.B], [.A], [.C], [.X]]) 2
     (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+/-- The critical pairs of System Four. Every rule turns one letter into one letter, so no two
+left-hand sides overlap, and the critical pairs come only from two rules with the same left-hand
+side: `B → A` and `B → C`, `C → B` and `C → X`. -/
+theorem systemFour_criticalPairs :
+    systemFour.criticalPairs = [([.A], [.C]), ([.C], [.A]), ([.B], [.X]), ([.X], [.B])] := by
+  decide +kernel
+
+/-- System Four resolves every branch pair from every string, by the critical pair lemma: `(A, C)`
+joins at `A` through `C → B → A`, `(B, X)` at `X` through `B → C → X`, each within two steps. -/
+theorem systemFour_totalBranchPairCausalInvariant : systemFour.TotalBranchPairCausalInvariant :=
+  systemFour.totalBranchPairCausalInvariant_of_check 2 (by decide +kernel)
 
 /-- `A` and `X` are distinct normal forms reachable from `B`. -/
 theorem systemFour_not_confluentFrom : ¬ ConfluentFrom systemFour.Step [.B] := by
@@ -326,11 +353,36 @@ theorem not_branchPair_imp_confluent :
       ConfluentFrom S.Step s :=
   fun h => systemFour_not_confluentFrom (h _ _ systemFour_branchPairCausalInvariant)
 
+/-- The same claims under total causal invariance, without termination: still false. System Four
+resolves every branch pair from every string, and is not confluent from `B`. -/
+theorem not_totalBranchPair_imp_confluent :
+    ¬ ∀ (S : StringSystem Letter), S.TotalBranchPairCausalInvariant → Confluent S.Step :=
+  fun h => systemFour_not_confluentFrom
+    ((h _ systemFour_totalBranchPairCausalInvariant).confluentFrom _)
+
 /-- The same claims under the branch-pair reading, with termination: true, by Newman's lemma. -/
 theorem confluentFrom_of_branchPairCausalInvariant {σ : Type*} [DecidableEq σ]
     {S : StringSystem σ} {s : List σ} (ht : TerminatingFrom S.Step s)
     (h : S.BranchPairCausalInvariant s) : ConfluentFrom S.Step s :=
   newman_from ht h
+
+/-- Technical Introduction 6.4: "total causal invariance can be tested on a finite set of core branch
+pairs". True for string systems, as the critical pair lemma: `criticalPairs` lists finitely many
+critical pairs, the overlaps and inclusions of the left-hand sides, and a string system resolves every
+branch pair from every string exactly when each of them joins. System B' and System Four are decided
+this way (`systemB'_totalBranchPairCausalInvariant_of_criticalPairs`,
+`systemFour_totalBranchPairCausalInvariant`). -/
+theorem totalBranchPair_iff_criticalPairs_join {σ : Type*} [DecidableEq σ] (S : StringSystem σ) :
+    S.TotalBranchPairCausalInvariant ↔
+      ∀ p ∈ S.criticalPairs, Join (ReflTransGen S.Step) p.1 p.2 := by
+  constructor
+  · intro h p hp
+    exact S.criticalPairsJoinable_of_totalBranchPairCausalInvariant h (S.mem_criticalPairs.mp hp)
+  · intro h
+    apply S.totalBranchPairCausalInvariant_of_criticalPairsJoinable
+    unfold CriticalPairsJoinable
+    intro b c hbc
+    exact h (b, c) (S.mem_criticalPairs.mpr hbc)
 
 /-- Gorard (arXiv 2011.12174, p. 22): "confluence is not sufficient for causal invariance". True
 under the graph reading, even for a terminating system with one rule (system B'; system B with

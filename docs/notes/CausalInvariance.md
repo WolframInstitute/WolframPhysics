@@ -3,9 +3,10 @@
 Status, 2026-12-15: the string part of the first milestone is in `formal/` and builds on
 Mathlib v4.36.0 with no `sorry` and no axioms beyond `propext`, `Classical.choice` and
 `Quot.sound`: the rewriting notions and Newman's lemma, string runs and causal graphs, both
-definitions, systems A, B, A', B' (from every string) and Four, the causal order of a run as a
-partial order, the causal set statement, and every row of the table except the critical pair
-lemma. Not yet done: the TypeTheory import and the critical pair lemma. The note is to be
+definitions, systems A, B, A', B' and Four (B' and Four from every string), the critical pair
+lemma for string rewriting with a computable check of the critical pairs, the causal order of a
+run as a partial order, the causal set statement, and every row of the table. Not yet done: the
+TypeTheory import. The note is to be
 reviewed by the TypeTheory session and by whoever owns the physics claims.
 
 ## Why
@@ -130,7 +131,7 @@ C -> X, from B) resolves every branch pair and reaches the two normal forms A an
 | In a terminating system, causal invariance makes the answer the same whatever path is taken | glossary, Causal Invariance | false, system A | true, Newman |
 | When causal invariance exists, every branch must eventually merge | glossary, Causal Invariance | false, system A | true of branch pairs by definition; of arbitrary branches only with termination |
 | Causal invariant rules produce the same causal graph whatever the updating order | Technical Introduction 6.5 | the definition | false, systems B and B', and B' even under total causal invariance |
-| Total causal invariance can be tested on a finite set of core branch pairs | Technical Introduction 6.4 | not addressed | true for finite string systems: the critical pair lemma |
+| Total causal invariance can be tested on a finite set of core branch pairs | Technical Introduction 6.4 | not addressed | proved for finite string systems: the critical pair lemma; B' and System Four are decided by it |
 | The transitive reduction of a causal network is exactly a causal set | Gorard 2011.12174 pp. 8 and 10 | false: the reduction of a 3-chain is not transitive; the causal set is its closure | not about causal invariance |
 
 On the last row: a causal graph as the sources define it is neither transitively closed nor
@@ -160,7 +161,7 @@ constant and depends on neither Lean nor Mathlib.
 - `formal/`: a Lean project pinned to Mathlib v4.36.0 (the version of TypeTheory's hosted
   statement archive and of LeanLink's verification runs). It holds the rewriting notions Mathlib
   lacks (confluent, locallyConfluent, joinableWithin, restriction to reachable states, Newman's
-  lemma, later the critical pair lemma for strings), token-event systems, string rewriting,
+  lemma, the critical pair lemma for strings), token-event systems, string rewriting,
   causal graphs, the two causal invariance definitions, systems A and B decided by `decide`, the
   theorems and refutations of the table, and the causal set statement.
 - At build, LeanLink's LeanToTypeTheory imports the cone those statements need, with every

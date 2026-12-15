@@ -80,6 +80,8 @@ elab "#check_decide_structural" : command => do
     ``WolframPhysics.StringSystem.completeRunB, ``WolframPhysics.StringSystem.causalEdge,
     ``WolframPhysics.StringSystem.enabled, ``WolframPhysics.StringSystem.runsUpTo,
     ``WolframPhysics.StringSystem.terminatesWithin, ``WolframPhysics.StringSystem.reachWithin,
+    ``WolframPhysics.StringSystem.splits, ``WolframPhysics.StringSystem.overlapPairs,
+    ``WolframPhysics.StringSystem.inclusionPairs, ``WolframPhysics.StringSystem.criticalPairs,
     ``WolframPhysics.systemA, ``WolframPhysics.systemB, ``WolframPhysics.systemA',
     ``WolframPhysics.systemB', ``WolframPhysics.systemFour, ``WolframPhysics.aaaa,
     ``WolframPhysics.leftToRight, ``WolframPhysics.pairsFirst]
