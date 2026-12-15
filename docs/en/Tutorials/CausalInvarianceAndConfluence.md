@@ -1,0 +1,450 @@
+---
+Template: TechNote
+Name: CausalInvarianceAndConfluence
+Title: Causal Invariance and Confluence
+Context: WolframInstitute`WolframPhysics`
+Paclet: WolframInstitute/WolframPhysics
+URI: WolframInstitute/WolframPhysics/tutorial/CausalInvarianceAndConfluence
+Keywords: [causal invariance, total causal invariance, confluence, local confluence, termination, Newman's lemma, branch pair, critical pair, critical pair lemma, causal graph, causal order, updating order, string rewriting, formalization]
+RelatedGuides: [FormalFoundations, CausalInvariance, RewritingAndConfluence, CausalGraphs]
+---
+
+The Wolfram Physics Project uses "causal invariance" for two properties that are not equivalent: every updating order of a rewriting system gives an isomorphic causal graph, or every branch pair resolves. Termination, local confluence and confluence, the standard notions of rewriting theory, are what both readings are measured against. Five small string rewriting systems settle how these properties relate: System A is graph causal invariant and not confluent, System B is confluent and not graph causal invariant, System B' gives two non-isomorphic causal graphs although every branch pair of every string resolves, and System Four is locally confluent and not confluent. Each fact below is computed from the definitions and is a theorem of a Lean formalization of them, named beside the cell.
+
+## Two Readings of Causal Invariance
+
+The graph reading compares causal graphs. The wolframphysics.org glossary defines causal invariance as "a property of multiway graphs whereby all possible paths yield the isomorphic causal graphs"; Gorard's Definition 9 in [arXiv 2004.14810](https://arxiv.org/abs/2004.14810) asks that the causal graphs of every path "are all, eventually, isomorphic as directed, acyclic graphs"; and Piskunov's bulletin [Confluence and Causal Invariance](https://bulletins.wolframphysics.org/2020/11/confluence-and-causal-invariance/) states it for evolutions that terminate: "the causal graphs for singleway evolutions with any possible event ordering functions are isomorphic". <code>[GraphCausalInvariantQ]()</code> decides this reading, the definition `GraphCausalInvariant` of the formalization: every complete run from a start has an isomorphic causal graph.
+
+The branch-pair reading compares states. Section 5.5 of the [Technical Introduction](https://www.wolframphysics.org/technical-introduction/) says "the question of whether a system is causal invariant is then equivalent to the question of whether all branch pairs that can be generated will eventually resolve, in the sense that there is a common successor for both members of the pair", and the glossary defines a branch pair as "a pair of edges from a single node in the multiway graph". A branch pair is a divergence of one step, so this reading is local confluence on the states reachable from the start. <code>[BranchPairCausalInvariantQ]()</code> decides it, the definition `BranchPairCausalInvariant`.
+
+Section 5.2 defines total causal invariance as causal invariance "for all possible initial conditions", and describes it as "essentially the confluence property discussed in the theory of term-rewriting systems". Read with branch pairs, it is local confluence of the whole rewriting relation, which <code>[TotalBranchPairCausalInvariantQ]()</code> decides, the definition `TotalBranchPairCausalInvariant`. Section 6.3 says that "as implied by causal invariance, every pair of paths that diverge must reconverge", which read literally is confluence, stronger than local confluence.
+
+In both readings the causal graph is the one section 5.7 defines: its vertices are the events of one run, with an edge from one event to another when "all or part of its input comes from the output of the other event".
+
+## Strings, Events and States
+
+A string rewriting system is a list of rules between strings. An event applies one rule at one position, both counted from 1. System B has three rules:
+
+```wl
+systemB = {"A" -> "X", "B" -> "Y", "AB" -> "XY"}
+```
+
+<!-- => {"A" -> "X", "B" -> "Y", "AB" -> "XY"} -->
+
+Three events apply to `"AB"`, the third rule replacing the whole string:
+
+```wl
+StringRewritingEvents[systemB, "AB"]
+```
+
+<!-- => {{1, 1}, {2, 2}, {3, 1}} -->
+
+The state graph has the strings reachable from the start as vertices and an edge for each event:
+
+```wl
+StringRewritingStateGraph[systemB, "AB", ImageSize -> 200]
+```
+
+The rewriting notions are about every chain of steps through this graph. The rules terminate from a string when no infinite chain starts there (`TerminatingFrom`); they are locally confluent from it when any two one-step reducts of a reachable state have a common reduct (`LocallyConfluentFrom`), and confluent when any two reducts do (`ConfluentFrom`). The definition `BranchPairCausalInvariant` is `LocallyConfluentFrom`, so <code>[BranchPairCausalInvariantQ]()</code> and <code>[LocallyConfluentQ]()</code> give the same answers. System B terminates from `"AB"`:
+
+```wl
+TerminatingQ[systemB, "AB"]
+```
+
+<!-- => True -->
+
+## System A: Graph Causal Invariant, Not Confluent
+
+System A rewrites `"A"` in two ways:
+
+```wl
+systemA = {"A" -> "B", "A" -> "C"}
+```
+
+<!-- => {"A" -> "B", "A" -> "C"} -->
+
+Its state graph is one branch pair whose ends are normal forms:
+
+```wl
+StringRewritingStateGraph[systemA, "A", ImageSize -> 120]
+```
+
+Each complete run is a single event:
+
+```wl
+StringRewritingCompleteRuns[systemA, "A"]
+```
+
+<!-- => {{{1, 1}}, {{2, 1}}} -->
+
+So each causal graph is a single vertex, and all of them are isomorphic (`systemA_graphCausalInvariant`):
+
+```wl
+GraphCausalInvariantQ[systemA, "A"]
+```
+
+<!-- => True -->
+
+The branch pair never resolves, since `"B"` and `"C"` have no common reduct (`systemA_not_branchPairCausalInvariant`):
+
+```wl
+StringRewritingUnresolvedBranchPairs[systemA, "A"]
+```
+
+<!-- => {<|"State" -> "A", "Reducts" -> {"B", "C"}|>} -->
+
+Two distinct normal forms are reachable, so System A is not confluent (`systemA_not_confluentFrom`):
+
+```wl
+ConfluentQ[systemA, "A"]
+```
+
+<!-- => False -->
+
+The same happens with one rule and no redundancy. System A' has the single rule `"AA" -> "B"`:
+
+```wl
+systemAPrime = {"AA" -> "B"}
+```
+
+<!-- => {"AA" -> "B"} -->
+
+From `"AAA"` it has two complete runs of one event each, and is graph causal invariant (`systemA'_graphCausalInvariant`):
+
+```wl
+GraphCausalInvariantQ[systemAPrime, "AAA"]
+```
+
+<!-- => True -->
+
+Yet it reaches two normal forms (`systemA'_not_confluentFrom`):
+
+```wl
+StringRewritingNormalForms[systemAPrime, "AAA"]
+```
+
+<!-- => {"BA", "AB"} -->
+
+Graph causal invariance therefore does not give a unique normal form, even for a terminating system (`not_graphCausalInvariant_unique_normalForm`). The glossary's statement that in a terminating system causal invariance makes the answer the same whatever path is taken holds under the branch-pair reading only.
+
+## System B: Confluent, Not Graph Causal Invariant
+
+Every branch pair of System B resolves at `"XY"`, and with termination it is confluent (`systemB_branchPairCausalInvariant`, `systemB_confluentFrom`):
+
+```wl
+ConfluentQ[systemB, "AB"]
+```
+
+<!-- => True -->
+
+Its complete runs are the two through `"XB"` and `"AY"`, with two events each, and the run of the single event `{3, 1}`:
+
+```wl
+StringRewritingCompleteRuns[systemB, "AB"]
+```
+
+<!-- => {{{1, 1}, {2, 2}}, {{2, 2}, {1, 1}}, {{3, 1}}} -->
+
+The run through `"XB"` has two independent events:
+
+```wl
+StringRewritingCausalGraph[systemB, "AB", {{1, 1}, {2, 2}}, ImageSize -> 100]
+```
+
+The run of one event has a causal graph of one vertex:
+
+```wl
+StringRewritingCausalGraph[systemB, "AB", {{3, 1}}, ImageSize -> 60]
+```
+
+Graphs with different numbers of vertices are not isomorphic (`systemB_not_graphCausalInvariant`):
+
+```wl
+GraphCausalInvariantQ[systemB, "AB"]
+```
+
+<!-- => False -->
+
+Systems A and B are both terminating, so for terminating systems neither reading implies the other. The formalization proves this with the single-rule systems A' and B' as its witnesses (`not_graphCausalInvariant_iff_branchPair`).
+
+## System B': Two Updating Orders, Two Causal Orders
+
+System B' has one rule, which halves a run of letters:
+
+```wl
+systemBPrime = {"AA" -> "A"}
+```
+
+<!-- => {"AA" -> "A"} -->
+
+Two events at one place give the same string, two events one place apart give the same string either way, and events further apart commute, so every branch pair of every string resolves (`systemB'_totalBranchPairCausalInvariant`):
+
+```wl
+TotalBranchPairCausalInvariantQ[systemBPrime]
+```
+
+<!-- => True -->
+
+From `"AAAA"` every path leads to `"A"`:
+
+```wl
+StringRewritingStateGraph[systemBPrime, "AAAA", ImageSize -> 240]
+```
+
+The rules terminate and are confluent from `"AAAA"` (`systemB'_terminatingFrom`, `systemB'_confluentFrom`):
+
+```wl
+ConfluentQ[systemBPrime, "AAAA"]
+```
+
+<!-- => True -->
+
+Reducing left to right applies the rule at position 1 three times:
+
+```wl
+leftToRight = {{1, 1}, {1, 1}, {1, 1}}
+```
+
+<!-- => {{1, 1}, {1, 1}, {1, 1}} -->
+
+Reducing in pairs first applies it at positions 1 and 2 and then joins the two halves:
+
+```wl
+pairsFirst = {{1, 1}, {1, 2}, {1, 1}}
+```
+
+<!-- => {{1, 1}, {1, 2}, {1, 1}} -->
+
+Both are complete runs of three events (`systemB'_leftToRight_complete`, `systemB'_pairsFirst_complete`). <code>[StringRewritingRun]()</code> records, for each event, which events produced the characters it consumed, 0 standing for the start; left to right, each event consumes the output of the one before it:
+
+```wl
+StringRewritingRun[systemBPrime, "AAAA", leftToRight]
+```
+
+<!-- => <|"States" -> {"AAAA", "AAA", "AA", "A"}, "ConsumedFrom" -> {{0, 0}, {1, 0}, {2, 0}}|> -->
+
+In pairs first, the last event consumes the outputs of the first two:
+
+```wl
+StringRewritingRun[systemBPrime, "AAAA", pairsFirst]
+```
+
+<!-- => <|"States" -> {"AAAA", "AAA", "AA", "A"}, "ConsumedFrom" -> {{0, 0}, {0, 0}, {1, 2}}|> -->
+
+The causal graph of left to right is a chain (`systemB'_leftToRight_path`):
+
+```wl
+chain = StringRewritingCausalGraph[systemBPrime, "AAAA", leftToRight, ImageSize -> 120]
+```
+
+The causal graph of pairs first is a V, with no path between its first two events (`systemB'_pairsFirst_no_path`):
+
+```wl
+vee = StringRewritingCausalGraph[systemBPrime, "AAAA", pairsFirst, ImageSize -> 120]
+```
+
+The two are not isomorphic (`systemB'_causalGraphs_not_iso`):
+
+```wl
+IsomorphicGraphQ[chain, vee]
+```
+
+<!-- => False -->
+
+The causal graph records direct dependencies only, and the chain lacks the edge from its first event to its third (`systemB'_leftToRight_not_transitive`). The causal order of a run, the partial order a causal set is, is the transitive closure:
+
+```wl
+TransitiveClosureGraph[chain]
+```
+
+The causal orders differ too, a total order on three events against a V (`systemB'_causalOrders_not_iso`):
+
+```wl
+IsomorphicGraphQ[TransitiveClosureGraph[chain], TransitiveClosureGraph[vee]]
+```
+
+<!-- => False -->
+
+So System B' is not graph causal invariant from `"AAAA"` (`systemB'_not_graphCausalInvariant`):
+
+```wl
+GraphCausalInvariantQ[systemBPrime, "AAAA"]
+```
+
+<!-- => False -->
+
+Section 6.5 of the Technical Introduction states that causal invariant rules "produce the same causal graph whatever the updating order". System B already refutes this under the branch-pair reading; System B' refutes it with a single rule that is terminating, confluent and branch-pair causal invariant from every string, so not even total causal invariance gives the same causal graph, or the same causal order (`causalOrder_depends_on_updatingOrder`, `causalOrder_depends_on_updatingOrder_of_total`).
+
+## System Four: Locally Confluent, Not Confluent
+
+System Four moves between `"B"` and `"C"` and leaves the cycle through `"A"` or `"X"`:
+
+```wl
+systemFour = {"B" -> "A", "B" -> "C", "C" -> "B", "C" -> "X"}
+```
+
+<!-- => {"B" -> "A", "B" -> "C", "C" -> "B", "C" -> "X"} -->
+
+Its state graph has a cycle and two normal forms:
+
+```wl
+StringRewritingStateGraph[systemFour, "B", ImageSize -> 200]
+```
+
+Every branch pair resolves: `"A"` and `"C"` meet at `"A"`, and `"B"` and `"X"` meet at `"X"` (`systemFour_branchPairCausalInvariant`):
+
+```wl
+LocallyConfluentQ[systemFour, "B"]
+```
+
+<!-- => True -->
+
+It is not confluent, since `"A"` and `"X"` are both reachable from `"B"` (`systemFour_not_confluentFrom`):
+
+```wl
+ConfluentQ[systemFour, "B"]
+```
+
+<!-- => False -->
+
+The cycle is why: the rules do not terminate:
+
+```wl
+TerminatingQ[systemFour, "B"]
+```
+
+<!-- => False -->
+
+Every branch pair of every string resolves as well (`systemFour_totalBranchPairCausalInvariant`), so under the branch-pair reading even total causal invariance does not give confluence without termination:
+
+```wl
+TotalBranchPairCausalInvariantQ[systemFour]
+```
+
+<!-- => True -->
+
+The graph reading has no answer here: a system that does not terminate has runs that never complete, and <code>[GraphCausalInvariantQ]()</code> returns unevaluated with a message:
+
+```wl
+GraphCausalInvariantQ[systemFour, "B"]
+```
+
+<!-- => GraphCausalInvariantQ[{"B" -> "A", "B" -> "C", "C" -> "B", "C" -> "X"}, "B"]; the message GraphCausalInvariantQ::nonterm is issued and the expression returns unevaluated -->
+
+System Four is the string form of a standard relation on four objects, given here as a graph:
+
+```wl
+fourObjects = Graph[{"b" -> "a", "b" -> "c", "c" -> "b", "c" -> "d"}, VertexLabels -> Automatic, ImageSize -> 160]
+```
+
+The predicates read a graph as a rewriting relation; this one is locally confluent (`fourStep_locallyConfluent`):
+
+```wl
+LocallyConfluentQ[fourObjects]
+```
+
+<!-- => True -->
+
+And not confluent (`fourStep_not_confluent`):
+
+```wl
+ConfluentQ[fourObjects]
+```
+
+<!-- => False -->
+
+## Newman's Lemma
+
+Newman's lemma is the converse with termination: a terminating, locally confluent relation is confluent (`newman`, and `newman_from` for the states reachable from one start). With termination, the branch-pair reading therefore gives confluence, and every two branches eventually merge (`confluentFrom_of_branchPairCausalInvariant`, `branches_merge_of_branchPairCausalInvariant`). System Four shows the termination hypothesis cannot be dropped.
+
+A rule that moves every `"A"` before every `"B"`:
+
+```wl
+sorting = {"BA" -> "AB"}
+```
+
+<!-- => {"BA" -> "AB"} -->
+
+It terminates from `"BABA"`:
+
+```wl
+TerminatingQ[sorting, "BABA"]
+```
+
+<!-- => True -->
+
+Every branch pair resolves:
+
+```wl
+LocallyConfluentQ[sorting, "BABA"]
+```
+
+<!-- => True -->
+
+So by Newman's lemma it is confluent:
+
+```wl
+ConfluentQ[sorting, "BABA"]
+```
+
+<!-- => True -->
+
+And every updating order ends at the one normal form:
+
+```wl
+StringRewritingNormalForms[sorting, "BABA"]
+```
+
+<!-- => {"AABB"} -->
+
+## The Critical Pair Test
+
+Total causal invariance quantifies over every string, infinitely many. Section 5.5 of the Technical Introduction proposes testing it on a finite set of core branch pairs, and for string rewriting this is the critical pair lemma: events whose left-hand sides do not overlap commute, so every branch pair of every string resolves exactly when each critical pair joins (`totalBranchPairCausalInvariant_iff_criticalPairsJoinable`). A critical pair is an overlap of two left-hand sides, with the two strings their events make of it. For hypergraph rewriting, which section 6.4 discusses, the corresponding statement is open, and for double-pushout rewriting joinable critical pairs are not enough (Plump).
+
+The rule of System B' overlaps itself on `"AAA"`, and the two events make the same string (`systemB'_criticalPairs`):
+
+```wl
+StringRewritingCriticalPairs[systemBPrime]
+```
+
+<!-- => {<|"Overlap" -> "AAA", "Events" -> {{1, 1}, {1, 2}}, "Reducts" -> {"AA", "AA"}|>} -->
+
+The critical pairs of System Four are its two rules on `"B"` and its two rules on `"C"`, and each pair joins after a few steps (`systemFour_criticalPairs`):
+
+```wl
+StringRewritingCriticalPairs[systemFour]
+```
+
+<!-- => {<|"Overlap" -> "B", "Events" -> {{1, 1}, {2, 1}}, "Reducts" -> {"A", "C"}|>, <|"Overlap" -> "C", "Events" -> {{3, 1}, {4, 1}}, "Reducts" -> {"B", "X"}|>} -->
+
+The rule of System A' overlaps itself the same way, but its reducts are distinct normal forms:
+
+```wl
+StringRewritingCriticalPairs[systemAPrime]
+```
+
+<!-- => {<|"Overlap" -> "AAA", "Events" -> {{1, 1}, {1, 2}}, "Reducts" -> {"BA", "AB"}|>} -->
+
+So System A' is not totally branch-pair causal invariant:
+
+```wl
+TotalBranchPairCausalInvariantQ[systemAPrime]
+```
+
+<!-- => False -->
+
+The sorting rule has no critical pair at all, since `"BA"` cannot overlap itself:
+
+```wl
+StringRewritingCriticalPairs[sorting]
+```
+
+<!-- => {} -->
+
+So every branch pair of every string resolves under it, and with termination, by Newman's lemma, it is confluent from every string:
+
+```wl
+TotalBranchPairCausalInvariantQ[sorting]
+```
+
+<!-- => True -->
