@@ -103,7 +103,7 @@ entity store is built from it.
 In order, each module reviewed by the Physics and TypeTheory sessions before it ships:
 
 1. `CriticalPairs.lean`: the critical pair lemma for string rewriting (Technical
-   Introduction 6.4) and a computable check of every critical pair, so that total causal
+   Introduction 5.5) and a computable check of every critical pair, so that total causal
    invariance of a finite system is decided by `decide`.
 2. `Hypergraphs.lean`, `HypergraphRewriting.lean`: hypergraphs as multisets of hyperedges,
    rules with pattern variables and fresh vertices, matches, events, runs and causal graphs,

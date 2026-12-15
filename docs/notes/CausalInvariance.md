@@ -35,17 +35,26 @@ Graph causal invariance: every updating order yields an isomorphic causal graph.
 Branch-pair causal invariance: every branch pair resolves.
 
 - Wolfram, A Class of Models with the Potential to Represent Fundamental Physics (the Technical
-  Introduction), section 6.3: "every pair of paths that diverge must reconverge"; section 5.2
-  calls this "essentially the confluence property".
+  Introduction), section 5.5: "the question of whether a system is causal invariant is then
+  equivalent to the question of whether all branch pairs that can be generated will eventually
+  resolve, in the sense that there is a common successor for both members of the pair".
 - wolframphysics.org glossary, Branch Pair: "A pair of edges from a single node in the multiway
   graph." A branch pair is therefore a one-step divergence, and "every branch pair resolves" is
   local confluence on the states reachable from the initial condition.
 - Total causal invariance (section 5.2): causal invariance "for all possible initial conditions",
-  which is local confluence of the whole rewriting relation.
+  which section 5.2 calls "essentially the confluence property discussed in the theory of
+  term-rewriting systems". Read as branch pairs, it is local confluence of the whole rewriting
+  relation, which is confluence only with termination (Newman); System Four is the witness.
+- Section 6.3 says that, "as implied by causal invariance, every pair of paths that diverge must
+  reconverge". Read literally that is confluence, a stronger property than branch pairs
+  resolving, and it is implied only with termination.
 
 The causal graph, in both readings: its vertices are the events of one evolution, with an edge
-from event A to event B when B's input contains output of A (glossary, Causal Graph; Technical
-Introduction 6.1; Gorard Definition 4).
+from event A to event B when B's input contains output of A: Technical Introduction 5.7, "all or
+part of its input comes from the output of the other event"; glossary, Causal Graph; Gorard
+Definition 4. Section 6.1 states a different relation for hypergraphs, dependence by a shared
+element, under which two events can depend on each other without either consuming the other's
+output; the formal definition follows 5.7.
 
 ## Formal notions
 
@@ -131,7 +140,7 @@ C -> X, from B) resolves every branch pair and reaches the two normal forms A an
 | In a terminating system, causal invariance makes the answer the same whatever path is taken | glossary, Causal Invariance | false, system A | true, Newman |
 | When causal invariance exists, every branch must eventually merge | glossary, Causal Invariance | false, system A | true of branch pairs by definition; of arbitrary branches only with termination |
 | Causal invariant rules produce the same causal graph whatever the updating order | Technical Introduction 6.5 | the definition | false, systems B and B', and B' even under total causal invariance |
-| Total causal invariance can be tested on a finite set of core branch pairs | Technical Introduction 6.4 | not addressed | proved for finite string systems: the critical pair lemma; B' and System Four are decided by it |
+| Total causal invariance can be tested on a finite set of core branch pairs | Technical Introduction 5.5 for strings, 6.4 for hypergraphs | not addressed | for strings, proved: the critical pair lemma, by which B' and System Four are decided; for hypergraphs, open, and false for double-pushout hypergraph rewriting, where joinable critical pairs are not enough (Plump) |
 | The transitive reduction of a causal network is exactly a causal set | Gorard 2011.12174 pp. 8 and 10 | false: the reduction of a 3-chain is not transitive; the causal set is its closure | not about causal invariance |
 
 On the last row: a causal graph as the sources define it is neither transitively closed nor
