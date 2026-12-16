@@ -1,7 +1,7 @@
 (* ::Package:: *)
 
 (* Tests for Kernel/Formalization/EntityStores.wl: the four entity types register when the paclet loads, with no network
-   access and no message; they hold every entity of the catalog docs/research/wpp-formal-claims.md; their values are the
+   access and no message, and their data is read on the first query, not at load; they hold every entity of the catalog docs/research/wpp-formal-claims.md; their values are the
    catalog's; every witness system's computed properties agree with the properties the Lean theorems prove, and an
    undecided predicate passes through unevaluated; registering again leaves one store; and every Lean name the store
    cites is a constant of WolframPhysicsEnvironment[], which is tested only when TypeTheory is installed, as
@@ -60,13 +60,26 @@ VerificationTest[
 
 (* the whole paclet loaded a second time, the internet off: no message, and still one store *)
 VerificationTest[
-	{Block[{$AllowInternet = False}, EvaluationData[Get["WolframInstitute`WolframPhysics`"]]["MessagesText"]], Length[wolframPhysicsStores[]]},
-	{{}, 1},
-	TestID -> "EntityStores-reload-offline-leaves-one-store"
+	{
+		Block[{$AllowInternet = False}, EvaluationData[Get["WolframInstitute`WolframPhysics`"]]["MessagesText"]],
+		Length[wolframPhysicsStores[]],
+		WolframInstitute`WolframPhysics`PackageScope`wolframPhysicsEntityDataReadQ[]
+	},
+	{{}, 1, False},
+	TestID -> "EntityStores-reload-offline-leaves-one-store-and-reads-no-data"
 ]
 
 (* a load takes the package scope off $ContextPath again, and Needs puts it back *)
 Needs["WolframInstitute`WolframPhysics`PackageScope`"]
+
+(* registering reads nothing; the first query reads the data file, once *)
+VerificationTest[
+	clearWolframPhysicsEntityData[];
+	registerWolframPhysicsEntityStores[];
+	{wolframPhysicsEntityDataReadQ[], offline[Entity["WolframPhysicsSource", "WolframTI"]["Year"]], wolframPhysicsEntityDataReadQ[]},
+	{False, {2020, {}}, True},
+	TestID -> "EntityStores-data-read-on-the-first-query"
+]
 
 
 (* ::Section:: *)

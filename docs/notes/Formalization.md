@@ -42,7 +42,7 @@ here.
    counterparts of the definitions. Each function's usage and reference page name the Lean
    definition it computes, and its tests check it against the theorems (the systems the
    theorems settle must come out as the theorems say).
-4. Entity stores, registered at load: the curated catalog as data a reader queries with the
+4. Entity stores, registered at load and read on the first query: the curated catalog as data a reader queries with the
    built-in entity functions.
 5. Documentation: a guide area, tutorials and a reference page for every exported symbol.
 
@@ -98,7 +98,8 @@ Hypergraph rewriting follows the same pattern once the Lean definitions exist.
 ## Formal layer and entity stores
 
 - `WolframPhysicsEnvironment[]`: the TypeTheory environment of the shipped `.wxf`.
-- Entity types, registered at load (`Kernel/Formalization/EntityStores.wl`), named as the
+- Entity types, registered at load, their data read on the first query
+  (`Kernel/Formalization/EntityStores.wl`), named as the
   catalog names them; no symbol is exported, since `Entity`, `EntityValue` and `EntityList`
   reach every value:
   - `"WolframPhysicsClaim"`: a published claim. Its statement is quoted exactly, with its source, page or section and URL, its topic and the concepts it uses. Each reading has a verdict (provable, refutable, definitional, open or hole), the Lean declarations that settle it, and its witness systems. Properties: `"Source"`, `"Location"`, `"URL"`, `"Quote"`, `"Also"`, `"Kind"`, `"Topic"`, `"Concepts"`, `"OtherConcepts"`, `"Readings"` (associations with the keys `"Number"`, `"Reading"`, `"Verdict"`, `"Assessment"`, `"WitnessSystems"` and `"Theorems"`), `"Verdicts"`, `"WitnessSystems"`, `"Theorems"`, `"Mathlib"`, `"Difficulty"`, `"Notes"`.
@@ -106,9 +107,12 @@ Hypergraph rewriting follows the same pattern once the Lean definitions exist.
   - `"WolframPhysicsSystem"`: a witness system, the catalog's table. It has its kind, its rules and initial state as string rules and a string for a string rewriting system, its proved properties with their theorems, its Lean definitions, and the claims it decides. Properties: `"Kind"`, `"Specification"`, `"Rules"`, `"InitialState"`, `"Description"`, `"ProvedProperties"`, `"LeanDefinitions"`, `"Claims"`, and the six decision properties `"Terminating"`, `"LocallyConfluent"`, `"Confluent"`, `"GraphCausalInvariant"`, `"BranchPairCausalInvariant"` and `"TotalBranchPairCausalInvariant"`, computed when asked by the paclet's predicates; an undecided predicate stays unevaluated, and so does the property.
   - `"WolframPhysicsSource"`: a paper, book, page or bulletin. Properties: `"Role"`, `"Authors"`, `"Title"`, `"Year"`, `"Venue"`, `"ArXivIdentifier"`, `"URLs"`, `"Provenance"`, `"Claims"`.
 - The data lives in one Wolfram Language file, `Data/WolframPhysicsClaims.wl`, an association
-  the kernel reads with `Get` at load: 0.07 s on wl-build34, against 0.14 s for the same data
-  as JSON read with `Import`. Registering the store adds about 1.5 s to `Needs`, half of it
-  the first use of the built-in entity framework. The file is generated, never edited:
+  the kernel reads with `Get`: 0.07 s on wl-build34, against 0.14 s for the same data as JSON
+  read with `Import`. The store registered at load holds no data: its types list their
+  entities and give every property through functions, so the file is read on the first
+  query, once a session. Registering it costs `Needs` the first use of the built-in entity
+  framework, 0.8 s; the whole store built at load cost 0.25 s more (decided 2026-12-16:
+  `Entity` works right after `Needs`, with no function of ours to call first). The file is generated, never edited:
   `tools/dev/claims_data.py` reads the catalog strictly and the `Settles: Claim (n)` lines of
   the Lean doc comments, and CI fails when the file is not what they give now. A Lean string
   system is a catalog system when its rules are the same up to the names of the letters, and

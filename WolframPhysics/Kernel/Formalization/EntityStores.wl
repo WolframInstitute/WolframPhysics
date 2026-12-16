@@ -2,10 +2,10 @@
 
 (* WolframInstitute`WolframPhysics` :: Formalization :: EntityStores
 
-   The entity types of docs/notes/Formalization.md, layer 4, registered when the paclet loads:
-   "WolframPhysicsClaim", a published claim with its readings, their verdicts, the Lean theorems that settle them and
-   their witness systems; "WolframPhysicsConcept", a notion with its quoted definitions; "WolframPhysicsSource", a paper,
-   page or bulletin; "WolframPhysicsSystem", a witness system. Their data is Data/WolframPhysicsClaims.wl, which
+   The entity types of docs/notes/Formalization.md, layer 4, registered when the paclet loads, their data read on the
+   first query: "WolframPhysicsClaim", a published claim with its readings, their verdicts, the Lean theorems that settle
+   them and their witness systems; "WolframPhysicsConcept", a notion with its quoted definitions; "WolframPhysicsSource",
+   a paper, page or bulletin; "WolframPhysicsSystem", a witness system. Their data is Data/WolframPhysicsClaims.wl, which
    tools/dev/claims_data.py generates from the catalog docs/research/wpp-formal-claims.md and the Settles lines of the
    Lean library formal/, and which is never edited by hand.
 
@@ -14,10 +14,18 @@
    with Import[file, "RawJSON"] in 0.14 s; the entity values written out in full (Entity, URL and rules in the file) took
    0.9 s to read, so the file holds the plain data and the conversion, 0.09 s, is done here. Our call, revisitable.
 
-   The store follows PureMath's StandardModelData: one EntityStore, built once a session, registered at load, every value
-   a literal, so that neither registering nor any query reaches the network. Where StandardModelData guards its
-   registration with a flag, which a second Get of the paclet resets, registering here first unregisters every store
-   that defines one of the four types, so a second load leaves one store, not two.
+   Registering a store loads the built-in entity framework, and building the whole store from the data took 0.25 s
+   more: measured on wl-build34 in fresh kernels, Needs took 1.65 s with the whole store registered at load, of which
+   0.08 s is GeneralUtilities, 0.8 s the framework and 0.25 s the store. The store registered at load is therefore a
+   small one: its types name their properties, list their entities through "EntityListFunction", check a name through
+   "EntityValidationFunction" and give every value through a property's "DefaultFunction", so the data file is read on
+   the first query that needs it, in 0.13 s, and each type's values are converted on the first query of that type, once
+   a session. Registering it takes under a millisecond, and Needs 1.4 s, the framework's 0.8 s and the paclet's own code
+   0.5 s. Entity, EntityValue, EntityList and EntityClass work right after Needs, with no symbol of ours to call first.
+   Decided on 2026-12-16 over registering on the first call of data functions of our own, which would have spared Needs
+   the framework too but left Entity unusable until one of them ran. Neither registering nor any query reaches the
+   network. Registering first unregisters every store that defines one of the four types, so a second load leaves one
+   store, not two.
 
    The decision properties of a string rewriting system, "Terminating", "LocallyConfluent", "Confluent",
    "GraphCausalInvariant", "BranchPairCausalInvariant" and "TotalBranchPairCausalInvariant", are not data: each is
@@ -30,7 +38,7 @@
    string rewriting system or that needs an initial state the system lacks, is Missing["NotApplicable"].
 
    No symbol is exported. Entity, EntityValue, EntityList and EntityClass reach every value, and a function of our own,
-   as StandardModelData has, would only repeat them. Our call, revisitable. *)
+   as PureMath's StandardModelData has, would only repeat them. Our call, revisitable. *)
 
 
 (* ::Section:: *)
@@ -40,6 +48,8 @@
 PackageScoped[$wolframPhysicsEntityTypes]
 PackageScoped[wolframPhysicsEntityStore]
 PackageScoped[registerWolframPhysicsEntityStores]
+PackageScoped[wolframPhysicsEntityDataReadQ]
+PackageScoped[clearWolframPhysicsEntityData]
 
 
 (* ::Section:: *)
@@ -70,6 +80,31 @@ readClaimsData[file_String] := If[FileExistsQ[file],
 ]
 
 readClaimsData[_] := None
+
+(* the data, read on the first query that needs it and kept for the session, and the values of every entity of a type,
+   keyed by name, converted on the first query of the type and kept for the session; no entities when the data file is
+   missing or unreadable *)
+$claimsDataRead = False
+$claimsData = None
+$typeValues = <||>
+
+claimsData[] := If[$claimsDataRead,
+	$claimsData,
+	$claimsData = readClaimsData[$claimsDataFile];
+	$claimsDataRead = True;
+	$claimsData
+]
+
+typeValues[type_String] := If[KeyExistsQ[$typeValues, type],
+	$typeValues[type],
+	$typeValues[type] = With[{data = claimsData[]}, If[AssociationQ[data], Map[$valueFunctions[type], data[type]], <||>]]
+]
+
+(* whether the data file has been read this session, for the tests *)
+wolframPhysicsEntityDataReadQ[] := $claimsDataRead
+
+(* forgets the data read and the values converted, so that the next query reads the file again *)
+clearWolframPhysicsEntityData[] := ($claimsDataRead = False; $claimsData = None; $typeValues = <||>;)
 
 
 (* ::Subsection:: *)
@@ -174,12 +209,9 @@ systemValues[system_Association] := Join[
 (*The decision properties*)
 
 
-(* the systems' data, kept from the data file when the store is built, for the decision properties *)
-$systemData = <||>
-
 (* the rules and the initial state of a string rewriting system, the initial state None when the system has none;
    None for any other system *)
-stringSystem[name_String] := With[{system = Lookup[$systemData, name, None]},
+stringSystem[name_String] := With[{system = Lookup[Replace[claimsData[], {data_Association :> data["WolframPhysicsSystem"], _ -> <||>}], name, None]},
 	If[AssociationQ[system] && system["Kind"] === "StringRewriting",
 		{Apply[Rule, system["Rules"], {1}], Lookup[system, "InitialState", None]},
 		None
@@ -265,8 +297,23 @@ $valueFunctions = <|
 	"WolframPhysicsSystem" -> systemValues
 |>
 
+(* the value of a property of an entity, from the type's values; Missing["NotAvailable"] for a property the entity lacks,
+   as an entity of a full store gives *)
+propertyValue[type_String, property_String, Entity[type_String, name_String]] :=
+	Lookup[Lookup[typeValues[type], name, <||>], property, Missing["NotAvailable"]]
+
+propertyValue[_, _, _] := Missing["NotAvailable"]
+
+(* every property of a type, with its label and the function that gives its value: "Label" and the catalog's properties
+   from the type's values, and a system's decision properties computed by the predicates *)
 propertyMetadata[type_String] := Join[
-	Map[Function[label, <|"Label" -> label|>], $propertyLabels[type]],
+	AssociationMap[
+		Function[property, <|
+			"Label" -> Lookup[$propertyLabels[type], property, "label"],
+			"DefaultFunction" -> Function[entity, propertyValue[type, property, entity]]
+		|>],
+		Prepend[Keys[$propertyLabels[type]], "Label"]
+	],
 	If[type === "WolframPhysicsSystem",
 		AssociationMap[
 			Function[property, <|"Label" -> $decisionPropertyLabels[property], "DefaultFunction" -> Function[entity, decision[property, entity]]|>],
@@ -276,23 +323,23 @@ propertyMetadata[type_String] := Join[
 	]
 ]
 
-typeData[type_String, data_] := <|
+(* a type with no values written in: its entities listed and checked, and each property given, from the data, which is
+   read when one of these functions first runs *)
+typeData[type_String] := <|
 	"Label" -> First[$typeLabels[type]],
 	"LabelPlural" -> Last[$typeLabels[type]],
-	"Entities" -> If[AssociationQ[data], Map[$valueFunctions[type], data[type]], <||>],
+	"EntityListFunction" -> Function[Keys[typeValues[type]]],
+	"EntityValidationFunction" -> Function[name, StringQ[name] && KeyExistsQ[typeValues[type], name]],
 	"Properties" -> propertyMetadata[type]
 |>
 
-(* the store, built once a session from the data file; EntityStore's first argument is a list of type -> data rules *)
-wolframPhysicsEntityStore[] := wolframPhysicsEntityStore[] = With[{data = readClaimsData[$claimsDataFile]},
-	If[AssociationQ[data], $systemData = data["WolframPhysicsSystem"]];
-	EntityStore[
-		Map[Function[type, type -> typeData[type, data]], $wolframPhysicsEntityTypes],
-		MetaInformation -> <|
-			"Source" -> "docs/research/wpp-formal-claims.md and the Lean library formal/ of WolframInstitute/WolframPhysics",
-			"Description" -> "The claims, concepts, sources and witness systems of the formalization of the Wolfram Physics Project"
-		|>
-	]
+(* the store, built once a session without the data; EntityStore's first argument is a list of type -> data rules *)
+wolframPhysicsEntityStore[] := wolframPhysicsEntityStore[] = EntityStore[
+	Map[Function[type, type -> typeData[type]], $wolframPhysicsEntityTypes],
+	MetaInformation -> <|
+		"Source" -> "docs/research/wpp-formal-claims.md and the Lean library formal/ of WolframInstitute/WolframPhysics",
+		"Description" -> "The claims, concepts, sources and witness systems of the formalization of the Wolfram Physics Project"
+	|>
 ]
 
 (* Registers the store, first unregistering every registered store that defines one of its types, so that registering
