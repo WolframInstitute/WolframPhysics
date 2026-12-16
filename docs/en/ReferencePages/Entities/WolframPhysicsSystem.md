@@ -68,24 +68,27 @@ EntityValue["WolframPhysicsSystem", "EntityCount"]
 
 <!-- => 36 -->
 
-Every system with its kind, specification and what it witnesses, as a dataset:
+The kind and specification of each witness system:
 
 ```wl
-EntityValue["WolframPhysicsSystem", {"Kind", "Specification", "Description"}, "Dataset"]
+Dataset[Normal[EntityValue["WolframPhysicsSystem", {"Kind", "Specification"}, "Dataset"]],
+    MaxItems -> 8, ItemDisplayFunction -> (If[StringQ[#],
+        Column[StringCases[#, RegularExpression["\\S.{0,36}(?=\\s|$)|\\S+"]], Spacings -> 0], #] &)]
 ```
 
-The decision properties of five terminating string rewriting systems, computed by the paclet's predicates:
+Confluence and the two readings of causal invariance for five terminating string rewriting systems:
 
 ```wl
-EntityValue[Map[Entity["WolframPhysicsSystem", #] &, {"A", "APrime", "B", "BPrime", "ACompletion"}], {"Terminating", "LocallyConfluent", "Confluent", "GraphCausalInvariant", "BranchPairCausalInvariant", "TotalBranchPairCausalInvariant"}, "Dataset"]
+EntityValue[Map[Entity["WolframPhysicsSystem", #] &, {"A", "APrime", "B", "BPrime", "ACompletion"}],
+    {"Confluent", "GraphCausalInvariant", "BranchPairCausalInvariant"}, "Dataset"]
 ```
 
 ### Scope
 
-What the theorems prove about System B', each property with its value and the theorems:
+The proved value of each property of System B' and the number of theorems that establish it:
 
 ```wl
-Dataset[Entity["WolframPhysicsSystem", "BPrime"]["ProvedProperties"]]
+Dataset[Entity["WolframPhysicsSystem", "BPrime"]["ProvedProperties"]][All, {"Value" -> Identity, "Theorems" -> Length}]
 ```
 
 The systems with proved properties, an implicit entity class, with the proved value of each property:

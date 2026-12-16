@@ -103,9 +103,9 @@ Hypergraph rewriting follows the same pattern once the Lean definitions exist.
   (`Kernel/Formalization/EntityStores.wl`), named as the
   catalog names them; no symbol is exported, since `Entity`, `EntityValue` and `EntityList`
   reach every value:
-  - `"WolframPhysicsClaim"`: a published claim. Its statement is quoted exactly, with its source, page or section and URL, its topic and the concepts it uses. Each reading has a verdict (provable, refutable, definitional, open or hole), the Lean declarations that settle it, and its witness systems. Properties: `"Source"`, `"Location"`, `"URL"`, `"Quote"`, `"Also"`, `"Kind"`, `"Topic"`, `"Concepts"`, `"OtherConcepts"`, `"Readings"` (associations with the keys `"Number"`, `"Reading"`, `"Verdict"`, `"Assessment"`, `"WitnessSystems"` and `"Theorems"`), `"Verdicts"`, `"WitnessSystems"`, `"Theorems"`, `"Mathlib"`, `"Difficulty"`, `"Notes"`.
-  - `"WolframPhysicsConcept"`: a notion. It has its definitions in the sources, quoted, the formal notions it corresponds to, in `formal/` and Mathlib, and the paclet function that computes it. Properties: `"Definitions"`, `"DefinitionNote"`, `"FormalNotions"`, `"Function"`, `"Claims"`.
-  - `"WolframPhysicsSystem"`: a witness system, the catalog's table. It has its kind, its rules and initial state as string rules and a string for a string rewriting system, its proved properties with their theorems, its Lean definitions, and the claims it decides. Properties: `"Kind"`, `"Specification"`, `"Rules"`, `"InitialState"`, `"Description"`, `"ProvedProperties"`, `"LeanDefinitions"`, `"Claims"`, and the six decision properties `"Terminating"`, `"LocallyConfluent"`, `"Confluent"`, `"GraphCausalInvariant"`, `"BranchPairCausalInvariant"` and `"TotalBranchPairCausalInvariant"`, computed when asked by the paclet's predicates; an undecided predicate stays unevaluated, and so does the property.
+  - `"WolframPhysicsClaim"`: a published claim. Its statement is quoted exactly, with its source, page or section and URL, its topic and the concepts it uses. Each reading has a verdict (provable, refutable, definitional, open or hole), the declarations that settle it, and its witness systems. Properties: `"Source"`, `"Location"`, `"URL"`, `"Quote"`, `"Also"`, `"Kind"`, `"Topic"`, `"Concepts"`, `"OtherConcepts"`, `"Readings"` (associations with the keys `"Number"`, `"Reading"`, `"Verdict"`, `"Assessment"`, `"WitnessSystems"` and `"Theorems"`), `"Verdicts"`, `"WitnessSystems"`, `"Theorems"`, `"LibraryNotions"`, `"Difficulty"`, `"Notes"`.
+  - `"WolframPhysicsConcept"`: a notion. It has its definitions in the sources, quoted, the formal notions it corresponds to, in the formal environment and the library survey, and the paclet function that computes it. Properties: `"Definitions"`, `"DefinitionNote"`, `"FormalNotions"`, `"Function"`, `"Claims"`.
+  - `"WolframPhysicsSystem"`: a witness system, the catalog's table. It has its kind, its rules and initial state as string rules and a string for a string rewriting system, its proved properties with their theorems, its formal definitions, and the claims it decides. Properties: `"Kind"`, `"Specification"`, `"Rules"`, `"InitialState"`, `"Description"`, `"ProvedProperties"`, `"FormalDefinitions"`, `"Claims"`, and the six decision properties `"Terminating"`, `"LocallyConfluent"`, `"Confluent"`, `"GraphCausalInvariant"`, `"BranchPairCausalInvariant"` and `"TotalBranchPairCausalInvariant"`, computed when asked by the paclet's predicates; an undecided predicate stays unevaluated, and so does the property.
   - `"WolframPhysicsSource"`: a paper, book, page or bulletin. Properties: `"Role"`, `"Authors"`, `"Title"`, `"Year"`, `"Venue"`, `"ArXivIdentifier"`, `"URLs"`, `"Provenance"`, `"Claims"`.
 - The data lives in one Wolfram Language file, `Data/WolframPhysicsClaims.wl`, an association
   the kernel reads with `Get`: 0.07 s on wl-build34, against 0.14 s for the same data as JSON
@@ -142,16 +142,11 @@ In order, each module reviewed by the Physics and TypeTheory sessions before it 
    dimension estimators (Myrheim-Meyer, Benincasa-Dowker), graph growth dimension, branchial
    geometry with a Fubini-Study hole, Lorentz covariance with a hole. MathematicalPhysics'
    Relativity, QuantumInformation and ExperimentalPhysics are reused where they fit.
-5. Non-terminating systems, a reading the user has not chosen yet (2026-12-16). The Physics
-   session recommends comparing fair infinite runs, or fair maximal runs (complete finite runs
-   and fair infinite runs), as the reading of Technical Introduction 5.11 and Gorard's
-   Definition 9. Its reasons: finite prefixes of two updating orders are different ideals of
-   one causal graph and are rarely isomorphic, and an infinite run's causal graph is already
-   the union of its prefixes' (`InfiniteRun.causalGraph_iff`). It also finds `Fair` the right
-   notion: for a match pinned to its tokens, weak and strong fairness coincide when every
-   left-hand side is nonempty. The next theorem would be that every fair infinite run of an
-   orthogonal system has an isomorphic causal graph, generational updating among them.
-   - A fix first: `InfiniteRun.Starved` asks that the match be enabled at `n` and that every
+5. Fairness for empty left-hand sides. The catalog compares all fair maximal runs from the
+   same initial state, including complete finite runs ending in normal forms and fair
+   infinite runs. The extension to prove for orthogonal systems is pairwise isomorphism of
+   their causal graphs. The finite case is already covered by reachable non-overlap.
+   - Independently, `InfiniteRun.Starved` asks that the match be enabled at `n` and that every
      later event be disjoint from it, but not that it stay enabled. With an empty left-hand
      side, an insertion strictly inside the match has an empty span, so it is disjoint from the
      match, yet it splits the match without consuming a token, and the run counts as unfair.
@@ -182,8 +177,9 @@ In order, each module reviewed by the Physics and TypeTheory sessions before it 
 - The documentation shows the formal layer only through `WolframPhysicsEnvironment`: a
   theorem as the environment states it, `env[name]`, and its proof, `env[name]["Term"]`.
   It never names the Lean library, which is how the environment is made, not what a reader
-  uses. The catalog's own text fields (assessments, notes, the library notions) still
-  mention `formal/`, Lean and Mathlib, so the pages show other properties.
+  uses. The catalog distinguishes library survey leads from checked declarations.
+  The generator and the store use the same property names, `"LibraryNotions"` and
+  `"FormalDefinitions"`.
 - Pictures stay within one screen: the graphs default to `{UpTo[360], UpTo[300]}` in the
   project's style (`WolframPhysicsProjectStyleData`), and the pages set no numeric
   `ImageSize`, which on a vertical chain sets the width and lets the height run to

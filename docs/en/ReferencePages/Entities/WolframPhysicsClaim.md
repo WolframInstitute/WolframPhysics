@@ -42,7 +42,7 @@ RelatedTutorials: [FormalClaims]
 | `"Verdicts"` | the verdict of each reading, in order |
 | `"Theorems"` | the theorems that settle any of its readings, by their names in the formal environment |
 | `"WitnessSystems"` | the systems that decide any of its readings, `"WolframPhysicsSystem"` entities |
-| `"LibraryNotions"` | what the mathematical library under the environment already provides for it |
+| `"LibraryNotions"` | related notions and gaps identified in the library survey |
 | `"Difficulty"` | how hard settling the open readings is judged to be |
 | `"Notes"` | the readers' remarks |
 
@@ -62,6 +62,7 @@ RelatedTutorials: [FormalClaims]
 
 - A verdict is the readers' mathematical judgment. A reading is settled only when it names a theorem: a provable reading is then proved, and a refutable one disproved. <code>[WolframPhysicsEnvironment]()[][*name*]</code> gives the statement of a theorem a reading names, and its proof.
 - `"Verdicts"`, `"Theorems"` and `"WitnessSystems"` gather what the readings hold, so that an entity class can select on them.
+- A name in `"LibraryNotions"` may be absent from the shipped environment. The names in `"Theorems"` identify checked declarations in that environment.
 - `"Source"`, `"Concepts"` and `"WitnessSystems"` are entities of the other three types, so a query goes from a claim to its source, its concepts and its witnesses, and back through their `"Claims"`.
 - <code>[EntityValue]()</code>, <code>[EntityList]()</code> and <code>[EntityClass]()</code> reach every value, and <code>[EntityValue]()</code> with `"Dataset"` gives many entities and properties as one table.
 - Implicit entity classes are formed by property restriction, as in `EntityClass["WolframPhysicsClaim", "Topic" -> "causal invariance"]`, or by a function of a value, as in `EntityClass["WolframPhysicsClaim", "Theorems" -> (Length[#] > 0 &)]`.
@@ -79,22 +80,25 @@ EntityValue["WolframPhysicsClaim", "EntityCount"]
 
 <!-- => 1158 -->
 
-Every claim with its source, topic, kind and verdicts, as a dataset:
+The kind of statement each claim makes and the verdicts of its readings:
 
 ```wl
-EntityValue["WolframPhysicsClaim", {"Source", "Topic", "Kind", "Verdicts"}, "Dataset"]
+EntityValue["WolframPhysicsClaim", {"Kind", "Verdicts"}, "Dataset"]
 ```
 
-One claim, every property of it:
+The completion claim, with the wording and location of the original statement:
 
 ```wl
-Dataset[EntityValue[Entity["WolframPhysicsClaim", "CompletionsCanMakeCausalInvariant"], "PropertyAssociation"]]
+Dataset[EntityValue[Entity["WolframPhysicsClaim", "CompletionsCanMakeCausalInvariant"],
+    {"Quote", "Source", "Location", "Topic", "Kind", "Verdicts"}, "PropertyAssociation"]]
 ```
 
-Its readings, one record each:
+The two readings of the claim relating causal invariance to confluence:
 
 ```wl
-Dataset[Entity["WolframPhysicsClaim", "CausalInvarianceVersusConfluence"]["Readings"]][All, {"Number", "Reading", "Verdict", "WitnessSystems", "Theorems"}]
+Dataset[KeyTake[Entity["WolframPhysicsClaim", "CausalInvarianceVersusConfluence"]["Readings"],
+    {"Number", "Reading", "Verdict"}], ItemDisplayFunction -> (If[StringQ[#],
+        Column[StringCases[#, RegularExpression["\\S.{0,44}(?=\\s|$)|\\S+"]], Spacings -> 0], #] &)]
 ```
 
 ### Scope
@@ -114,13 +118,14 @@ Dataset[Catenate[EntityValue["WolframPhysicsClaim", "Readings"]]][Counts, "Verdi
 The claims about causal invariance, an implicit entity class, with the verdicts of their readings:
 
 ```wl
-EntityValue[EntityClass["WolframPhysicsClaim", "Topic" -> "causal invariance"], {"Quote", "Verdicts"}, "Dataset"]
+EntityValue[EntityClass["WolframPhysicsClaim", "Topic" -> "causal invariance"], {"Kind", "Verdicts"}, "Dataset"]
 ```
 
-The claims a theorem settles, with the theorems:
+The claims with at least one settled reading, with counts of readings and distinct theorems:
 
 ```wl
-EntityValue[EntityClass["WolframPhysicsClaim", "Theorems" -> (Length[#] > 0 &)], {"Topic", "Theorems"}, "Dataset"]
+EntityValue[EntityClass["WolframPhysicsClaim", "Theorems" -> (Length[#] > 0 &)],
+    {"Readings", "Theorems"}, "Dataset"][All, {"Readings" -> Length, "Theorems" -> Length}]
 ```
 
 ### Properties and Relations
@@ -128,7 +133,7 @@ EntityValue[EntityClass["WolframPhysicsClaim", "Theorems" -> (Length[#] > 0 &)],
 A claim's source is an entity of `"WolframPhysicsSource"`, here with its title and year:
 
 ```wl
-EntityValue[Entity["WolframPhysicsClaim", "NewmansLemma"]["Source"], {"Title", "Year"}, "PropertyAssociation"]
+Dataset[EntityValue[Entity["WolframPhysicsClaim", "NewmansLemma"]["Source"], {"Title", "Year"}, "PropertyAssociation"]]
 ```
 
 The statement of a theorem a reading names, as the formal environment states it:
@@ -137,8 +142,9 @@ The statement of a theorem a reading names, as the formal environment states it:
 WolframPhysicsEnvironment[][First[Entity["WolframPhysicsClaim", "NewmansLemma"]["Theorems"]]]
 ```
 
-The witness systems of a claim with what each witnesses:
+The witness systems for the two readings, with the rules and initial string of each:
 
 ```wl
-EntityValue[Entity["WolframPhysicsClaim", "CausalInvarianceVersusConfluence"]["WitnessSystems"], {"Specification", "Description"}, "Dataset"]
+EntityValue[Entity["WolframPhysicsClaim", "CausalInvarianceVersusConfluence"]["WitnessSystems"],
+    {"Rules", "InitialState"}, "Dataset"]
 ```

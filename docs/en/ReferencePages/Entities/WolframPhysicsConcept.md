@@ -67,13 +67,17 @@ EntityValue["WolframPhysicsConcept", "EntityCount"]
 Every concept with the number of its definitions and of the claims about it, as a dataset:
 
 ```wl
-Dataset[EntityValue["WolframPhysicsConcept", {"Definitions", "Claims"}, "EntityAssociation"]][All, {Length, Length}]
+EntityValue["WolframPhysicsConcept", {"Definitions", "Claims"}, "Dataset"][All, {"Definitions" -> Length, "Claims" -> Length}]
 ```
 
-The definitions of causal invariance in the sources, one record each:
+The definitions of causal invariance, with the source of each quotation:
 
 ```wl
-Dataset[Entity["WolframPhysicsConcept", "CausalInvariance"]["Definitions"]]
+Dataset[Map[<|"Source" -> Last[#["Source"]], "Quote" -> #["Quote"]|> &,
+    Entity["WolframPhysicsConcept", "CausalInvariance"]["Definitions"]], MaxItems -> 4,
+    ItemSize -> {"Source" -> 23, "Quote" -> 44},
+    ItemDisplayFunction -> (If[StringQ[#],
+        Column[StringCases[#, RegularExpression["\\S.{0,39}(?=\\s|$)|\\S+"]], Spacings -> 0], #] &)]
 ```
 
 ### Scope
@@ -100,8 +104,8 @@ Entity["WolframPhysicsConcept", "Confluence"]["Function"][{"AA" -> "A"}, "AAAA"]
 
 <!-- => True -->
 
-The claims about confluence by topic and kind:
+The claims about confluence, with their kinds and verdicts:
 
 ```wl
-EntityValue[Entity["WolframPhysicsConcept", "Confluence"]["Claims"], {"Topic", "Kind"}, "Dataset"]
+EntityValue[Entity["WolframPhysicsConcept", "Confluence"]["Claims"], {"Kind", "Verdicts"}, "Dataset"]
 ```

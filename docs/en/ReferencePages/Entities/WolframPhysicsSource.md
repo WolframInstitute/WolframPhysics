@@ -58,16 +58,17 @@ EntityValue["WolframPhysicsSource", "EntityCount"]
 
 <!-- => 32 -->
 
-Every source with its authors, year and role, as a dataset:
+The authors, year and role of each source, keyed by its canonical name:
 
 ```wl
-EntityValue["WolframPhysicsSource", {"Authors", "Year", "Role"}, "Dataset"]
+Dataset[KeyMap[Last, Normal[EntityValue["WolframPhysicsSource", {"Authors", "Year", "Role"}, "Dataset"]]]]
 ```
 
-One source, every property of it:
+The bibliographic record of Gorard's paper on relativity and gravitation:
 
 ```wl
-Dataset[EntityValue[Entity["WolframPhysicsSource", "Gorard2004.14810"], "PropertyAssociation"]]
+Dataset[EntityValue[Entity["WolframPhysicsSource", "Gorard2004.14810"],
+    {"Title", "Authors", "Year", "Venue", "ArXivIdentifier", "URLs"}, "PropertyAssociation"]]
 ```
 
 ### Scope
@@ -75,13 +76,13 @@ Dataset[EntityValue[Entity["WolframPhysicsSource", "Gorard2004.14810"], "Propert
 The sources by the number of claims quoted from each, most first:
 
 ```wl
-Dataset[ReverseSort[Map[Length, EntityValue["WolframPhysicsSource", "Claims", "EntityAssociation"]]]]
+Dataset[KeyMap[Last, ReverseSort[Map[Length, EntityValue["WolframPhysicsSource", "Claims", "EntityAssociation"]]]]]
 ```
 
 The sources compared with the project, an implicit entity class:
 
 ```wl
-EntityValue[EntityClass["WolframPhysicsSource", "Role" -> "comparison"], {"Authors", "Title", "Year"}, "Dataset"]
+EntityValue[EntityClass["WolframPhysicsSource", "Role" -> "comparison"], {"Authors", "Year"}, "Dataset"]
 ```
 
 ### Properties and Relations

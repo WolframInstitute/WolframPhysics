@@ -22,6 +22,14 @@ Section 5.2 defines total causal invariance as causal invariance "for all possib
 
 In both readings the causal graph is the one section 5.7 defines: its vertices are the events of one run, with an edge from one event to another when "all or part of its input comes from the output of the other event".
 
+### When a Run Can Continue Forever
+
+For a fixed initial state, the graph reading for nonterminating systems compares all fair maximal runs. A maximal run is either a finite run ending in a normal form or an infinite run. Every complete finite run qualifies. An infinite run is fair if every enabled match is eventually used or ceases to be enabled. A match follows the same tokens as their positions change. Graph causal invariance in this sense means that the directed causal graphs of any two such runs are isomorphic.
+
+For example, from `"A"` the rules `"A" -> "B"` and `"A" -> "A"` allow a single event ending at `"B"` and an infinite chain of events replacing `"A"` with a fresh `"A"`. The chain is fair because each replacement consumes the token of the competing match. The one-event graph and the infinite chain cannot be isomorphic. Comparing only infinite runs would miss this pair.
+
+The definition `GraphCausalInvariant` in the shipped environment compares complete finite runs. <code>[GraphCausalInvariantQ]()</code> decides that property for terminating systems. It does not decide the extension to fair maximal runs.
+
 ## Strings, Events and States
 
 A string rewriting system is a list of rules between strings. An event applies one rule at one position, both counted from 1. System B has three rules:
@@ -60,10 +68,31 @@ The environment of the formalization, which holds the definitions and the theore
 env = WolframPhysicsEnvironment[]
 ```
 
+In a statement about strings, `Step[S]` is the one-step relation of the system <code>S</code>. The expression `Reachable[r, x, y]` means that zero or more steps of <code>r</code> lead from *x* to *y*. In particular, a state is reachable from itself.
+
+Display the statements and proofs with shorter names and logical symbols. The alphabet and its test for equality are implicit where the system determines them. <code>[Interpretation]()</code> keeps the original declaration or proof behind the displayed formula:
+
+```wl
+#| collapse: input
+compact[expression_] := Module[{names, labels, display},
+    names = DeleteDuplicates[Cases[expression, s_String /;
+        StringStartsQ[s, "WolframPhysics."], Infinity, Heads -> True]];
+    labels = StringReplace[names,
+        StartOfString ~~ ("WolframPhysics.StringSystem." | "WolframPhysics.") -> ""];
+    display = DeleteCases[expression,
+        HoldPattern["inst" -> ("WolframPhysics.instDecidableEqLetter" | "instDecidableEqBool")], Infinity];
+    display = display /. HoldPattern[Construct[h_, "WolframPhysics.Letter",
+        "WolframPhysics.instDecidableEqLetter", args__]] :> h[args];
+    Interpretation[display /. Thread[names -> labels] /.
+        {"Eq" -> Equal, "And" -> And, "Not" -> Not, "Iff" -> Equivalent,
+         "Relation.ReflTransGen" -> "Reachable"}, expression]
+]
+```
+
 Confluence from a string, as the environment defines it: any two states reachable from it have a common reduct:
 
 ```wl
-env["WolframPhysics.ConfluentFrom"]
+compact[env["WolframPhysics.ConfluentFrom"]]
 ```
 
 ## System A: Graph Causal Invariant, Not Confluent
@@ -143,19 +172,19 @@ Graph causal invariance therefore does not give a unique normal form, even for a
 The theorems of this section, as the environment states them. System A is graph causal invariant from `"A"`:
 
 ```wl
-env["WolframPhysics.systemA_graphCausalInvariant"]
+compact[env["WolframPhysics.systemA_graphCausalInvariant"]]
 ```
 
 And not confluent from it:
 
 ```wl
-env["WolframPhysics.systemA_not_confluentFrom"]
+compact[env["WolframPhysics.systemA_not_confluentFrom"]]
 ```
 
 So graph causal invariance and termination together do not give a unique normal form:
 
 ```wl
-env["WolframPhysics.not_graphCausalInvariant_unique_normalForm"]
+compact[env["WolframPhysics.not_graphCausalInvariant_unique_normalForm"]]
 ```
 
 ## System B: Confluent, Not Graph Causal Invariant
@@ -201,19 +230,19 @@ Systems A and B are both terminating, so for terminating systems neither reading
 The theorems of this section, as the environment states them. System B is confluent from `"AB"`:
 
 ```wl
-env["WolframPhysics.systemB_confluentFrom"]
+compact[env["WolframPhysics.systemB_confluentFrom"]]
 ```
 
 And not graph causal invariant from it:
 
 ```wl
-env["WolframPhysics.systemB_not_graphCausalInvariant"]
+compact[env["WolframPhysics.systemB_not_graphCausalInvariant"]]
 ```
 
 For terminating systems neither reading implies the other:
 
 ```wl
-env["WolframPhysics.not_graphCausalInvariant_iff_branchPair"]
+compact[env["WolframPhysics.not_graphCausalInvariant_iff_branchPair"]]
 ```
 
 ## System B': Two Updating Orders, Two Causal Orders
@@ -327,19 +356,19 @@ Section 6.5 of the Technical Introduction states that causal invariance "establi
 The theorems of this section, as the environment states them. Every branch pair of every string resolves under System B':
 
 ```wl
-env["WolframPhysics.systemB'_totalBranchPairCausalInvariant"]
+compact[env["WolframPhysics.systemB'_totalBranchPairCausalInvariant"]]
 ```
 
 Yet it is not graph causal invariant from `"AAAA"`:
 
 ```wl
-env["WolframPhysics.systemB'_not_graphCausalInvariant"]
+compact[env["WolframPhysics.systemB'_not_graphCausalInvariant"]]
 ```
 
 Its proof, the term TypeTheory's kernel checked against that statement: the run from left to right and the run of the pairs first are both complete, and an isomorphism of their causal graphs would be a contradiction:
 
 ```wl
-env["WolframPhysics.systemB'_not_graphCausalInvariant"]["Term"]
+compact[env["WolframPhysics.systemB'_not_graphCausalInvariant"]["Term"]]
 ```
 
 ## System Four: Locally Confluent, Not Confluent
@@ -423,13 +452,13 @@ ConfluentQ[fourObjects]
 The theorems of this section, as the environment states them. Every branch pair of every string resolves under System Four:
 
 ```wl
-env["WolframPhysics.systemFour_totalBranchPairCausalInvariant"]
+compact[env["WolframPhysics.systemFour_totalBranchPairCausalInvariant"]]
 ```
 
 And it is not confluent from `"B"`:
 
 ```wl
-env["WolframPhysics.systemFour_not_confluentFrom"]
+compact[env["WolframPhysics.systemFour_not_confluentFrom"]]
 ```
 
 ## Newman's Lemma
@@ -479,13 +508,13 @@ StringRewritingReachableNormalForms[sorting, "BABA"]
 Newman's lemma, as the environment states it:
 
 ```wl
-env["WolframPhysics.newman"]
+compact[env["WolframPhysics.newman"]]
 ```
 
 Its proof joins the two reducts of a state by well-founded induction on the terminating relation:
 
 ```wl
-env["WolframPhysics.newman"]["Term"]
+compact[env["WolframPhysics.newman"]["Term"]]
 ```
 
 ## Binary Operations
@@ -609,19 +638,19 @@ GraphCausalInvariantQ[andSystem, "TTTT"]
 The theorems of this section, as the environment states them. Every branch pair of the string system of a binary operation resolves exactly when the operation is associative:
 
 ```wl
-env["WolframPhysics.binopSystem_total_iff"]
+compact[env["WolframPhysics.binopSystem_total_iff"]]
 ```
 
 For no operation is that system graph causal invariant from a string of four letters:
 
 ```wl
-env["WolframPhysics.binopSystem_not_graphCausalInvariant"]
+compact[env["WolframPhysics.binopSystem_not_graphCausalInvariant"]]
 ```
 
 And for the three operations above: every branch pair resolves under the systems of Xor and And and not under that of Nand, and neither the system of Xor nor that of And is graph causal invariant from `"TTTT"`:
 
 ```wl
-env["WolframPhysics.xor_and_nand"]
+compact[env["WolframPhysics.xor_and_nand"]]
 ```
 
 ## Completion
@@ -691,7 +720,7 @@ GraphCausalInvariantQ[systemAPrimeCompleted, "AAA"]
 The theorem of this section, as the environment states it: System A is graph causal invariant and not confluent, while System A completed by `"B" -> "C"` is confluent and not graph causal invariant:
 
 ```wl
-env["WolframPhysics.systemA_completion_not_graphCausalInvariant"]
+compact[env["WolframPhysics.systemA_completion_not_graphCausalInvariant"]]
 ```
 
 ## The Critical Pair Test
@@ -749,5 +778,5 @@ TotalBranchPairCausalInvariantQ[sorting]
 The critical pair lemma for string rewriting, as the environment states it: every branch pair of every string resolves exactly when every critical pair is joinable:
 
 ```wl
-env["WolframPhysics.StringSystem.totalBranchPairCausalInvariant_iff_criticalPairsJoinable"]
+compact[env["WolframPhysics.StringSystem.totalBranchPairCausalInvariant_iff_criticalPairsJoinable"]]
 ```

@@ -189,15 +189,21 @@ constant and depends on neither Lean nor Mathlib.
   citations, never as theorems.
 - A tech note, Causal Invariance and Confluence, walks through the table with the declarations.
 
+## Nonterminating systems
+
+The catalog interprets "eventually isomorphic" by comparing all fair maximal runs from the
+same initial state. These include every finite run ending in a normal form and every infinite
+run in which each enabled match is eventually taken or disabled. A match follows its tokens
+through changes of position. Any two runs in this class must have isomorphic directed causal
+graphs, including a finite run paired with an infinite one. Such a pair refutes invariance.
+The graph of an infinite run is the union of the graphs of its finite prefixes.
+
+The shipped `GraphCausalInvariant` still quantifies over complete finite runs. The extension
+agrees with it for terminating systems. The empty-left-side issue in `InfiniteRun.Starved`
+is tracked separately in item 5 of the formalization roadmap.
+
 ## Open questions
 
-- Non-terminating systems: Gorard's "eventually isomorphic" has no reading in the sources. The
-  Physics review proposes isomorphism of the causal graphs of fair infinite runs, where a run is
-  fair when every event enabled at some step is eventually executed or disabled by a conflicting
-  one: an updating order is a discrete foliation, and an unfair run that starves a region forever
-  stops at a horizon and is no frame. The weaker condition, that any two finite runs extend to
-  runs with isomorphic causal graphs, is then a necessary finite-prefix test. Adopted as the
-  working reading, pending Nik's decision.
 - Lorentz covariance: causal invariance gives independence of the foliation, a discrete general
   covariance of the updating order, not continuous Lorentz symmetry (Physics review): the diamond lattice of Z^2 is
   causal invariant and has preferred directions, and statistical Lorentz invariance needs
