@@ -280,8 +280,8 @@ lintCells[f_, lines_List] := Module[{inCell = False, start = 0, buf = {}},
 	]
 ]
 
-(* Tables on symbol ref pages (option tables, Notes property tables, etc.) are
-   layout tables, not data tables. A named header renders as an unwanted first
+(* Tables on symbol and entity ref pages (option tables, Notes property tables, an
+   entity type's Properties table, etc.) are layout tables, not data tables. A named header renders as an unwanted first
    row in the reference notebook; the header cells must be blank instead. Detect
    the pattern generically: any row immediately followed by a |---|---| separator
    whose cells are not all blank. *)
@@ -289,7 +289,7 @@ blankHeaderQ[row_String] := StringMatchQ[StringTrim[row], "|" ~~ ((Whitespace...
 separatorQ[row_String] := StringMatchQ[StringTrim[row],
 	"|" ~~ ((Whitespace... ~~ ":"... ~~ "-".. ~~ ":"... ~~ Whitespace... ~~ "|") ..)]
 lintTableHeaders[f_, lines_List] := If[
-	StringContainsQ[f, FileNameJoin[{"ReferencePages", "Symbols"}]],
+	StringContainsQ[f, {FileNameJoin[{"ReferencePages", "Symbols"}], FileNameJoin[{"ReferencePages", "Entities"}]}],
 	Do[
 		If[ separatorQ[lines[[i]]] && i > 1 && ! blankHeaderQ[lines[[i - 1]]],
 			report[f, i - 1, "table header cells must be blank (use | | | |)"]
