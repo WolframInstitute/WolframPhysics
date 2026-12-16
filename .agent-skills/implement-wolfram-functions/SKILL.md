@@ -10,10 +10,12 @@ This skill turns a WolframPhysics guide page (`docs/en/Guides/...md`, authored b
 that defines its symbols. The guide is the specification: its unmarked bullets, with
 their one-line descriptions, are the contract you implement.
 
-The paclet ships no code today. `WolframPhysics/Kernel/` holds only the umbrella
-loader and its parameter files, and the first feature file written with this skill
-creates the first category directory. That makes the discipline below more important,
-not less: the first file is the model every later one copies.
+The first topic is implemented: `WolframPhysics/Kernel/Rewriting/` (`AbstractRewriting.wl`,
+`StringRewriting.wl`) and `WolframPhysics/Kernel/Formalization/` (`EntityStores.wl`,
+`Environment.wl`), with their tests under `WolframPhysics/Tests/` and their symbol pages
+under `docs/en/ReferencePages/Symbols/`, and the design note `docs/notes/Formalization.md`.
+They are the model a new feature file copies: read the closest one before writing, and
+hold every new file to the discipline below, which those files were written to.
 
 ## The prime directive: simple enough to review at a glance
 

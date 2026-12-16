@@ -25,12 +25,16 @@ Before authoring, read the converter's own conventions, in the
 - [MarkdownToNotebook docs/formatting.md](https://github.com/WolframInstitute/MarkdownToNotebook/blob/main/docs/formatting.md):
   inline formatting, the `#|` cell directives, tables, links.
 
-There is no exemplar page in this repository yet: the paclet exports no functions
-today, and `docs/en/ReferencePages/Symbols/` is empty. The first page written with this
-skill becomes the exemplar for the next; until then the frontmatter and section
-templates below are the model, and the built-in ref pages (compare the Details of
+The exemplars are the pages already in `docs/en/ReferencePages/Symbols/`, one per
+exported symbol: `TerminatingQ.md` for a predicate with several argument forms,
+`StringRewritingCausalGraph.md` for a function that gives a graph,
+`WolframPhysicsEnvironment.md` for one that needs an optional dependency. Read the
+closest one before writing, with the frontmatter and section templates below; the
+built-in ref pages (compare the Details of
 [`ListLinePlot`](https://reference.wolfram.com/language/ref/ListLinePlot.html)) are the
-voice.
+voice. An entity type the paclet registers gets an entity page, not a symbol page:
+`docs/en/ReferencePages/Entities/<Type>.md`, `Template: Entity`, with the URI
+`WolframInstitute/WolframPhysics/ref/entity/<Type>`.
 
 A symbol page documents one symbol and belongs to the paclet (author the guide with the
 [wolfram-guide-page](../wolfram-guide-page/SKILL.md) skill, tutorials with

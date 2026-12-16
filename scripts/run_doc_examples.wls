@@ -28,8 +28,7 @@
    (a message, an abort, a binding the built page has already thrown away, or
    an output that disagrees with the cell's recorded hint), suitable for CI.
    A tree with no wl cell at all passes with zero cells, and so does a page
-   with no code: a documentation-only paclet is a valid state of this repo,
-   not a misconfiguration.
+   with no code, as every guide is: neither is a misconfiguration.
 
    ---- The hint rule ----
 

@@ -145,9 +145,11 @@ within five steps when every branch is kept, and thousands soon after. So:
 - keep each cell to a few seconds locally and the whole page well under a minute, and
   check the page's total with a timing pass before calling it done.
 
-Functions from elsewhere on a page. While the paclet has no symbols of its own, a
-tutorial's cells may use a resource function (`ResourceFunction["WolframModel"]`) or
-a symbol of an installed paclet. Two things follow. The build and the example runner
+Functions from elsewhere on a page. Where the paclet has no symbols of its own for
+a topic, a tutorial's cells may use a resource function
+(`ResourceFunction["WolframModel"]`) or a symbol of an installed paclet; where it
+has them (formal foundations: `docs/en/Tutorials/CausalInvarianceAndConfluence.md`,
+`docs/en/Tutorials/FormalClaims.md`), the page uses the paclet's own. Two things follow. The build and the example runner
 evaluate every cell, so the building machine must be able to resolve what the page
 uses: a resource function is fetched from the cloud on first use and cached, and a
 paclet must be installed; say in your summary what a page depends on. And a cell

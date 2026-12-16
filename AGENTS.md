@@ -13,24 +13,37 @@ causal and branchial graphs, rulial space, multicomputation) into one library.
 The paclet is `WolframPhysics/` at the repository root: `PacletInfo.wl`, the
 kernel under `WolframPhysics/Kernel/` (one StructuredPackageFormat umbrella,
 `WolframPhysics.wl`, whose `PackageInitialize` reads every `.wl` file beside and
-below it), tests under `WolframPhysics/Tests/`, and, once a build has written them, the
+below it), the claims catalog's data under `WolframPhysics/Data/`, the checked
+formal environment under `WolframPhysics/FormalProofs/`, tests under
+`WolframPhysics/Tests/`, and, once a build has written them, the
 documentation notebooks under `WolframPhysics/Documentation/English/` and the
 resource definition `WolframPhysics/ResourceDefinition.nb` (build artifacts, not
 in git: see "The documentation layout").
 
-Today the paclet ships no functions. Its only export is
-`$WolframInstituteWolframPhysicsVersion`, and its documentation is a tree of
-guide pages rooted at `docs/en/Guides/WolframPhysics.md`, which together survey
-and link every relevant function that already exists across the ecosystem: the
-built-in language, the Wolfram Function Repository, published paclets
-(SetReplace, WolframInstitute/Hypergraph, Wolfram/Multicomputation,
+One topic is implemented so far, formal foundations
+(`docs/notes/Formalization.md`). The paclet exports sixteen functions, each with
+a page under `docs/en/ReferencePages/Symbols/`. `Kernel/Rewriting/` holds
+fifteen of them: `TerminatingQ`, `LocallyConfluentQ` and `ConfluentQ`
+(`AbstractRewriting.wl`), the string rewriting functions and the two readings of
+causal invariance (`StringRewriting.wl`); `Kernel/Formalization/` registers the
+claims catalog as four entity types (`EntityStores.wl`: `"WolframPhysicsClaim"`,
+`"WolframPhysicsConcept"`, `"WolframPhysicsSource"`, `"WolframPhysicsSystem"`)
+and exports `WolframPhysicsEnvironment` (`Environment.wl`), which reads with
+TypeTheory, an optional dependency, the environment that `formal/`'s Lean
+library was imported into; `$WolframInstituteWolframPhysicsVersion` is the
+seventeenth export. The tutorials under `docs/en/Tutorials/` work through them.
+The rest of the documentation is a tree of guide pages rooted at
+`docs/en/Guides/WolframPhysics.md`, which together survey and link the paclet's
+own functions and every relevant function that already exists across the
+ecosystem: the built-in language, the Wolfram Function Repository, published
+paclets (SetReplace, WolframInstitute/Hypergraph, Wolfram/Multicomputation,
 WolframInstitute/HypergraphRewriteEngine), the wolframphysics.org site, Wolfram
 Community and the Wolfram Institute. The research behind those guides lives in
-`docs/research/<source>.md`, one report per source surveyed, named in
-lowercase with hyphens (`built-in-wolfram-language.md`,
-`paclet-repository-and-paclets.md`). Implementations come later, a topic at a time, and
-each one is a kernel file under `WolframPhysics/Kernel/` with a matching test
-and a reference page.
+`docs/research/<source>.md`, one report per source surveyed, named in lowercase
+with hyphens (`built-in-wolfram-language.md`,
+`paclet-repository-and-paclets.md`). Further implementations come a topic at a
+time, and each one is a kernel file under `WolframPhysics/Kernel/` with a
+matching test and a reference page.
 
 Start with [README.md](README.md) for an overview, [CONTRIBUTING.md](CONTRIBUTING.md)
 for the layout, the tests, the documentation build and the publishing workflow,
@@ -51,7 +64,8 @@ docs/en/Guides/<Area>/<Area>.md              Template: Guide      an area hub (b
 docs/en/Guides/<Area>/<Leaf>.md              Template: Guide      a leaf, the full page for one topic
 docs/en/Guides/<Name>.md                     Template: Guide      a leaf the root carries itself
 docs/en/Tutorials/<Name>.md                  Template: TechNote
-docs/en/ReferencePages/Symbols/<Name>.md     Template: Symbol     (empty until the paclet exports a symbol)
+docs/en/ReferencePages/Symbols/<Name>.md     Template: Symbol     one per exported symbol
+docs/en/ReferencePages/Entities/<Type>.md    Template: Entity     one per entity type the paclet registers
 docs/ResourceDefinition.md                   Template: Paclet     (the resource definition)
 docs/research/<source>.md                    research reports, one per source surveyed, lowercase with hyphens
 docs/notes/                                  authoring notes: doc-arg-naming.md, doc-example-state.md,
@@ -68,7 +82,8 @@ Frontmatter conventions: `Name` equals the file basename equals the URI tail
 spaces; the root guide is `Name: WolframPhysics`, `Title: Wolfram Physics`);
 `` Context: WolframInstitute`WolframPhysics` ``;
 `Paclet: WolframInstitute/WolframPhysics`;
-`URI: WolframInstitute/WolframPhysics/{guide|ref|tutorial}/<Name>`. The build
+`URI: WolframInstitute/WolframPhysics/{guide|ref|tutorial}/<Name>`, and for an
+entity type `URI: WolframInstitute/WolframPhysics/ref/entity/<Type>`. The build
 writes `<Name>.nb`, named by the URI's tail, and the guide-graph gate
 (`tools/dev/doc_guide_graph_check.py`) fails when `Name` and the basename
 disagree. The page conventions of the converter itself are in `docs/doc-pages.md`
@@ -117,10 +132,15 @@ how this paclet uses them:
 
 A guide follows the ordinary guide conventions (`## Abstract`, `## Functions`
 with `### ` topic sections, fundamentals first, `- ` bullets, a trailing bare
-list of lesser functions ending in ` …`) with one deliberate extension: because
-the paclet has no symbols yet, the bullets list functions that live elsewhere,
-and the converter cannot make a chip for those. A bare backtick chip links to
-this paclet's own `ref/` page, which does not exist, so:
+list of lesser functions ending in ` …`) with one deliberate extension: most
+bullets list functions that live elsewhere, and the converter cannot make a
+chip for those. A bare backtick chip links to this paclet's own `ref/` page,
+which exists only for the symbols the paclet exports, so:
+
+- A function of this paclet is a bare chip with no tag:
+  `` - `TerminatingQ` description ``. It links to its own `ref/` page, and
+  `tools/dev/doc_symbols_check.py` refuses the dead `ref/` link a chip for a
+  symbol the paclet does not export would make.
 
 - A built-in is a real chip with the `(WL)` tag:
   `` - `Graph` (WL) description ``. It links to the System page.

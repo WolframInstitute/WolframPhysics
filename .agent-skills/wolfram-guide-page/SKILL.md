@@ -138,8 +138,10 @@ round out the topic with a bare index of lesser-used functions at the end.
   skill writes it.
 - The exported symbol list, which is the `PackageExported` lines under
   `WolframPhysics/Kernel/` (author-facing; the page never cites the file). A guide
-  chips only what is exported. Today the paclet exports no functions: its one exported
-  name is the version parameter, which is not guide material.
+  chips only what is exported, as a bare chip with no tag. Today the paclet exports the
+  sixteen functions of its first topic, formal foundations, which
+  `docs/en/Guides/FormalFoundations/` chips; the version parameter is exported too, and
+  is not guide material.
 - The current target page, if you are fixing rather than creating one. Preserve what is
   already good; change only what the rules below require.
 
