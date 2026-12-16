@@ -5,7 +5,7 @@ Context: WolframInstitute`WolframPhysics`
 Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/ref/BranchPairCausalInvariantQ
 Keywords: [causal invariance, branch pair, branch pair resolution, local confluence, string rewriting, multiway system, common successor]
-SeeAlso: [GraphCausalInvariantQ, TotalBranchPairCausalInvariantQ, LocallyConfluentQ, ConfluentQ, StringRewritingUnresolvedBranchPairs, StringRewritingCriticalPairs]
+SeeAlso: [GraphCausalInvariantQ, TotalBranchPairCausalInvariantQ, LocallyConfluentQ, ConfluentQ, StringRewritingUnresolvedBranchPairs, StringRewritingCriticalOverlaps]
 RelatedGuides: [CausalInvariance, FormalFoundations, CausalGraphs, WolframPhysics]
 ---
 

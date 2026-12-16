@@ -5,7 +5,7 @@ Context: WolframInstitute`WolframPhysics`
 Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/ref/StringRewritingUnresolvedBranchPairs
 Keywords: [branch pair, unresolved branch pair, local confluence, causal invariance, string rewriting, common reduct, witness]
-SeeAlso: [LocallyConfluentQ, BranchPairCausalInvariantQ, StringRewritingCriticalPairs, StringRewritingNormalForms, StringRewritingStateGraph]
+SeeAlso: [LocallyConfluentQ, BranchPairCausalInvariantQ, StringRewritingCriticalOverlaps, StringRewritingReachableNormalForms, StringRewritingStateGraph]
 RelatedGuides: [CausalInvariance, FormalFoundations, RewritingAndConfluence, MultiwaySystems]
 ---
 
@@ -115,7 +115,7 @@ LocallyConfluentQ[{"AA" -> "B"}, "AAAA"]
 The two strings of an unresolved pair of System A' are distinct normal forms:
 
 ```wl
-StringRewritingNormalForms[{"AA" -> "B"}, "AAA"]
+StringRewritingReachableNormalForms[{"AA" -> "B"}, "AAA"]
 ```
 
 <!-- => {"BA", "AB"} -->

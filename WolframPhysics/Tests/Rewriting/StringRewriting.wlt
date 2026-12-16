@@ -58,7 +58,7 @@ VerificationTest[
 ]
 
 VerificationTest[
-	{TerminatingQ[systemA, "A"], StringRewritingNormalForms[systemA, "A"]},
+	{TerminatingQ[systemA, "A"], StringRewritingReachableNormalForms[systemA, "A"]},
 	{True, {"B", "C"}},
 	TestID -> "SystemA-terminating-two-normal-forms"
 ]
@@ -78,7 +78,7 @@ VerificationTest[
 ]
 
 VerificationTest[
-	{StringRewritingCriticalPairs[systemA], TotalBranchPairCausalInvariantQ[systemA]},
+	{StringRewritingCriticalOverlaps[systemA], TotalBranchPairCausalInvariantQ[systemA]},
 	{{<|"Overlap" -> "A", "Events" -> {{1, 1}, {2, 1}}, "Reducts" -> {"B", "C"}|>}, False},
 	TestID -> "SystemA-critical-pair-not-total"
 ]
@@ -117,13 +117,13 @@ VerificationTest[
 ]
 
 VerificationTest[
-	{StringRewritingNormalForms[systemB, "AB"], StringRewritingUnresolvedBranchPairs[systemB, "AB"]},
+	{StringRewritingReachableNormalForms[systemB, "AB"], StringRewritingUnresolvedBranchPairs[systemB, "AB"]},
 	{{"XY"}, {}},
 	TestID -> "SystemB-one-normal-form"
 ]
 
 VerificationTest[
-	StringRewritingCriticalPairs[systemB],
+	StringRewritingCriticalOverlaps[systemB],
 	{
 		<|"Overlap" -> "AB", "Events" -> {{1, 1}, {3, 1}}, "Reducts" -> {"XB", "XY"}|>,
 		<|"Overlap" -> "AB", "Events" -> {{2, 2}, {3, 1}}, "Reducts" -> {"AY", "XY"}|>
@@ -149,7 +149,7 @@ VerificationTest[
 
 (* not_graphCausalInvariant_unique_normalForm: the normal forms BA and AB *)
 VerificationTest[
-	StringRewritingNormalForms[systemAPrime, "AAA"],
+	StringRewritingReachableNormalForms[systemAPrime, "AAA"],
 	{"BA", "AB"},
 	TestID -> "SystemA'-normal-forms"
 ]
@@ -162,7 +162,7 @@ VerificationTest[
 ]
 
 VerificationTest[
-	StringRewritingCriticalPairs[systemAPrime],
+	StringRewritingCriticalOverlaps[systemAPrime],
 	{<|"Overlap" -> "AAA", "Events" -> {{1, 1}, {1, 2}}, "Reducts" -> {"BA", "AB"}|>},
 	TestID -> "SystemA'-self-overlap"
 ]
@@ -185,7 +185,7 @@ VerificationTest[
 ]
 
 VerificationTest[
-	StringRewritingCriticalPairs[systemBPrime],
+	StringRewritingCriticalOverlaps[systemBPrime],
 	{<|"Overlap" -> "AAA", "Events" -> {{1, 1}, {1, 2}}, "Reducts" -> {"AA", "AA"}|>},
 	TestID -> "SystemB'-self-overlap-joins-at-once"
 ]
@@ -277,7 +277,7 @@ VerificationTest[
 
 (* systemFour_not_confluentFrom *)
 VerificationTest[
-	{ConfluentQ[systemFour, "B"], StringRewritingNormalForms[systemFour, "B"]},
+	{ConfluentQ[systemFour, "B"], StringRewritingReachableNormalForms[systemFour, "B"]},
 	{False, {"A", "X"}},
 	TestID -> "SystemFour-not-confluent"
 ]
@@ -367,7 +367,7 @@ VerificationTest[
 
 VerificationTest[
 	{
-		MatchQ[StringRewritingNormalForms[growth, "A", "StateLimit" -> 50], Failure["StateLimitReached", _]],
+		MatchQ[StringRewritingReachableNormalForms[growth, "A", "StateLimit" -> 50], Failure["StateLimitReached", _]],
 		MatchQ[StringRewritingStateGraph[growth, "A", "StateLimit" -> 50], Failure["StateLimitReached", _]],
 		MatchQ[StringRewritingUnresolvedBranchPairs[growth, "A", "StateLimit" -> 50], Failure["StateLimitReached", _]]
 	},
@@ -383,7 +383,7 @@ VerificationTest[
 
 (* no two left-hand sides overlap, so every branch pair commutes: decided through the critical pairs *)
 VerificationTest[
-	{StringRewritingCriticalPairs[growth], TotalBranchPairCausalInvariantQ[growth]},
+	{StringRewritingCriticalOverlaps[growth], TotalBranchPairCausalInvariantQ[growth]},
 	{{}, True},
 	TestID -> "Growth-totally-branch-pair-causal-invariant"
 ]
@@ -479,9 +479,9 @@ VerificationTest[
 	{
 		StringRewritingEvents[{}, "AB"],
 		StringRewritingSuccessors[{}, "AB"],
-		StringRewritingNormalForms[{}, "AB"],
+		StringRewritingReachableNormalForms[{}, "AB"],
 		StringRewritingCompleteRuns[{}, "AB"],
-		StringRewritingCriticalPairs[{}]
+		StringRewritingCriticalOverlaps[{}]
 	},
 	{{}, {}, {"AB"}, {{}}, {}},
 	TestID -> "Empty-rules-functions"
@@ -511,7 +511,7 @@ VerificationTest[
 	{
 		StringRewritingEvents[{"A" -> ""}, "AA"],
 		StringRewritingSuccessors[{"A" -> ""}, "AA"],
-		StringRewritingNormalForms[{"A" -> ""}, "AA"],
+		StringRewritingReachableNormalForms[{"A" -> ""}, "AA"],
 		StringRewritingCompleteRuns[{"A" -> ""}, "AA"],
 		StringRewritingRun[{"A" -> ""}, "AA", {{1, 2}, {1, 1}}]
 	},
@@ -539,7 +539,7 @@ VerificationTest[
 ]
 
 VerificationTest[
-	{TerminatingQ[{"" -> ""}, "A"], StringRewritingCriticalPairs[{"" -> "B", "AC" -> "D"}]},
+	{TerminatingQ[{"" -> ""}, "A"], StringRewritingCriticalOverlaps[{"" -> "B", "AC" -> "D"}]},
 	{False, {<|"Overlap" -> "AC", "Events" -> {{1, 2}, {2, 1}}, "Reducts" -> {"ABC", "D"}|>}},
 	TestID -> "Empty-left-hand-side-cycle-and-critical-pair"
 ]
@@ -567,9 +567,9 @@ VerificationTest[
 ]
 
 VerificationTest[
-	MatchQ[StringRewritingNormalForms[systemA, "A", "StateLimit" -> "many"], _StringRewritingNormalForms],
+	MatchQ[StringRewritingReachableNormalForms[systemA, "A", "StateLimit" -> "many"], _StringRewritingReachableNormalForms],
 	True,
-	{StringRewritingNormalForms::optlimit},
+	{StringRewritingReachableNormalForms::optlimit},
 	TestID -> "Invalid-limit-function-unevaluated"
 ]
 
@@ -598,7 +598,7 @@ VerificationTest[
 		MatchQ[StringRewritingRun[systemA, "A", {{0, 1}}], _StringRewritingRun],
 		MatchQ[StringRewritingRun[systemA, "A", {1, 1}], _StringRewritingRun],
 		MatchQ[StringRewritingStateGraph[systemA, "A", -1], _StringRewritingStateGraph],
-		MatchQ[StringRewritingCriticalPairs[{"A" :> "B"}], _StringRewritingCriticalPairs]
+		MatchQ[StringRewritingCriticalOverlaps[{"A" :> "B"}], _StringRewritingCriticalOverlaps]
 	},
 	{True, True, True, True, True},
 	TestID -> "Non-matching-functions-unevaluated"

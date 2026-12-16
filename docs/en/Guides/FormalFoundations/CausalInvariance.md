@@ -39,7 +39,7 @@ Causal invariance has two readings in the literature, and they are not equivalen
 
 ### Branch Pairs and Critical Pairs
 
-- `StringRewritingCriticalPairs` the overlaps of the left-hand sides of string rewriting rules with the two strings their events make
+- `StringRewritingCriticalOverlaps` the overlaps of the left-hand sides of string rewriting rules with the two strings their events make
 - `StringRewritingUnresolvedBranchPairs` the branch pairs of the reachable strings that never resolve, the witnesses against the branch-pair reading
 - [`BranchPairs`](https://resources.wolframcloud.com/FunctionRepository/resources/BranchPairs/) (WFR) the branch pairs of a multiway system after a number of steps
 - [`CanonicalBranchPairs`](https://resources.wolframcloud.com/FunctionRepository/resources/CanonicalBranchPairs/) (WFR) the canonical branch pairs of a set of rules, sorted into resolved and unresolved after a number of steps

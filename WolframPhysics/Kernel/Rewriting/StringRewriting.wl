@@ -35,11 +35,11 @@ PackageExported[StringRewritingRun]
 PackageExported[StringRewritingCausalGraph]
 PackageExported[StringRewritingCompleteRuns]
 PackageExported[StringRewritingStateGraph]
-PackageExported[StringRewritingNormalForms]
+PackageExported[StringRewritingReachableNormalForms]
 PackageExported[GraphCausalInvariantQ]
 PackageExported[BranchPairCausalInvariantQ]
 PackageExported[TotalBranchPairCausalInvariantQ]
-PackageExported[StringRewritingCriticalPairs]
+PackageExported[StringRewritingCriticalOverlaps]
 PackageExported[StringRewritingUnresolvedBranchPairs]
 
 
@@ -87,7 +87,7 @@ StringRewritingStateGraph[rules, s, n] gives the states reached within n steps, 
 The option \"StateLimit\" (default 1000) is the number of states explored before the function gives up with a Failure. Other options are \
 those of Graph."
 
-StringRewritingNormalForms::usage = "StringRewritingNormalForms[rules, s] gives the normal forms reachable from the string s, the states to \
+StringRewritingReachableNormalForms::usage = "StringRewritingReachableNormalForms[rules, s] gives the normal forms reachable from the string s, the states to \
 which no event applies, in the order they are found: the formal definition NormalForm.\n\
 The option \"StateLimit\" (default 1000) is the number of states explored; past it the function gives a Failure."
 
@@ -110,12 +110,12 @@ It decides once the states reachable from s are all found, and otherwise issues 
 TotalBranchPairCausalInvariantQ::usage = "TotalBranchPairCausalInvariantQ[rules] gives True when every branch pair of every string resolves \
 under the string rewriting rules, and False otherwise: the formal definition TotalBranchPairCausalInvariant, total causal invariance as the \
 Technical Introduction 5.2 states it.\n\
-It decides through the critical pairs, StringRewritingCriticalPairs[rules]: every branch pair resolves exactly when each critical pair joins. \
+It decides through the critical pairs, StringRewritingCriticalOverlaps[rules]: every branch pair resolves exactly when each critical pair joins. \
 Whether a critical pair joins is searched from both of its reducts up to \"StateLimit\" states each (default 1000); when that search cannot \
 decide a pair and no other pair is found not to join, \
 TotalBranchPairCausalInvariantQ issues a message and returns unevaluated."
 
-StringRewritingCriticalPairs::usage = "StringRewritingCriticalPairs[rules] gives the critical pairs of the string rewriting rules: each \
+StringRewritingCriticalOverlaps::usage = "StringRewritingCriticalOverlaps[rules] gives the critical overlaps of the string rewriting rules, with their critical pairs: each \
 overlap of two left-hand sides, a rule with itself at a nonzero shift included, and each left-hand side inside another, \
 as an association with the \"Overlap\", the shortest string holding both, the two \"Events\" on it and their two \"Reducts\"."
 
@@ -135,7 +135,7 @@ Options[StringRewritingCompleteRuns] = {"StateLimit" -> 1000, "RunLimit" -> 1000
 
 Options[StringRewritingStateGraph] = {"StateLimit" -> 1000}
 
-Options[StringRewritingNormalForms] = {"StateLimit" -> 1000}
+Options[StringRewritingReachableNormalForms] = {"StateLimit" -> 1000}
 
 Options[GraphCausalInvariantQ] = {"StateLimit" -> 1000, "RunLimit" -> 10000}
 
@@ -153,7 +153,7 @@ Scan[
 	],
 	{
 		TerminatingQ, LocallyConfluentQ, ConfluentQ, GraphCausalInvariantQ, BranchPairCausalInvariantQ, TotalBranchPairCausalInvariantQ,
-		StringRewritingCompleteRuns, StringRewritingStateGraph, StringRewritingNormalForms, StringRewritingUnresolvedBranchPairs
+		StringRewritingCompleteRuns, StringRewritingStateGraph, StringRewritingReachableNormalForms, StringRewritingUnresolvedBranchPairs
 	}
 ]
 
@@ -608,7 +608,7 @@ StringRewritingStateGraph[rules_?stringRulesQ, s_String, n_Integer?NonNegative, 
 
 
 (* ::Subsection:: *)
-(*StringRewritingNormalForms, StringRewritingUnresolvedBranchPairs*)
+(*StringRewritingReachableNormalForms, StringRewritingUnresolvedBranchPairs*)
 
 
 (* the value of compute on the relation of the states reachable from s, or the reason it is undecided *)
@@ -618,10 +618,10 @@ onReachableRelation[rules_List, s_String, limit_, compute_] := With[{relation = 
 
 normalForms[relation_Association] := Keys[Select[relation, Function[reducts, reducts === {}]]]
 
-StringRewritingNormalForms[rules_?stringRulesQ, s_String, opts : OptionsPattern[]] := With[
+StringRewritingReachableNormalForms[rules_?stringRulesQ, s_String, opts : OptionsPattern[]] := With[
 	{limit = OptionValue["StateLimit"]},
-	functionResult[StringRewritingNormalForms, onReachableRelation[ruleList[rules], s, limit, normalForms]] /;
-		limitValidQ[StringRewritingNormalForms]["StateLimit" -> limit]
+	functionResult[StringRewritingReachableNormalForms, onReachableRelation[ruleList[rules], s, limit, normalForms]] /;
+		limitValidQ[StringRewritingReachableNormalForms]["StateLimit" -> limit]
 ]
 
 StringRewritingUnresolvedBranchPairs[rules_?stringRulesQ, s_String, opts : OptionsPattern[]] := With[
@@ -632,10 +632,10 @@ StringRewritingUnresolvedBranchPairs[rules_?stringRulesQ, s_String, opts : Optio
 
 
 (* ::Subsection:: *)
-(*StringRewritingCriticalPairs*)
+(*StringRewritingCriticalOverlaps*)
 
 
-StringRewritingCriticalPairs[rules_?stringRulesQ] := criticalPairs[ruleList[rules]]
+StringRewritingCriticalOverlaps[rules_?stringRulesQ] := criticalPairs[ruleList[rules]]
 
 
 (* ::Subsection:: *)

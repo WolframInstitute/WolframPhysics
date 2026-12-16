@@ -5,7 +5,7 @@ Context: WolframInstitute`WolframPhysics`
 Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/ref/StringRewritingStateGraph
 Keywords: [states graph, multiway graph, multiway system, string rewriting, rewriting relation, event, reachable states]
-SeeAlso: [StringRewritingSuccessors, StringRewritingEvents, StringRewritingNormalForms, TerminatingQ, LocallyConfluentQ, ConfluentQ]
+SeeAlso: [StringRewritingSuccessors, StringRewritingEvents, StringRewritingReachableNormalForms, TerminatingQ, LocallyConfluentQ, ConfluentQ]
 RelatedGuides: [RewritingAndConfluence, FormalFoundations, MultiwaySystems]
 ---
 
@@ -128,7 +128,7 @@ ConfluentQ[StringRewritingStateGraph[{"B" -> "A", "B" -> "C", "C" -> "B", "C" ->
 The normal forms are the vertices with no outgoing edge:
 
 ```wl
-StringRewritingNormalForms[{"B" -> "A", "B" -> "C", "C" -> "B", "C" -> "X"}, "B"]
+StringRewritingReachableNormalForms[{"B" -> "A", "B" -> "C", "C" -> "B", "C" -> "X"}, "B"]
 ```
 
 <!-- => {"A", "X"} -->

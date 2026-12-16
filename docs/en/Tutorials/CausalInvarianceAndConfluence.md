@@ -121,7 +121,7 @@ GraphCausalInvariantQ[systemAPrime, "AAA"]
 Yet it reaches two normal forms (`systemA'_not_confluentFrom`):
 
 ```wl
-StringRewritingNormalForms[systemAPrime, "AAA"]
+StringRewritingReachableNormalForms[systemAPrime, "AAA"]
 ```
 
 <!-- => {"BA", "AB"} -->
@@ -393,7 +393,7 @@ ConfluentQ[sorting, "BABA"]
 And every updating order ends at the one normal form:
 
 ```wl
-StringRewritingNormalForms[sorting, "BABA"]
+StringRewritingReachableNormalForms[sorting, "BABA"]
 ```
 
 <!-- => {"AABB"} -->
@@ -443,7 +443,7 @@ TotalBranchPairCausalInvariantQ[andSystem]
 Nand is not: joining `"TTF"` from the left gives `"FF"` and then `"T"`, and joining it from the right gives `"TT"` and then `"F"`, so `"TTF"` reaches two normal forms:
 
 ```wl
-StringRewritingNormalForms[nandSystem, "TTF"]
+StringRewritingReachableNormalForms[nandSystem, "TTF"]
 ```
 
 <!-- => {"T", "F"} -->
@@ -587,7 +587,7 @@ Total causal invariance quantifies over every string, infinitely many. Section 5
 The rule of System B' overlaps itself on `"AAA"`, and the two events make the same string (`systemB'_criticalPairs`):
 
 ```wl
-StringRewritingCriticalPairs[systemBPrime]
+StringRewritingCriticalOverlaps[systemBPrime]
 ```
 
 <!-- => {<|"Overlap" -> "AAA", "Events" -> {{1, 1}, {1, 2}}, "Reducts" -> {"AA", "AA"}|>} -->
@@ -595,7 +595,7 @@ StringRewritingCriticalPairs[systemBPrime]
 The critical pairs of System Four are its two rules on `"B"` and its two rules on `"C"`, and each pair joins after a few steps (`systemFour_criticalPairs`):
 
 ```wl
-StringRewritingCriticalPairs[systemFour]
+StringRewritingCriticalOverlaps[systemFour]
 ```
 
 <!-- => {<|"Overlap" -> "B", "Events" -> {{1, 1}, {2, 1}}, "Reducts" -> {"A", "C"}|>, <|"Overlap" -> "C", "Events" -> {{3, 1}, {4, 1}}, "Reducts" -> {"B", "X"}|>} -->
@@ -603,7 +603,7 @@ StringRewritingCriticalPairs[systemFour]
 The rule of System A' overlaps itself the same way, but its reducts are distinct normal forms:
 
 ```wl
-StringRewritingCriticalPairs[systemAPrime]
+StringRewritingCriticalOverlaps[systemAPrime]
 ```
 
 <!-- => {<|"Overlap" -> "AAA", "Events" -> {{1, 1}, {1, 2}}, "Reducts" -> {"BA", "AB"}|>} -->
@@ -619,7 +619,7 @@ TotalBranchPairCausalInvariantQ[systemAPrime]
 The sorting rule has no critical pair at all, since `"BA"` cannot overlap itself:
 
 ```wl
-StringRewritingCriticalPairs[sorting]
+StringRewritingCriticalOverlaps[sorting]
 ```
 
 <!-- => {} -->

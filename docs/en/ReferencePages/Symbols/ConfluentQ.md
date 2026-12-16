@@ -5,7 +5,7 @@ Context: WolframInstitute`WolframPhysics`
 Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/ref/ConfluentQ
 Keywords: [confluence, confluent, Church-Rosser, rewriting, string rewriting, common reduct, normal form, Newman's lemma, causal invariance]
-SeeAlso: [LocallyConfluentQ, TerminatingQ, StringRewritingNormalForms, GraphCausalInvariantQ, BranchPairCausalInvariantQ, StringRewritingStateGraph]
+SeeAlso: [LocallyConfluentQ, TerminatingQ, StringRewritingReachableNormalForms, GraphCausalInvariantQ, BranchPairCausalInvariantQ, StringRewritingStateGraph]
 RelatedGuides: [RewritingAndConfluence, FormalFoundations, MultiwaySystems, WolframPhysics]
 ---
 
@@ -163,7 +163,7 @@ LocallyConfluentQ[{"A" -> "X", "B" -> "Y", "AB" -> "XY"}, "AB"]
 And so it is confluent, with the one normal form `"XY"`:
 
 ```wl
-StringRewritingNormalForms[{"A" -> "X", "B" -> "Y", "AB" -> "XY"}, "AB"]
+StringRewritingReachableNormalForms[{"A" -> "X", "B" -> "Y", "AB" -> "XY"}, "AB"]
 ```
 
 <!-- => {"XY"} -->
@@ -173,7 +173,7 @@ StringRewritingNormalForms[{"A" -> "X", "B" -> "Y", "AB" -> "XY"}, "AB"]
 Without termination local confluence is not enough: System Four resolves every branch pair and reaches two normal forms:
 
 ```wl
-StringRewritingNormalForms[{"B" -> "A", "B" -> "C", "C" -> "B", "C" -> "X"}, "B"]
+StringRewritingReachableNormalForms[{"B" -> "A", "B" -> "C", "C" -> "B", "C" -> "X"}, "B"]
 ```
 
 <!-- => {"A", "X"} -->

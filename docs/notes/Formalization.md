@@ -62,15 +62,20 @@ from 1 instead of 0.
 | `StringRewritingCausalGraph[rules, s, events]` | the direct dependency graph on the events `1..n`; `"InitialEvent" -> True` adds an event 0 that produced the initial string | `causalGraph` |
 | `StringRewritingCompleteRuns[rules, s]` | every complete run from `s` | `IsCompleteRun` |
 | `StringRewritingStateGraph[rules, s]`, `[rules, s, n]` | the states reachable from `s` (within `n` steps) with an edge for each event, labeled by it | `Step` |
-| `StringRewritingNormalForms[rules, s]` | the normal forms reachable from `s` | `NormalForm` |
+| `StringRewritingReachableNormalForms[rules, s]` | the normal forms reachable from `s` | `NormalForm` |
 | `TerminatingQ[rules, s]`, `TerminatingQ[g, v]` | no infinite run from `s` | `TerminatingFrom` |
 | `LocallyConfluentQ[rules, s]`, `[g, v]`, `[g]` | every branch pair of a state reachable from `s` joins | `LocallyConfluentFrom`, `LocallyConfluent` |
 | `ConfluentQ[rules, s]`, `[g, v]`, `[g]` | any two states reachable from a reachable state join | `ConfluentFrom`, `Confluent` |
 | `GraphCausalInvariantQ[rules, s]` | every complete run from `s` has an isomorphic causal graph | `GraphCausalInvariant` |
 | `BranchPairCausalInvariantQ[rules, s]` | local confluence on the states reachable from `s` | `BranchPairCausalInvariant` |
 | `TotalBranchPairCausalInvariantQ[rules]` | local confluence on every string, decided through the critical pairs | `TotalBranchPairCausalInvariant`, the critical pair lemma |
-| `StringRewritingCriticalPairs[rules]` | the overlaps of left-hand sides with their two reducts | critical pairs |
+| `StringRewritingCriticalOverlaps[rules]` | the overlaps of left-hand sides with their two reducts | critical pairs |
 | `StringRewritingUnresolvedBranchPairs[rules, s]` | the branch pairs that never join, the witnesses of a `False` | |
+
+Two names keep clear of WolframInstitute/PureMath, which exports `StringRewritingCriticalPairs` and
+`StringRewritingNormalForms` with other results and other limits: ours are
+`StringRewritingCriticalOverlaps` and `StringRewritingReachableNormalForms`, so that the two paclets
+load together and neither shadows the other (decided 2026-12-16, before 0.3.0 was published).
 
 The transitive closure of a causal graph, the causal order, is the built-in
 `TransitiveClosureGraph`, and two causal graphs are compared with `IsomorphicGraphQ`; the

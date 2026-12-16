@@ -5,7 +5,7 @@ Context: WolframInstitute`WolframPhysics`
 Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/ref/StringRewritingSuccessors
 Keywords: [successor, one-step reduct, string rewriting, multiway step, rewriting relation]
-SeeAlso: [StringRewritingEvents, StringRewritingStateGraph, StringRewritingNormalForms]
+SeeAlso: [StringRewritingEvents, StringRewritingStateGraph, StringRewritingReachableNormalForms]
 RelatedGuides: [RewritingAndConfluence, FormalFoundations, MultiwaySystems]
 ---
 

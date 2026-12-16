@@ -16660,7 +16660,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Definition in WolframMetamathematics2022, section 14 | Relations to Automated Theorem Proving: "In automated theorem proving these bisubstitution events are typically called "critical pair lemmas""
 - Formal notion: for string rules l₁ -> r₁, l₂ -> r₂, the pairs obtained from a proper overlap (a suffix of l₁ equal to a prefix of l₂) or an inclusion (l₂ an infix of l₁); finitely many; formal/ `CriticalPairs.lean`. Not the same set as the branch pairs (see BranchPairsAreCriticalPairs).
 - Formal notion: for strings, overlaps of left-hand sides with their two reducts (formal/CriticalPairs.lean); for terms, needs terms, positions and most general unifiers (absent from Mathlib).
-- Function: StringRewritingCriticalPairs
+- Function: StringRewritingCriticalOverlaps
 
 ### CriticalPairLemma
 - Definition in GeometricalFormalismBulletin, nearest heading "Multiway Systems as Models for Homotopy Type Theory": "each of the dark orange triangles is a critical pair lemma, which is an indication of a place where the multiway system bifurcates, and in which an additional lemma is required in order to prevent it from doing so"
@@ -17190,7 +17190,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Definition in GorardNamuduriArsiwalla2103.15820, PDF page 50: "An object a ∈ A is a 'normal form' if and only if"
 - Formal notion: `∀ b, ¬ r a b`.
 - Formal notion: forall b, not r a b.
-- Function: StringRewritingNormalForms
+- Function: StringRewritingReachableNormalForms
 
 ### NormalizedStateWeight
 - Definition in DoubleSlitBulletin, nearest heading "The Big Result: Diffraction and Interference Patterns from Simple Multiway Systems": "these normalized state weights correspond neatly to the magnitudes (squared) of the quantum amplitudes for the associated eigenstates"

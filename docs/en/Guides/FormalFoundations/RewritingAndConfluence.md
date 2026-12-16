@@ -30,7 +30,7 @@ A rewriting relation takes a state to the states one step away, and its properti
 ### Termination and Normal Forms
 
 - `TerminatingQ` whether no infinite chain of steps starts at a string, or in a graph read as a rewriting relation
-- `StringRewritingNormalForms` the strings reachable from a start to which no rule applies
+- `StringRewritingReachableNormalForms` the strings reachable from a start to which no rule applies
 - `AcyclicGraphQ` (WL) whether a graph has no cycle, a self-loop not counted as one
 - `LoopFreeGraphQ` (WL) whether a graph has no self-loop, the cycle of one step
 - `TopologicalSort` (WL) an order of the states of a terminating relation in which every step goes forward

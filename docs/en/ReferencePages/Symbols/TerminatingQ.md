@@ -5,7 +5,7 @@ Context: WolframInstitute`WolframPhysics`
 Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/ref/TerminatingQ
 Keywords: [termination, terminating, rewriting, string rewriting, infinite run, cycle, normal form, Newman's lemma, rewriting relation]
-SeeAlso: [LocallyConfluentQ, ConfluentQ, StringRewritingStateGraph, StringRewritingNormalForms, GraphCausalInvariantQ]
+SeeAlso: [LocallyConfluentQ, ConfluentQ, StringRewritingStateGraph, StringRewritingReachableNormalForms, GraphCausalInvariantQ]
 RelatedGuides: [RewritingAndConfluence, FormalFoundations, WolframPhysics]
 ---
 

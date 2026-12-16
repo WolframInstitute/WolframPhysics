@@ -1,9 +1,9 @@
 ---
 Template: Symbol
-Name: StringRewritingNormalForms
+Name: StringRewritingReachableNormalForms
 Context: WolframInstitute`WolframPhysics`
 Paclet: WolframInstitute/WolframPhysics
-URI: WolframInstitute/WolframPhysics/ref/StringRewritingNormalForms
+URI: WolframInstitute/WolframPhysics/ref/StringRewritingReachableNormalForms
 Keywords: [normal form, irreducible string, final state, string rewriting, confluence, termination]
 SeeAlso: [ConfluentQ, TerminatingQ, StringRewritingStateGraph, StringRewritingCompleteRuns, StringRewritingSuccessors]
 RelatedGuides: [RewritingAndConfluence, FormalFoundations, MultiwaySystems]
@@ -11,9 +11,9 @@ RelatedGuides: [RewritingAndConfluence, FormalFoundations, MultiwaySystems]
 
 ## Usage
 
-<code>[StringRewritingNormalForms]()[*rules*, *s*]</code> gives the normal forms of the string rewriting *rules* reachable from the string *s*, the strings to which no event applies.
+<code>[StringRewritingReachableNormalForms]()[*rules*, *s*]</code> gives the normal forms of the string rewriting *rules* reachable from the string *s*, the strings to which no event applies.
 
-<!-- #| annotation: 26.12.16: Design review - StringRewritingNormalForms gives the strings of the formal definition NormalForm of the Lean formalization that are reachable from the start, in the order the breadth-first exploration finds them, which is the order a reader of the state graph meets them; sorting would hide that. Past the state limit the reachable normal forms are not known, and the result is a Failure rather than the ones found so far. Prior art: WolframInstitute/PureMath exports a function of the same name, which sorts its result and bounds its search with MaxSteps, MaxStates and TimeConstraint; loading both paclets shadows one of the two names. -->
+<!-- #| annotation: 26.12.16: Design review - StringRewritingReachableNormalForms gives the strings of the formal definition NormalForm of the Lean formalization that are reachable from the start, in the order the breadth-first exploration finds them, which is the order a reader of the state graph meets them; sorting would hide that. Past the state limit the reachable normal forms are not known, and the result is a Failure rather than the ones found so far. Named for reachability, because WolframInstitute/PureMath exports StringRewritingNormalForms, and the two paclets load together without one name shadowing the other. Prior art: PureMath's StringRewritingNormalForms, which sorts its result and bounds its search with MaxSteps, MaxStates and TimeConstraint, so that it can miss a normal form where this function gives a Failure. -->
 
 ## Details & Options
 
@@ -35,7 +35,7 @@ RelatedGuides: [RewritingAndConfluence, FormalFoundations, MultiwaySystems]
 System Four reaches two normal forms from `"B"`:
 
 ```wl
-StringRewritingNormalForms[{"B" -> "A", "B" -> "C", "C" -> "B", "C" -> "X"}, "B"]
+StringRewritingReachableNormalForms[{"B" -> "A", "B" -> "C", "C" -> "B", "C" -> "X"}, "B"]
 ```
 
 <!-- => {"A", "X"} -->
@@ -45,7 +45,7 @@ StringRewritingNormalForms[{"B" -> "A", "B" -> "C", "C" -> "B", "C" -> "X"}, "B"
 System A' reaches two from `"AAA"`, though it is graph causal invariant (`not_graphCausalInvariant_unique_normalForm`):
 
 ```wl
-StringRewritingNormalForms[{"AA" -> "B"}, "AAA"]
+StringRewritingReachableNormalForms[{"AA" -> "B"}, "AAA"]
 ```
 
 <!-- => {"BA", "AB"} -->
@@ -55,7 +55,7 @@ StringRewritingNormalForms[{"AA" -> "B"}, "AAA"]
 System B reaches one:
 
 ```wl
-StringRewritingNormalForms[{"A" -> "X", "B" -> "Y", "AB" -> "XY"}, "AB"]
+StringRewritingReachableNormalForms[{"A" -> "X", "B" -> "Y", "AB" -> "XY"}, "AB"]
 ```
 
 <!-- => {"XY"} -->
@@ -65,7 +65,7 @@ StringRewritingNormalForms[{"A" -> "X", "B" -> "Y", "AB" -> "XY"}, "AB"]
 A string to which no event applies is its own normal form:
 
 ```wl
-StringRewritingNormalForms[{"AA" -> "A"}, "A"]
+StringRewritingReachableNormalForms[{"AA" -> "A"}, "A"]
 ```
 
 <!-- => {"A"} -->
@@ -75,7 +75,7 @@ StringRewritingNormalForms[{"AA" -> "A"}, "A"]
 A cycle with no exit reaches no normal form:
 
 ```wl
-StringRewritingNormalForms[{"A" -> "B", "B" -> "A"}, "A"]
+StringRewritingReachableNormalForms[{"A" -> "B", "B" -> "A"}, "A"]
 ```
 
 <!-- => {} -->
@@ -85,7 +85,7 @@ StringRewritingNormalForms[{"A" -> "B", "B" -> "A"}, "A"]
 Deleting every letter ends at the empty string:
 
 ```wl
-StringRewritingNormalForms[{"A" -> ""}, "AA"]
+StringRewritingReachableNormalForms[{"A" -> ""}, "AA"]
 ```
 
 <!-- => {""} -->
@@ -97,7 +97,7 @@ StringRewritingNormalForms[{"A" -> ""}, "AA"]
 Reducing ten letters one at a time passes through ten states, more than a limit of 5:
 
 ```wl
-StringRewritingNormalForms[{"AA" -> "A"}, "AAAAAAAAAA", "StateLimit" -> 5]
+StringRewritingReachableNormalForms[{"AA" -> "A"}, "AAAAAAAAAA", "StateLimit" -> 5]
 ```
 
 ---
@@ -105,7 +105,7 @@ StringRewritingNormalForms[{"AA" -> "A"}, "AAAAAAAAAA", "StateLimit" -> 5]
 With a limit of 20 the exploration completes:
 
 ```wl
-StringRewritingNormalForms[{"AA" -> "A"}, "AAAAAAAAAA", "StateLimit" -> 20]
+StringRewritingReachableNormalForms[{"AA" -> "A"}, "AAAAAAAAAA", "StateLimit" -> 20]
 ```
 
 <!-- => {"A"} -->
@@ -125,7 +125,7 @@ ConfluentQ[{"AA" -> "B"}, "AAA"]
 System B' terminates and is confluent from `"AAAA"`, and every updating order ends at the one normal form:
 
 ```wl
-StringRewritingNormalForms[{"AA" -> "A"}, "AAAA"]
+StringRewritingReachableNormalForms[{"AA" -> "A"}, "AAAA"]
 ```
 
 <!-- => {"A"} -->
@@ -145,7 +145,7 @@ Select[VertexList[StringRewritingStateGraph[{"AA" -> "B"}, "AAA"]], Function[sta
 A system that grows without repeating a state never completes its exploration, and the result is a <code>[Failure]()</code>:
 
 ```wl
-StringRewritingNormalForms[{"A" -> "AA"}, "A", "StateLimit" -> 50]
+StringRewritingReachableNormalForms[{"A" -> "AA"}, "A", "StateLimit" -> 50]
 ```
 
 ---
@@ -153,7 +153,7 @@ StringRewritingNormalForms[{"A" -> "AA"}, "A", "StateLimit" -> 50]
 The tag of the failure:
 
 ```wl
-StringRewritingNormalForms[{"A" -> "AA"}, "A", "StateLimit" -> 50]["Tag"]
+StringRewritingReachableNormalForms[{"A" -> "AA"}, "A", "StateLimit" -> 50]["Tag"]
 ```
 
 <!-- => "StateLimitReached" -->
@@ -163,7 +163,7 @@ StringRewritingNormalForms[{"A" -> "AA"}, "A", "StateLimit" -> 50]["Tag"]
 The normal forms are in the order found, not sorted:
 
 ```wl
-Sort[StringRewritingNormalForms[{"AA" -> "B"}, "AAA"]]
+Sort[StringRewritingReachableNormalForms[{"AA" -> "B"}, "AAA"]]
 ```
 
 <!-- => {"AB", "BA"} -->
