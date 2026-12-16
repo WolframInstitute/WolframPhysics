@@ -29,7 +29,9 @@ as (*PackageExported*) is not a declaration. The list is read from the source te
 does not have to load, and no kernel is needed.
 
 LINK NAMES. A page is named by its frontmatter Name, which is also the URI tail:
-paclet:WolframInstitute/WolframPhysics/ref/X is ReferencePages/Symbols/X. So a link resolves
+paclet:WolframInstitute/WolframPhysics/ref/X is ReferencePages/Symbols/X, and an entity type's
+page, paclet:WolframInstitute/WolframPhysics/ref/entity/T (RelatedEntities in the frontmatter), is
+ReferencePages/Entities/T. So a link resolves
 exactly when a file of that name exists, and the check is a lookup rather than a title search.
 A source may sit in a category directory under its kind directory (the build is flat by
 basename), so the page set of a kind is collected from every depth under it.
@@ -64,11 +66,12 @@ DOCS = os.path.join(PACLET_DIR, "Documentation", "English")
 # under docs/en (.md) and English/ (.nb).
 KIND_DIR = {
     "ref": os.path.join("ReferencePages", "Symbols"),
+    "ref/entity": os.path.join("ReferencePages", "Entities"),
     "guide": "Guides",
     "tutorial": "Tutorials",
 }
 # A frontmatter list in a source page -> the kind of link the converter builds from its entries.
-FRONTMATTER_LINKS = {"SeeAlso": "ref", "RelatedGuides": "guide", "RelatedTutorials": "tutorial"}
+FRONTMATTER_LINKS = {"SeeAlso": "ref", "RelatedEntities": "ref/entity", "RelatedGuides": "guide", "RelatedTutorials": "tutorial"}
 
 # A WL comment. Comments nest in the language and this does not follow nesting, but the only
 # use here is to blank them before the declaration scan, and a nested comment's tail cannot
@@ -114,7 +117,7 @@ def paclet_name():
 def link_res(paclet):
     """Link regexes for a notebook (the tail runs to the closing quote, so a title with spaces
     is captured whole) and for markdown (the tail ends at whitespace or a link delimiter)."""
-    head = r'paclet:' + re.escape(paclet) + r'/(ref|guide|tutorial)/'
+    head = r'paclet:' + re.escape(paclet) + r'/(ref/entity|ref|guide|tutorial)/'
     return re.compile(head + r'([^"]*)'), re.compile(head + r'([^"\s)\]>]*)')
 
 
