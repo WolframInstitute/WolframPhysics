@@ -5,7 +5,7 @@ Context: WolframInstitute`WolframPhysics`
 Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/ref/TerminatingQ
 Keywords: [termination, terminating, rewriting, string rewriting, infinite run, cycle, normal form, Newman's lemma, rewriting relation]
-SeeAlso: [LocallyConfluentQ, ConfluentQ, StringRewritingStateGraph, StringRewritingReachableNormalForms, GraphCausalInvariantQ]
+SeeAlso: [LocallyConfluentQ, ConfluentQ, StringRewritingStateGraph, StringRewritingReachableNormalForms, GraphCausalInvariantQ, WolframPhysicsEnvironment]
 RelatedGuides: [RewritingAndConfluence, FormalFoundations, WolframPhysics]
 ---
 
@@ -17,13 +17,13 @@ RelatedGuides: [RewritingAndConfluence, FormalFoundations, WolframPhysics]
 
 <code>[TerminatingQ]()[*g*]</code> gives `True` when the graph *g* has no infinite path of steps, and `False` otherwise.
 
-<!-- #| annotation: 26.12.16: Design review - TerminatingQ computes the formal definitions TerminatingFrom and Terminating of the Lean formalization, the accessibility of every state under the converse of the step relation, and the tests check it against those definitions on every witness system. The rules form decides False as soon as the states it found hold a cycle, and True only when the exploration completes; a system that grows forever without repeating a state can never be decided, so the form returns unevaluated past the limit rather than guess. Prior art: neither the Function Repository's multiway functions nor Wolfram/Multicomputation test termination; they evolve for a fixed number of steps. WolframInstitute/PureMath bounds its string rewriting searches with MaxSteps and MaxStates and has no termination test. On a graph the test differs from AcyclicGraphQ, which counts a self-loop as acyclic. -->
+<!-- #| annotation: 26.12.16: Design review - TerminatingQ computes the formal definitions TerminatingFrom and Terminating of the formal environment, the accessibility of every state under the converse of the step relation, and the tests check it against those definitions on every witness system. The rules form decides False as soon as the states it found hold a cycle, and True only when the exploration completes; a system that grows forever without repeating a state can never be decided, so the form returns unevaluated past the limit rather than guess. Prior art: neither the Function Repository's multiway functions nor Wolfram/Multicomputation test termination; they evolve for a fixed number of steps. WolframInstitute/PureMath bounds its string rewriting searches with MaxSteps and MaxStates and has no termination test. On a graph the test differs from AcyclicGraphQ, which counts a self-loop as acyclic. -->
 
 ## Details & Options
 
 - The string rewriting *rules* are a list of string rules `lhs -> rhs`, and a single rule stands for a list of one. An event applies one rule at one place where its left-hand side occurs in the state, overlapping occurrences included.
 - A graph *g* is read as a rewriting relation on its vertices: a directed edge is a step, an undirected edge is a step each way, and edge tags and parallel edges are ignored.
-- <code>[TerminatingQ]()[*rules*, *s*]</code> computes the formal definition `TerminatingFrom` of the Lean formalization of the Wolfram Physics Project's rewriting claims: no infinite chain of steps starts at *s*. <code>[TerminatingQ]()[*g*]</code> computes `Terminating`, the same from every vertex.
+- <code>[TerminatingQ]()[*rules*, *s*]</code> computes the definition `WolframPhysics.TerminatingFrom` of the formal environment: no infinite chain of steps starts at *s*. <code>[TerminatingQ]()[*g*]</code> computes `WolframPhysics.Terminating`, the same from every vertex.
 - On a finite relation an infinite chain exists exactly when a cycle is reachable, a self-loop included, so the graph forms are exact.
 - <code>[TerminatingQ]()[*rules*, *s*]</code> explores the states reachable from *s* breadth first. It gives `True` when the exploration completes with no cycle, `False` when the states it found hold a cycle, and otherwise issues a message and returns unevaluated.
 - The following option can be given:
@@ -180,6 +180,14 @@ LoopFreeGraphQ[Graph[{1 -> 1}]]
 ```
 
 <!-- => False -->
+
+---
+
+The definition it computes, as the formal environment states it, which <code>[WolframPhysicsEnvironment]()</code> gives:
+
+```wl
+WolframPhysicsEnvironment[]["WolframPhysics.TerminatingFrom"]
+```
 
 ## Possible Issues
 

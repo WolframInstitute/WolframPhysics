@@ -5,7 +5,7 @@ Context: WolframInstitute`WolframPhysics`
 Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/ref/TotalBranchPairCausalInvariantQ
 Keywords: [total causal invariance, causal invariance, critical pair, critical pair lemma, local confluence, branch pair, string rewriting, Knuth-Bendix]
-SeeAlso: [StringRewritingCriticalOverlaps, BranchPairCausalInvariantQ, GraphCausalInvariantQ, LocallyConfluentQ, ConfluentQ, StringRewritingUnresolvedBranchPairs]
+SeeAlso: [StringRewritingCriticalOverlaps, BranchPairCausalInvariantQ, GraphCausalInvariantQ, LocallyConfluentQ, ConfluentQ, StringRewritingUnresolvedBranchPairs, WolframPhysicsEnvironment]
 RelatedGuides: [CausalInvariance, FormalFoundations, CausalGraphs, MultiwaySystems]
 ---
 
@@ -13,12 +13,12 @@ RelatedGuides: [CausalInvariance, FormalFoundations, CausalGraphs, MultiwaySyste
 
 <code>[TotalBranchPairCausalInvariantQ]()[*rules*]</code> gives `True` when every branch pair of every string resolves under the string rewriting *rules*, and `False` otherwise.
 
-<!-- #| annotation: 26.12.16: Design review - TotalBranchPairCausalInvariantQ computes the formal definition TotalBranchPairCausalInvariant of the Lean formalization, decided through the critical pairs, which the formalization proves equivalent (totalBranchPairCausalInvariant_iff_criticalPairsJoinable). Joinability of one pair is a search from both reducts; True once the two searches meet, False once both complete apart, and undecided otherwise, in which case the function returns unevaluated unless another pair already decides False. Prior art: the Function Repository's TotalCausalInvariantQ tests a multiway system after a fixed number of steps from its canonical branch pairs, and WolframInstitute/PureMath's StringRewritingLocallyConfluentQ decides the same property from the critical pairs with its own search bounds; this one follows the formal definition, decides exactly when each join is decided, and reports an undecided pair by name. -->
+<!-- #| annotation: 26.12.16: Design review - TotalBranchPairCausalInvariantQ computes the formal definition TotalBranchPairCausalInvariant of the formal environment, decided through the critical pairs, which the formalization proves equivalent (totalBranchPairCausalInvariant_iff_criticalPairsJoinable). Joinability of one pair is a search from both reducts; True once the two searches meet, False once both complete apart, and undecided otherwise, in which case the function returns unevaluated unless another pair already decides False. Prior art: the Function Repository's TotalCausalInvariantQ tests a multiway system after a fixed number of steps from its canonical branch pairs, and WolframInstitute/PureMath's StringRewritingLocallyConfluentQ decides the same property from the critical pairs with its own search bounds; this one follows the formal definition, decides exactly when each join is decided, and reports an undecided pair by name. -->
 
 ## Details & Options
 
 - The string rewriting *rules* are a list of string rules `lhs -> rhs`, and a single rule stands for a list of one.
-- <code>[TotalBranchPairCausalInvariantQ]()[*rules*]</code> computes the formal definition `TotalBranchPairCausalInvariant`: every branch pair of every string resolves, which is local confluence of the whole rewriting relation. It is total causal invariance, causal invariance "for all possible initial conditions" in section 5.2 of the Technical Introduction, read as branch pairs.
+- <code>[TotalBranchPairCausalInvariantQ]()[*rules*]</code> computes the definition `WolframPhysics.StringSystem.TotalBranchPairCausalInvariant` of the formal environment: every branch pair of every string resolves, which is local confluence of the whole rewriting relation. It is total causal invariance, causal invariance "for all possible initial conditions" in section 5.2 of the Technical Introduction, read as branch pairs.
 - Two events whose left-hand sides do not overlap commute, so a branch pair can fail to resolve only where two left-hand sides overlap. Every branch pair of every string resolves exactly when each critical pair of <code>[StringRewritingCriticalOverlaps]()</code> joins: the critical pair lemma for strings, the finite test of section 5.5, proved as `totalBranchPairCausalInvariant_iff_criticalPairsJoinable`.
 - Whether a critical pair joins is searched from both of its reducts, up to `"StateLimit"` states from each. The test gives `False` as soon as a pair is found not to join, `True` when every pair joins, and otherwise issues a message naming the first undecided pair and returns unevaluated.
 - Total causal invariance is local confluence, not confluence: a system can resolve every branch pair and still reach two normal forms when it does not terminate.
@@ -151,6 +151,22 @@ GraphCausalInvariantQ[{"AA" -> "A"}, "AAAA"]
 ```
 
 <!-- => False -->
+
+---
+
+The definition it computes, as the formal environment states it, which <code>[WolframPhysicsEnvironment]()</code> gives:
+
+```wl
+WolframPhysicsEnvironment[]["WolframPhysics.StringSystem.TotalBranchPairCausalInvariant"]
+```
+
+---
+
+The critical pair lemma it decides through, a theorem of the environment:
+
+```wl
+WolframPhysicsEnvironment[]["WolframPhysics.StringSystem.totalBranchPairCausalInvariant_iff_criticalPairsJoinable"]
+```
 
 ## Possible Issues
 

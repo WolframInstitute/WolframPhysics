@@ -13,7 +13,7 @@ RelatedGuides: [CausalInvariance, FormalFoundations, RewritingAndConfluence, Mul
 
 <code>[StringRewritingUnresolvedBranchPairs]()[*rules*, *s*]</code> gives the branch pairs of the strings reachable from the string *s* under the string rewriting *rules* that never resolve.
 
-<!-- #| annotation: 26.12.16: Design review - StringRewritingUnresolvedBranchPairs is the witness side of LocallyConfluentQ and BranchPairCausalInvariantQ: it lists the pairs that refute the formal definition LocallyConfluentFrom of the Lean formalization, each pair once, at each string where it occurs. A pair counts as unresolved only when its two strings have no common reduct at all, which the complete exploration decides; there is no step bound after which a pair is declared unresolved. Prior art: the Function Repository's BranchPairResolutions sorts the branch pairs of a multiway system into resolved and unresolved after a fixed number of steps, so a pair that resolves later is listed as unresolved there. -->
+<!-- #| annotation: 26.12.16: Design review - StringRewritingUnresolvedBranchPairs is the witness side of LocallyConfluentQ and BranchPairCausalInvariantQ: it lists the pairs that refute the formal definition LocallyConfluentFrom of the formal environment, each pair once, at each string where it occurs. A pair counts as unresolved only when its two strings have no common reduct at all, which the complete exploration decides; there is no step bound after which a pair is declared unresolved. Prior art: the Function Repository's BranchPairResolutions sorts the branch pairs of a multiway system into resolved and unresolved after a fixed number of steps, so a pair that resolves later is listed as unresolved there. -->
 
 ## Details & Options
 

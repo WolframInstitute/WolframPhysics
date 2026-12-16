@@ -5,7 +5,7 @@ Context: WolframInstitute`WolframPhysics`
 Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/ref/BranchPairCausalInvariantQ
 Keywords: [causal invariance, branch pair, branch pair resolution, local confluence, string rewriting, multiway system, common successor]
-SeeAlso: [GraphCausalInvariantQ, TotalBranchPairCausalInvariantQ, LocallyConfluentQ, ConfluentQ, StringRewritingUnresolvedBranchPairs, StringRewritingCriticalOverlaps]
+SeeAlso: [GraphCausalInvariantQ, TotalBranchPairCausalInvariantQ, LocallyConfluentQ, ConfluentQ, StringRewritingUnresolvedBranchPairs, StringRewritingCriticalOverlaps, WolframPhysicsEnvironment]
 RelatedGuides: [CausalInvariance, FormalFoundations, CausalGraphs, WolframPhysics]
 ---
 
@@ -13,13 +13,13 @@ RelatedGuides: [CausalInvariance, FormalFoundations, CausalGraphs, WolframPhysic
 
 <code>[BranchPairCausalInvariantQ]()[*rules*, *s*]</code> gives `True` when every branch pair of every state reachable from the string *s* resolves under the string rewriting *rules*, and `False` otherwise.
 
-<!-- #| annotation: 26.12.16: Design review - BranchPairCausalInvariantQ computes the formal definition BranchPairCausalInvariant of the Lean formalization, which is defined to be local confluence on the states reachable from the start, so it gives the answer of LocallyConfluentQ; it is a symbol of its own so that the two readings of causal invariance stand side by side under their own names, with messages under this one. Prior art: the Function Repository's CausalInvariantQ and BranchPairResolutions test branch pairs after a fixed number of steps, so a pair that resolves later counts as unresolved and the answer can change with the step count; this decides exactly or returns unevaluated. -->
+<!-- #| annotation: 26.12.16: Design review - BranchPairCausalInvariantQ computes the formal definition BranchPairCausalInvariant of the formal environment, which is defined to be local confluence on the states reachable from the start, so it gives the answer of LocallyConfluentQ; it is a symbol of its own so that the two readings of causal invariance stand side by side under their own names, with messages under this one. Prior art: the Function Repository's CausalInvariantQ and BranchPairResolutions test branch pairs after a fixed number of steps, so a pair that resolves later counts as unresolved and the answer can change with the step count; this decides exactly or returns unevaluated. -->
 
 ## Details & Options
 
 - The string rewriting *rules* are a list of string rules `lhs -> rhs`, and a single rule stands for a list of one.
 - A branch pair is two events at one state that give distinct strings, "a pair of edges from a single node in the multiway graph" in the words of the wolframphysics.org glossary. It resolves when the two strings have a common reduct.
-- <code>[BranchPairCausalInvariantQ]()[*rules*, *s*]</code> computes the formal definition `BranchPairCausalInvariant`: causal invariance as the Technical Introduction states it in section 5.5, "whether all branch pairs that can be generated will eventually resolve". It is local confluence on the states reachable from *s*, and gives the same answer as <code>[LocallyConfluentQ]()</code>.
+- <code>[BranchPairCausalInvariantQ]()[*rules*, *s*]</code> computes the definition `WolframPhysics.StringSystem.BranchPairCausalInvariant` of the formal environment: causal invariance as the Technical Introduction states it in section 5.5, "whether all branch pairs that can be generated will eventually resolve". It is local confluence on the states reachable from *s*, and gives the same answer as <code>[LocallyConfluentQ]()</code>.
 - The branch-pair reading and the graph reading of <code>[GraphCausalInvariantQ]()</code> are independent: neither implies the other, even for terminating systems (`not_graphCausalInvariant_iff_branchPair`).
 - With termination, resolving every branch pair makes every two branches meet again, which is confluence (`confluentFrom_of_branchPairCausalInvariant`, by Newman's lemma); without termination it does not.
 - The test decides once the exploration of the states reachable from *s* completes, and otherwise issues a message and returns unevaluated.
@@ -142,6 +142,14 @@ TotalBranchPairCausalInvariantQ[{"AA" -> "B"}]
 ```
 
 <!-- => False -->
+
+---
+
+The definition it computes, as the formal environment states it, which <code>[WolframPhysicsEnvironment]()</code> gives:
+
+```wl
+WolframPhysicsEnvironment[]["WolframPhysics.StringSystem.BranchPairCausalInvariant"]
+```
 
 ## Possible Issues
 

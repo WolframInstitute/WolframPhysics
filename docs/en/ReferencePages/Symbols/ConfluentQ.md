@@ -5,7 +5,7 @@ Context: WolframInstitute`WolframPhysics`
 Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/ref/ConfluentQ
 Keywords: [confluence, confluent, Church-Rosser, rewriting, string rewriting, common reduct, normal form, Newman's lemma, causal invariance]
-SeeAlso: [LocallyConfluentQ, TerminatingQ, StringRewritingReachableNormalForms, GraphCausalInvariantQ, BranchPairCausalInvariantQ, StringRewritingStateGraph]
+SeeAlso: [LocallyConfluentQ, TerminatingQ, StringRewritingReachableNormalForms, GraphCausalInvariantQ, BranchPairCausalInvariantQ, StringRewritingStateGraph, WolframPhysicsEnvironment]
 RelatedGuides: [RewritingAndConfluence, FormalFoundations, MultiwaySystems, WolframPhysics]
 ---
 
@@ -17,12 +17,12 @@ RelatedGuides: [RewritingAndConfluence, FormalFoundations, MultiwaySystems, Wolf
 
 <code>[ConfluentQ]()[*g*]</code> gives `True` when any two vertices reachable from one vertex of the graph *g* have a common reduct, and `False` otherwise.
 
-<!-- #| annotation: 26.12.16: Design review - ConfluentQ computes the formal definitions ConfluentFrom and Confluent of the Lean formalization. On a finite relation an object is confluent exactly when it reaches a single terminal strongly connected component, so the graph forms are exact and need no search per pair; the rules form decides once the exploration of the reachable states completes. Prior art: Wolfram/Multicomputation's MultiwaySystem has a "CausalInvariantQ" property that tests confluence under that name, after a fixed number of steps; WolframInstitute/PureMath's StringRewritingConfluentQ decides confluence of a whole system by sound criteria on its critical pairs and has no form with a starting string. Neither decides confluence from a start, which is what the witness systems of the formalization need. -->
+<!-- #| annotation: 26.12.16: Design review - ConfluentQ computes the formal definitions ConfluentFrom and Confluent of the formal environment. On a finite relation an object is confluent exactly when it reaches a single terminal strongly connected component, so the graph forms are exact and need no search per pair; the rules form decides once the exploration of the reachable states completes. Prior art: Wolfram/Multicomputation's MultiwaySystem has a "CausalInvariantQ" property that tests confluence under that name, after a fixed number of steps; WolframInstitute/PureMath's StringRewritingConfluentQ decides confluence of a whole system by sound criteria on its critical pairs and has no form with a starting string. Neither decides confluence from a start, which is what the witness systems of the formalization need. -->
 
 ## Details & Options
 
 - The string rewriting *rules* are a list of string rules `lhs -> rhs`, and a single rule stands for a list of one. A graph *g* is read as a rewriting relation on its vertices: a directed edge is a step, an undirected edge is a step each way, and edge tags and parallel edges are ignored.
-- <code>[ConfluentQ]()[*rules*, *s*]</code> computes the formal definition `ConfluentFrom`: any two reducts of a state reachable from *s* have a common reduct. <code>[ConfluentQ]()[*g*]</code> computes `Confluent`, the same of every vertex.
+- <code>[ConfluentQ]()[*rules*, *s*]</code> computes the definition `WolframPhysics.ConfluentFrom` of the formal environment: any two reducts of a state reachable from *s* have a common reduct. <code>[ConfluentQ]()[*g*]</code> computes `WolframPhysics.Confluent`, the same of every vertex.
 - A confluent system is locally confluent. A terminating, locally confluent system is confluent: Newman's lemma, proved as `newman` and, from a start, `newman_from`.
 - A system confluent from *s* reaches at most one normal form from it.
 - The graph forms are exact. <code>[ConfluentQ]()[*rules*, *s*]</code> decides once the exploration of the states reachable from *s* completes, and otherwise issues a message and returns unevaluated.
@@ -187,6 +187,14 @@ GraphCausalInvariantQ[{"A" -> "B", "A" -> "C"}, "A"]
 ```
 
 <!-- => True -->
+
+---
+
+The definition it computes, as the formal environment states it, which <code>[WolframPhysicsEnvironment]()</code> gives:
+
+```wl
+WolframPhysicsEnvironment[]["WolframPhysics.ConfluentFrom"]
+```
 
 ## Possible Issues
 

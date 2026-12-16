@@ -5,7 +5,7 @@ Context: WolframInstitute`WolframPhysics`
 Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/ref/GraphCausalInvariantQ
 Keywords: [causal invariance, causal graph, updating order, complete run, isomorphic causal graphs, string rewriting, multiway system, Wolfram model]
-SeeAlso: [BranchPairCausalInvariantQ, TotalBranchPairCausalInvariantQ, StringRewritingCompleteRuns, StringRewritingCausalGraph, StringRewritingRun, ConfluentQ]
+SeeAlso: [BranchPairCausalInvariantQ, TotalBranchPairCausalInvariantQ, StringRewritingCompleteRuns, StringRewritingCausalGraph, StringRewritingRun, ConfluentQ, WolframPhysicsEnvironment]
 RelatedGuides: [CausalInvariance, FormalFoundations, CausalGraphs, WolframPhysics]
 ---
 
@@ -13,12 +13,12 @@ RelatedGuides: [CausalInvariance, FormalFoundations, CausalGraphs, WolframPhysic
 
 <code>[GraphCausalInvariantQ]()[*rules*, *s*]</code> gives `True` when every complete run of the string rewriting *rules* from the string *s* has an isomorphic causal graph, and `False` otherwise.
 
-<!-- #| annotation: 26.12.16: Design review - GraphCausalInvariantQ computes the formal definition GraphCausalInvariant of the Lean formalization: causal invariance as the wolframphysics.org glossary, Gorard's Definition 9 and Piskunov's bulletin state it, every updating order giving an isomorphic causal graph. The definition quantifies over complete runs, so it is decided only where the rules terminate; on a system that does not terminate it is vacuous or meaningless, and the function returns unevaluated there rather than report either. The causal graphs are compared once each, after removing duplicates, with IsomorphicGraphQ. Prior art: the Function Repository's CausalInvariantQ tests a multiway system after a fixed number of steps, and Wolfram/Multicomputation's MultiwaySystem has a "CausalInvariantQ" property that tests confluence; neither is this definition, and the formalization shows the definitions disagree in both directions. -->
+<!-- #| annotation: 26.12.16: Design review - GraphCausalInvariantQ computes the formal definition GraphCausalInvariant of the formal environment: causal invariance as the wolframphysics.org glossary, Gorard's Definition 9 and Piskunov's bulletin state it, every updating order giving an isomorphic causal graph. The definition quantifies over complete runs, so it is decided only where the rules terminate; on a system that does not terminate it is vacuous or meaningless, and the function returns unevaluated there rather than report either. The causal graphs are compared once each, after removing duplicates, with IsomorphicGraphQ. Prior art: the Function Repository's CausalInvariantQ tests a multiway system after a fixed number of steps, and Wolfram/Multicomputation's MultiwaySystem has a "CausalInvariantQ" property that tests confluence; neither is this definition, and the formalization shows the definitions disagree in both directions. -->
 
 ## Details & Options
 
 - The string rewriting *rules* are a list of string rules `lhs -> rhs`, and a single rule stands for a list of one. An event is `{rule, position}`, the index of a rule and the position where its left-hand side starts, both counted from 1.
-- <code>[GraphCausalInvariantQ]()[*rules*, *s*]</code> computes the formal definition `GraphCausalInvariant` of the Lean formalization: the causal graphs of any two complete runs from *s* are isomorphic. This is causal invariance as the wolframphysics.org glossary states it, "all possible paths yield the isomorphic causal graphs", and as Gorard's Definition 9 does.
+- <code>[GraphCausalInvariantQ]()[*rules*, *s*]</code> computes the definition `WolframPhysics.StringSystem.GraphCausalInvariant` of the formal environment: the causal graphs of any two complete runs from *s* are isomorphic. This is causal invariance as the wolframphysics.org glossary states it, "all possible paths yield the isomorphic causal graphs", and as Gorard's Definition 9 does.
 - A complete run is a list of events, each applying to the state the one before it leaves, after which no event applies. <code>[StringRewritingCompleteRuns]()</code> lists them.
 - The causal graph of a run has its events as vertices and an edge from one event to another when the second consumed a character the first produced, as <code>[StringRewritingCausalGraph]()</code> gives it. The graphs are compared as directed graphs with <code>[IsomorphicGraphQ]()</code>; which rule an event applies is not part of the comparison.
 - Graph causal invariance and the branch-pair reading of <code>[BranchPairCausalInvariantQ]()</code> are independent: neither implies the other, even for terminating systems (`not_graphCausalInvariant_iff_branchPair`).
@@ -153,6 +153,14 @@ TotalBranchPairCausalInvariantQ[{"AA" -> "A"}]
 ```
 
 <!-- => True -->
+
+---
+
+The definition it computes, as the formal environment states it, which <code>[WolframPhysicsEnvironment]()</code> gives:
+
+```wl
+WolframPhysicsEnvironment[]["WolframPhysics.StringSystem.GraphCausalInvariant"]
+```
 
 ## Possible Issues
 

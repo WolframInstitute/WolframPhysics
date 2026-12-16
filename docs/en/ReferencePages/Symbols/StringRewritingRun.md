@@ -5,7 +5,7 @@ Context: WolframInstitute`WolframPhysics`
 Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/ref/StringRewritingRun
 Keywords: [run, updating order, evolution, event, string rewriting, causal dependency, consumed, produced, token]
-SeeAlso: [StringRewritingCausalGraph, StringRewritingCompleteRuns, StringRewritingEvents, GraphCausalInvariantQ]
+SeeAlso: [StringRewritingCausalGraph, StringRewritingCompleteRuns, StringRewritingEvents, GraphCausalInvariantQ, WolframPhysicsEnvironment]
 RelatedGuides: [CausalInvariance, FormalFoundations]
 ---
 
@@ -13,7 +13,7 @@ RelatedGuides: [CausalInvariance, FormalFoundations]
 
 <code>[StringRewritingRun]()[*rules*, *s*, {$e_1$, $e_2$, …}]</code> applies the events $e_i$ of the string rewriting *rules* to the string *s* in turn and gives the strings of the run and what each event consumed.
 
-<!-- #| annotation: 26.12.16: Design review - StringRewritingRun computes the formal definitions run and applyTagged of the Lean formalization: every character carries the place of the event that produced it, 0 for the start, and an event records the tags of the characters it consumes. "ConsumedFrom" keeps one entry per consumed character, in order, rather than a set of events, because the formalization does and because the causal graph needs only that list. A run that cannot continue is a Failure that names the event and the state, rather than a partial run. Prior art: the Function Repository's WolframModel evolves hypergraphs with an "EventOrderingFunction" and records which events created and destroyed each edge; this is the same bookkeeping for strings, with the updating order given explicitly as the list of events. -->
+<!-- #| annotation: 26.12.16: Design review - StringRewritingRun computes the formal definitions run and applyTagged of the formal environment: every character carries the place of the event that produced it, 0 for the start, and an event records the tags of the characters it consumes. "ConsumedFrom" keeps one entry per consumed character, in order, rather than a set of events, because the formalization does and because the causal graph needs only that list. A run that cannot continue is a Failure that names the event and the state, rather than a partial run. Prior art: the Function Repository's WolframModel evolves hypergraphs with an "EventOrderingFunction" and records which events created and destroyed each edge; this is the same bookkeeping for strings, with the updating order given explicitly as the list of events. -->
 
 ## Details & Options
 
@@ -21,7 +21,7 @@ RelatedGuides: [CausalInvariance, FormalFoundations]
 - An event is `{rule, position}`: the index of a rule and the position where its left-hand side starts in the current string, both counted from 1. Each event applies to the string the one before it left.
 - The result is an association with the keys `"States"`, the strings of the run from *s* to its end, and `"ConsumedFrom"`, one list for each event.
 - The list of an event in `"ConsumedFrom"` has one entry for each character it consumed, in order: the place in the run of the event that produced the character, or 0 for a character of *s*.
-- <code>[StringRewritingRun]()</code> computes the formal definitions `run` and `applyTagged` of the Lean formalization, whose rules, positions and events are counted from 0.
+- <code>[StringRewritingRun]()</code> computes the definitions `WolframPhysics.StringSystem.run` and `WolframPhysics.StringSystem.applyTagged` of the formal environment, whose rules, positions and events are counted from 0.
 - <code>[StringRewritingCausalGraph]()</code> draws the causal graph of the run from `"ConsumedFrom"`.
 - When an event does not apply, the result is a <code>[Failure]()</code> tagged `"EventNotApplicable"` that names the first such event and the string it did not apply to.
 - Arguments that are not string rules, a string and a list of events of positive integers return unevaluated.
@@ -91,7 +91,7 @@ StringRewritingRun[{"AA" -> "A"}, "AAAA", {}]
 The causal graph of the run reduced in pairs first, read off `"ConsumedFrom"`:
 
 ```wl
-StringRewritingCausalGraph[{"AA" -> "A"}, "AAAA", {{1, 1}, {1, 2}, {1, 1}}, ImageSize -> 120]
+StringRewritingCausalGraph[{"AA" -> "A"}, "AAAA", {{1, 1}, {1, 2}, {1, 1}}]
 ```
 
 ---
@@ -113,6 +113,14 @@ Length[StringRewritingCompleteRuns[{"AA" -> "A"}, "AAAA"]]
 ```
 
 <!-- => 6 -->
+
+---
+
+The definition it computes, as the formal environment states it, which <code>[WolframPhysicsEnvironment]()</code> gives:
+
+```wl
+WolframPhysicsEnvironment[]["WolframPhysics.StringSystem.run"]
+```
 
 ## Possible Issues
 

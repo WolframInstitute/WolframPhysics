@@ -5,7 +5,7 @@ Context: WolframInstitute`WolframPhysics`
 Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/ref/StringRewritingReachableNormalForms
 Keywords: [normal form, irreducible string, final state, string rewriting, confluence, termination]
-SeeAlso: [ConfluentQ, TerminatingQ, StringRewritingStateGraph, StringRewritingCompleteRuns, StringRewritingSuccessors]
+SeeAlso: [ConfluentQ, TerminatingQ, StringRewritingStateGraph, StringRewritingCompleteRuns, StringRewritingSuccessors, WolframPhysicsEnvironment]
 RelatedGuides: [RewritingAndConfluence, FormalFoundations, MultiwaySystems]
 ---
 
@@ -13,12 +13,12 @@ RelatedGuides: [RewritingAndConfluence, FormalFoundations, MultiwaySystems]
 
 <code>[StringRewritingReachableNormalForms]()[*rules*, *s*]</code> gives the normal forms of the string rewriting *rules* reachable from the string *s*, the strings to which no event applies.
 
-<!-- #| annotation: 26.12.16: Design review - StringRewritingReachableNormalForms gives the strings of the formal definition NormalForm of the Lean formalization that are reachable from the start, in the order the breadth-first exploration finds them, which is the order a reader of the state graph meets them; sorting would hide that. Past the state limit the reachable normal forms are not known, and the result is a Failure rather than the ones found so far. Named for reachability, because WolframInstitute/PureMath exports StringRewritingNormalForms, and the two paclets load together without one name shadowing the other. Prior art: PureMath's StringRewritingNormalForms, which sorts its result and bounds its search with MaxSteps, MaxStates and TimeConstraint, so that it can miss a normal form where this function gives a Failure. -->
+<!-- #| annotation: 26.12.16: Design review - StringRewritingReachableNormalForms gives the strings of the formal definition NormalForm of the formal environment that are reachable from the start, in the order the breadth-first exploration finds them, which is the order a reader of the state graph meets them; sorting would hide that. Past the state limit the reachable normal forms are not known, and the result is a Failure rather than the ones found so far. Named for reachability, because WolframInstitute/PureMath exports StringRewritingNormalForms, and the two paclets load together without one name shadowing the other. Prior art: PureMath's StringRewritingNormalForms, which sorts its result and bounds its search with MaxSteps, MaxStates and TimeConstraint, so that it can miss a normal form where this function gives a Failure. -->
 
 ## Details & Options
 
 - The string rewriting *rules* are a list of string rules `lhs -> rhs`, and a single rule stands for a list of one.
-- A normal form is a string to which no event applies: the formal definition `NormalForm` of the Lean formalization.
+- A normal form is a string to which no event applies: the definition `WolframPhysics.NormalForm` of the formal environment.
 - The normal forms come in the order a breadth-first exploration from *s* finds them, *s* itself first when it is one.
 - A system confluent from *s* reaches at most one normal form; one that terminates from *s* reaches at least one.
 - When the exploration finds more than `"StateLimit"` strings before it completes, the result is a <code>[Failure]()</code> tagged `"StateLimitReached"`.
@@ -139,6 +139,14 @@ Select[VertexList[StringRewritingStateGraph[{"AA" -> "B"}, "AAA"]], Function[sta
 ```
 
 <!-- => {"BA", "AB"} -->
+
+---
+
+The definition it computes, as the formal environment states it, which <code>[WolframPhysicsEnvironment]()</code> gives:
+
+```wl
+WolframPhysicsEnvironment[]["WolframPhysics.NormalForm"]
+```
 
 ## Possible Issues
 

@@ -5,7 +5,7 @@ Context: WolframInstitute`WolframPhysics`
 Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/ref/StringRewritingEvents
 Keywords: [event, string rewriting, rule application, position, overlapping occurrence, enabled event, multiway system]
-SeeAlso: [StringRewritingSuccessors, StringRewritingRun, StringRewritingStateGraph, StringRewritingCompleteRuns]
+SeeAlso: [StringRewritingSuccessors, StringRewritingRun, StringRewritingStateGraph, StringRewritingCompleteRuns, WolframPhysicsEnvironment]
 RelatedGuides: [RewritingAndConfluence, FormalFoundations, MultiwaySystems]
 ---
 
@@ -13,7 +13,7 @@ RelatedGuides: [RewritingAndConfluence, FormalFoundations, MultiwaySystems]
 
 <code>[StringRewritingEvents]()[*rules*, *s*]</code> gives the events of the string rewriting *rules* that apply to the string *s*.
 
-<!-- #| annotation: 26.12.16: Design review - StringRewritingEvents computes the formal definition enabled of the Lean formalization, with the rule index and the position counted from 1 where the formalization counts from 0, so that an event reads like a Part index and a StringTake position. An event is the pair {rule, position} and nothing more: the runs, the causal graphs and the state graph all name events this way. Prior art: StringReplaceList gives the strings the events make, not the events; WolframInstitute/PureMath's StringRewritingBranchPairs carries redex positions inside its branch pair records. -->
+<!-- #| annotation: 26.12.16: Design review - StringRewritingEvents computes the formal definition enabled of the formal environment, with the rule index and the position counted from 1 where the formalization counts from 0, so that an event reads like a Part index and a StringTake position. An event is the pair {rule, position} and nothing more: the runs, the causal graphs and the state graph all name events this way. Prior art: StringReplaceList gives the strings the events make, not the events; WolframInstitute/PureMath's StringRewritingBranchPairs carries redex positions inside its branch pair records. -->
 
 ## Details & Options
 
@@ -22,7 +22,7 @@ RelatedGuides: [RewritingAndConfluence, FormalFoundations, MultiwaySystems]
 - Every occurrence of every left-hand side is an event, overlapping occurrences included.
 - The events are ordered by rule and then by position.
 - An empty left-hand side occurs before every character and at the end, at the positions 1 to `StringLength[s] + 1`.
-- <code>[StringRewritingEvents]()</code> computes the formal definition `enabled` of the Lean formalization, whose rules and positions are counted from 0.
+- <code>[StringRewritingEvents]()</code> computes the definition `WolframPhysics.StringSystem.enabled` of the formal environment, whose rules and positions are counted from 0.
 - Arguments that are not string rules with a string return unevaluated.
 
 ## Basic Examples
@@ -104,6 +104,14 @@ StringReplaceList["AAAA", "AA" -> "A"]
 ```
 
 <!-- => {"AAA", "AAA", "AAA"} -->
+
+---
+
+The definition it computes, as the formal environment states it, which <code>[WolframPhysicsEnvironment]()</code> gives:
+
+```wl
+WolframPhysicsEnvironment[]["WolframPhysics.StringSystem.enabled"]
+```
 
 ## Possible Issues
 
