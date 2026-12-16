@@ -20,8 +20,8 @@ repositories, whose scripts carry the same headers.
   LICENSE.md                 MIT
   build_docs.sh              markdown -> notebooks wrapper (finds wolframscript, runs scripts/build_docs.wls)
   scripts/
-    pacletpage.wl            what the two below share: PacletPage at a pinned tag, TypeTheory, the directories, the account, the site options
-    typetheory.wl            the TypeTheory the formal proofs pin, fetched into build/tools for the build and the example runner
+    pacletpage.wl            what the two below share: PacletPage at a pinned tag, the declared dependencies, the directories, the account, the site options
+    typetheory.wl            the pinned TypeTheory, installed by PacletPage into build/dependencies for the example runner and the tests
     build_docs.wls           docs/en and docs/ResourceDefinition.md -> the documentation notebooks (BuildPacletDocumentation)
     release.wls              build, archive, deploy the resource, publish the site, check it (PublishPacletPage)
     lint_docs.wls            the documentation lint
@@ -68,8 +68,8 @@ The documentation notebooks are build output and are gitignored with the rest of
 it: `WolframPhysics/Documentation/` (the whole built tree, with any index the
 build writes there) and `WolframPhysics/ResourceDefinition.nb`,
 `WolframPhysics/build/` (the paclet archive and the deploy's records),
-`build/` (PacletPage's fetched release and the pinned TypeTheory under
-`build/tools` and the page cache under `build/cache`), `dist/`, `docs/en/.generated/` (notebooks of earlier
+`build/` (PacletPage's fetched release under `build/tools`, the pinned
+TypeTheory under `build/dependencies` and the page cache under `build/cache`), `dist/`, `docs/en/.generated/` (notebooks of earlier
 structure builds), `.env`, `.mathpass` and `.claude/`.
 See "Building the documentation".
 
@@ -213,9 +213,9 @@ Pass paths to run a subset:
 wolframscript -file scripts/run_tests.wls WolframPhysics/Tests/GeneralParameters.wlt
 ```
 
-Add `--typetheory` to run them with the TypeTheory release the formal proofs
-pin, fetched into `build/tools` by `scripts/typetheory.wl` (it needs the
-network the first time). Without it, the tests of `WolframPhysicsEnvironment`
+Add `--typetheory` to run them with the TypeTheory release the paclet's
+dependency pins, which `scripts/typetheory.wl` has PacletPage install into
+`build/dependencies` (it needs the network the first time). Without it, the tests of `WolframPhysicsEnvironment`
 check the `Failure` a reader without TypeTheory gets; with it, they read the
 shipped proofs. CI runs the suite both ways.
 
@@ -264,12 +264,19 @@ the tag `PACLETPAGE_REF` names (the default is written there) into
 `build/tools`, so every build uses that release, whatever is installed on the
 machine; `PACLETPAGE_DIR=<checkout>` uses a local checkout instead.
 The examples of `WolframPhysicsEnvironment` need the paclet
-WolframInstitute/TypeTheory, which is not on the Paclet Repository:
-`scripts/typetheory.wl` downloads the release `WolframPhysics/FormalProofs/Manifest.wl`
-pins from the manifest's archive URL into `build/tools`, checks it against the
-manifest's SHA-256 and extracts it there, and later runs reuse that copy. The
-build loads it as a dependency, and `scripts/run_doc_examples.wls` loads the
-same copy; nothing installs it.
+WolframInstitute/TypeTheory, which is not on the Paclet Repository.
+`WolframPhysics/PacletInfo.wl` declares it as an optional dependency for
+PacletPage's dependency manager: a reader installs it with
+`InstallPacletDependencies` or the dependency dialog, and the declaration's
+`"Check"` tells them whether `WolframPhysicsEnvironment` can read the proofs.
+Its `"Pin"` is the release `WolframPhysics/FormalProofs/Manifest.wl` records,
+with the archive's SHA-256, and the build installs that release
+(`"InstallDependencies" -> All` in `scripts/pacletpage.wl`) into
+`build/dependencies`; `scripts/typetheory.wl` installs the same copy there for
+`scripts/run_doc_examples.wls` and the tests, and later runs reuse it. Nothing
+is installed under the user's paclet base. After an import with a new
+TypeTheory, update the pin with the manifest:
+`WolframPhysics/Tests/Formalization/Environment.wlt` fails while they differ.
 
 The markdown is the source of truth, and a notebook is never edited by hand. The
 built notebooks under `WolframPhysics/Documentation/English/` and

@@ -10,17 +10,22 @@
    the machine. PACLETPAGE_DIR names a PacletPage checkout to use instead. A failed fetch is
    fatal.
 
+   A release tag already fetched is reused: its copy in build/tools is read when it holds
+   PacletPage of the tag's version, and fetched again otherwise; a branch is fetched every time.
+
    TypeTheory (WolframInstitute/TypeTheory), which the examples of WolframPhysicsEnvironment need,
-   is the release WolframPhysics/FormalProofs/Manifest.wl pins, fetched from the manifest's
-   archive URL into build/tools and checked against its SHA-256 by scripts/typetheory.wl, which
-   scripts/run_doc_examples.wls reads too. The build is given its directory as a dependency (in
-   $buildOptions below). *)
+   is the optional dependency WolframPhysics/PacletInfo.wl declares. The build installs it
+   itself ("InstallDependencies" in $buildOptions below), at the release the declaration's "Pin"
+   names, its archive checked against the pinned SHA-256, into build/dependencies, together with
+   PacletPage's own dependencies; scripts/typetheory.wl installs the same copy there for
+   scripts/run_doc_examples.wls and scripts/run_tests.wls. *)
 
 $repositoryDirectory = ParentDirectory[DirectoryName[$InputFileName]];
 $pacletDirectory = FileNameJoin[{$repositoryDirectory, "WolframPhysics"}];
 $docsDirectory = FileNameJoin[{$repositoryDirectory, "docs", "en"}];
 $definitionFile = FileNameJoin[{$repositoryDirectory, "docs", "ResourceDefinition.md"}];
 $toolsDirectory = FileNameJoin[{$repositoryDirectory, "build", "tools"}];
+$dependencyDirectory = FileNameJoin[{$repositoryDirectory, "build", "dependencies"}];
 
 $pacletPageRef = Replace[Environment["PACLETPAGE_REF"], Except[_String?(StringLength[#] > 0 &)] -> "v0.3.113"];
 
@@ -29,12 +34,29 @@ $pacletPageRef = Replace[Environment["PACLETPAGE_REF"], Except[_String?(StringLe
 $siteAccount = Replace[Environment["WP_ACCOUNT"], Except[_String?(StringLength[#] > 0 &)] -> "wolframinstitute@wolframinstitute.org"];
 $siteName = "WolframPhysics";
 
-(* PacletPage's archive of a tag, extracted afresh, and its one top directory. The network is
-   enabled for this fetch alone: $AllowInternet is a machine-wide setting, never assigned here. *)
-fetchPacletPage[ref_String] := Module[{name, zip, target, response, tops},
+(* a release tag, v0.3.113, names one version for good; a branch or a commit is fetched every time *)
+versionTagQ[ref_String] := StringMatchQ[ref, "v" ~~ DigitCharacter .. ~~ ("." ~~ DigitCharacter ..) ...]
+
+(* the one top directory of an extraction when it is PacletPage, of the tag's version for a
+   release tag (v0.3.113 is 0.3.113), else None *)
+pacletPageCopy[target_String, ref_String] := With[
+    {tops = If[DirectoryQ[target], Select[FileNames["*", target], DirectoryQ], {}]},
+    If[ Length[tops] === 1 && FileExistsQ[FileNameJoin[{First[tops], "Kernel", "PacletPage.wl"}]] &&
+            (! versionTagQ[ref] || Quiet[PacletObject[File[First[tops]]]["Version"]] === StringDrop[ref, 1]),
+        First[tops],
+        None
+    ]
+];
+
+(* PacletPage's archive of a tag, extracted, and its one top directory: the copy already in
+   build/tools, or one fetched afresh. The network is enabled for this fetch alone:
+   $AllowInternet is a machine-wide setting, never assigned here. *)
+fetchPacletPage[ref_String] := Module[{name, zip, target, response, copy},
     name = "PacletPage-" <> StringReplace[ref, Except[WordCharacter | "." | "-"] -> "_"];
     zip = FileNameJoin[{$toolsDirectory, name <> ".zip"}];
     target = FileNameJoin[{$toolsDirectory, name}];
+    copy = If[versionTagQ[ref], pacletPageCopy[target, ref], None];
+    If[StringQ[copy], Return[copy, Module]];
     response = Block[{$AllowInternet = True},
         URLRead["https://github.com/WolframInstitute/PacletPage/archive/" <> ref <> ".zip"]];
     If[ ! MatchQ[response, _HTTPResponse] || response["StatusCode"] =!= 200,
@@ -44,10 +66,9 @@ fetchPacletPage[ref_String] := Module[{name, zip, target, response, tops},
     BinaryWrite[zip, response["BodyByteArray"]]; Close[zip];
     If[DirectoryQ[target], DeleteDirectory[target, DeleteContents -> True]];
     ExtractArchive[zip, target];
-    tops = Select[FileNames["*", target], DirectoryQ];
-    If[ Length[tops] =!= 1 || ! FileExistsQ[FileNameJoin[{First[tops], "Kernel", "PacletPage.wl"}]],
-        Print["FATAL: the PacletPage archive of ", ref, " holds no PacletPage paclet."]; Exit[1]];
-    First[tops]
+    copy = pacletPageCopy[target, ref];
+    If[ copy === None, Print["FATAL: the PacletPage archive of ", ref, " holds no PacletPage paclet of its version."]; Exit[1]];
+    copy
 ];
 
 $pacletPageDirectory = With[{dir = Environment["PACLETPAGE_DIR"]},
@@ -60,21 +81,20 @@ Get[FileNameJoin[{$pacletPageDirectory, "Kernel", "PacletPage.wl"}]];
 If[ ! MemberQ[$Packages, "WolframInstitute`PacletPage`"], Print["FATAL: PacletPage did not load."]; Exit[1]];
 Print["PacletPage ", If[StringQ[Environment["PACLETPAGE_DIR"]], $pacletPageDirectory, $pacletPageRef]];
 
-(* $typeTheoryDirectory, the extracted TypeTheory the manifest pins *)
-Get[FileNameJoin[{DirectoryName[$InputFileName], "typetheory.wl"}]];
-
 (* The pages are the markdown under docs/en whose frontmatter names a template (Guide, TechNote,
    Symbol); the definition is docs/ResourceDefinition.md. Pages convert in this kernel alone, the
    default for a machine other builds share; WP_PARALLEL gives a number of parallel kernels. The
-   cache lives in the repository's build/, outside the paclet directory the archive packs. A
-   directory among the "Dependencies" PacletPage loads in the building kernel and in every kernel
-   it converts pages on, and keys the pages' cache on its code; the paclet declares no dependency,
-   so TypeTheory's is the only one, and the archive does not carry it. *)
+   cache lives in the repository's build/, outside the paclet directory the archive packs, and so
+   do the dependencies the build installs: every one PacletInfo.wl declares, TypeTheory alone, at
+   its pinned release, into build/dependencies, which PacletPage loads in the building kernel and
+   in every kernel it converts pages on, and whose code keys the pages' cache. The archive does
+   not carry them. *)
 $buildOptions = {
     "Source" -> $docsDirectory,
     "Definition" -> $definitionFile,
     "CacheDirectory" -> FileNameJoin[{$repositoryDirectory, "build", "cache"}],
-    "Dependencies" -> {$typeTheoryDirectory},
+    "InstallDependencies" -> All,
+    "DependencyDirectory" -> $dependencyDirectory,
     "Parallel" -> Replace[Environment["WP_PARALLEL"], {
         n_String /; StringMatchQ[n, DigitCharacter ..] && FromDigits[n] > 0 :> FromDigits[n],
         _ -> False

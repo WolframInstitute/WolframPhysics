@@ -14,7 +14,8 @@
    says what to do; none falls back to checking the file again ("Check" -> True), which takes minutes and is a decision
    for the reader, not for this function. Our call, revisitable.
 
-   TypeTheory is optional. This file loads with the paclet, before TypeTheory, so it reaches TypeTheory's symbols by name
+   TypeTheory is optional, declared so in PacletInfo.wl for PacletPage's dependency manager, with formalProofsReadyQ as
+   its readiness check. This file loads with the paclet, before TypeTheory, so it reaches TypeTheory's symbols by name
    once TypeTheory has loaded (typeTheorySymbol), as PureMath's FormalProof.wl does: a full name written here would
    create the symbol when WolframPhysics loads, and a bare one would be this paclet's own. *)
 
@@ -24,6 +25,13 @@
 
 
 PackageExported[WolframPhysicsEnvironment]
+
+
+(* ::Section:: *)
+(*PackageScoped*)
+
+
+PackageScoped[formalProofsReadyQ]
 
 
 (* ::Section:: *)
@@ -139,11 +147,13 @@ WolframPhysicsEnvironment[] := withTypeTheoryContext[Replace[
 (* a result, with TypeTheory's context on $ContextPath if TypeTheory has loaded *)
 withTypeTheoryContext[result_] := (typeTheoryContextOnPath[]; result)
 
-readFormalProofs[None] := Failure["FormalProofsMissing", <|
+(* The Failure the shipped proofs give before they are read, or None when they can be read: TypeTheory loads, is no older
+   than the release that saved them and is of their soundness epoch, and the saved file is the one the manifest pins *)
+formalProofsFailure[None] := Failure["FormalProofsMissing", <|
 	"MessageTemplate" -> "This copy of WolframPhysics carries no formal proofs: install a release of the paclet, which ships them."
 |>]
 
-readFormalProofs[manifest_Association] := With[
+formalProofsFailure[manifest_Association] := With[
 	{
 		file = FileNameJoin[{$formalProofsDirectory, manifest["Environment", "File"]}],
 		required = manifest["TypeTheory", "Version"],
@@ -181,6 +191,16 @@ of the paclet, which ships them."
 manifest's. Install a release of the paclet again."
 			|>],
 		True,
-			typeTheorySymbol["TypeTheoryEnvironment"][File[file]]
+			None
 	]
 ]
+
+readFormalProofs[manifest_] := Replace[
+	formalProofsFailure[manifest],
+	None :> typeTheorySymbol["TypeTheoryEnvironment"][File[FileNameJoin[{$formalProofsDirectory, manifest["Environment", "File"]}]]]
+]
+
+(* The readiness check PacletInfo.wl declares for the dependency on TypeTheory, which PacletPage's dependency manager runs
+   by its full name: True when WolframPhysicsEnvironment can read the proofs, and otherwise the Failure it would give,
+   whose message says what to do. It reads nothing but the manifest and the saved file's hash. *)
+formalProofsReadyQ[] := Replace[formalProofsFailure[formalProofsManifest[]], None -> True]

@@ -9,8 +9,9 @@
        https://www.wolframcloud.com/obj/wolframinstitute/WolframPhysics
 
    The documentation build fetches what scripts/build_docs.wls fetches (scripts/pacletpage.wl):
-   PacletPage at its pinned tag and the TypeTheory release the formal proofs pin, which only the
-   build loads; the archive does not carry TypeTheory.
+   PacletPage at its pinned tag, and the pinned TypeTheory release of the paclet's optional
+   dependency, which only the build loads; the archive does not carry TypeTheory, and a reader
+   installs it as PacletInfo.wl declares.
 
    The kernel must be connected as $siteAccount (scripts/pacletpage.wl; WP_ACCOUNT overrides it),
    and PacletPage refuses any other. From a machine with several accounts:

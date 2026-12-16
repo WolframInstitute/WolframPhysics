@@ -130,8 +130,9 @@ jobs:
             wolframinstitute/wolfram:15.0 wolframscript -f scripts/run_tests.wls --typetheory
 
       # Every wl cell in the markdown sources, evaluated the way the built page evaluates it. The
-      # runner fetches the TypeTheory release the formal proofs pin into build/tools
-      # (scripts/typetheory.wl), where the release dry run below finds it and loads the same copy.
+      # runner has PacletPage install the TypeTheory release the paclet's dependency pins into
+      # build/dependencies (scripts/typetheory.wl), where the release dry run below finds it and
+      # loads the same copy.
       - name: Run documentation examples
         run: |
           docker run --rm --user root $LICM -e QT_QPA_PLATFORM=offscreen -v "$PWD:/repo" -w /repo \

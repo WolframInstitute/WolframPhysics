@@ -35,6 +35,7 @@ here.
    PureMathProofs.wxf. `WolframPhysicsEnvironment[]` reads it.
    - The pins: the file's SHA-256 and TypeTheory's soundness epoch (1), never TypeTheory's kernel hash, which changes between releases.
    - Without TypeTheory, `WolframPhysicsEnvironment[]` returns a `Failure`.
+   - TypeTheory is an optional dependency in `PacletInfo.wl`, managed by PacletPage (decided 2026-12-16): a reader installs `0.94.1+` with `InstallPacletDependencies`, whose readiness check `formalProofsReadyQ` runs the environment's own checks, and the builds and tests install the `"Pin"`, the release the manifest records, into `build/dependencies`.
    - The axiom gate: the main theorems may rest on propext, Classical.choice and Quot.sound, plus, by exact name and kind "Registration", the Lean Nat operations LeanToTypeTheory registers as trusted builtins (Nat.div, Nat.mod, Nat.land, Nat.shiftRight and Nat.gcd so far, the operations Lean's kernel itself computes with GMP). Anything else fails the build.
    - The build also writes the `.tte` and records its hash. A `.tte` reads lazily, and on TypeTheory 0.94 every walk of a read-back file is slow: the pilot's checked read of 950 KB passed 1,800 s. The paclet can switch to the `.tte` once TypeTheory's lazy-read fix is released.
    - The trial on 2026-12-15 used LeanLink 1.3.0 and TypeTheory 0.94.0. Refutations' 127 declarations became 2,843 constants, converted and checked in 4.9 s.

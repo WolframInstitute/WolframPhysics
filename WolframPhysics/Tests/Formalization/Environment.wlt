@@ -4,7 +4,8 @@
    theorems in it, the axioms they rest on pass the gate scripts/import_formal.wls applies, and the manifest's source hash
    is the hash of formal/ now, which fails when formal/ has changed since the proofs were imported (run the import again).
    The tests that read the environment need TypeTheory; without it WolframPhysicsEnvironment[] must give a Failure tagged
-   "TypeTheoryNotInstalled", and that is tested in their place.
+   "TypeTheoryNotInstalled", and that is tested in their place. The optional dependency on TypeTheory that PacletInfo.wl
+   declares pins the release the manifest records, and its readiness check agrees with WolframPhysicsEnvironment[].
    Run with: wolframscript -file scripts/run_tests.wls WolframPhysics/Tests/Formalization/Environment.wlt *)
 
 Scan[
@@ -94,7 +95,37 @@ VerificationTest[
 	TestID -> "Paclet-load-creates-no-TypeTheory-symbol"
 ]
 
+(* the dependency PacletInfo.wl declares for PacletPage's dependency manager: optional, of the manifest's release or
+   later, pinned to the manifest's archive for the builds, with a readiness check that is a function of this paclet *)
+typeTheoryDependency = SelectFirst[
+	Lookup[PacletObject["WolframInstitute/WolframPhysics"]["PacletInfo"], "Dependencies", {}],
+	MatchQ[KeyValuePattern["Name" -> "WolframInstitute/TypeTheory"]],
+	None
+]
+
+VerificationTest[
+	{
+		typeTheoryDependency["Optional"],
+		typeTheoryDependency["Version"] === manifest["TypeTheory", "Version"] <> "+",
+		typeTheoryDependency["Pin"] === <|
+			"Version" -> manifest["TypeTheory", "Version"],
+			"Archive" -> manifest["TypeTheory", "ArchiveURL"],
+			"SHA256" -> manifest["TypeTheory", "ArchiveSHA256"]
+		|>,
+		NameQ[typeTheoryDependency["Check"]]
+	},
+	{True, True, True, True},
+	TestID -> "Dependency-pins-the-manifest-release"
+]
+
 environment = WolframPhysicsEnvironment[]
+
+(* the readiness check gives True exactly when the environment reads, and otherwise the same Failure *)
+VerificationTest[
+	With[{ready = Symbol[typeTheoryDependency["Check"]][]}, If[FailureQ[environment], ready === environment, ready]],
+	True,
+	TestID -> "Readiness-check-agrees-with-the-environment"
+]
 
 If[ ! typeTheoryInstalled,
 	VerificationTest[

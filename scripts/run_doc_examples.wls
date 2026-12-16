@@ -17,12 +17,12 @@
 
    TypeTheory: the examples of WolframPhysicsEnvironment read the formal proofs,
    which needs the paclet WolframInstitute/TypeTheory. scripts/typetheory.wl
-   fetches the release WolframPhysics/FormalProofs/Manifest.wl pins into
-   build/tools (from the manifest's archive URL, checked against its SHA-256,
-   reused on later runs), the copy the documentation build loads too, and this
-   runner loads its directory in every kernel beside the paclet's, so that a
-   page passes here exactly when it converts there. The first run needs the
-   network for that download.
+   has PacletPage install the release the paclet's optional dependency pins
+   into build/dependencies (its archive checked against the pinned SHA-256,
+   reused on later runs), the copy the documentation build installs too, and
+   this runner loads its directory in every kernel beside the paclet's, so that
+   a page passes here exactly when it converts there. The first run needs the
+   network for that install and for PacletPage.
 
    Prints a per-file line and an overall summary; exits 1 if any cell fails
    (a message, an abort, a binding the built page has already thrown away, or

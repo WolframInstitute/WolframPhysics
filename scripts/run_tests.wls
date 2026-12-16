@@ -10,8 +10,9 @@
                                                                             selects every .wlt beneath it (paths are
                                                                             relative to the current directory, or absolute)
      wolframscript -file scripts/run_tests.wls --typetheory [paths]         the same with TypeTheory loaded: the release
-                                                                            the formal proofs pin, fetched into build/tools
-                                                                            by scripts/typetheory.wl, so that the tests of
+                                                                            the paclet's dependency pins, installed into
+                                                                            build/dependencies by scripts/typetheory.wl
+                                                                            through PacletPage, so that the tests of
                                                                             WolframPhysicsEnvironment read the shipped proofs
                                                                             instead of asserting the Failure they give without it
 
@@ -70,8 +71,9 @@ If[ testFiles === {},
     Exit[1]
 ]
 
-(* TypeTheory first, when asked for: scripts/typetheory.wl fetches the pinned release (or reuses the
-   copy in build/tools) and exits on any mismatch. *)
+(* TypeTheory first, when asked for: scripts/typetheory.wl has PacletPage install the release the
+   paclet's dependency pins into build/dependencies (or reuse the copy there) and exits on any
+   failure. *)
 If[ withTypeTheory,
     Get[FileNameJoin[{repoRoot, "scripts", "typetheory.wl"}]];
     PacletDirectoryLoad[$typeTheoryDirectory]
