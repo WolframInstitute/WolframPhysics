@@ -69,7 +69,7 @@ this catalog uses throughout).
 
 ## Summary table
 
-1158 claims. The assessment lists the verdict of each candidate reading, in the order of the entry's Readings. Claims with at least one reading of each kind: provable 692, refutable 394, definitional 319, open 119, hole 228.
+1158 claims. The assessment lists the verdict of each candidate reading, in the order of the entry's Readings. Claims with at least one reading of each kind: provable 695, refutable 405, definitional 325, open 125, hole 230.
 
 Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQuantum 100, RulialTuringMachines 52, GeometricalFormalism 46, HomotopyTypes 43, WolframAnnouncement2020 39, ZXI 37, WolframMetamathematics2022 35, EventHorizons 34, WolframRuliad2021 31, FunctorialIrreducibility 30, WolframMulticomputation2021 28, DoubleSlit 26, MulticomputationalIrreducibility 26, GorardCauchy 25, ZXII 23, Glossary 18, GorardSingularities 18, LocalMultiway 18, NFoldCategories 12, Piskunov 8, StringDiagrams 7, FunctionRepository 2.
 
@@ -1275,7 +1275,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Concepts: Completion, CausalInvariance
 - Readings:
   1. There is a system that is not branch-pair causal invariant and becomes so after adding finitely many rules : provable ; TI 5.20's own example, {A -> AA, A -> B} plus B -> AA (see CompletionAddsBToAA).
-  2. Completion preserves graph causal invariance : refutable ; System A (A -> B, A -> C from A) is graph causal invariant; adding the completion B -> C makes it confluent, but its complete runs A -> C (one event) and A -> B -> C (two events) have non-isomorphic causal graphs.
+  2. Completion preserves graph causal invariance : refutable ; System A (A -> B, A -> C from A) is graph causal invariant; adding the completion B -> C gives System ACompletion, which is confluent, but its complete runs A -> C (one event) and A -> B -> C (two events) have non-isomorphic causal graphs.
 - Mathlib: none
 - Difficulty: low
 

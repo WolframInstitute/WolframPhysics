@@ -23,8 +23,8 @@
    "GraphCausalInvariant", "BranchPairCausalInvariant" and "TotalBranchPairCausalInvariant", are not data: each is
    computed when asked, through the property's "DefaultFunction", by the paclet's own predicate on the system's rules
    and initial state. A predicate that cannot decide within its limits stays unevaluated with a message, and that
-   unevaluated expression is the property's value, never False; and since EntityValue keeps a computed value for the
-   session, the message comes with the first query only. "ProvedProperties" is data: what the Lean theorems about the
+   unevaluated expression is the property's value, never False. EntityValue does not keep an unevaluated value, so
+   each query of an undecided property computes it again and issues its message again. "ProvedProperties" is data: what the Lean theorems about the
    system state, each property with its value and the theorems, and "LeanDefinitions" names the Lean definitions of the
    system, which may name its letters otherwise. A decision property that does not apply to a system, one that is no
    string rewriting system or that needs an initial state the system lacks, is Missing["NotApplicable"].

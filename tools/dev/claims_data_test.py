@@ -27,6 +27,8 @@ CATALOG = """# Fixture catalog
 | FirstClaim | Rewriting | KeyOne, section 1 | 1 refutable; 2 provable |
 | SecondClaim | Rewriting | KeyOne, section 2 | 1 definitional; 2 open |
 
+Claims with at least one reading of each kind: provable 1, refutable 1, definitional 1, open 1, hole 0.
+
 ## Claims by topic
 
 ### Topic: Rewriting
@@ -301,6 +303,10 @@ class CatalogTest(Fixture):
 	def test_stated_counts(self):
 		self.replace(claims_data.CATALOG, "2 claims.\n\n| Identifier", "3 claims.\n\n| Identifier")
 		self.assertError(claims_data.CATALOG, "3 claims.", "states 3 claims and the catalog has 2")
+
+	def test_verdict_counts(self):
+		self.replace(claims_data.CATALOG, "provable 1, refutable 1,", "provable 2, refutable 1,")
+		self.assertError(claims_data.CATALOG, "each kind:", "the claims give provable 1, refutable 1, definitional 1, open 1, hole 0")
 
 	def test_unknown_source(self):
 		self.replace(claims_data.CATALOG, "- Source: KeyOne, section 1,", "- Source: KeyTwo, section 1,")

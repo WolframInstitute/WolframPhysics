@@ -963,6 +963,20 @@ def build(repository=None, catalog=CATALOG, formal=FORMAL, kernel=KERNEL):
 			claim["Notes"] = fields["Notes"][0]
 		claims[name] = claim
 
+	# the summary's verdict counts: how many claims have at least one reading of each verdict
+	verdict_line = None
+	for index in range(*bounds["summary"]):
+		if lines[index].find("Claims with at least one reading of each kind:") >= 0:
+			verdict_line = index
+			break
+	if verdict_line is None:
+		catalog_reporter.error(bounds["summary"][0] + 1, "the summary does not state its verdict counts (\"Claims with at least one reading of each kind: provable <n>, ...\")")
+	else:
+		stated = dict((verdict, int(count)) for verdict, count in re.findall(r"\b(" + "|".join(VERDICTS) + r") (\d+)", lines[verdict_line].split("each kind:", 1)[1]))
+		actual = {verdict: sum(1 for claim in claims.values() if any(reading["Verdict"] == verdict for reading in claim["Readings"])) for verdict in VERDICTS}
+		if stated != actual:
+			catalog_reporter.error(verdict_line + 1, "the summary's verdict counts are " + ", ".join(f"{verdict} {stated.get(verdict)}" for verdict in VERDICTS) + "; the claims give " + ", ".join(f"{verdict} {actual[verdict]}" for verdict in VERDICTS))
+
 	declarations, settles = parse_lean(repository, os.path.join(repository, formal), raw_claims, reporter_for)
 	for declaration, claim, reading, file, line in settles:
 		if claim in claims:
