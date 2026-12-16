@@ -15,6 +15,15 @@
      WP_DOC_EXAMPLES_KERNELS=<n>   cap the parallel worker pool at n kernels
                                    (default: LaunchKernels[], one per core)
 
+   TypeTheory: the examples of WolframPhysicsEnvironment read the formal proofs,
+   which needs the paclet WolframInstitute/TypeTheory. scripts/typetheory.wl
+   fetches the release WolframPhysics/FormalProofs/Manifest.wl pins into
+   build/tools (from the manifest's archive URL, checked against its SHA-256,
+   reused on later runs), the copy the documentation build loads too, and this
+   runner loads its directory in every kernel beside the paclet's, so that a
+   page passes here exactly when it converts there. The first run needs the
+   network for that download.
+
    Prints a per-file line and an overall summary; exits 1 if any cell fails
    (a message, an abort, a binding the built page has already thrown away, or
    an output that disagrees with the cell's recorded hint), suitable for CI.
@@ -106,6 +115,11 @@ If[docFiles === {},
 	Print["PASS  0 cells across 0 file(s)"];
 	Exit[0]
 ]
+
+(* the TypeTheory the documentation build loads, $typeTheoryDirectory, in the
+   harness context too for the reload guard in runFile *)
+Get[FileNameJoin[{repoRoot, "scripts", "typetheory.wl"}]]
+RunDocExamples`typeTheoryDir = $typeTheoryDirectory
 
 (* per-cell wall clock; generous - a doc example that needs longer than this is
    wedged, and one wedged page must not hold the whole tree hostage *)
@@ -420,7 +434,8 @@ runFile[file_] := Block[{
 	   against inert symbols. Reload once, and say so plainly rather than reporting a
 	   whole file of phantom failures. *)
 	If[ ! RunDocExamples`pacletLoadedQ[],
-		Quiet[PacletDirectoryLoad[RunDocExamples`pacletDir]; Needs[RunDocExamples`pacletContext]];
+		Quiet[PacletDirectoryLoad[RunDocExamples`typeTheoryDir]; PacletDirectoryLoad[RunDocExamples`pacletDir];
+			Needs[RunDocExamples`pacletContext]];
 		If[ ! RunDocExamples`pacletLoadedQ[],
 			Return[{file, 0, {{0, "the paclet is not loaded in this kernel, so every cell of the page would evaluate against inert symbols",
 				"Needs[\"" <> RunDocExamples`pacletContext <> "\"]"}}}]]];
@@ -557,12 +572,13 @@ If[IntegerQ[$kernelCap], LaunchKernels[$kernelCap], LaunchKernels[]]
 Print["run_doc_examples: ", Length[Kernels[]], " parallel kernel(s)", $kernelCapNote]
 DistributeDefinitions["RunDocExamples`"]
 DistributeDefinitions[runFile, $cellTimeout]
-With[{pd = pacletDir, ctx = pacletContext},
+With[{pd = pacletDir, ctx = pacletContext, td = $typeTheoryDirectory},
 	ParallelEvaluate[
 		(* a shadow warning reflects the order this harness happened to load its
 		   packages in, not anything the page does: the converter's kernel loads the
 		   same contexts in its own order and the built page carries no such message *)
 		Off[General::shdw];
+		PacletDirectoryLoad[td];
 		PacletDirectoryLoad[pd];
 		Needs[ctx];
 		(* the converter Needs its frame packages before evaluating a page, which
@@ -572,6 +588,7 @@ With[{pd = pacletDir, ctx = pacletContext},
 	]
 ]
 Off[General::shdw]
+PacletDirectoryLoad[$typeTheoryDirectory]
 PacletDirectoryLoad[pacletDir]
 Needs[pacletContext]
 Quiet[Check[Needs[#], Null]] & /@ RunDocExamples`framePackages;

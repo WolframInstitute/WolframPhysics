@@ -20,7 +20,8 @@ repositories, whose scripts carry the same headers.
   LICENSE.md                 MIT
   build_docs.sh              markdown -> notebooks wrapper (finds wolframscript, runs scripts/build_docs.wls)
   scripts/
-    pacletpage.wl            what the two below share: PacletPage at a pinned tag, the directories, the account, the site options
+    pacletpage.wl            what the two below share: PacletPage at a pinned tag, TypeTheory, the directories, the account, the site options
+    typetheory.wl            the TypeTheory the formal proofs pin, fetched into build/tools for the build and the example runner
     build_docs.wls           docs/en and docs/ResourceDefinition.md -> the documentation notebooks (BuildPacletDocumentation)
     release.wls              build, archive, deploy the resource, publish the site, check it (PublishPacletPage)
     lint_docs.wls            the documentation lint
@@ -67,8 +68,8 @@ The documentation notebooks are build output and are gitignored with the rest of
 it: `WolframPhysics/Documentation/` (the whole built tree, with any index the
 build writes there) and `WolframPhysics/ResourceDefinition.nb`,
 `WolframPhysics/build/` (the paclet archive and the deploy's records),
-`build/` (PacletPage's fetched release under `build/tools` and the page cache
-under `build/cache`), `dist/`, `docs/en/.generated/` (notebooks of earlier
+`build/` (PacletPage's fetched release and the pinned TypeTheory under
+`build/tools` and the page cache under `build/cache`), `dist/`, `docs/en/.generated/` (notebooks of earlier
 structure builds), `.env`, `.mathpass` and `.claude/`.
 See "Building the documentation".
 
@@ -252,6 +253,13 @@ of PacletPage pins. `scripts/pacletpage.wl` fetches PacletPage from GitHub at
 the tag `PACLETPAGE_REF` names (the default is written there) into
 `build/tools`, so every build uses that release, whatever is installed on the
 machine; `PACLETPAGE_DIR=<checkout>` uses a local checkout instead.
+The examples of `WolframPhysicsEnvironment` need the paclet
+WolframInstitute/TypeTheory, which is not on the Paclet Repository:
+`scripts/typetheory.wl` downloads the release `WolframPhysics/FormalProofs/Manifest.wl`
+pins from the manifest's archive URL into `build/tools`, checks it against the
+manifest's SHA-256 and extracts it there, and later runs reuse that copy. The
+build loads it as a dependency, and `scripts/run_doc_examples.wls` loads the
+same copy; nothing installs it.
 
 The markdown is the source of truth, and a notebook is never edited by hand. The
 built notebooks under `WolframPhysics/Documentation/English/` and
@@ -278,7 +286,7 @@ The wrapper finds `wolframscript` and runs `scripts/build_docs.wls`, which can
 also be run directly with the same arguments. `WP_PARALLEL=<n>` converts on `n`
 parallel kernels; the default converts in one kernel, which suits a machine
 other builds share. No cloud access is involved beyond fetching PacletPage and
-installing `Wolfram/Parser` once. Neither PacletPage nor the converter is
+TypeTheory and installing `Wolfram/Parser` once. Neither PacletPage nor the converter is
 patched here: a bug is fixed upstream and the tag bumped.
 
 Output is flat by basename, regardless of how deeply the source is nested: the

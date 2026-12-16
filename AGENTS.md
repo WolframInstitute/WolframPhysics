@@ -103,11 +103,12 @@ how this paclet uses them:
 
 | Script | Does |
 | --- | --- |
-| `pacletpage.wl` | what the two below share: PacletPage fetched at the tag `PACLETPAGE_REF` names (or the checkout `PACLETPAGE_DIR` names) into `build/tools`, the source `docs/en`, the definition `docs/ResourceDefinition.md`, the page cache `build/cache`, the publishing account (`wolframinstitute@wolframinstitute.org`, `WP_ACCOUNT` overrides it) and the site's options |
+| `pacletpage.wl` | what the two below share: PacletPage fetched at the tag `PACLETPAGE_REF` names (or the checkout `PACLETPAGE_DIR` names) into `build/tools`, the source `docs/en`, the definition `docs/ResourceDefinition.md`, the page cache `build/cache`, the TypeTheory directory from `typetheory.wl` given to the build as a dependency, the publishing account (`wolframinstitute@wolframinstitute.org`, `WP_ACCOUNT` overrides it) and the site's options |
+| `typetheory.wl` | the paclet WolframInstitute/TypeTheory that `WolframPhysicsEnvironment`'s examples need, never installed: the release `WolframPhysics/FormalProofs/Manifest.wl` pins, downloaded from its archive URL into `build/tools`, checked against its SHA-256, extracted and reused by later runs; `pacletpage.wl` and `run_doc_examples.wls` load it |
 | `build_docs.wls` | `docs/en/**/*.md` and `docs/ResourceDefinition.md` to the built notebooks, evaluating examples against the paclet in `WolframPhysics/`; tutorials thread state; unchanged pages come from the cache; `--no-cache`, `--prune`, `only=<regex>`; `WP_PARALLEL` gives parallel kernels. `./build_docs.sh` at the root wraps it. |
 | `release.wls` | the whole release in one kernel connected as the Wolfram Institute's account: the documentation built again, the paclet archive built into `WolframPhysics/build/` and checked to hold every page and to load alone, the paclet resource deployed, the documentation site published around it with its feedback form, and the site checked as an anonymous reader; `--dry-run` builds and checks without deploying, under any login; `--republish` replaces a release of the same version |
 | `lint_docs.wls` | the documentation lint over `docs/en`, `docs/notes`, `docs/research`, `.agent-skills`, `docs/ResourceDefinition.md` and the top-level `*.md` files |
-| `run_doc_examples.wls` | evaluates every page's examples under the built page's state-reset semantics (tutorials thread state), loading this paclet |
+| `run_doc_examples.wls` | evaluates every page's examples under the built page's state-reset semantics (tutorials thread state), loading this paclet and the TypeTheory `typetheory.wl` fetches |
 | `run_tests.wls` | the `.wlt` test runner |
 | `import_formal.wls` | the Lean library in `formal/` imported into TypeTheory, checked once, its axioms gated, and written to `WolframPhysics/FormalProofs/` as the `WolframPhysicsProofs.wxf` the paclet ships, its `.tte` and `Manifest.wl` (the pins and the hash of `formal/`'s sources); runs only on the Lean build host, wl-build12, in the Wolfram 15 container, after `lake build` |
 | `sync_ci_secrets.sh` | validates the CI credentials (the mathpass, the entitlement, the cloud login) and pushes them to the repository's Actions secrets |
@@ -205,7 +206,8 @@ running them needs:
   as the Wolfram Institute's account: PacletPage refuses to publish from a
   kernel connected as any other, and the script prints the account before it
   builds anything. Nothing else needs a cloud login: the notebook build reaches
-  the network only to fetch PacletPage and to install `Wolfram/Parser`, a dry
+  the network only to fetch PacletPage and the pinned TypeTheory archive (which
+  serves without a login) and to install `Wolfram/Parser`, a dry
   run of the release deploys nothing, and `scripts/sync_ci_secrets.sh` logs in
   only to validate the CI credentials.
 

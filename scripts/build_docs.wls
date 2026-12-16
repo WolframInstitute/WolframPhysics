@@ -2,7 +2,10 @@
 (* Build the documentation with PacletPage's BuildPacletDocumentation: each docs/en/**/*.md page
    whose frontmatter names a page template becomes a notebook under
    WolframPhysics/Documentation/English/, flat by its URI's name, and docs/ResourceDefinition.md
-   becomes WolframPhysics/ResourceDefinition.nb. No cloud login is needed.
+   becomes WolframPhysics/ResourceDefinition.nb. No cloud login is needed. scripts/pacletpage.wl
+   fetches into build/tools PacletPage at its pinned tag and, through scripts/typetheory.wl, the
+   TypeTheory release WolframPhysics/FormalProofs/Manifest.wl pins, which the build loads for the
+   examples of WolframPhysicsEnvironment; both are reused by later builds.
 
        wolframscript -file scripts/build_docs.wls                build what changed
        wolframscript -file scripts/build_docs.wls --no-cache     convert and evaluate every page again

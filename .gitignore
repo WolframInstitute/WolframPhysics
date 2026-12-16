@@ -1,5 +1,5 @@
-# Build output. build/ holds what scripts/pacletpage.wl fetches (build/tools, the PacletPage
-# release) and the documentation build's page cache (build/cache); WolframPhysics/build/ holds the
+# Build output. build/ holds what scripts/pacletpage.wl and scripts/typetheory.wl fetch (build/tools,
+# the PacletPage release and the pinned TypeTheory) and the documentation build's page cache (build/cache); WolframPhysics/build/ holds the
 # paclet archive and the deploy's records that PacletPage's DeployPacletResource writes beside the
 # paclet; dist/ holds any archive copied out for installing.
 /build/

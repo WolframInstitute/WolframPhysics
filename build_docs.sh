@@ -14,7 +14,8 @@
 # WP_PARALLEL (parallel kernels; the default converts in one kernel).
 #
 # Prerequisites: wolframscript on PATH (Wolfram Engine or Mathematica, 15.0+) and the network for
-# the first fetch of PacletPage. Exit status: 0 when every page converted, 1 otherwise.
+# the first fetch of PacletPage and of the TypeTheory release the formal proofs pin (both into
+# build/tools). Exit status: 0 when every page converted, 1 otherwise.
 #
 # The built notebooks are build artifacts, ignored by git: the markdown under docs/en is the
 # source of truth, and every release builds them again.

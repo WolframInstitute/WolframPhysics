@@ -1,14 +1,20 @@
 (* ::Package:: *)
 
 (* What scripts/build_docs.wls and scripts/release.wls share: PacletPage
-   (WolframInstitute/PacletPage), the directories, and the options WolframPhysics is built and
-   published with, kept in one place so the two scripts cannot drift apart.
+   (WolframInstitute/PacletPage), TypeTheory, the directories, and the options WolframPhysics is
+   built and published with, kept in one place so the two scripts cannot drift apart.
 
    PacletPage comes from its GitHub repository at the tag PACLETPAGE_REF names, by default the one
    below, fetched into build/tools and read from the Kernel file of that copy, so a build uses
    that release and the converter it pins (its Assets/Converter.wxf), whatever is installed on
    the machine. PACLETPAGE_DIR names a PacletPage checkout to use instead. A failed fetch is
-   fatal. *)
+   fatal.
+
+   TypeTheory (WolframInstitute/TypeTheory), which the examples of WolframPhysicsEnvironment need,
+   is the release WolframPhysics/FormalProofs/Manifest.wl pins, fetched from the manifest's
+   archive URL into build/tools and checked against its SHA-256 by scripts/typetheory.wl, which
+   scripts/run_doc_examples.wls reads too. The build is given its directory as a dependency (in
+   $buildOptions below). *)
 
 $repositoryDirectory = ParentDirectory[DirectoryName[$InputFileName]];
 $pacletDirectory = FileNameJoin[{$repositoryDirectory, "WolframPhysics"}];
@@ -54,14 +60,21 @@ Get[FileNameJoin[{$pacletPageDirectory, "Kernel", "PacletPage.wl"}]];
 If[ ! MemberQ[$Packages, "WolframInstitute`PacletPage`"], Print["FATAL: PacletPage did not load."]; Exit[1]];
 Print["PacletPage ", If[StringQ[Environment["PACLETPAGE_DIR"]], $pacletPageDirectory, $pacletPageRef]];
 
+(* $typeTheoryDirectory, the extracted TypeTheory the manifest pins *)
+Get[FileNameJoin[{DirectoryName[$InputFileName], "typetheory.wl"}]];
+
 (* The pages are the markdown under docs/en whose frontmatter names a template (Guide, TechNote,
    Symbol); the definition is docs/ResourceDefinition.md. Pages convert in this kernel alone, the
    default for a machine other builds share; WP_PARALLEL gives a number of parallel kernels. The
-   cache lives in the repository's build/, outside the paclet directory the archive packs. *)
+   cache lives in the repository's build/, outside the paclet directory the archive packs. A
+   directory among the "Dependencies" PacletPage loads in the building kernel and in every kernel
+   it converts pages on, and keys the pages' cache on its code; the paclet declares no dependency,
+   so TypeTheory's is the only one, and the archive does not carry it. *)
 $buildOptions = {
     "Source" -> $docsDirectory,
     "Definition" -> $definitionFile,
     "CacheDirectory" -> FileNameJoin[{$repositoryDirectory, "build", "cache"}],
+    "Dependencies" -> {$typeTheoryDirectory},
     "Parallel" -> Replace[Environment["WP_PARALLEL"], {
         n_String /; StringMatchQ[n, DigitCharacter ..] && FromDigits[n] > 0 :> FromDigits[n],
         _ -> False
