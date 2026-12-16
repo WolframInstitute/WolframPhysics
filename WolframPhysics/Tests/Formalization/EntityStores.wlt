@@ -291,7 +291,7 @@ VerificationTest[
 
 VerificationTest[
 	Map[
-		Function[name, {Entity["WolframPhysicsSystem", name]["LeanDefinitions"], KeyExistsQ[Entity["WolframPhysicsSystem", name]["ProvedProperties"], "Confluent"]}],
+		Function[name, {Entity["WolframPhysicsSystem", name]["FormalDefinitions"], KeyExistsQ[Entity["WolframPhysicsSystem", name]["ProvedProperties"], "Confluent"]}],
 		{"A", "APrime", "B", "BPrime", "Four"}
 	],
 	{
@@ -317,7 +317,7 @@ citedLeanNames = Union[
 		Function[system, Catenate[Cases[Values[system["ProvedProperties"]], KeyValuePattern["Theorems" -> theorems_List] :> theorems]]],
 		EntityList["WolframPhysicsSystem"]
 	]],
-	Catenate[Map[Function[system, system["LeanDefinitions"]], EntityList["WolframPhysicsSystem"]]]
+	Catenate[Map[Function[system, system["FormalDefinitions"]], EntityList["WolframPhysicsSystem"]]]
 ]
 
 VerificationTest[

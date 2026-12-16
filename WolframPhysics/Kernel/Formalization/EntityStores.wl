@@ -32,9 +32,12 @@
    computed when asked, through the property's "DefaultFunction", by the paclet's own predicate on the system's rules
    and initial state. A predicate that cannot decide within its limits stays unevaluated with a message, and that
    unevaluated expression is the property's value, never False. EntityValue does not keep an unevaluated value, so
-   each query of an undecided property computes it again and issues its message again. "ProvedProperties" is data: what the Lean theorems about the
-   system state, each property with its value and the theorems, and "LeanDefinitions" names the Lean definitions of the
-   system, which may name its letters otherwise. A decision property that does not apply to a system, one that is no
+   each query of an undecided property computes it again and issues its message again. "ProvedProperties" is data:
+   what the theorems about the system state, each property with its value and the theorems, and "FormalDefinitions"
+   names the definitions of the system in the environment WolframPhysicsEnvironment gives, which may name its letters
+   otherwise. The data file keeps the generator's keys, "Mathlib" and "LeanDefinitions", for "LibraryNotions" and
+   "FormalDefinitions": the user-facing names speak of the environment, not of the proof assistant the formalization
+   was written in (decided 2026-12-16). A decision property that does not apply to a system, one that is no
    string rewriting system or that needs an initial state the system lacks, is Missing["NotApplicable"].
 
    No symbol is exported. Entity, EntityValue, EntityList and EntityClass reach every value, and a function of our own,
@@ -114,7 +117,8 @@ clearWolframPhysicsEntityData[] := ($claimsDataRead = False; $claimsData = None;
 entityList[type_String, names_List] := Map[Function[name, Entity[type, name]], names]
 
 (* a reading: its number, its text, its verdict (provable, refutable, definitional, open or hole), the assessment after
-   the verdict, its witness systems and the full names of the Lean theorems that settle it *)
+   the verdict, its witness systems and the full names of the theorems that settle it, constants of the environment
+   WolframPhysicsEnvironment gives *)
 readingValue[reading_Association] := <|
 	"Number" -> reading["Number"],
 	"Reading" -> reading["Reading"],
@@ -140,7 +144,7 @@ claimValues[claim_Association] := Join[
 		"Verdicts" -> Map[Function[reading, reading["Verdict"]], claim["Readings"]],
 		"WitnessSystems" -> entityList["WolframPhysicsSystem", DeleteDuplicates[Catenate[Lookup[claim["Readings"], "WitnessSystems"]]]],
 		"Theorems" -> DeleteDuplicates[Catenate[Lookup[claim["Readings"], "Theorems"]]],
-		"Mathlib" -> claim["Mathlib"],
+		"LibraryNotions" -> claim["Mathlib"],
 		"Difficulty" -> claim["Difficulty"]
 	|>,
 	KeyTake[claim, {"Notes"}]
@@ -197,7 +201,7 @@ systemValues[system_Association] := Join[
 		"Specification" -> system["Specification"],
 		"Description" -> system["Description"],
 		"ProvedProperties" -> KeyTake[system["ProvedProperties"], $decisionProperties],
-		"LeanDefinitions" -> system["LeanDefinitions"],
+		"FormalDefinitions" -> system["LeanDefinitions"],
 		"Claims" -> entityList["WolframPhysicsClaim", system["Claims"]]
 	|>,
 	If[KeyExistsQ[system, "Rules"], <|"Rules" -> Apply[Rule, system["Rules"], {1}]|>, <||>],
@@ -262,7 +266,7 @@ $propertyLabels = <|
 		"Source" -> "source", "Location" -> "location in the source", "URL" -> "URL", "Quote" -> "quotation",
 		"Also" -> "other statements of the claim", "Kind" -> "kind", "Topic" -> "topic", "Concepts" -> "concepts",
 		"OtherConcepts" -> "other concepts", "Readings" -> "readings", "Verdicts" -> "verdicts of the readings",
-		"WitnessSystems" -> "witness systems", "Theorems" -> "Lean theorems", "Mathlib" -> "Mathlib", "Difficulty" -> "difficulty",
+		"WitnessSystems" -> "witness systems", "Theorems" -> "theorems", "LibraryNotions" -> "notions of the mathematical library", "Difficulty" -> "difficulty",
 		"Notes" -> "notes"
 	|>,
 	"WolframPhysicsConcept" -> <|
@@ -276,7 +280,7 @@ $propertyLabels = <|
 	"WolframPhysicsSystem" -> Join[
 		<|
 			"Kind" -> "kind", "Specification" -> "specification", "Rules" -> "rules", "InitialState" -> "initial state",
-			"Description" -> "what it witnesses", "ProvedProperties" -> "proved properties", "LeanDefinitions" -> "Lean definitions",
+			"Description" -> "what it witnesses", "ProvedProperties" -> "proved properties", "FormalDefinitions" -> "formal definitions",
 			"Claims" -> "claims"
 		|>,
 		$decisionPropertyLabels
