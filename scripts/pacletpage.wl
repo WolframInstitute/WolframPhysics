@@ -27,18 +27,18 @@ $definitionFile = FileNameJoin[{$repositoryDirectory, "docs", "ResourceDefinitio
 $toolsDirectory = FileNameJoin[{$repositoryDirectory, "build", "tools"}];
 $dependencyDirectory = FileNameJoin[{$repositoryDirectory, "build", "dependencies"}];
 
-$pacletPageRef = Replace[Environment["PACLETPAGE_REF"], Except[_String?(StringLength[#] > 0 &)] -> "v0.3.113"];
+$pacletPageRef = Replace[Environment["PACLETPAGE_REF"], Except[_String?(StringLength[#] > 0 &)] -> "v0.3.114"];
 
 (* The site and the paclet resource it frames belong to this account: PacletPage refuses to
    publish from a kernel connected as any other, and never connects by itself. *)
 $siteAccount = Replace[Environment["WP_ACCOUNT"], Except[_String?(StringLength[#] > 0 &)] -> "wolframinstitute@wolframinstitute.org"];
 $siteName = "WolframPhysics";
 
-(* a release tag, v0.3.113, names one version for good; a branch or a commit is fetched every time *)
+(* A release tag names one version for good. A branch or a commit is fetched every time. *)
 versionTagQ[ref_String] := StringMatchQ[ref, "v" ~~ DigitCharacter .. ~~ ("." ~~ DigitCharacter ..) ...]
 
 (* the one top directory of an extraction when it is PacletPage, of the tag's version for a
-   release tag (v0.3.113 is 0.3.113), else None *)
+   release tag without its leading v, else None *)
 pacletPageCopy[target_String, ref_String] := With[
     {tops = If[DirectoryQ[target], Select[FileNames["*", target], DirectoryQ], {}]},
     If[ Length[tops] === 1 && FileExistsQ[FileNameJoin[{First[tops], "Kernel", "PacletPage.wl"}]] &&
