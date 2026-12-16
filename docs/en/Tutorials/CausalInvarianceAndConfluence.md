@@ -10,7 +10,7 @@ RelatedGuides: [FormalFoundations, CausalInvariance, RewritingAndConfluence, Cau
 RelatedTutorials: [FormalClaims]
 ---
 
-The Wolfram Physics Project uses "causal invariance" for two properties that are not equivalent: every updating order of a rewriting system gives an isomorphic causal graph, or every branch pair resolves. Termination, local confluence and confluence, the standard notions of rewriting theory, are what both readings are measured against. Five small string rewriting systems settle how these properties relate: System A is graph causal invariant and not confluent, System B is confluent and not graph causal invariant, System B' gives two non-isomorphic causal graphs although every branch pair of every string resolves, and System Four is locally confluent and not confluent. The string systems of binary operations show the two readings parting for every operation, and completing System A gains confluence and loses graph causal invariance. Each fact below is computed from the definitions and is a theorem of a Lean formalization of them, named beside the cell.
+The Wolfram Physics Project uses "causal invariance" for two properties that are not equivalent: every updating order of a rewriting system gives an isomorphic causal graph, or every branch pair resolves. Termination, local confluence and confluence, the standard notions of rewriting theory, are what both readings are measured against. Five small string rewriting systems settle how these properties relate: System A is graph causal invariant and not confluent, System B is confluent and not graph causal invariant, System B' gives two non-isomorphic causal graphs although every branch pair of every string resolves, and System Four is locally confluent and not confluent. The string systems of binary operations show the two readings parting for every operation, and completing System A gains confluence and loses graph causal invariance. Each fact below is computed by a function of the paclet and is a theorem of the formal environment <code>[WolframPhysicsEnvironment]()</code> gives, named beside the cell; every name stands under `WolframPhysics.`, and each section ends with its theorems as the environment states them.
 
 ## Two Readings of Causal Invariance
 
@@ -43,7 +43,7 @@ StringRewritingEvents[systemB, "AB"]
 The state graph has the strings reachable from the start as vertices and an edge for each event:
 
 ```wl
-StringRewritingStateGraph[systemB, "AB", ImageSize -> 200]
+StringRewritingStateGraph[systemB, "AB"]
 ```
 
 The rewriting notions are about every chain of steps through this graph. The rules terminate from a string when no infinite chain starts there (`TerminatingFrom`); they are locally confluent from it when any two one-step reducts of a reachable state have a common reduct (`LocallyConfluentFrom`), and confluent when any two reducts do (`ConfluentFrom`). The definition `BranchPairCausalInvariant` is `LocallyConfluentFrom`, so <code>[BranchPairCausalInvariantQ]()</code> and <code>[LocallyConfluentQ]()</code> give the same answers. System B terminates from `"AB"`:
@@ -53,6 +53,18 @@ TerminatingQ[systemB, "AB"]
 ```
 
 <!-- => True -->
+
+The environment of the formalization, which holds the definitions and the theorems below:
+
+```wl
+env = WolframPhysicsEnvironment[]
+```
+
+Confluence from a string, as the environment defines it: any two states reachable from it have a common reduct:
+
+```wl
+env["WolframPhysics.ConfluentFrom"]
+```
 
 ## System A: Graph Causal Invariant, Not Confluent
 
@@ -67,7 +79,7 @@ systemA = {"A" -> "B", "A" -> "C"}
 Its state graph is one branch pair whose ends are normal forms:
 
 ```wl
-StringRewritingStateGraph[systemA, "A", ImageSize -> 120]
+StringRewritingStateGraph[systemA, "A"]
 ```
 
 Each complete run is a single event:
@@ -128,6 +140,24 @@ StringRewritingReachableNormalForms[systemAPrime, "AAA"]
 
 Graph causal invariance therefore does not give a unique normal form, even for a terminating system (`not_graphCausalInvariant_unique_normalForm`). The glossary's statement that in a terminating system causal invariance makes the answer the same whatever path is taken holds under the branch-pair reading only.
 
+The theorems of this section, as the environment states them. System A is graph causal invariant from `"A"`:
+
+```wl
+env["WolframPhysics.systemA_graphCausalInvariant"]
+```
+
+And not confluent from it:
+
+```wl
+env["WolframPhysics.systemA_not_confluentFrom"]
+```
+
+So graph causal invariance and termination together do not give a unique normal form:
+
+```wl
+env["WolframPhysics.not_graphCausalInvariant_unique_normalForm"]
+```
+
 ## System B: Confluent, Not Graph Causal Invariant
 
 Every branch pair of System B resolves at `"XY"`, and with termination it is confluent (`systemB_branchPairCausalInvariant`, `systemB_confluentFrom`):
@@ -149,13 +179,13 @@ StringRewritingCompleteRuns[systemB, "AB"]
 The run through `"XB"` has two independent events:
 
 ```wl
-StringRewritingCausalGraph[systemB, "AB", {{1, 1}, {2, 2}}, ImageSize -> 100]
+StringRewritingCausalGraph[systemB, "AB", {{1, 1}, {2, 2}}]
 ```
 
 The run of one event has a causal graph of one vertex:
 
 ```wl
-StringRewritingCausalGraph[systemB, "AB", {{3, 1}}, ImageSize -> 60]
+StringRewritingCausalGraph[systemB, "AB", {{3, 1}}]
 ```
 
 Graphs with different numbers of vertices are not isomorphic (`systemB_not_graphCausalInvariant`):
@@ -167,6 +197,24 @@ GraphCausalInvariantQ[systemB, "AB"]
 <!-- => False -->
 
 Systems A and B are both terminating, so for terminating systems neither reading implies the other. The formalization proves this with the single-rule systems A' and B' as its witnesses (`not_graphCausalInvariant_iff_branchPair`).
+
+The theorems of this section, as the environment states them. System B is confluent from `"AB"`:
+
+```wl
+env["WolframPhysics.systemB_confluentFrom"]
+```
+
+And not graph causal invariant from it:
+
+```wl
+env["WolframPhysics.systemB_not_graphCausalInvariant"]
+```
+
+For terminating systems neither reading implies the other:
+
+```wl
+env["WolframPhysics.not_graphCausalInvariant_iff_branchPair"]
+```
 
 ## System B': Two Updating Orders, Two Causal Orders
 
@@ -189,7 +237,7 @@ TotalBranchPairCausalInvariantQ[systemBPrime]
 From `"AAAA"` every path leads to `"A"`:
 
 ```wl
-StringRewritingStateGraph[systemBPrime, "AAAA", ImageSize -> 240]
+StringRewritingStateGraph[systemBPrime, "AAAA"]
 ```
 
 The rules terminate and are confluent from `"AAAA"` (`systemB'_terminatingFrom`, `systemB'_confluentFrom`):
@@ -235,13 +283,13 @@ StringRewritingRun[systemBPrime, "AAAA", pairsFirst]
 The causal graph of left to right is a chain (`systemB'_leftToRight_path`):
 
 ```wl
-chain = StringRewritingCausalGraph[systemBPrime, "AAAA", leftToRight, ImageSize -> 120, AspectRatio -> 1.2]
+chain = StringRewritingCausalGraph[systemBPrime, "AAAA", leftToRight]
 ```
 
 The causal graph of pairs first is a V, with no path between its first two events (`systemB'_pairsFirst_no_path`):
 
 ```wl
-vee = StringRewritingCausalGraph[systemBPrime, "AAAA", pairsFirst, ImageSize -> 120, AspectRatio -> 1.2]
+vee = StringRewritingCausalGraph[systemBPrime, "AAAA", pairsFirst]
 ```
 
 The two are not isomorphic (`systemB'_causalGraphs_not_iso`):
@@ -276,6 +324,24 @@ GraphCausalInvariantQ[systemBPrime, "AAAA"]
 
 Section 6.5 of the Technical Introduction states that causal invariance "establishes that a rule produces the same causal graph independent of the particular order in which update events occurred". System B already refutes this under the branch-pair reading; System B' refutes it with a single rule that is terminating, confluent and branch-pair causal invariant from every string, so not even total causal invariance gives the same causal graph, or the same causal order (`causalOrder_depends_on_updatingOrder`, `causalOrder_depends_on_updatingOrder_of_total`).
 
+The theorems of this section, as the environment states them. Every branch pair of every string resolves under System B':
+
+```wl
+env["WolframPhysics.systemB'_totalBranchPairCausalInvariant"]
+```
+
+Yet it is not graph causal invariant from `"AAAA"`:
+
+```wl
+env["WolframPhysics.systemB'_not_graphCausalInvariant"]
+```
+
+Its proof, the term TypeTheory's kernel checked against that statement: the run from left to right and the run of the pairs first are both complete, and an isomorphism of their causal graphs would be a contradiction:
+
+```wl
+env["WolframPhysics.systemB'_not_graphCausalInvariant"]["Term"]
+```
+
 ## System Four: Locally Confluent, Not Confluent
 
 System Four moves between `"B"` and `"C"` and leaves the cycle through `"A"` or `"X"`:
@@ -289,7 +355,7 @@ systemFour = {"B" -> "A", "B" -> "C", "C" -> "B", "C" -> "X"}
 Its state graph has a cycle and two normal forms:
 
 ```wl
-StringRewritingStateGraph[systemFour, "B", ImageSize -> 200]
+StringRewritingStateGraph[systemFour, "B"]
 ```
 
 Every branch pair resolves: `"A"` and `"C"` meet at `"A"`, and `"B"` and `"X"` meet at `"X"` (`systemFour_branchPairCausalInvariant`):
@@ -354,6 +420,18 @@ ConfluentQ[fourObjects]
 
 <!-- => False -->
 
+The theorems of this section, as the environment states them. Every branch pair of every string resolves under System Four:
+
+```wl
+env["WolframPhysics.systemFour_totalBranchPairCausalInvariant"]
+```
+
+And it is not confluent from `"B"`:
+
+```wl
+env["WolframPhysics.systemFour_not_confluentFrom"]
+```
+
 ## Newman's Lemma
 
 Newman's lemma is the converse with termination: a terminating, locally confluent relation is confluent (`newman`, and `newman_from` for the states reachable from one start). With termination, the branch-pair reading therefore gives confluence, and every two branches eventually merge (`confluentFrom_of_branchPairCausalInvariant`, `branches_merge_of_branchPairCausalInvariant`). System Four shows the termination hypothesis cannot be dropped.
@@ -397,6 +475,18 @@ StringRewritingReachableNormalForms[sorting, "BABA"]
 ```
 
 <!-- => {"AABB"} -->
+
+Newman's lemma, as the environment states it:
+
+```wl
+env["WolframPhysics.newman"]
+```
+
+Its proof joins the two reducts of a state by well-founded induction on the terminating relation:
+
+```wl
+env["WolframPhysics.newman"]["Term"]
+```
 
 ## Binary Operations
 
@@ -483,13 +573,13 @@ xorPairsFirst = {{1, 1}, {1, 2}, {4, 1}}
 Left to right, each event consumes the letter the event before it made, and the causal graph is a chain:
 
 ```wl
-xorChain = StringRewritingCausalGraph[xorSystem, "TTTT", xorLeftToRight, ImageSize -> 120, AspectRatio -> 1.2]
+xorChain = StringRewritingCausalGraph[xorSystem, "TTTT", xorLeftToRight]
 ```
 
 In pairs first, the last event consumes the letters the first two made, and the causal graph is a V:
 
 ```wl
-xorVee = StringRewritingCausalGraph[xorSystem, "TTTT", xorPairsFirst, ImageSize -> 120, AspectRatio -> 1.2]
+xorVee = StringRewritingCausalGraph[xorSystem, "TTTT", xorPairsFirst]
 ```
 
 The two are not isomorphic:
@@ -516,6 +606,24 @@ GraphCausalInvariantQ[andSystem, "TTTT"]
 
 <!-- => False -->
 
+The theorems of this section, as the environment states them. Every branch pair of the string system of a binary operation resolves exactly when the operation is associative:
+
+```wl
+env["WolframPhysics.binopSystem_total_iff"]
+```
+
+For no operation is that system graph causal invariant from a string of four letters:
+
+```wl
+env["WolframPhysics.binopSystem_not_graphCausalInvariant"]
+```
+
+And for the three operations above: every branch pair resolves under the systems of Xor and And and not under that of Nand, and neither the system of Xor nor that of And is graph causal invariant from `"TTTT"`:
+
+```wl
+env["WolframPhysics.xor_and_nand"]
+```
+
 ## Completion
 
 A completion adds rules that make an unresolved branch pair resolve. The sources present it as a way to reach causal invariance: the glossary, in its entry Completion, says "Some multiway systems can be made causal invariant by adding a finite number of completions", and section 5.20 of the Technical Introduction says "If a particular multiway graph terminates after a finite number of steps, then it is always possible to add enough completion rules to the system to ensure causal invariance". The branch pair of System A, `"B"` and `"C"`, resolves once the rule `"B" -> "C"` is added:
@@ -529,7 +637,7 @@ systemACompleted = Append[systemA, "B" -> "C"]
 Every path from `"A"` now ends at `"C"`:
 
 ```wl
-StringRewritingStateGraph[systemACompleted, "A", ImageSize -> 200, AspectRatio -> 1]
+StringRewritingStateGraph[systemACompleted, "A"]
 ```
 
 The completed system terminates and resolves its branch pair, so it is confluent (`systemACompleted_confluentFrom`):
@@ -579,6 +687,12 @@ GraphCausalInvariantQ[systemAPrimeCompleted, "AAA"]
 ```
 
 <!-- => False -->
+
+The theorem of this section, as the environment states it: System A is graph causal invariant and not confluent, while System A completed by `"B" -> "C"` is confluent and not graph causal invariant:
+
+```wl
+env["WolframPhysics.systemA_completion_not_graphCausalInvariant"]
+```
 
 ## The Critical Pair Test
 
@@ -631,3 +745,9 @@ TotalBranchPairCausalInvariantQ[sorting]
 ```
 
 <!-- => True -->
+
+The critical pair lemma for string rewriting, as the environment states it: every branch pair of every string resolves exactly when every critical pair is joinable:
+
+```wl
+env["WolframPhysics.StringSystem.totalBranchPairCausalInvariant_iff_criticalPairsJoinable"]
+```

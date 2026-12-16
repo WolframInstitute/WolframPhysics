@@ -157,6 +157,12 @@ In order, each module reviewed by the Physics and TypeTheory sessions before it 
      match, yet it splits the match without consuming a token, and the run counts as unfair.
      Requiring the match to stay enabled at every `m ≥ n` closes it. The theorems shipped so
      far are about systems with no empty left-hand side, and they stand.
+6. Provable readings with no theorem yet, the cheapest first. The first reading of
+   `CompletionsCanMakeCausalInvariant`, Technical Introduction 5.20's own example: `A -> AA`,
+   `A -> B` is not branch-pair causal invariant from `A`, since `AA` never shortens back to
+   the normal form `B`, and adding `B -> AA` makes it totally branch-pair causal invariant, its
+   one critical pair `(AA, B)` joined by the new rule
+   (`totalBranchPairCausalInvariant_iff_criticalPairsJoinable` and `decide`).
 
 ## Documentation
 
@@ -169,7 +175,19 @@ In order, each module reviewed by the Physics and TypeTheory sessions before it 
     theorems, computed live;
   - "Formal Claims of the Wolfram Physics Project": the entity store and the environment;
   - "Critical Pairs", once the lemma is proved.
-- A reference page for every exported symbol, its examples the ones the tests check.
+- A reference page for every exported symbol, its examples the ones the tests check, and
+  a reference page for every entity type (`docs/en/ReferencePages/Entities/`,
+  `Template: Entity`), its examples datasets over the whole type and the structure of its
+  records explained.
+- The documentation shows the formal layer only through `WolframPhysicsEnvironment`: a
+  theorem as the environment states it, `env[name]`, and its proof, `env[name]["Term"]`.
+  It never names the Lean library, which is how the environment is made, not what a reader
+  uses. The catalog's own text fields (assessments, notes, the library notions) still
+  mention `formal/`, Lean and Mathlib, so the pages show other properties.
+- Pictures stay within one screen: the graphs default to `{UpTo[360], UpTo[300]}` in the
+  project's style (`WolframPhysicsProjectStyleData`), and the pages set no numeric
+  `ImageSize`, which on a vertical chain sets the width and lets the height run to
+  thousands of points.
 - The first release with code is 0.2.0.
 
 ## Working rules

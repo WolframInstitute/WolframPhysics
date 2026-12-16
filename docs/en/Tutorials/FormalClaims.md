@@ -5,46 +5,36 @@ Title: Formal Claims of the Wolfram Physics Project
 Context: WolframInstitute`WolframPhysics`
 Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/tutorial/FormalClaims
-Keywords: [claim, claims catalog, reading, verdict, provable, refutable, definitional, open, hole, witness system, concept, definition, source, Lean, theorem, formalization, entity, entity class]
+Keywords: [claim, claims catalog, reading, verdict, provable, refutable, definitional, open, hole, witness system, concept, definition, source, theorem, proof, formal environment, TypeTheory, entity, entity class, dataset]
 RelatedGuides: [FormalFoundations, CausalInvariance, RewritingAndConfluence]
 RelatedTutorials: [CausalInvarianceAndConfluence]
 ---
 
-The published claims of the Wolfram Physics Project are data: each claim is quoted from its source, read in every way its wording allows, and given a verdict for each reading, with the Lean theorems that settle a reading where the formalization has proved one. Four entity types hold that data, the claims, the concepts they use, the sources that state them and the small witness systems that decide them, and they are registered when the paclet loads, so the built-in <code>[Entity]()</code>, <code>[EntityValue]()</code>, <code>[EntityList]()</code> and <code>[EntityClass]()</code> reach every value.
+The published claims of the Wolfram Physics Project are data: each claim is quoted from its source, read in every way its wording allows, and given a verdict for each reading, with the theorems that settle a reading where the formal environment proves one. Four entity types hold that data, the claims, the concepts they use, the sources that state them and the small witness systems that decide them. They are registered when the paclet loads, so the built-in <code>[Entity]()</code>, <code>[EntityValue]()</code>, <code>[EntityList]()</code> and <code>[EntityClass]()</code> reach every value, and <code>[EntityValue]()</code> with `"Dataset"` gives many of them at once as a table. The theorems are those of the environment <code>[WolframPhysicsEnvironment]()</code> gives, which states each one and holds its proof, checked by TypeTheory's kernel.
 
 ## Four Entity Types
 
-The four types:
+Each type has its own reference page, which lists its properties and the structure of its values: [WolframPhysicsClaim](paclet:WolframInstitute/WolframPhysics/ref/entity/WolframPhysicsClaim), [WolframPhysicsConcept](paclet:WolframInstitute/WolframPhysics/ref/entity/WolframPhysicsConcept), [WolframPhysicsSource](paclet:WolframInstitute/WolframPhysics/ref/entity/WolframPhysicsSource) and [WolframPhysicsSystem](paclet:WolframInstitute/WolframPhysics/ref/entity/WolframPhysicsSystem). The four types and how many entities each has:
 
 ```wl
-types = {"WolframPhysicsClaim", "WolframPhysicsConcept", "WolframPhysicsSource", "WolframPhysicsSystem"}
+types = {"WolframPhysicsClaim", "WolframPhysicsConcept", "WolframPhysicsSource", "WolframPhysicsSystem"};
+Dataset[AssociationMap[EntityValue[#, "EntityCount"] &, types]]
 ```
 
-<!-- => {"WolframPhysicsClaim", "WolframPhysicsConcept", "WolframPhysicsSource", "WolframPhysicsSystem"} -->
+The types point at each other:
 
-The number of entities of each type:
+|   |   |
+| --- | --- |
+| a claim | is quoted from a source, is about concepts, and names the witness systems and the theorems that decide its readings |
+| a concept | is defined in sources, each definition quoted, and lists the claims about it |
+| a source | lists the claims quoted from it |
+| a witness system | lists the claims it decides, and holds the properties the theorems prove about it |
+
+The properties of a claim, with their labels:
 
 ```wl
-AssociationMap[EntityValue[#, "EntityCount"] &, types]
+EntityValue["WolframPhysicsClaim", "PropertyLabelAssociation"]
 ```
-
-<!-- => <|"WolframPhysicsClaim" -> 1158, "WolframPhysicsConcept" -> 278, "WolframPhysicsSource" -> 32, "WolframPhysicsSystem" -> 36|> -->
-
-An entity is named by its type and an identifier. The first three claims:
-
-```wl
-Take[EntityList["WolframPhysicsClaim"], 3]
-```
-
-<!-- => {Entity["WolframPhysicsClaim", "GlossaryConfluenceSimplifiedCausalInvariance"], Entity["WolframPhysicsClaim", "BranchPairsAreCriticalPairs"], Entity["WolframPhysicsClaim", "CompletionsCanMakeCausalInvariant"]} -->
-
-The properties every claim has:
-
-```wl
-EntityValue["WolframPhysicsClaim", "PropertyCanonicalNames"]
-```
-
-<!-- => {"Also", "Concepts", "Difficulty", "Kind", "Label", "Location", "Mathlib", "Notes", "OtherConcepts", "Quote", "Readings", "Source", "Theorems", "Topic", "URL", "Verdicts", "WitnessSystems"} -->
 
 ## A Claim
 
@@ -56,53 +46,11 @@ completions = Entity["WolframPhysicsClaim", "CompletionsCanMakeCausalInvariant"]
 
 <!-- => Entity["WolframPhysicsClaim", "CompletionsCanMakeCausalInvariant"] -->
 
-Its statement, quoted exactly:
+Its record: the quotation, where it stands, its topic and kind, and the concepts it uses, each an entity of its own:
 
 ```wl
-completions["Quote"]
+Dataset[EntityValue[completions, {"Quote", "Source", "Location", "Topic", "Kind", "Concepts"}, "PropertyAssociation"]]
 ```
-
-<!-- => "Some multiway systems can be made causal invariant by adding a finite number of completions." -->
-
-The source it is quoted from:
-
-```wl
-completions["Source"]
-```
-
-<!-- => Entity["WolframPhysicsSource", "WPPGlossary"] -->
-
-And where in the source:
-
-```wl
-completions["Location"]
-```
-
-<!-- => "entry Completion" -->
-
-Its topic, one of the fourteen the catalog sorts claims into:
-
-```wl
-completions["Topic"]
-```
-
-<!-- => "rewriting and confluence" -->
-
-Its kind, one of definition, implication, equivalence, theorem-like, property of a system and derivation step:
-
-```wl
-completions["Kind"]
-```
-
-<!-- => "theorem-like" -->
-
-The concepts it uses, each an entity of its own:
-
-```wl
-completions["Concepts"]
-```
-
-<!-- => {Entity["WolframPhysicsConcept", "Completion"], Entity["WolframPhysicsConcept", "CausalInvariance"]} -->
 
 ### Readings and Verdicts
 
@@ -112,49 +60,55 @@ A claim in prose often admits more than one mathematical statement. Causal invar
 - refutable: a small witness system makes it false;
 - definitional: the reading defines a notion rather than asserting something about one, flagged when the definition is ill-formed;
 - open: no proof or refutation is known;
-- hole: proving it needs mathematics Mathlib lacks, such as Lorentzian manifolds, continuum limits of graph sequences, Fubini-Study geometry, the path integral or point processes.
+- hole: proving it needs mathematics not yet formalized, such as Lorentzian manifolds, continuum limits of graph sequences, Fubini-Study geometry, the path integral or point processes.
 
-A verdict is the mathematical judgment of the catalog's readers, with the reason in the reading's assessment. A reading is settled only when a theorem of the Lean formalization proves it or refutes it, and then the reading names that theorem.
+A verdict is the mathematical judgment of the catalog's readers, with the reason in the reading's assessment. A reading is settled only when a theorem of the formal environment proves it or refutes it, and then the reading names that theorem.
 
-The readings of the completion claim, with their numbers and verdicts, as a Dataset:
-
-```wl
-Dataset[completions["Readings"]][All, {"Number", "Reading", "Verdict"}]
-```
-
-The verdicts alone, in the order of the readings:
+The readings of the completion claim, one row each:
 
 ```wl
-completions["Verdicts"]
+Dataset[completions["Readings"]][All, {"Number", "Reading", "Verdict", "Theorems"}]
 ```
 
-<!-- => {"provable", "refutable"} -->
-
-The assessment of the second reading, that a completion preserves graph causal invariance, names the system that refutes it:
+The assessment of the second reading, that a completion preserves graph causal invariance, names the systems that refute it:
 
 ```wl
 Last[completions["Readings"]]["Assessment"]
 ```
 
-<!-- => "refutable ; System A (A -> B, A -> C from A) is graph causal invariant; adding the completion B -> C gives System ACompletion, which is confluent, but its complete runs A -> C (one event) and A -> B -> C (two events) have non-isomorphic causal graphs." -->
-
-The witness systems of all its readings:
+Those witness systems, with what each witnesses:
 
 ```wl
-completions["WitnessSystems"]
+EntityValue[completions["WitnessSystems"], {"Specification", "Description"}, "Dataset"]
 ```
 
-<!-- => {Entity["WolframPhysicsSystem", "A"], Entity["WolframPhysicsSystem", "ACompletion"]} -->
+### The Theorem That Settles It
 
-The Lean theorems that settle it, by their full names:
+The environment of the formalization:
 
 ```wl
-completions["Theorems"]
+env = WolframPhysicsEnvironment[]
 ```
 
-<!-- => {"WolframPhysics.systemA_completion_not_graphCausalInvariant", "WolframPhysics.systemA'_completion_not_graphCausalInvariant"} -->
+The theorem that refutes the second reading, as the environment states it: System A is graph causal invariant and not confluent, while System A with the completion `B -> C` is confluent and not graph causal invariant:
 
-Both settle the second reading. The first, that some system becomes branch-pair causal invariant once finitely many rules are added, is provable, and no theorem proves it yet:
+```wl
+env["WolframPhysics.systemA_completion_not_graphCausalInvariant"]
+```
+
+Its proof, the term TypeTheory's kernel checked against that statement: the four parts of the conjunction, each a theorem of its own:
+
+```wl
+env["WolframPhysics.systemA_completion_not_graphCausalInvariant"]["Term"]
+```
+
+The last part, that the completed system has two complete runs whose causal graphs are not isomorphic:
+
+```wl
+env["WolframPhysics.systemACompleted_not_graphCausalInvariant"]
+```
+
+The first reading, that some system becomes branch-pair causal invariant once finitely many rules are added, is provable, and no theorem proves it yet:
 
 ```wl
 First[completions["Readings"]]["Theorems"]
@@ -167,7 +121,13 @@ First[completions["Readings"]]["Theorems"]
 The number of claims in each topic, fewest first:
 
 ```wl
-BarChart[Sort[Counts[EntityValue["WolframPhysicsClaim", "Topic"]]], ChartLabels -> Automatic, LabelingFunction -> After, BarOrigin -> Left, ImagePadding -> {{230, 30}, {25, 5}}, ImageSize -> 540]
+BarChart[Sort[Counts[EntityValue["WolframPhysicsClaim", "Topic"]]], ChartLabels -> Automatic, LabelingFunction -> After, BarOrigin -> Left, ImagePadding -> {{210, 30}, {25, 5}}, ImageSize -> 460]
+```
+
+The readings of each topic by verdict, a table with a row for each topic:
+
+```wl
+Dataset[GroupBy[EntityValue["WolframPhysicsClaim", {"Topic", "Verdicts"}], First -> Last, Counts[Catenate[#]] &]]
 ```
 
 The claims of one topic are an entity class:
@@ -178,55 +138,19 @@ causalInvariance = EntityClass["WolframPhysicsClaim", "Topic" -> "causal invaria
 
 <!-- => EntityClass["WolframPhysicsClaim", "Topic" -> "causal invariance"] -->
 
-The number of claims it holds:
+Its claims with their quotations and verdicts:
 
 ```wl
-EntityValue[causalInvariance, "EntityCount"]
+EntityValue[causalInvariance, {"Quote", "Verdicts"}, "Dataset"]
 ```
 
-<!-- => 85 -->
-
-The first two, with their quotations:
+A condition on a property may be an operator such as <code>[ContainsAny]()</code>, and conditions on several properties combine. The claims about causal invariance with a refutable reading, with their witness systems:
 
 ```wl
-Take[EntityValue[causalInvariance, "Quote", "EntityAssociation"], 2]
+EntityValue[EntityClass["WolframPhysicsClaim", {"Topic" -> "causal invariance", "Verdicts" -> ContainsAny[{"refutable"}]}], {"Quote", "WitnessSystems"}, "Dataset"]
 ```
 
-<!-- => <|Entity["WolframPhysicsClaim", "GlossaryCausalInvarianceDefinition"] -> "A property of multiway graphs whereby all possible paths yield the isomorphic causal graphs.", Entity["WolframPhysicsClaim", "CausalInvarianceImpliesBranchesMerge"] -> "When causal invariance exists, every branch in the multiway system must eventually merge."|> -->
-
-Each reading has one verdict, and over the whole catalog the readings fall into the five verdicts as follows:
-
-```wl
-Counts[Catenate[EntityValue["WolframPhysicsClaim", "Verdicts"]]]
-```
-
-<!-- => <|"refutable" -> 469, "provable" -> 855, "definitional" -> 418, "open" -> 135, "hole" -> 249|> -->
-
-A condition on a property may be an operator such as <code>[ContainsAny]()</code>. The claims with an open reading:
-
-```wl
-openClaims = EntityClass["WolframPhysicsClaim", "Verdicts" -> ContainsAny[{"open"}]]
-```
-
-<!-- => EntityClass["WolframPhysicsClaim", "Verdicts" -> ContainsAny[{"open"}]] -->
-
-How many there are:
-
-```wl
-EntityValue[openClaims, "EntityCount"]
-```
-
-<!-- => 125 -->
-
-Conditions on several properties combine. The claims about causal invariance with a refutable reading:
-
-```wl
-EntityValue[EntityClass["WolframPhysicsClaim", {"Topic" -> "causal invariance", "Verdicts" -> ContainsAny[{"refutable"}]}], "EntityCount"]
-```
-
-<!-- => 55 -->
-
-## The Claims the Lean Library Settles
+## The Claims the Theorems Settle
 
 A condition may also be any function of the property's value. The claims with at least one theorem:
 
@@ -236,37 +160,11 @@ settled = EntityClass["WolframPhysicsClaim", "Theorems" -> (Length[#] > 0 &)]
 
 <!-- => EntityClass["WolframPhysicsClaim", "Theorems" -> (Length[#1] > 0 & )] -->
 
-Their number:
+Each with its topic and the theorems that settle it:
 
 ```wl
-EntityValue[settled, "EntityCount"]
+EntityValue[settled, {"Topic", "Theorems"}, "Dataset"]
 ```
-
-<!-- => 87 -->
-
-By topic:
-
-```wl
-Counts[EntityValue[settled, "Topic"]]
-```
-
-<!-- => <|"rewriting and confluence" -> 14, "causal invariance" -> 47, "causal graphs and causal sets" -> 19, "relativity and Lorentz covariance" -> 3, "quantum mechanics" -> 1, "rulial space" -> 2, "ZX calculus" -> 1|> -->
-
-The distinct theorems they cite, the first five of them:
-
-```wl
-Take[Union[Catenate[EntityValue[settled, "Theorems"]]], 5]
-```
-
-<!-- => {"WolframPhysics.binopSystem_not_graphCausalInvariant", "WolframPhysics.binopSystem_total_iff", "WolframPhysics.branches_merge_of_branchPairCausalInvariant", "WolframPhysics.branchPairCausalInvariant_of_confluentFrom", "WolframPhysics.causalFuture_idempotent"} -->
-
-And how many there are:
-
-```wl
-Length[Union[Catenate[EntityValue[settled, "Theorems"]]]]
-```
-
-<!-- => 57 -->
 
 A theorem settles a reading by proving it, when the reading is provable, or by proving its negation, when the reading is refutable. The readings settled so far, by verdict:
 
@@ -274,19 +172,10 @@ A theorem settles a reading by proving it, when the reading is provable, or by p
 Counts[Lookup[Select[Catenate[EntityValue[settled, "Readings"]], Length[#["Theorems"]] > 0 &], "Verdict"]]
 ```
 
-<!-- => <|"refutable" -> 76, "provable" -> 55|> -->
-
 One settled claim comes from the Function Repository page of [`CausalInvariantQ`](https://resources.wolframcloud.com/FunctionRepository/resources/CausalInvariantQ/), about two binary operations:
 
 ```wl
-xorAnd = Entity["WolframPhysicsClaim", "XorAndRulesCausalInvariant"]
-```
-
-<!-- => Entity["WolframPhysicsClaim", "XorAndRulesCausalInvariant"] -->
-
-Its quotation:
-
-```wl
+xorAnd = Entity["WolframPhysicsClaim", "XorAndRulesCausalInvariant"];
 xorAnd["Quote"]
 ```
 
@@ -298,6 +187,18 @@ Under the branch-pair reading the claim is a theorem for every associative opera
 Dataset[xorAnd["Readings"]][All, {"Reading", "Verdict", "Theorems"}]
 ```
 
+The two theorems, as the environment states them. Every branch pair of the string system of a binary operation resolves exactly when the operation is associative:
+
+```wl
+env["WolframPhysics.binopSystem_total_iff"]
+```
+
+And for no operation is that system graph causal invariant:
+
+```wl
+env["WolframPhysics.binopSystem_not_graphCausalInvariant"]
+```
+
 The tutorial [Causal Invariance and Confluence](paclet:WolframInstitute/WolframPhysics/tutorial/CausalInvarianceAndConfluence) computes both readings for the systems of <code>[Xor]()</code>, <code>[And]()</code> and <code>[Nand]()</code>.
 
 ## A Witness System
@@ -305,58 +206,17 @@ The tutorial [Causal Invariance and Confluence](paclet:WolframInstitute/WolframP
 A witness system is a small system that decides a reading, most often by refuting it. System B', whose one rule halves a run of letters:
 
 ```wl
-systemBPrime = Entity["WolframPhysicsSystem", "BPrime"]
+systemBPrime = Entity["WolframPhysicsSystem", "BPrime"];
+Dataset[EntityValue[systemBPrime, {"Specification", "Rules", "InitialState", "Description"}, "PropertyAssociation"]]
 ```
 
-<!-- => Entity["WolframPhysicsSystem", "BPrime"] -->
-
-Its rules, as string rules:
+The theorems of the environment prove properties of it from its initial state, and the paclet's predicates compute the six decision properties from its rules and its initial state. The two side by side, a property no theorem states being missing from the first column:
 
 ```wl
-systemBPrime["Rules"]
+proved = Map[#["Value"] &, systemBPrime["ProvedProperties"]];
+computed = EntityValue[systemBPrime, {"Terminating", "LocallyConfluent", "Confluent", "GraphCausalInvariant", "BranchPairCausalInvariant", "TotalBranchPairCausalInvariant"}, "PropertyAssociation"];
+Dataset[AssociationMap[<|"Proved" -> Lookup[proved, #, Missing["NotProved"]], "Computed" -> computed[#]|> &, Keys[computed]]]
 ```
-
-<!-- => {"AA" -> "A"} -->
-
-Its initial state:
-
-```wl
-systemBPrime["InitialState"]
-```
-
-<!-- => "AAAA" -->
-
-What it witnesses:
-
-```wl
-systemBPrime["Description"]
-```
-
-<!-- => "totally branch-pair causal invariant and confluent, causal graphs a chain and a V" -->
-
-The theorems of the Lean library prove properties of it from its initial state. The record of one property, its value and the theorems that prove it:
-
-```wl
-systemBPrime["ProvedProperties"]["GraphCausalInvariant"]
-```
-
-<!-- => <|"Value" -> False, "Theorems" -> {"WolframPhysics.systemB'_not_graphCausalInvariant"}|> -->
-
-The proved value of each property:
-
-```wl
-proved = Map[#["Value"] &, systemBPrime["ProvedProperties"]]
-```
-
-<!-- => <|"Terminating" -> True, "Confluent" -> True, "GraphCausalInvariant" -> False, "BranchPairCausalInvariant" -> True, "TotalBranchPairCausalInvariant" -> True|> -->
-
-The paclet's predicates compute the six decision properties from the rules and the initial state, local confluence among them, though no theorem about System B' states it:
-
-```wl
-computed = EntityValue[systemBPrime, {"Terminating", "LocallyConfluent", "Confluent", "GraphCausalInvariant", "BranchPairCausalInvariant", "TotalBranchPairCausalInvariant"}, "PropertyAssociation"]
-```
-
-<!-- => <|"Terminating" -> True, "LocallyConfluent" -> True, "Confluent" -> True, "GraphCausalInvariant" -> False, "BranchPairCausalInvariant" -> True, "TotalBranchPairCausalInvariant" -> True|> -->
 
 Every proved property is computed with the proved value:
 
@@ -366,37 +226,31 @@ KeyTake[computed, Keys[proved]] === proved
 
 <!-- => True -->
 
-Each computed property is a predicate applied to the rules and the initial state; graph causal invariance is <code>[GraphCausalInvariantQ]()</code>:
+The theorem that System B' is not graph causal invariant, as the environment states it:
 
 ```wl
-GraphCausalInvariantQ[systemBPrime["Rules"], systemBPrime["InitialState"]]
+env["WolframPhysics.systemB'_not_graphCausalInvariant"]
 ```
 
-<!-- => False -->
-
-The witness systems that have proved properties:
+Its proof, the term TypeTheory's kernel checked: two complete runs, one rewriting left to right and the other the pairs first, whose causal graphs, a chain and a V, are not isomorphic:
 
 ```wl
-Select[EntityList["WolframPhysicsSystem"], Length[#["ProvedProperties"]] > 0 &]
+env["WolframPhysics.systemB'_not_graphCausalInvariant"]["Term"]
 ```
 
-<!-- => {Entity["WolframPhysicsSystem", "A"], Entity["WolframPhysicsSystem", "APrime"], Entity["WolframPhysicsSystem", "B"], Entity["WolframPhysicsSystem", "BPrime"], Entity["WolframPhysicsSystem", "Four"], Entity["WolframPhysicsSystem", "Xor"], Entity["WolframPhysicsSystem", "ACompletion"], Entity["WolframPhysicsSystem", "SymCompletion"], Entity["WolframPhysicsSystem", "LeftmostRun"], Entity["WolframPhysicsSystem", "Sort"], Entity["WolframPhysicsSystem", "RuleSpace22"], Entity["WolframPhysicsSystem", "Flip"]} -->
-
-The decision properties belong to string rewriting systems. L7 is a lattice:
+The witness systems with proved properties, with what each witnesses:
 
 ```wl
-Entity["WolframPhysicsSystem", "L7"]["Kind"]
+EntityValue[EntityClass["WolframPhysicsSystem", "ProvedProperties" -> (Length[#] > 0 &)], {"Specification", "Description"}, "Dataset"]
 ```
 
-<!-- => "Lattice" -->
-
-So the property does not apply:
+The decision properties belong to string rewriting systems. L7 is a lattice, so for it they do not apply:
 
 ```wl
-Entity["WolframPhysicsSystem", "L7"]["Confluent"]
+EntityValue[Entity["WolframPhysicsSystem", "L7"], {"Kind", "Confluent"}, "PropertyAssociation"]
 ```
 
-<!-- => Missing["NotApplicable"] -->
+<!-- => <|"Kind" -> "Lattice", "Confluent" -> Missing["NotApplicable"]|> -->
 
 A predicate that cannot decide stays unevaluated, and so does the property, which is never <code>[False]()</code> for want of an answer. The rules of Flip, `"A" -> "B"` and `"B" -> "A"`, never terminate, and the graph reading compares complete runs only:
 
@@ -408,37 +262,14 @@ Entity["WolframPhysicsSystem", "Flip"]["GraphCausalInvariant"]
 
 ## A Concept
 
-A concept is a notion the claims use, with its definitions quoted from the sources. Confluence:
+A concept is a notion the claims use, with its definitions quoted from the sources. The definitions of confluence, one row each, with where each is stated:
 
 ```wl
-confluence = Entity["WolframPhysicsConcept", "Confluence"]
+confluence = Entity["WolframPhysicsConcept", "Confluence"];
+Dataset[confluence["Definitions"]][All, {"Source", "Location", "Quote"}]
 ```
 
-<!-- => Entity["WolframPhysicsConcept", "Confluence"] -->
-
-Where each of its definitions is stated, as a Dataset:
-
-```wl
-Dataset[confluence["Definitions"]][All, {"Source", "Location"}]
-```
-
-The definition in Piskunov's bulletin, which compares final states up to isomorphism:
-
-```wl
-confluence["Definitions"][[3]]["Quote"]
-```
-
-<!-- => "any pair of partial singleway evolutions starting from a particular state can be continued in such a way as to reach isomorphic final states" -->
-
-The function that computes it:
-
-```wl
-confluence["Function"]
-```
-
-<!-- => ConfluentQ -->
-
-The function applied to the sorting rule `"BA" -> "AB"` from `"BABA"`:
+The function of the paclet that computes it, applied to the sorting rule `"BA" -> "AB"` from `"BABA"`:
 
 ```wl
 confluence["Function"][{"BA" -> "AB"}, "BABA"]
@@ -446,63 +277,26 @@ confluence["Function"][{"BA" -> "AB"}, "BABA"]
 
 <!-- => True -->
 
-The claims that use confluence:
+The concepts a function of the paclet computes, each with its function and the number of claims about it:
 
 ```wl
-Length[confluence["Claims"]]
+EntityValue[EntityClass["WolframPhysicsConcept", "Function" -> (! MissingQ[#] &)], {"Function", "Claims"}, "Dataset"][All, {"Function" -> Identity, "Claims" -> Length}]
 ```
-
-<!-- => 82 -->
-
-The concepts a function of the paclet computes, each with its function:
-
-```wl
-DeleteMissing[EntityValue["WolframPhysicsConcept", "Function", "EntityAssociation"]]
-```
-
-<!-- => <|Entity["WolframPhysicsConcept", "BranchPairCausalInvariance"] -> BranchPairCausalInvariantQ, Entity["WolframPhysicsConcept", "CausalGraph"] -> StringRewritingCausalGraph, Entity["WolframPhysicsConcept", "Confluence"] -> ConfluentQ, Entity["WolframPhysicsConcept", "CriticalPair"] -> StringRewritingCriticalOverlaps, Entity["WolframPhysicsConcept", "GraphCausalInvariance"] -> GraphCausalInvariantQ, Entity["WolframPhysicsConcept", "LocalConfluence"] -> LocallyConfluentQ, Entity["WolframPhysicsConcept", "MultiwayGraph"] -> StringRewritingStateGraph, Entity["WolframPhysicsConcept", "NormalForm"] -> StringRewritingReachableNormalForms, Entity["WolframPhysicsConcept", "Termination"] -> TerminatingQ, Entity["WolframPhysicsConcept", "TotalCausalInvariance"] -> TotalBranchPairCausalInvariantQ, Entity["WolframPhysicsConcept", "UpdatingEvent"] -> StringRewritingEvents|> -->
 
 ## A Source
 
-A source is a paper, book, web page or bulletin. The Technical Introduction:
+A source is a paper, book, web page or bulletin. The Technical Introduction, its bibliographic record:
 
 ```wl
-technicalIntroduction = Entity["WolframPhysicsSource", "WolframTI"]
+technicalIntroduction = Entity["WolframPhysicsSource", "WolframTI"];
+Dataset[EntityValue[technicalIntroduction, {"Title", "Authors", "Year", "Venue", "ArXivIdentifier", "URLs"}, "PropertyAssociation"]]
 ```
-
-<!-- => Entity["WolframPhysicsSource", "WolframTI"] -->
-
-Its bibliographic record:
-
-```wl
-EntityValue[technicalIntroduction, {"Title", "Authors", "Year", "Venue", "ArXivIdentifier"}, "PropertyAssociation"]
-```
-
-<!-- => <|"Title" -> "A Class of Models with the Potential to Represent Fundamental Physics", "Authors" -> {"Stephen Wolfram"}, "Year" -> 2020, "Venue" -> "Complex Systems 29(2), 2020, pp. 107-536", "ArXivIdentifier" -> "2004.08210v2"|> -->
-
-Its web and arXiv addresses:
-
-```wl
-technicalIntroduction["URLs"]
-```
-
-<!-- => {URL["https://www.wolframphysics.org/technical-introduction/"], URL["https://arxiv.org/abs/2004.08210"]} -->
-
-The number of claims quoted from it:
-
-```wl
-Length[technicalIntroduction["Claims"]]
-```
-
-<!-- => 288 -->
 
 The five sources with the most claims:
 
 ```wl
-Take[ReverseSort[Counts[EntityValue["WolframPhysicsClaim", "Source"]]], 5]
+Dataset[Take[ReverseSort[Counts[EntityValue["WolframPhysicsClaim", "Source"]]], 5]]
 ```
-
-<!-- => <|Entity["WolframPhysicsSource", "WolframTI"] -> 288, Entity["WolframPhysicsSource", "Gorard2011.12174"] -> 112, Entity["WolframPhysicsSource", "Gorard2004.14810"] -> 100, Entity["WolframPhysicsSource", "GorardQM"] -> 100, Entity["WolframPhysicsSource", "RulialTuringMachinesBulletin"] -> 52|> -->
 
 A source's role is primary for a source of the Wolfram Physics Project, comparison for a text outside the project cited to check a standard result, and auxiliary for a page read for data that no claim is quoted from:
 
