@@ -122,6 +122,13 @@ jobs:
           docker run --rm --user root $LICM -e QT_QPA_PLATFORM=offscreen -v "$PWD:/repo" -w /repo \
             wolframinstitute/wolfram:15.0 wolframscript -f scripts/run_tests.wls
 
+      # Again with the TypeTheory release the formal proofs pin, so that WolframPhysicsEnvironment's
+      # tests read the shipped proofs; the run above tests the Failure a reader without it gets.
+      - name: Run tests with TypeTheory
+        run: |
+          docker run --rm --user root $LICM -e QT_QPA_PLATFORM=offscreen -v "$PWD:/repo" -w /repo \
+            wolframinstitute/wolfram:15.0 wolframscript -f scripts/run_tests.wls --typetheory
+
       # Every wl cell in the markdown sources, evaluated the way the built page evaluates it. The
       # runner fetches the TypeTheory release the formal proofs pin into build/tools
       # (scripts/typetheory.wl), where the release dry run below finds it and loads the same copy.

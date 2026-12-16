@@ -213,6 +213,16 @@ Pass paths to run a subset:
 wolframscript -file scripts/run_tests.wls WolframPhysics/Tests/GeneralParameters.wlt
 ```
 
+Add `--typetheory` to run them with the TypeTheory release the formal proofs
+pin, fetched into `build/tools` by `scripts/typetheory.wl` (it needs the
+network the first time). Without it, the tests of `WolframPhysicsEnvironment`
+check the `Failure` a reader without TypeTheory gets; with it, they read the
+shipped proofs. CI runs the suite both ways.
+
+```
+wolframscript -file scripts/run_tests.wls --typetheory
+```
+
 You can also run a single file directly; each test file starts by registering
 the paclet directory (`Directory[]` when it holds `PacletInfo.wl`, else
 `Directory[]/WolframPhysics`, through the `Scan[PacletDirectoryLoad, Select[...]]`

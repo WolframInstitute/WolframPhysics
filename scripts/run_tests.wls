@@ -9,9 +9,14 @@
      wolframscript -file scripts/run_tests.wls WolframPhysics/Tests/A.wlt   only the named files; a directory argument
                                                                             selects every .wlt beneath it (paths are
                                                                             relative to the current directory, or absolute)
+     wolframscript -file scripts/run_tests.wls --typetheory [paths]         the same with TypeTheory loaded: the release
+                                                                            the formal proofs pin, fetched into build/tools
+                                                                            by scripts/typetheory.wl, so that the tests of
+                                                                            WolframPhysicsEnvironment read the shipped proofs
+                                                                            instead of asserting the Failure they give without it
 
    Prints one line per file (ok or FAIL with the pass count and the time, then the details of
-   every failed test) and an overall summary. No knobs.
+   every failed test) and an overall summary. No knobs besides --typetheory.
 
    Exit status: 0 when every test passed; 1 when a test failed, a file ran no test at all (a
    syntax error aborts TestReport with an empty report, which must not read as a pass), an
@@ -51,14 +56,25 @@ expandArg[arg_String] := Which[
     True, Print["run_tests: no such file or directory: ", arg]; Exit[1]
 ]
 
-testFiles = If[ Length[$ScriptCommandLine] > 1,
-    Flatten[expandArg /@ Rest[$ScriptCommandLine]],
+withTypeTheory = MemberQ[Rest[$ScriptCommandLine], "--typetheory"]
+
+pathArgs = DeleteCases[Rest[$ScriptCommandLine], "--typetheory"]
+
+testFiles = If[ pathArgs =!= {},
+    Flatten[expandArg /@ pathArgs],
     canonical /@ FileNames["*.wlt", testsDir, Infinity]
 ]
 
 If[ testFiles === {},
-    Print["run_tests: no .wlt files found under ", If[Length[$ScriptCommandLine] > 1, "the given paths", testsDir]];
+    Print["run_tests: no .wlt files found under ", If[pathArgs =!= {}, "the given paths", testsDir]];
     Exit[1]
+]
+
+(* TypeTheory first, when asked for: scripts/typetheory.wl fetches the pinned release (or reuses the
+   copy in build/tools) and exits on any mismatch. *)
+If[ withTypeTheory,
+    Get[FileNameJoin[{repoRoot, "scripts", "typetheory.wl"}]];
+    PacletDirectoryLoad[$typeTheoryDirectory]
 ]
 
 (* Scope the load to the paclet directory and prove it took: see the header. *)
