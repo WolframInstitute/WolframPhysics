@@ -119,6 +119,12 @@ VerificationTest[
 	TestID -> "EntityStores-claim-GlossaryTerminationIsNoRuleApplies"
 ]
 
+VerificationTest[
+	offline[Entity["WolframPhysicsClaim", "GorardConfluenceDefinitions"]["LibraryNotions"]],
+	{"`Relation.ReflTransGen`, `Relation.Join`", {}},
+	TestID -> "EntityStores-claim-library-notions"
+]
+
 (* a reading's witness systems, and a claim's, which are those of all its readings *)
 VerificationTest[
 	offline[With[{claim = Entity["WolframPhysicsClaim", "SortingRuleUniqueFinalResult"]},

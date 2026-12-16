@@ -39,8 +39,8 @@ PackageScoped[formalProofsReadyQ]
 
 
 WolframPhysicsEnvironment::usage = "WolframPhysicsEnvironment[] gives the TypeTheory environment of the Wolfram Physics Project's \
-formalization: the definitions and theorems proved in Lean on Mathlib, with every constant of Lean and Mathlib they rest on, each checked \
-by TypeTheory's kernel and named as in Lean, as \"WolframPhysics.newman\".\n\
+formalization, with its definitions, theorems and proofs and the constants they depend on, all checked by TypeTheory's kernel. \
+Each declaration has its full name, such as \"WolframPhysics.newman\".\n\
 It needs the paclet WolframInstitute/TypeTheory, which it loads and whose context it puts at the end of $ContextPath. Without it, or when \
 the saved environment or the loaded TypeTheory is not the one the paclet pins, it gives a Failure whose message says what to do. The \
 environment is read once a session."

@@ -35,9 +35,8 @@
    each query of an undecided property computes it again and issues its message again. "ProvedProperties" is data:
    what the theorems about the system state, each property with its value and the theorems, and "FormalDefinitions"
    names the definitions of the system in the environment WolframPhysicsEnvironment gives, which may name its letters
-   otherwise. The data file keeps the generator's keys, "Mathlib" and "LeanDefinitions", for "LibraryNotions" and
-   "FormalDefinitions": the user-facing names speak of the environment, not of the proof assistant the formalization
-   was written in (decided 2026-12-16). A decision property that does not apply to a system, one that is no
+   otherwise. "LibraryNotions" records leads from the literature and library survey. Only the theorem names
+   and formal definitions link to checked declarations. A decision property that does not apply to a system, one that is no
    string rewriting system or that needs an initial state the system lacks, is Missing["NotApplicable"].
 
    No symbol is exported. Entity, EntityValue, EntityList and EntityClass reach every value, and a function of our own,
@@ -144,7 +143,7 @@ claimValues[claim_Association] := Join[
 		"Verdicts" -> Map[Function[reading, reading["Verdict"]], claim["Readings"]],
 		"WitnessSystems" -> entityList["WolframPhysicsSystem", DeleteDuplicates[Catenate[Lookup[claim["Readings"], "WitnessSystems"]]]],
 		"Theorems" -> DeleteDuplicates[Catenate[Lookup[claim["Readings"], "Theorems"]]],
-		"LibraryNotions" -> claim["Mathlib"],
+		"LibraryNotions" -> claim["LibraryNotions"],
 		"Difficulty" -> claim["Difficulty"]
 	|>,
 	KeyTake[claim, {"Notes"}]
@@ -201,7 +200,7 @@ systemValues[system_Association] := Join[
 		"Specification" -> system["Specification"],
 		"Description" -> system["Description"],
 		"ProvedProperties" -> KeyTake[system["ProvedProperties"], $decisionProperties],
-		"FormalDefinitions" -> system["LeanDefinitions"],
+		"FormalDefinitions" -> system["FormalDefinitions"],
 		"Claims" -> entityList["WolframPhysicsClaim", system["Claims"]]
 	|>,
 	If[KeyExistsQ[system, "Rules"], <|"Rules" -> Apply[Rule, system["Rules"], {1}]|>, <||>],

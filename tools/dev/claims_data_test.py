@@ -44,7 +44,7 @@ Claims with at least one reading of each kind: provable 1, refutable 1, definiti
 - Readings:
   1. System A is confluent : refutable ; System A has the normal forms B and C
   2. a reading : with a colon : provable ; under reading 1
-- Mathlib: none
+- Library notions: Relation.Join
 - Difficulty: low
 
 #### SecondClaim
@@ -57,7 +57,7 @@ Claims with at least one reading of each kind: provable 1, refutable 1, definiti
 - Readings:
   1. the definition : definitional
   2. the open part : open ; nobody knows
-- Mathlib: none
+- Library notions: none
 - Difficulty: research
 - Notes: a note
 
@@ -234,6 +234,7 @@ class CatalogTest(Fixture):
 		data = self.build()
 		self.assertEqual([len(data[key]) for key in ("WolframPhysicsClaim", "WolframPhysicsConcept", "WolframPhysicsSource", "WolframPhysicsSystem")], [2, 1, 1, 2])
 		first = data["WolframPhysicsClaim"]["FirstClaim"]
+		self.assertEqual(first["LibraryNotions"], "Relation.Join")
 		self.assertEqual(first["Readings"][1]["Reading"], "a reading : with a colon")
 		self.assertEqual(first["Readings"][0]["WitnessSystems"], ["A"])
 		self.assertEqual(data["WolframPhysicsClaim"]["SecondClaim"]["OtherConcepts"], ["ContinuumLimit"])
@@ -245,7 +246,7 @@ class CatalogTest(Fixture):
 	def test_proved_properties(self):
 		system = self.build()["WolframPhysicsSystem"]["A"]
 		self.assertEqual(system["ProvedProperties"], {"Confluent": {"Value": False, "Theorems": ["WolframPhysics.systemA_not_confluentFrom"]}})
-		self.assertEqual(system["LeanDefinitions"], ["WolframPhysics.systemA"])
+		self.assertEqual(system["FormalDefinitions"], ["WolframPhysics.systemA"])
 
 	def test_a_system_named_for_a_row_must_be_that_row(self):
 		self.replace(LEAN_FILE, "([.A], [.C])]⟩", "([.A], [.B, .C])]⟩")
@@ -265,7 +266,7 @@ class CatalogTest(Fixture):
 			"end WolframPhysics\n",
 		)
 		system = self.build()["WolframPhysicsSystem"]["A"]
-		self.assertEqual(system["LeanDefinitions"], ["WolframPhysics.systemA", "WolframPhysics.renamedA"])
+		self.assertEqual(system["FormalDefinitions"], ["WolframPhysics.systemA", "WolframPhysics.renamedA"])
 		self.assertEqual(
 			system["ProvedProperties"]["BranchPairCausalInvariant"],
 			{"Value": False, "Theorems": ["WolframPhysics.renamedA_not_branchPairCausalInvariant"]},
