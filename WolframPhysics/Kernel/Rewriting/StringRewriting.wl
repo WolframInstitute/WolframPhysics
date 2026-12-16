@@ -73,7 +73,8 @@ events from the string s: the events 1, 2, ... as vertices and an edge i -> j wh
 formal definition causalGraph.\n\
 The edges are the direct dependencies, not their transitive closure, which is TransitiveClosureGraph of the result. \
 With the option \"InitialEvent\" -> True the graph has an event 0 that produced s, with an edge 0 -> j when event j consumed a character of s. \
-Other options are those of Graph. When an event does not apply, the result is the Failure of StringRewritingRun."
+The graph is drawn as the Wolfram Physics Project draws causal graphs, its events orange and the initial event blue, within 360 by 300 points. \
+Other options are those of Graph, and they take precedence. When an event does not apply, the result is the Failure of StringRewritingRun."
 
 StringRewritingCompleteRuns::usage = "StringRewritingCompleteRuns[rules, s] gives every complete run from the string s, the runs whose last \
 state has no event that applies: the formal definition IsCompleteRun. Each run is a list of events {rule, position}.\n\
@@ -84,8 +85,9 @@ more than \"StateLimit\" states (default 1000) are reachable, or there are more 
 StringRewritingStateGraph::usage = "StringRewritingStateGraph[rules, s] gives the graph of the states reachable from the string s, with an \
 edge for each event of the string rewriting rules, tagged and labeled by the event {rule, position}: the formal definition Step.\n\
 StringRewritingStateGraph[rules, s, n] gives the states reached within n steps, with an edge for each event applied in the first n steps.\n\
+The graph is drawn as the Wolfram Physics Project draws states graphs, each state its string in a blue frame, within 360 by 300 points. \
 The option \"StateLimit\" (default 1000) is the number of states explored before the function gives up with a Failure. Other options are \
-those of Graph."
+those of Graph, and they take precedence."
 
 StringRewritingReachableNormalForms::usage = "StringRewritingReachableNormalForms[rules, s] gives the normal forms reachable from the string s, the states to \
 which no event applies, in the order they are found: the formal definition NormalForm.\n\
@@ -288,6 +290,37 @@ causalEdges[consumedFrom_List] := Catenate @ MapIndexed[
 
 (* the causal graph of a run on its events 1 .. n, as the bare graph that GraphCausalInvariantQ compares *)
 runCausalGraph[consumedFrom_List] := Graph[Range[Length[consumedFrom]], DeleteCases[causalEdges[consumedFrom], DirectedEdge[0, _]]]
+
+
+(* ::Subsection:: *)
+(*The styles of the pictures*)
+
+
+(* The styles of the Wolfram Physics Project's states graphs and causal graphs, as the Function Repository's
+   WolframPhysicsProjectStyleData gives them under "StatesGraph" and "CausalGraph" (read on 2026-12-16),
+   copied here so that drawing a graph reaches no network: a state is its string framed in blue, an event
+   an orange disc, the initial event a blue one. *)
+$statesGraphVertexStyle = Directive[Opacity[0.7], Hue[0.62, 0.45, 0.87]]
+$statesGraphEdgeStyle = Hue[0.75, 0, 0.35]
+$statesGraphVertexShape = Function[{position, state, size}, Inset[
+	Framed[
+		Style[state, Hue[0.62, 1, 0.48]],
+		Background -> Directive[Opacity[0.2], Hue[0.62, 0.45, 0.87]],
+		FrameMargins -> {{2, 2}, {0, 0}},
+		FrameStyle -> Directive[Opacity[0.5], Hue[0.62, 0.52, 0.82]],
+		RoundingRadius -> 0
+	],
+	position,
+	{0, 0}
+]]
+$causalGraphVertexStyle = Directive[Hue[0.11, 1, 0.97], EdgeForm[{Hue[0.11, 1, 0.97], Opacity[1]}]]
+$causalGraphInitialVertexStyle = Directive[RGBColor[0.259, 0.576, 1], EdgeForm[{RGBColor[0.259, 0.576, 1], Opacity[1]}]]
+$causalGraphEdgeStyle = Hue[0, 1, 0.56]
+
+(* A picture fits a documentation page or a notebook window whatever the graph's shape: a size given as
+   one number is a width, and a chain drawn in layers, being much taller than wide, would then be
+   thousands of points tall, so the default bounds both sides. *)
+$graphImageSize = {UpTo[360], UpTo[300]}
 
 
 (* ::Subsection:: *)
@@ -551,8 +584,14 @@ StringRewritingCausalGraph[
 			If[initialEventQ, Range[0, Length[events]], Range[Length[events]]],
 			If[initialEventQ, causalEdges[run["ConsumedFrom"]], DeleteCases[causalEdges[run["ConsumedFrom"]], DirectedEdge[0, _]]],
 			Sequence @@ FilterRules[{opts}, Options[Graph]],
+			VertexStyle -> If[initialEventQ,
+				Prepend[Thread[Range[Length[events]] -> $causalGraphVertexStyle], 0 -> $causalGraphInitialVertexStyle],
+				$causalGraphVertexStyle
+			],
+			EdgeStyle -> $causalGraphEdgeStyle,
 			VertexLabels -> Automatic,
-			GraphLayout -> "LayeredDigraphEmbedding"
+			GraphLayout -> "LayeredDigraphEmbedding",
+			ImageSize -> $graphImageSize
 		]
 	]
 ]
@@ -578,9 +617,13 @@ explorationGraph[exploration_Association, opts_List] := Graph[
 	explorationStates[exploration],
 	Catenate[KeyValueMap[taggedStepEdges, exploration["Steps"]]],
 	Sequence @@ FilterRules[opts, Options[Graph]],
-	VertexLabels -> Automatic,
+	VertexStyle -> $statesGraphVertexStyle,
+	VertexShapeFunction -> $statesGraphVertexShape,
+	EdgeStyle -> $statesGraphEdgeStyle,
 	EdgeLabels -> "EdgeTag",
-	GraphLayout -> "LayeredDigraphEmbedding"
+	EdgeLabelStyle -> Directive[GrayLevel[0.45], FontSize -> 9],
+	GraphLayout -> "LayeredDigraphEmbedding",
+	ImageSize -> $graphImageSize
 ]
 
 taggedStepEdges[state_String, steps_List] := Map[Function[step, DirectedEdge[state, Last[step], First[step]]], steps]

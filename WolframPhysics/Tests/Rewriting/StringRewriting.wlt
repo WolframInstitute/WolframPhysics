@@ -436,6 +436,56 @@ VerificationTest[
 	TestID -> "State-graph-as-a-relation"
 ]
 
+(* the pictures: the Wolfram Physics Project's styles (the Function Repository's WolframPhysicsProjectStyleData,
+   "StatesGraph" and "CausalGraph"), a size bounded on both sides, and the options of Graph taking precedence *)
+VerificationTest[
+	With[{graph = StringRewritingStateGraph[{"AA" -> "A"}, "AAAA"]},
+		{
+			AnnotationValue[{graph, "AAA"}, VertexStyle],
+			Options[graph, EdgeStyle],
+			MatchQ[Options[graph, VertexShapeFunction], {VertexShapeFunction -> {_Function}}],
+			Options[graph, ImageSize]
+		}
+	],
+	{
+		Directive[Opacity[0.7], Hue[0.62, 0.45, 0.87]],
+		{EdgeStyle -> {Hue[0.75, 0, 0.35]}},
+		True,
+		{ImageSize -> {UpTo[360], UpTo[300]}}
+	},
+	TestID -> "State-graph-in-the-project-style"
+]
+
+VerificationTest[
+	With[{graph = StringRewritingCausalGraph[systemBPrime, "AAAA", leftToRight, "InitialEvent" -> True]},
+		{
+			AnnotationValue[{graph, 0}, VertexStyle],
+			AnnotationValue[{graph, 2}, VertexStyle],
+			Options[graph, EdgeStyle],
+			Options[graph, ImageSize]
+		}
+	],
+	{
+		Directive[RGBColor[0.259, 0.576, 1], EdgeForm[{RGBColor[0.259, 0.576, 1], Opacity[1]}]],
+		Directive[Hue[0.11, 1, 0.97], EdgeForm[{Hue[0.11, 1, 0.97], Opacity[1]}]],
+		{EdgeStyle -> {Hue[0, 1, 0.56]}},
+		{ImageSize -> {UpTo[360], UpTo[300]}}
+	},
+	TestID -> "Causal-graph-in-the-project-style"
+]
+
+VerificationTest[
+	{
+		Options[StringRewritingCausalGraph[systemBPrime, "AAAA", leftToRight, VertexStyle -> Red, ImageSize -> 120], {VertexStyle, ImageSize}],
+		Options[StringRewritingStateGraph[{"AA" -> "A"}, "AAAA", EdgeStyle -> Gray, ImageSize -> {UpTo[200], UpTo[200]}], {EdgeStyle, ImageSize}]
+	},
+	{
+		{VertexStyle -> {Red}, ImageSize -> 120},
+		{EdgeStyle -> {Gray}, ImageSize -> {UpTo[200], UpTo[200]}}
+	},
+	TestID -> "Graph-options-take-precedence"
+]
+
 VerificationTest[
 	{StringRewritingEvents["AA" -> "A", "AAA"], TerminatingQ["AA" -> "A", "AAAA"]},
 	{{{1, 1}, {1, 2}}, True},
