@@ -1,4 +1,5 @@
 import WolframPhysicsProofs.CriticalPairs
+import WolframPhysicsProofs.Refutations
 
 /-!
 # The string system of a binary operation
@@ -295,5 +296,70 @@ theorem xor_and_nand :
     fun h => absurd ((binopSystem_total_iff mem_falseTrue _).mp h true true false) (by decide),
     binopSystem_not_graphCausalInvariant mem_falseTrue _ _ _ _ _,
     binopSystem_not_graphCausalInvariant mem_falseTrue _ _ _ _ _⟩
+
+/-! ## Xor written over letters
+
+The catalog's Xor system, `TT → F`, `TF → T`, `FT → T`, `FF → F` from `TTTT`, written out over the
+letters with `T` as `A` and `F` as `B`, so that it is literally the catalog's system: `xorSystem`
+above is the same operation over `Bool`, built by `binopSystem`. -/
+
+/-- Xor on the letters `A` and `B`, read as true and false. -/
+def xorLetter (x y : Letter) : Letter :=
+  if x = y then .B else .A
+
+/-- The Xor system, its rules in the catalog's order: `AA → B`, `AB → A`, `BA → A`, `BB → B`. -/
+def systemXor : StringSystem Letter :=
+  ⟨[([.A, .A], [.B]), ([.A, .B], [.A]), ([.B, .A], [.A]), ([.B, .B], [.B])]⟩
+
+/-- `systemXor` is the system of the binary operation Xor on the letters `A` and `B`. -/
+theorem systemXor_eq_binopSystem : systemXor = binopSystem [.A, .B] xorLetter := rfl
+
+/-- `AAAA` reduced left to right: `AAAA → BAA → AA → B`, a chain of causal edges. -/
+def xorLeftToRight : List Event := [(0, 0), (2, 0), (0, 0)]
+
+/-- `AAAA` reduced in pairs first: `AAAA → BAA → BB → B`, the last event consuming both. -/
+def xorPairsFirst : List Event := [(0, 0), (0, 1), (3, 0)]
+
+/-- From `TTTT` every run ends, within three events. -/
+theorem systemXor_terminatingFrom : TerminatingFrom systemXor.Step aaaa :=
+  systemXor.terminatingFrom_of_terminatesWithin (n := 3) (by decide +kernel)
+
+/-- Every run of Xor ends, from every string: each event shortens the string. -/
+theorem systemXor_terminating : Terminating systemXor.Step := by
+  rw [systemXor_eq_binopSystem]
+  exact binopSystem_terminating _ _
+
+/-- From `TTTT` every branch pair resolves, by computation over the reachable strings. -/
+theorem systemXor_branchPairCausalInvariant : systemXor.BranchPairCausalInvariant aaaa :=
+  systemXor.locallyConfluentFrom_of_check (L := systemXor.reachWithin 3 aaaa) 1
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+theorem systemXor_confluentFrom : ConfluentFrom systemXor.Step aaaa :=
+  newman_from systemXor_terminatingFrom systemXor_branchPairCausalInvariant
+
+/-- Xor resolves every branch pair from every string: each of its critical pairs, the overlaps
+`xyz`, joins in one more step, Xor being associative. -/
+theorem systemXor_totalBranchPairCausalInvariant : systemXor.TotalBranchPairCausalInvariant :=
+  systemXor.totalBranchPairCausalInvariant_of_check 1 (by decide +kernel)
+
+/-- Xor is confluent from every string, by Newman's lemma. -/
+theorem systemXor_confluent : Confluent systemXor.Step :=
+  newman systemXor_terminating systemXor_totalBranchPairCausalInvariant
+
+theorem systemXor_leftToRight_complete : systemXor.IsCompleteRun aaaa xorLeftToRight := by
+  decide +kernel
+
+theorem systemXor_pairsFirst_complete : systemXor.IsCompleteRun aaaa xorPairsFirst := by
+  decide +kernel
+
+/-- Xor is not graph causal invariant from `TTTT`: reduced left to right its causal graph is the
+chain `e0 → e1 → e2`, reduced in pairs first it is `e0 → e2 ← e1`, with no path of two steps. The
+letter form of `xor_and_nand`'s fourth part. -/
+theorem systemXor_not_graphCausalInvariant : ¬ systemXor.GraphCausalInvariant aaaa := fun h => by
+  obtain ⟨f⟩ := h systemXor_leftToRight_complete systemXor_pairsFirst_complete
+  exact (isEmpty_relIso_of_path
+    (systemXor.causalGraph_path (a := 0) (b := 1) (c := 2) (by decide +kernel) (by decide +kernel)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel))
+    (systemXor.causalGraph_no_path (by decide +kernel))).false f
 
 end WolframPhysics

@@ -90,7 +90,16 @@ elab "#check_decide_structural" : command => do
     ``WolframPhysics.symBase, ``WolframPhysics.symCompletion, ``WolframPhysics.abc,
     ``WolframPhysics.pairSystem, ``WolframPhysics.cyclic, ``WolframPhysics.ruleSpace22,
     ``WolframPhysics.abStrings, ``WolframPhysics.pairsFirstUsed, ``WolframPhysics.minkowski3,
-    ``WolframPhysics.boost3]
+    ``WolframPhysics.boost3, ``WolframPhysics.StringSystem.lhsLength,
+    ``WolframPhysics.StringSystem.rhsLength, ``WolframPhysics.StringSystem.spansDisjointB,
+    ``WolframPhysics.systemSort, ``WolframPhysics.bbbaa, ``WolframPhysics.bbbbaaaa,
+    ``WolframPhysics.xorLetter, ``WolframPhysics.systemXor, ``WolframPhysics.xorLeftToRight,
+    ``WolframPhysics.xorPairsFirst, ``WolframPhysics.systemDeletionAdjacency, ``WolframPhysics.acb,
+    ``WolframPhysics.deletionRun, ``WolframPhysics.StringSystem.InfiniteRun.state,
+    ``WolframPhysics.systemLeftmostRun, ``WolframPhysics.leftmostTail,
+    ``WolframPhysics.leftmostEvent, ``WolframPhysics.leftmostTokens, ``WolframPhysics.leftmostUsed,
+    ``WolframPhysics.leftmostRun, ``WolframPhysics.branchingEvent,
+    ``WolframPhysics.branchingTokens, ``WolframPhysics.branchingUsed]
   for n in fns do
     match env.find? n with
     | some (.defnInfo d) =>
