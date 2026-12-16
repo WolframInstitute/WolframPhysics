@@ -5,11 +5,12 @@ Title: Causal Invariance and Confluence
 Context: WolframInstitute`WolframPhysics`
 Paclet: WolframInstitute/WolframPhysics
 URI: WolframInstitute/WolframPhysics/tutorial/CausalInvarianceAndConfluence
-Keywords: [causal invariance, total causal invariance, confluence, local confluence, termination, Newman's lemma, branch pair, critical pair, critical pair lemma, causal graph, causal order, updating order, string rewriting, formalization]
+Keywords: [causal invariance, total causal invariance, confluence, local confluence, termination, Newman's lemma, branch pair, critical pair, critical pair lemma, causal graph, causal order, updating order, string rewriting, binary operation, associativity, completion, formalization]
 RelatedGuides: [FormalFoundations, CausalInvariance, RewritingAndConfluence, CausalGraphs]
+RelatedTutorials: [FormalClaims]
 ---
 
-The Wolfram Physics Project uses "causal invariance" for two properties that are not equivalent: every updating order of a rewriting system gives an isomorphic causal graph, or every branch pair resolves. Termination, local confluence and confluence, the standard notions of rewriting theory, are what both readings are measured against. Five small string rewriting systems settle how these properties relate: System A is graph causal invariant and not confluent, System B is confluent and not graph causal invariant, System B' gives two non-isomorphic causal graphs although every branch pair of every string resolves, and System Four is locally confluent and not confluent. Each fact below is computed from the definitions and is a theorem of a Lean formalization of them, named beside the cell.
+The Wolfram Physics Project uses "causal invariance" for two properties that are not equivalent: every updating order of a rewriting system gives an isomorphic causal graph, or every branch pair resolves. Termination, local confluence and confluence, the standard notions of rewriting theory, are what both readings are measured against. Five small string rewriting systems settle how these properties relate: System A is graph causal invariant and not confluent, System B is confluent and not graph causal invariant, System B' gives two non-isomorphic causal graphs although every branch pair of every string resolves, and System Four is locally confluent and not confluent. The string systems of binary operations show the two readings parting for every operation, and completing System A gains confluence and loses graph causal invariance. Each fact below is computed from the definitions and is a theorem of a Lean formalization of them, named beside the cell.
 
 ## Two Readings of Causal Invariance
 
@@ -234,13 +235,13 @@ StringRewritingRun[systemBPrime, "AAAA", pairsFirst]
 The causal graph of left to right is a chain (`systemB'_leftToRight_path`):
 
 ```wl
-chain = StringRewritingCausalGraph[systemBPrime, "AAAA", leftToRight, ImageSize -> 120]
+chain = StringRewritingCausalGraph[systemBPrime, "AAAA", leftToRight, ImageSize -> 120, AspectRatio -> 1.2]
 ```
 
 The causal graph of pairs first is a V, with no path between its first two events (`systemB'_pairsFirst_no_path`):
 
 ```wl
-vee = StringRewritingCausalGraph[systemBPrime, "AAAA", pairsFirst, ImageSize -> 120]
+vee = StringRewritingCausalGraph[systemBPrime, "AAAA", pairsFirst, ImageSize -> 120, AspectRatio -> 1.2]
 ```
 
 The two are not isomorphic (`systemB'_causalGraphs_not_iso`):
@@ -396,6 +397,188 @@ StringRewritingNormalForms[sorting, "BABA"]
 ```
 
 <!-- => {"AABB"} -->
+
+## Binary Operations
+
+A binary operation *f* on an alphabet gives the string system with a rule `xy -> f(x, y)` for every two letters, each event joining two adjacent letters into one. The Function Repository page of [`CausalInvariantQ`](https://resources.wolframcloud.com/FunctionRepository/resources/CausalInvariantQ/) says "Prove that the Xor and And functions are causal invariant (due to associativity)", and "On the other hand, the Nand function is not associative, so it is not causal invariant". With the letters `"T"` and `"F"`, the operation <code>[Xor]()</code> is the system:
+
+```wl
+xorSystem = {"TT" -> "F", "TF" -> "T", "FT" -> "T", "FF" -> "F"}
+```
+
+<!-- => {"TT" -> "F", "TF" -> "T", "FT" -> "T", "FF" -> "F"} -->
+
+<code>[And]()</code> is:
+
+```wl
+andSystem = {"TT" -> "T", "TF" -> "F", "FT" -> "F", "FF" -> "F"}
+```
+
+<!-- => {"TT" -> "T", "TF" -> "F", "FT" -> "F", "FF" -> "F"} -->
+
+<code>[Nand]()</code> is:
+
+```wl
+nandSystem = {"TT" -> "F", "TF" -> "T", "FT" -> "T", "FF" -> "T"}
+```
+
+<!-- => {"TT" -> "F", "TF" -> "T", "FT" -> "T", "FF" -> "T"} -->
+
+Every event shortens the string by one letter, so these systems terminate from every string (`binopSystem_terminating`). Their critical pairs are the overlaps of two pairs of letters on three letters `xyz`, whose reducts end at `f(f(x, y), z)` and `f(x, f(y, z))`, so such a system resolves every branch pair of every string exactly when its operation is associative (`binopSystem_total_iff`). Xor is associative:
+
+```wl
+TotalBranchPairCausalInvariantQ[xorSystem]
+```
+
+<!-- => True -->
+
+So is And (`xor_and_nand`):
+
+```wl
+TotalBranchPairCausalInvariantQ[andSystem]
+```
+
+<!-- => True -->
+
+Nand is not: joining `"TTF"` from the left gives `"FF"` and then `"T"`, and joining it from the right gives `"TT"` and then `"F"`, so `"TTF"` reaches two normal forms:
+
+```wl
+StringRewritingNormalForms[nandSystem, "TTF"]
+```
+
+<!-- => {"T", "F"} -->
+
+So Nand is not totally branch-pair causal invariant (`xor_and_nand`):
+
+```wl
+TotalBranchPairCausalInvariantQ[nandSystem]
+```
+
+<!-- => False -->
+
+Under the graph reading the claim fails for every operation, associative or not. From `"TTTT"`, every complete run has three events, one for each join:
+
+```wl
+StringRewritingCompleteRuns[xorSystem, "TTTT"]
+```
+
+<!-- => {{{1, 1}, {1, 2}, {4, 1}}, {{1, 1}, {3, 1}, {1, 1}}, {{1, 2}, {2, 1}, {1, 1}}, {{1, 2}, {3, 2}, {1, 1}}, {{1, 3}, {1, 1}, {4, 1}}, {{1, 3}, {2, 2}, {1, 1}}} -->
+
+Reducing left to right joins the first two letters, then the result with the third letter, then with the fourth:
+
+```wl
+xorLeftToRight = {{1, 1}, {3, 1}, {1, 1}}
+```
+
+<!-- => {{1, 1}, {3, 1}, {1, 1}} -->
+
+Reducing in pairs first joins the first two letters and the last two, then the two results:
+
+```wl
+xorPairsFirst = {{1, 1}, {1, 2}, {4, 1}}
+```
+
+<!-- => {{1, 1}, {1, 2}, {4, 1}} -->
+
+Left to right, each event consumes the letter the event before it made, and the causal graph is a chain:
+
+```wl
+xorChain = StringRewritingCausalGraph[xorSystem, "TTTT", xorLeftToRight, ImageSize -> 120, AspectRatio -> 1.2]
+```
+
+In pairs first, the last event consumes the letters the first two made, and the causal graph is a V:
+
+```wl
+xorVee = StringRewritingCausalGraph[xorSystem, "TTTT", xorPairsFirst, ImageSize -> 120, AspectRatio -> 1.2]
+```
+
+The two are not isomorphic:
+
+```wl
+IsomorphicGraphQ[xorChain, xorVee]
+```
+
+<!-- => False -->
+
+So Xor is not graph causal invariant from `"TTTT"` (`xor_and_nand`), and no binary operation is graph causal invariant from any string of four letters (`binopSystem_not_graphCausalInvariant`), System B' being the case of one letter:
+
+```wl
+GraphCausalInvariantQ[xorSystem, "TTTT"]
+```
+
+<!-- => False -->
+
+And is not either:
+
+```wl
+GraphCausalInvariantQ[andSystem, "TTTT"]
+```
+
+<!-- => False -->
+
+## Completion
+
+A completion adds rules that make an unresolved branch pair resolve. The sources present it as a way to reach causal invariance: the glossary, in its entry Completion, says "Some multiway systems can be made causal invariant by adding a finite number of completions", and section 5.20 of the Technical Introduction says "If a particular multiway graph terminates after a finite number of steps, then it is always possible to add enough completion rules to the system to ensure causal invariance". The branch pair of System A, `"B"` and `"C"`, resolves once the rule `"B" -> "C"` is added:
+
+```wl
+systemACompleted = Append[systemA, "B" -> "C"]
+```
+
+<!-- => {"A" -> "B", "A" -> "C", "B" -> "C"} -->
+
+Every path from `"A"` now ends at `"C"`:
+
+```wl
+StringRewritingStateGraph[systemACompleted, "A", ImageSize -> 200, AspectRatio -> 1]
+```
+
+The completed system terminates and resolves its branch pair, so it is confluent (`systemACompleted_confluentFrom`):
+
+```wl
+ConfluentQ[systemACompleted, "A"]
+```
+
+<!-- => True -->
+
+Its complete runs are the single event that makes `"C"` and the two events through `"B"`:
+
+```wl
+StringRewritingCompleteRuns[systemACompleted, "A"]
+```
+
+<!-- => {{{1, 1}, {3, 1}}, {{2, 1}}} -->
+
+Causal graphs of one and two events are not isomorphic, so the completion has destroyed the graph causal invariance of System A (`systemACompleted_not_graphCausalInvariant`, `systemA_completion_not_graphCausalInvariant`):
+
+```wl
+GraphCausalInvariantQ[systemACompleted, "A"]
+```
+
+<!-- => False -->
+
+System A' completed by `"BA" -> "AB"` behaves the same way from `"AAA"`:
+
+```wl
+systemAPrimeCompleted = Append[systemAPrime, "BA" -> "AB"]
+```
+
+<!-- => {"AA" -> "B", "BA" -> "AB"} -->
+
+It is confluent (`systemA'Completed_confluentFrom`):
+
+```wl
+ConfluentQ[systemAPrimeCompleted, "AAA"]
+```
+
+<!-- => True -->
+
+And its complete runs, `"AAA"` to `"AB"` in one event and through `"BA"` in two, give causal graphs that are not isomorphic (`systemA'_completion_not_graphCausalInvariant`):
+
+```wl
+GraphCausalInvariantQ[systemAPrimeCompleted, "AAA"]
+```
+
+<!-- => False -->
 
 ## The Critical Pair Test
 
