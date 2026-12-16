@@ -19,7 +19,7 @@
 PacletObject[<|
   "Name" -> "WolframInstitute/WolframPhysics",
   "PublisherID" -> "WolframInstitute",
-  "Version" -> "0.3.0",
+  "Version" -> "0.3.1",
   "WolframVersion" -> "15.0+",
   "Description" -> "An aggregation of Wolfram Physics Project functionality",
 
