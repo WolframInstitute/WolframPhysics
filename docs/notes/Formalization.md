@@ -142,6 +142,21 @@ In order, each module reviewed by the Physics and TypeTheory sessions before it 
    dimension estimators (Myrheim-Meyer, Benincasa-Dowker), graph growth dimension, branchial
    geometry with a Fubini-Study hole, Lorentz covariance with a hole. MathematicalPhysics'
    Relativity, QuantumInformation and ExperimentalPhysics are reused where they fit.
+5. Non-terminating systems, a reading the user has not chosen yet (2026-12-16). The Physics
+   session recommends comparing fair infinite runs, or fair maximal runs (complete finite runs
+   and fair infinite runs), as the reading of Technical Introduction 5.11 and Gorard's
+   Definition 9. Its reasons: finite prefixes of two updating orders are different ideals of
+   one causal graph and are rarely isomorphic, and an infinite run's causal graph is already
+   the union of its prefixes' (`InfiniteRun.causalGraph_iff`). It also finds `Fair` the right
+   notion: for a match pinned to its tokens, weak and strong fairness coincide when every
+   left-hand side is nonempty. The next theorem would be that every fair infinite run of an
+   orthogonal system has an isomorphic causal graph, generational updating among them.
+   - A fix first: `InfiniteRun.Starved` asks that the match be enabled at `n` and that every
+     later event be disjoint from it, but not that it stay enabled. With an empty left-hand
+     side, an insertion strictly inside the match has an empty span, so it is disjoint from the
+     match, yet it splits the match without consuming a token, and the run counts as unfair.
+     Requiring the match to stay enabled at every `m ≥ n` closes it. The theorems shipped so
+     far are about systems with no empty left-hand side, and they stand.
 
 ## Documentation
 

@@ -136,7 +136,7 @@ The assessment of the second reading, that a completion preserves graph causal i
 Last[completions["Readings"]]["Assessment"]
 ```
 
-<!-- => "refutable ; System A (A -> B, A -> C from A) is graph causal invariant; adding the completion B -> C makes it confluent, but its complete runs A -> C (one event) and A -> B -> C (two events) have non-isomorphic causal graphs." -->
+<!-- => "refutable ; System A (A -> B, A -> C from A) is graph causal invariant; adding the completion B -> C gives System ACompletion, which is confluent, but its complete runs A -> C (one event) and A -> B -> C (two events) have non-isomorphic causal graphs." -->
 
 The witness systems of all its readings:
 
@@ -144,7 +144,7 @@ The witness systems of all its readings:
 completions["WitnessSystems"]
 ```
 
-<!-- => {Entity["WolframPhysicsSystem", "A"]} -->
+<!-- => {Entity["WolframPhysicsSystem", "A"], Entity["WolframPhysicsSystem", "ACompletion"]} -->
 
 The Lean theorems that settle it, by their full names:
 
@@ -242,7 +242,7 @@ Their number:
 EntityValue[settled, "EntityCount"]
 ```
 
-<!-- => 81 -->
+<!-- => 87 -->
 
 By topic:
 
@@ -250,7 +250,7 @@ By topic:
 Counts[EntityValue[settled, "Topic"]]
 ```
 
-<!-- => <|"rewriting and confluence" -> 14, "causal invariance" -> 42, "causal graphs and causal sets" -> 18, "relativity and Lorentz covariance" -> 3, "quantum mechanics" -> 1, "rulial space" -> 2, "ZX calculus" -> 1|> -->
+<!-- => <|"rewriting and confluence" -> 14, "causal invariance" -> 47, "causal graphs and causal sets" -> 19, "relativity and Lorentz covariance" -> 3, "quantum mechanics" -> 1, "rulial space" -> 2, "ZX calculus" -> 1|> -->
 
 The distinct theorems they cite, the first five of them:
 
@@ -266,7 +266,7 @@ And how many there are:
 Length[Union[Catenate[EntityValue[settled, "Theorems"]]]]
 ```
 
-<!-- => 47 -->
+<!-- => 57 -->
 
 A theorem settles a reading by proving it, when the reading is provable, or by proving its negation, when the reading is refutable. The readings settled so far, by verdict:
 
@@ -274,7 +274,7 @@ A theorem settles a reading by proving it, when the reading is provable, or by p
 Counts[Lookup[Select[Catenate[EntityValue[settled, "Readings"]], Length[#["Theorems"]] > 0 &], "Verdict"]]
 ```
 
-<!-- => <|"refutable" -> 74, "provable" -> 46|> -->
+<!-- => <|"refutable" -> 76, "provable" -> 55|> -->
 
 One settled claim comes from the Function Repository page of [`CausalInvariantQ`](https://resources.wolframcloud.com/FunctionRepository/resources/CausalInvariantQ/), about two binary operations:
 
@@ -380,7 +380,7 @@ The witness systems that have proved properties:
 Select[EntityList["WolframPhysicsSystem"], Length[#["ProvedProperties"]] > 0 &]
 ```
 
-<!-- => {Entity["WolframPhysicsSystem", "A"], Entity["WolframPhysicsSystem", "APrime"], Entity["WolframPhysicsSystem", "B"], Entity["WolframPhysicsSystem", "BPrime"], Entity["WolframPhysicsSystem", "Four"], Entity["WolframPhysicsSystem", "ACompletion"], Entity["WolframPhysicsSystem", "SymCompletion"], Entity["WolframPhysicsSystem", "RuleSpace22"], Entity["WolframPhysicsSystem", "Flip"]} -->
+<!-- => {Entity["WolframPhysicsSystem", "A"], Entity["WolframPhysicsSystem", "APrime"], Entity["WolframPhysicsSystem", "B"], Entity["WolframPhysicsSystem", "BPrime"], Entity["WolframPhysicsSystem", "Four"], Entity["WolframPhysicsSystem", "Xor"], Entity["WolframPhysicsSystem", "ACompletion"], Entity["WolframPhysicsSystem", "SymCompletion"], Entity["WolframPhysicsSystem", "LeftmostRun"], Entity["WolframPhysicsSystem", "Sort"], Entity["WolframPhysicsSystem", "RuleSpace22"], Entity["WolframPhysicsSystem", "Flip"]} -->
 
 The decision properties belong to string rewriting systems. L7 is a lattice:
 
