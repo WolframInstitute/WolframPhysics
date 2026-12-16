@@ -8,7 +8,7 @@ URI: WolframInstitute/WolframPhysics/guide/RewritingAndConfluence
 Description: String rewriting systems, their events, successors and states graphs; termination and normal forms; local confluence, confluence and the branch pairs that fail them; and rewriting relations read as graphs
 Keywords: [rewriting, rewriting relation, abstract rewriting system, string rewriting, semi-Thue system, event, successor, states graph, termination, normal form, local confluence, confluence, Church-Rosser, Newman's lemma, branch pair, joinable, common reduct]
 RelatedGuides: [FormalFoundations, CausalInvariance, MultiwaySystems]
-RelatedTutorials: [CausalInvarianceAndConfluence]
+RelatedTutorials: [CausalInvarianceAndConfluence, FormalClaims]
 Links: ["[The technical introduction to the Wolfram Physics Project](https://www.wolframphysics.org/technical-introduction/)"]
 ---
 

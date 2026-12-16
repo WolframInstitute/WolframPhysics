@@ -8,7 +8,7 @@ URI: WolframInstitute/WolframPhysics/guide/CausalInvariance
 Description: The graph and branch-pair readings of causal invariance, total causal invariance, runs, complete runs and their causal graphs and orders, and the branch pairs and critical pairs that decide the branch-pair reading
 Keywords: [causal invariance, total causal invariance, graph causal invariance, branch pair, branch pair resolution, critical pair, critical pair lemma, updating order, run, complete run, causal graph, causal order, causal set, transitive closure, string rewriting]
 RelatedGuides: [FormalFoundations, RewritingAndConfluence, CausalGraphs, MultiwaySystems]
-RelatedTutorials: [CausalInvarianceAndConfluence]
+RelatedTutorials: [CausalInvarianceAndConfluence, FormalClaims]
 Links: ["[The technical introduction to the Wolfram Physics Project](https://www.wolframphysics.org/technical-introduction/)"]
 ---
 
