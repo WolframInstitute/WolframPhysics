@@ -125,6 +125,16 @@ VerificationTest[
 	TestID -> "EntityStores-claim-library-notions"
 ]
 
+(* A counterexample at AA leaves the question about AAA open. *)
+VerificationTest[
+	offline[{
+		First[Entity["WolframPhysicsClaim", "CompletionsCanMakeCausalInvariant"]["Readings"]]["Theorems"],
+		Lookup[Entity["WolframPhysicsClaim", "TwoRuleCompletionFromAAA"]["Readings"], "Theorems"]
+	}],
+	{{{"WolframPhysics.completionAddsBToAA"}, {{}, {"WolframPhysics.twoRuleCompletion_not_total"}, {}}}, {}},
+	TestID -> "EntityStores-completion-theorems-attach-to-the-exact-reading"
+]
+
 (* a reading's witness systems, and a claim's, which are those of all its readings *)
 VerificationTest[
 	offline[With[{claim = Entity["WolframPhysicsClaim", "SortingRuleUniqueFinalResult"]},

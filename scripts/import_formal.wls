@@ -102,6 +102,9 @@ $umbrella = "WolframPhysicsProofs";
 $headlines = {
 	"WolframPhysics.causalOrder_depends_on_updatingOrder_of_total",
 	"WolframPhysics.StringSystem.totalBranchPairCausalInvariant_iff_criticalPairsJoinable",
+	"WolframPhysics.completionAddsBToAA",
+	"WolframPhysics.twoRuleCompletion_not_total",
+	"WolframPhysics.StringSystem.symmetric_peak_closures",
 	"WolframPhysics.newman"
 };
 

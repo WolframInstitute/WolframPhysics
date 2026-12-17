@@ -1520,7 +1520,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Topic: rewriting and confluence
 - Concepts: Completion, BranchPair, Confluence
 - Readings:
-  1. For {A -> AA, A -> B} (rule from the page's code file effective-causal-invariance_io_12) the branch pair (B, AA) never resolves, and {A -> AA, A -> B, B -> AA} is totally branch-pair causal invariant and confluent : provable ; no rule shortens a string, so AA never reaches B, and B is a normal form; after the completion the only critical pair (AA, B) joins at AA, and any two strings reach a common A^m.
+  1. For {A -> AA, A -> B} (rule from the page's code file effective-causal-invariance_io_12) the branch pair (B, AA) never resolves, and {A -> AA, A -> B, B -> AA} is totally branch-pair causal invariant and confluent : provable ; B is a normal form and AA cannot shrink. After completion, each letter expands to AA. Two nonempty words of lengths m and n can both reach a block of 2m + 2n copies of A. The empty word is isolated.
 - Library notions: none
 - Difficulty: low
 
@@ -1545,7 +1545,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Topic: rewriting and confluence
 - Concepts: Completion, Termination, CausalInvariance
 - Readings:
-  1. For a finite abstract reduction graph, adding edges from every normal form to one chosen normal form makes it confluent : provable and trivial.
+  1. For a finite terminating abstract reduction graph, adding an edge from each other normal form to one chosen normal form makes it confluent : provable ; every vertex reaches an original normal form and can then reach the chosen one.
   2. For string rules, adding finitely many string rules makes the system causal invariant from the given initial condition : open ; added rules apply in every context, can create states outside the finite graph, and the original rules need not terminate from those, so the source's argument (cited to completion procedures) does not settle it.
   3. Completion in general is undecidable : provable in principle ; but "the problem of completion" is not stated precisely (whether a finite complete system exists is undecidable for finite string rewriting systems).
   4. Completion preserves graph causal invariance : refutable ; System A plus B -> C (see CompletionsCanMakeCausalInvariant).
@@ -2045,7 +2045,7 @@ Claims per source: TI 288, GorardCausalSets 112, GorardRelativity 100, GorardQua
 - Readings:
   1. Standard completion with a reduction order: if it does not fail, it either stops with a convergent system with the same equational theory as E or runs forever, and its limit decides the word problem by normal forms (Huet 1981) : provable ; high (fairness, proof orderings).
   2. "semi-decision procedure for constructing" such a system whenever one exists : refutable ; standard completion fails on unorientable equations such as x.y = y.x, independently of whether a convergent system exists.
-  3. The paper's symmetric procedure : refutable ; its output never terminates (KnuthBendixSymmetricRules).
+  3. The paper's symmetric procedure : refutable ; once a pair of opposite rules is added and retained, the output admits an infinite alternating run (KnuthBendixSymmetricRules).
 - Library notions: none.
 - Difficulty: high (reading 1)
 - Notes: none.
@@ -18158,6 +18158,9 @@ Names below are relative to the WolframPhysics namespace.
    (SymCompletion). Low.
 
    See `systemA_completion_not_graphCausalInvariant` and `symmetricCompletion_not_confluent`.
+   The positive result `completionAddsBToAA` proves confluence for the first example of
+   Technical Introduction 5.20. For the second example, `twoRuleCompletion_not_total`
+   gives a counterexample from AA. The question from AAA remains open.
 
 7. RuleSpaceToyIsCausalInvariant (TI 8.22): the source's own rule space is locally confluent and
    not confluent. Low, by finite enumeration over 16 strings.

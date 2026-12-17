@@ -6,6 +6,8 @@ import WolframPhysicsProofs.Refutations
 import WolframPhysicsProofs.HasseDiagrams
 import WolframPhysicsProofs.LightCones
 import WolframPhysicsProofs.Completion
+import WolframPhysicsProofs.CompletionTheory
+import WolframPhysicsProofs.EffectiveCausalInvariance
 import WolframPhysicsProofs.RuleSpace
 import WolframPhysicsProofs.BinaryOperations
 import WolframPhysicsProofs.ZXCalculus

@@ -1,16 +1,17 @@
 # Formalization of the Wolfram Physics Project
 
-Status, 2026-12-16:
-- Layer 1: the Lean library proves milestone 1 of [CausalInvariance.md](CausalInvariance.md) and
-  the critical pair lemma.
-- Layer 2: the library ships as a checked TypeTheory environment, 3,713 constants and 226
-  theorems, read by `WolframPhysicsEnvironment[]`.
+Status, 2026-12-17:
+- Layer 1: the Lean library proves milestone 1 of [CausalInvariance.md](CausalInvariance.md),
+  the critical pair lemma and the completion results below.
+- Layer 2: `WolframPhysicsEnvironment[]` reads the checked TypeTheory environment.
+  `WolframPhysics/FormalProofs/Manifest.wl` records its size, pins and source hash.
 - Layer 3: the string rewriting functions are in the paclet, version 0.2.0.
 - Layer 4: the four entity types register when the paclet loads, from
   `WolframPhysics/Data/WolframPhysicsClaims.wl`, which `tools/dev/claims_data.py` generates
   from the catalog `docs/research/wpp-formal-claims.md` and the `Settles:` lines of `formal/`,
   version 0.3.0.
-- Layer 5: the documentation is being written.
+- Layer 5: the Formal Claims tutorial follows both readings of the glossary's completion
+  claim to their checked proofs.
 
 ## Goal
 
@@ -27,8 +28,8 @@ here.
 
 ## Five layers
 
-1. Lean library, `formal/`, on Mathlib v4.36.0: the definitions and the proofs. Built on
-   wl-build12 slot 0.
+1. Lean library, `formal/`, on Mathlib v4.36.0: the definitions and the proofs. Build on
+   the pod host before starting the import in the Wolfram 15 container.
 2. TypeTheory environment: the library imported at build time with LeanLink's
    LeanToTypeTheory, checked once with the compiled TypeTheoryCheck, and exported from that
    live environment as `WolframPhysics/FormalProofs/WolframPhysicsProofs.wxf`, as PureMath ships
@@ -152,12 +153,15 @@ In order, each module reviewed by the Physics and TypeTheory sessions before it 
      match, yet it splits the match without consuming a token, and the run counts as unfair.
      Requiring the match to stay enabled at every `m ≥ n` closes it. The theorems shipped so
      far are about systems with no empty left-hand side, and they stand.
-6. Provable readings with no theorem yet, the cheapest first. The first reading of
-   `CompletionsCanMakeCausalInvariant`, Technical Introduction 5.20's own example: `A -> AA`,
-   `A -> B` is not branch-pair causal invariant from `A`, since `AA` never shortens back to
-   the normal form `B`, and adding `B -> AA` makes it totally branch-pair causal invariant, its
-   one critical pair `(AA, B)` joined by the new rule
-   (`totalBranchPairCausalInvariant_iff_criticalPairsJoinable` and `decide`).
+6. Completion. `CompletionTheory.lean` proves that adding a rule between reducts
+   of one word preserves the equational theory in every string context. Adding both
+   directions changes joinability for an unresolved pair and introduces a cycle.
+   `EffectiveCausalInvariance.lean` proves the first reading of
+   `CompletionsCanMakeCausalInvariant` by the example of Technical Introduction 5.20.
+   Adding `B -> AA` to `A -> AA`, `A -> B` gives global confluence by expansion
+   to a common block of As. For the two additions in the next example, the
+   counterexample at `AA` leaves `TwoRuleCompletionFromAAA` reading 1 open. A proof
+   from `AAA` must control the reachable states, including which peaks they admit.
 
 ## Documentation
 
@@ -188,7 +192,7 @@ In order, each module reviewed by the Physics and TypeTheory sessions before it 
 
 ## Working rules
 
-- No Wolfram kernel, test, documentation build or prover runs on the Mac. Wolfram Language
-  tests and documentation builds run on wl-build34 slot 0 in the W15 container, and Lean on
-  wl-build12 slot 0.
+- Run provers, Wolfram tests and documentation builds on an approved pod slot through
+  `w15-slots.sh`. Keep the toolchain and the project in the same workspace so the W15
+  container can read the compiled modules.
 - Each finished piece is committed as it lands, and pushed only on request.
